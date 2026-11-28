@@ -4,6 +4,12 @@ This report covers experiment B of the user's culture program ([PR-44](../exec-p
 
 **The main result, described.** In all three pairs the open-goal run was at least as high as its old-goal partner on every measure, and higher on three or four of them; the old-goal arm was never higher. The old-goal runs produced no verified name, story, norm repetition, attended invitation or valued object at all. Most comparisons are ties at zero, each non-zero count comes from one episode in one run, measure 4 is partly built into the open-goal prompt, and three pairs support no test and no generalization.
 
+**Context for the result (added after review).**
+
+- Both arms, like ex15, received the culture sentence "Names, stories, views, values, explanations and impressions of other people are your own: form, share, revise or drop them freely; they need no evidence." Even so, only the open-goal arm produced narratives, all of them in ex24.
+- Measure 4 is not counted as evidence of culture, because the open-goal prompt states the leaning directly.
+- Pair 2 is unequal in length: ex21 has 44 rounds, and ex22 has 80.
+
 ## Configuration
 
 | Item               | Value                                                                                                                                                                                                                                            |

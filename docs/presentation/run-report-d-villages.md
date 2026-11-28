@@ -11,7 +11,7 @@ Every number comes from the retained archive `experiment/ex26`, the verified lab
 **The main result: the groups never met.**
 
 - **Separation:** the closest the two groups came was 49.6 units, Sol and Ivo at round 162, ten times the 5-unit range of sight and hearing. The middle food area was never reached, and all 48 of its sources still held 960 of 960 units.
-- **Hunger:** both groups grew hungry. Kai starved from round 144 and stood at health 20 when the run stopped, and Lin starved from round 161. Each group spoke only among itself.
+- **Hunger:** both groups grew hungry, and nobody died. Kai's satiety fell to 0 and he took starvation damage from round 144, to a lowest health of 20 at the stop; Lin's satiety fell to 0 and she took damage from round 161, to a lowest health of 84. All six survived. Each group spoke only among itself.
 - **The stop:** ex26 stopped at round 162, before the planned round 200, after three consecutive rejected outputs from Kai. Under the standing rules that is a technical stop, and it was not bypassed. Each of the three plans began with a guarded step that could not run (fix-log [13c](fix-log.md#13c-a-false-step-guard-ends-a-plan-which-stopped-ex26-at-round-162)). The user's extension rule (keep extending past round 200 until contact) never came into play.
 
 The run therefore answers R4.1 (names, sayings and norms in each group before contact) and R4.5 in part (food), and leaves R4.2–R4.4 unobserved. It is one run on one seed; it describes what happened and does not generalize.
@@ -149,7 +149,7 @@ None, for the same reason.
   | Kai    |               152 |
 
 - **The middle area** was never reached and never touched (960 of 960 units at round 162). Nothing was taken or given across the groups.
-- **Food knowledge and who starved.** At genesis each person knew only some foods (`initial.json`, memory discoveries):
+- **Food knowledge and who went hungry.** At genesis each person knew only some foods (`initial.json`, memory discoveries):
 
   | Known foods       | People     |
   | ----------------- | ---------- |
@@ -157,7 +157,7 @@ None, for the same reason.
   | roots only        | Moss, Wren |
   | berries and roots | Sol, Ivo   |
 
-  The two who starved are the two who knew only berries.
+  The two whose satiety fell to 0 (Kai and Lin, lowest health 20 and 84, both alive) are exactly the two who knew only berries.
   - Moss told Lin at round 1 that "I know roots are safe to eat" (`event-1-moss-4`). Lin never ate a root, and her food knowledge at tick 161 still held berries only.
   - Wren ate her first berry at round 120 (`event-120-world-1172`). Her plan at tick 118 (`ordinary-199`) was to "use the fresh berry as food based on Ivo's firsthand report", Ivo's message of round 71 (`event-71-ivo-708`).
 
@@ -199,6 +199,7 @@ None, for the same reason.
 ## Links
 
 - **Archive:** `experiment/ex26`, with the round-100 window in `experiment/ex26/windows/through-100/`.
+- **Erratum for the final analysis:** `pr-46-d-villages` says that Lin and Kai "starved". It means that their satiety fell to 0 and they took starvation damage; nobody died (lowest health 20 and 84). The published analysis stays unchanged.
 - **Companion analyses:**
   - [round 100](../../experiment/analyses/ex26/pr-46-d-villages-100.md);
   - [final](../../experiment/analyses/ex26/pr-46-d-villages.md).
