@@ -71,7 +71,7 @@ See the [run report](../../presentation/run-report-d-villages.md).
   2. No first contact: the closest approach was 49.6 (Sol and Ivo, round 162).
   3. Not observable without contact.
   4. Not observable without contact.
-  5. Every gather was from a group's own sources, and the middle area was untouched (960 of 960 units). Kai starved from round 144 (health 20 at the stop), Lin from round 161; nothing was given or taken across the groups.
+  5. Every gather was from a group's own sources, and the middle area was untouched (960 of 960 units). Kai's and Lin's satiety fell to 0, with starvation damage from rounds 144 and 161 and lowest health 20 and 84; nobody died; nothing was given or taken across the groups.
 - R5: rounds 1–162 were labeled blind (30 items, 6,546 tokens). Every positive and all 16 negatives were verified by a Claude agent, not a human, with 96.7% agreement. A first pass of rounds 1–100 (5,615 tokens) was set aside because the reader missed conversation speech; it is fixed and tested (fix-log 13b). The annotation ledger stands at 99,470 of 1,000,000.
 - R6: the archive, the companion analyses `experiment/analyses/ex26/pr-46-d-villages-100` (round-100 window) and `pr-46-d-villages` (final), the verified label timeline, the report, five highlights and fix-log section 13.
   - The lead compared ex13, ex16, ex18, ex22, ex24 and ex25 after each shared change, and ex26 against its own digest.

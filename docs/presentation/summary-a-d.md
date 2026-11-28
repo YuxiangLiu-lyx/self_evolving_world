@@ -5,6 +5,7 @@ This page closes the user's culture program, four experiments run from 2026-11-2
 - **Sources:** every statement comes from the merged run reports, the agent-verified labels and the retained archives.
 - **Model:** every run called gpt-6.1-sol through the existing ChatGPT channel.
 - **Scope:** each experiment is one small set of runs; the page describes what happened and does not generalize.
+- **Human check:** [`human-check.md`](human-check.md) lists every moment cited here and in the highlights, with its call file, round and text, for the user's own verification.
 
 ## Experiment A: the cold season arrives (ex16, rounds 250–400)
 
@@ -34,9 +35,13 @@ This page closes the user's culture program, four experiments run from 2026-11-2
   - the old-goal arm, with ex15's goal sentence: ex19, ex21 and ex23;
   - the open-goal arm, with culture v2's open goal and leaning sentence: ex20, ex22 and ex24.
 
-  Each run lasted 80 rounds, with 8 handoffs and 1,500,000 tokens. Seven measures were pre-registered.
+  Each run was planned for 80 rounds, with 8 handoffs and 1,500,000 tokens. Seven measures were pre-registered.
 
 - **Conclusion.** In all three pairs the open-goal run was at least as high as its old-goal partner on every measure, and higher on three or four of them. The old-goal runs produced no verified name, story, norm repetition, attended invitation or valued object.
+- **Reading the conclusion.**
+  - Both arms received the same culture sentence, as did ex15: "Names, stories, views, values, explanations and impressions of other people are your own: form, share, revise or drop them freely; they need no evidence." It is in the retained request of every run's first call. Even so, only the open-goal arm produced narratives, all of them in one run (ex24).
+  - Measure 4 (cares that name the person's own leaning) is not counted as evidence of culture. The open-goal prompt states the leaning directly ("You tend to value _leaning_."), while the old-goal arm shows it only as a data field. Without measure 4, the open-goal run was higher in 8 of 21 comparisons and tied in 13, all at 0–0.
+  - The second pair is unequal in length: ex21 (old goal) stopped at round 44, while ex22 (open goal) ran 80 rounds.
 - **Numbers.**
   - 7,064,562 tokens and 22 counted handoffs.
   - Of 24 pair comparisons, the open-goal run was higher in 11, the old-goal run in 0, and 13 were ties at 0–0.
@@ -75,7 +80,7 @@ This page closes the user's culture program, four experiments run from 2026-11-2
 
 - **Question.** What do two separately formed groups do when hunger brings them together: names, norms and competition for food?
 - **Setup.** Two groups of three started 111.6 units apart on a 144 × 36 map, each with food for about 80–100 rounds, and a richer middle food area lay between them. Nothing in any input mentioned the other group. The plan was 200 rounds with 16 handoffs and 3,000,000 tokens.
-- **Conclusion.** The groups never met: the closest approach was 49.6 units, and the middle area was never reached. Each group's few names and norms stayed within it, and the two people who knew only berries starved.
+- **Conclusion.** The groups never met: the closest approach was 49.6 units, and the middle area was never reached. Each group's few names and norms stayed within it. Nobody died. Kai's and Lin's satiety fell to 0, and their health to lowest values of 20 and 84; all six survived. These two are exactly the two people who knew only berries as food at the start.
 - **Numbers.**
   - 162 rounds and 287 calls; 2,105,707 tokens.
   - 8 counted handoffs, one lost to the lead's merge oversight.
@@ -122,7 +127,7 @@ The motif list was declared after reading the runs, so it is descriptive, not pr
 
 **The lantern.**
 
-- ex18 used seed 20261123 and the culture v2 prompt with incentives. There Sol named the clearing "The Berry Lantern", and Kai told a story at tick 79 in which "a lantern learns its purpose is helping others find one another".
+- ex18 used seed 20261123 and the culture v2 prompt with incentives. There Sol named the clearing "The Berry Lantern" at tick 10 (`ordinary-9`, `event-10-sol-105`). At tick 79 Kai told (`ordinary-160`, `event-79-kai-890`): "A little invented story: a lantern asked the forest what it was for. 'Not to turn night into day,' said a berry bush, 'just to help us find one another.'"
 - ex24 used seed 20261203 and the open-goal arm of B. There Moss told an unrelated story at tick 70 of "a lantern tired of showing the way, so its friends sat beside it until dawn".
 - No transcript, memory or world object connects the two runs. Neither run's prompt or world text contains the word "lantern"; only ex25's imported world does.
 - The phrase "quiet company" arose in five independent lineages under three seeds, and "no obligation" and "no hurry" in three.
@@ -153,6 +158,20 @@ Only these items show something passing from one person to another inside a worl
 - in ex16, one norm repetition.
 
 ex15 rounds 1–70 has no verified transmission either.
+
+## Future work
+
+These items are recorded and not implemented.
+
+- **Plan guards.** A step whose guard is false ends the whole plan instead of being skipped (fix-log 13c); three such plans stopped ex26. A new run version could state this in the plan instructions or give guards a skip mode.
+- **Soil state for tending.** The plant model has no condition that hand work can change, so `tend-rooted-plants@1` could only inspect (fix-log 13d). Tending would need explicit soil or competition state from genesis in a new scenario version.
+- **A real winter.** ex16 would have to run past round 600 to reach the full pressure and the cold season (fix-log 10b).
+
+## Rules kept unchanged
+
+- **`fetch failed` without evidence.** Such a failure is closed with an empty technical handoff, which does not count against the handoff budget (fix-log 9a, 10c).
+- **The culture sentence.** The sentence that names "stories" stays in the culture prompts unchanged.
+- **D's follow-up.** Experiment D is not rerun until the user decides.
 
 ## Totals
 
