@@ -5,6 +5,7 @@
  */
 export const PRESENTATION_VERSION = 1;
 export const PRESENTATION_INDEX = 'presentation/culture/index.json';
+export const BOOKMARKS_PATH = 'presentation/culture/bookmarks.json';
 export const presentationPath = (id: string): string =>
   `presentation/culture/${id}.json`;
 
@@ -12,12 +13,78 @@ export interface PresentationIndex {
   version: typeof PRESENTATION_VERSION;
   runs: string[];
 }
+/** The six display groups of verified labels, in their fixed display order. */
+export const CULTURE_CATEGORIES = [
+  'naming',
+  'narrative',
+  'continuation',
+  'norm',
+  'invitation',
+  'work',
+] as const;
+export type CultureCategory = (typeof CULTURE_CATEGORIES)[number];
+/** Verified label categories shown in each display group; others are not shown. */
+export const CATEGORY_LABELS: Readonly<
+  Record<CultureCategory, readonly string[]>
+> = {
+  naming: ['naming', 'name-adoption'],
+  narrative: ['narrative'],
+  continuation: ['narrative-continuation'],
+  norm: ['norm', 'norm-repetition'],
+  invitation: ['invitation'],
+  work: ['valued-object'],
+};
+/** One timeline mark: a verified label of an archived event, or an attendance event. */
+export interface TimelineMark {
+  tick: number;
+  category: CultureCategory;
+  /** Verified label categories of this group, or `attendance`. */
+  labels: string[];
+  person: string;
+  event: string;
+  call: string | null;
+  item: string | null;
+  subject: string | null;
+  /** The exact archived text: spoken or sent words, a name, or an attendance description. */
+  text: string;
+}
+export interface LabelWindow {
+  directory: string;
+  from: number;
+  through: number;
+}
 /** One run. `calls` holds the accepted ordinary call of each decision as
  * `[actor, decision tick, call id]`. */
 export interface RunPresentation {
   version: typeof PRESENTATION_VERSION;
   id: string;
   calls: [string, number, string][];
+  labels: LabelWindow | null;
+  timeline: TimelineMark[];
+}
+/** Where a quote is found: an event, or a call's decision (`response`) or the input
+ * the person received (`input`). */
+export interface BookmarkQuote {
+  text: string;
+  kind: 'event' | 'response' | 'input';
+  source: string;
+  tick: number;
+}
+/** A highlight bookmark in the Ashen bookmark record form (tick, actor, sourceActor,
+ * title, type) with its cited events and calls and verbatim quotes. */
+export interface Bookmark {
+  id: string;
+  experiment: string;
+  tick: number;
+  actor: string;
+  sourceActor: string;
+  title: string;
+  type: string;
+  ticks: number[];
+  events: string[];
+  /** Cited calls with their recorded decision tick and status (accepted, rejected or failed). */
+  calls: { id: string; tick: number; status: string }[];
+  quotes: BookmarkQuote[];
 }
 
 const record = (value: unknown): Record<string, unknown> => {
@@ -30,15 +97,50 @@ const runId = (value: unknown): string => {
     throw new Error('Invalid presentation run.');
   return value;
 };
+const string = (value: unknown): string => {
+  if (typeof value !== 'string') throw new Error('Invalid presentation text.');
+  return value;
+};
+const nullable = (value: unknown): string | null =>
+  value === null ? null : string(value);
+const tick = (value: unknown): number => {
+  if (!Number.isSafeInteger(value) || (value as number) < 0)
+    throw new Error('Invalid presentation round.');
+  return value as number;
+};
+const strings = (value: unknown): string[] => {
+  if (!Array.isArray(value)) throw new Error('Invalid presentation list.');
+  return value.map(string);
+};
 export function parsePresentationIndex(value: unknown): PresentationIndex {
   const data = record(value);
   if (data.version !== PRESENTATION_VERSION || !Array.isArray(data.runs))
     throw new Error('Invalid presentation index.');
   return { version: PRESENTATION_VERSION, runs: data.runs.map(runId) };
 }
+function parseMark(value: unknown): TimelineMark {
+  const m = record(value);
+  if (!CULTURE_CATEGORIES.includes(m.category as CultureCategory))
+    throw new Error('Invalid timeline category.');
+  return {
+    tick: tick(m.tick),
+    category: m.category as CultureCategory,
+    labels: strings(m.labels),
+    person: string(m.person),
+    event: string(m.event),
+    call: nullable(m.call),
+    item: nullable(m.item),
+    subject: nullable(m.subject),
+    text: string(m.text),
+  };
+}
 export function parseRunPresentation(value: unknown): RunPresentation {
   const data = record(value);
-  if (data.version !== PRESENTATION_VERSION || !Array.isArray(data.calls))
+  if (
+    data.version !== PRESENTATION_VERSION ||
+    !Array.isArray(data.calls) ||
+    !Array.isArray(data.timeline)
+  )
     throw new Error('Invalid run presentation.');
   const calls = data.calls.map((entry): [string, number, string] => {
     if (
@@ -51,37 +153,100 @@ export function parseRunPresentation(value: unknown): RunPresentation {
       throw new Error('Invalid call attribution.');
     return [entry[0], entry[1] as number, entry[2]];
   });
-  return { version: PRESENTATION_VERSION, id: runId(data.id), calls };
+  const labels =
+    data.labels === null
+      ? null
+      : (() => {
+          const l = record(data.labels);
+          return {
+            directory: string(l.directory),
+            from: tick(l.from),
+            through: tick(l.through),
+          };
+        })();
+  return {
+    version: PRESENTATION_VERSION,
+    id: runId(data.id),
+    calls,
+    labels,
+    timeline: data.timeline.map(parseMark),
+  };
+}
+export function parseBookmarks(value: unknown): Bookmark[] {
+  const data = record(value);
+  if (data.version !== PRESENTATION_VERSION || !Array.isArray(data.bookmarks))
+    throw new Error('Invalid bookmarks.');
+  return data.bookmarks.map((value) => {
+    const b = record(value);
+    if (!Array.isArray(b.ticks) || !Array.isArray(b.quotes))
+      throw new Error('Invalid bookmark.');
+    return {
+      id: string(b.id),
+      experiment: runId(b.experiment),
+      tick: tick(b.tick),
+      actor: string(b.actor),
+      sourceActor: string(b.sourceActor),
+      title: string(b.title),
+      type: string(b.type),
+      ticks: b.ticks.map(tick),
+      events: strings(b.events),
+      calls: (Array.isArray(b.calls) ? b.calls : []).map((value) => {
+        const c = record(value);
+        return {
+          id: string(c.id),
+          tick: tick(c.tick),
+          status: string(c.status),
+        };
+      }),
+      quotes: b.quotes.map((value) => {
+        const q = record(value);
+        if (q.kind !== 'event' && q.kind !== 'response' && q.kind !== 'input')
+          throw new Error('Invalid bookmark quote.');
+        return {
+          text: string(q.text),
+          kind: q.kind,
+          source: string(q.source),
+          tick: tick(q.tick),
+        };
+      }),
+    };
+  });
 }
 
+const defaultFetcher = async (path: string): Promise<unknown> => {
+  const response = await fetch(`./${path}`, { cache: 'no-store' });
+  if (!response.ok)
+    throw new Error(
+      `Presentation data unavailable (${String(response.status)}).`,
+    );
+  return (await response.json()) as unknown;
+};
 /** Loads the run's presentation, or null when the run has none. The index is
  * read once, so archives without data cause no further request. */
 export function presentationLoader(
-  fetcher: (path: string) => Promise<unknown> = async (path) => {
-    const response = await fetch(`./${path}`, { cache: 'no-store' });
-    if (!response.ok)
-      throw new Error(
-        `Presentation data unavailable (${String(response.status)}).`,
-      );
-    return (await response.json()) as unknown;
-  },
+  fetcher: (path: string) => Promise<unknown> = defaultFetcher,
 ) {
   let index: Promise<Set<string>> | undefined;
+  let bookmarks: Promise<Bookmark[]> | undefined;
   const runs = new Map<string, Promise<RunPresentation>>();
-  return async (id: string): Promise<RunPresentation | null> => {
+  const run = async (id: string): Promise<RunPresentation | null> => {
     index ??= fetcher(PRESENTATION_INDEX).then(
       (value) => new Set(parsePresentationIndex(value).runs),
     );
     if (!(await index).has(id)) return null;
-    let run = runs.get(id);
-    if (!run) {
-      run = fetcher(presentationPath(id)).then((value) => {
+    let loading = runs.get(id);
+    if (!loading) {
+      loading = fetcher(presentationPath(id)).then((value) => {
         const parsed = parseRunPresentation(value);
         if (parsed.id !== id) throw new Error('Presentation run mismatch.');
         return parsed;
       });
-      runs.set(id, run);
+      runs.set(id, loading);
     }
-    return run;
+    return loading;
   };
+  return Object.assign(run, {
+    bookmarks: (): Promise<Bookmark[]> =>
+      (bookmarks ??= fetcher(BOOKMARKS_PATH).then(parseBookmarks)),
+  });
 }

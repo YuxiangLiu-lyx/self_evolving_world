@@ -45,7 +45,7 @@ export function experimentAssets(root: string): Map<string, string> {
       );
     }
   }
-  for (const [path, source] of presentationAssets(continuous))
+  for (const [path, source] of presentationAssets(root, continuous))
     assets.set(path, source);
   assets.set(
     'experiments/index.json',

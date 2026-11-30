@@ -1,13 +1,22 @@
 import type { V7Cursor } from '@self-evolving-world/world-core';
 import type { SceneFrame } from './continuous-scene.js';
+import { bookmarksView } from './observatory-bookmarks.js';
 import { presentationLoader } from './observatory-presentation.js';
-import type { RunPresentation } from './observatory-presentation.js';
+import type { Bookmark, RunPresentation } from './observatory-presentation.js';
 import { speechView } from './observatory-speech.js';
+import { timelineView } from './observatory-timeline.js';
 import './observatory-culture.css';
 
 export interface CultureState {
   frame: SceneFrame;
   tasks: Record<string, V7Cursor>;
+  /** The archive's first and last recorded rounds. */
+  minimum: number;
+  maximum: number;
+}
+export interface CultureHost {
+  /** Show a recorded round of an archive, observing the given person when present. */
+  navigate(experiment: string, round: number, person: string | null): void;
 }
 
 /**
@@ -15,7 +24,7 @@ export interface CultureState {
  * observatory elements and only reads verified frames and published presentation
  * data; it has no path that changes the replay, an archive or world time.
  */
-export function observatoryCulture(root: HTMLElement) {
+export function observatoryCulture(root: HTMLElement, host: CultureHost) {
   const find = (selector: string): Element => {
     const e = root.querySelector(selector);
     if (!e) throw new Error(`Missing observatory element: ${selector}`);
@@ -36,25 +45,67 @@ export function observatoryCulture(root: HTMLElement) {
     tools: html('.camera-tools'),
     listBefore: html('.events-head'),
   });
+  let id = '';
+  const open = (b: Bookmark) => {
+    host.navigate(b.experiment, b.tick, b.actor);
+  };
+  const timeline = timelineView({
+    after: html('.timeline-card'),
+    navigate: (round, person) => {
+      host.navigate(id, round, person);
+    },
+    bookmark: (b) => {
+      bookmarks.choose(b);
+    },
+  });
+  const bookmarks = bookmarksView({
+    controls: html('.header-controls'),
+    cardAfter: html('.timeline-card'),
+    open,
+    seek: (round) => {
+      host.navigate(id, round, null);
+    },
+  });
   const load = presentationLoader();
   let data: RunPresentation | null = null,
+    marks: Bookmark[] = [],
     state: CultureState | null = null,
     token = 0;
+  void load.bookmarks().then(
+    (value) => {
+      marks = value;
+      bookmarks.load(value);
+      paint();
+    },
+    () => {
+      // Without published bookmarks the drawer stays hidden.
+    },
+  );
   function paint(): void {
-    if (state)
-      speech.update({
-        frame: state.frame,
-        tasks: state.tasks,
-        calls: data?.calls ?? null,
-      });
+    if (!state) return;
+    const { frame } = state;
+    speech.update({ frame, tasks: state.tasks, calls: data?.calls ?? null });
+    const all = frame.continuous?.actors ?? frame.actors;
+    const names = (who: string) => all.find((a) => a.id === who)?.name ?? who;
+    timeline.update({
+      id,
+      run: data,
+      bookmarks: marks,
+      tick: frame.tick,
+      minimum: state.minimum,
+      maximum: state.maximum,
+      names,
+    });
+    bookmarks.update(id, frame.tick, names);
   }
   return {
     /** A newly opened archive; its presentation data arrives asynchronously. */
-    open(id: string): void {
+    open(experiment: string): void {
       const current = ++token;
+      id = experiment;
       data = null;
       state = null;
-      void load(id).then(
+      void load(experiment).then(
         (value) => {
           if (current !== token) return;
           data = value;

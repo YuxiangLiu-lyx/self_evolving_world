@@ -77,9 +77,12 @@ export function toolingManifestChange(before: string, after: string): boolean {
     changed.every((k) => tool(sa[k]) && tool(sb[k]))
   );
 }
-/** Published story JSON is a viewer input; screenshots and prose remain evidence. */
+/** Published story JSON, highlight bookmarks and verified label files are viewer
+ * inputs; screenshots and prose remain evidence. */
 export const presentationInput = (path: string): boolean =>
-  /^docs\/presentation\/ex[1-9]\d*\/story\.json$/.test(path);
+  /^docs\/presentation\/(ex[1-9]\d*\/story\.json|bookmarks\.json|labels\/ex[1-9]\d*-[\w-]+\/(verification|positives)\.json)$/.test(
+    path,
+  );
 const groupFor = (v: number): string =>
   v < 3
     ? 'classic'

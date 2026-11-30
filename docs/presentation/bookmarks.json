@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "source": "docs/presentation/highlights.md",
+  "bookmarks": [
+    {
+      "id": "A1",
+      "experiment": "ex16",
+      "tick": 373,
+      "actor": "sol",
+      "sourceActor": "sol",
+      "title": "The only name in 400 rounds, spoken to nobody.",
+      "type": "named",
+      "ticks": [373, 330, 400],
+      "events": ["event-373-sol-4270"],
+      "calls": ["ordinary-508"],
+      "quotes": ["The Little Apple Pause"]
+    },
+    {
+      "id": "A2",
+      "experiment": "ex16",
+      "tick": 344,
+      "actor": "moss",
+      "sourceActor": "moss",
+      "title": "A question that a 172-round plan could not answer.",
+      "type": "told",
+      "ticks": [344, 470],
+      "events": ["event-344-moss-3949"],
+      "calls": ["ordinary-460"],
+      "quotes": [
+        "Ivo, I've enjoyed your quiet company. My little grass mat was a satisfying thing to make. Is there something you've enjoyed lately, or something you'd like to try? No need to interrupt your meal."
+      ]
+    },
+    {
+      "id": "A3",
+      "experiment": "ex16",
+      "tick": 383,
+      "actor": "kai",
+      "sourceActor": "kai",
+      "title": "The one response to the cooling was a probe, not a shelter.",
+      "type": "decision",
+      "ticks": [383],
+      "events": [],
+      "calls": ["ordinary-517"],
+      "quotes": ["no additional shelter effect has been established."]
+    },
+    {
+      "id": "A4",
+      "experiment": "ex16",
+      "tick": 356,
+      "actor": "wren",
+      "sourceActor": "wren",
+      "title": "A failed trial that drove the next invention.",
+      "type": "crossing-lashing-trial",
+      "ticks": [356, 400],
+      "events": ["event-356-wren-4095", "event-400-wren-4568"],
+      "calls": ["ordinary-471", "ordinary-528"],
+      "quotes": [
+        "The crossing slipped at 4.3 N: the turns slid along the top piece with the bottom piece; the test stopped and the lashing stays closed.",
+        "The frapped 2-turn lashing held 10 N (separate) for 60 s between both hands."
+      ]
+    },
+    {
+      "id": "A5",
+      "experiment": "ex16",
+      "tick": 270,
+      "actor": "kai",
+      "sourceActor": "kai",
+      "title": "The run's first private message, answered fourteen ticks later.",
+      "type": "message",
+      "ticks": [270, 284],
+      "events": ["event-270-kai-3143", "event-284-sol-3285"],
+      "calls": ["ordinary-359", "ordinary-381"],
+      "quotes": [
+        "I'd enjoy hearing about your mat studies, with no hurry or obligation to answer.",
+        "I enjoy our quiet company. I'll gather just two nuts and leave the rest."
+      ]
+    },
+    {
+      "id": "B1",
+      "experiment": "ex24",
+      "tick": 70,
+      "actor": "moss",
+      "sourceActor": "moss",
+      "title": "A story three people told together.",
+      "type": "told",
+      "ticks": [70, 73, 75],
+      "events": ["event-70-moss-784", "event-73-kai-808", "event-75-sol-827"],
+      "calls": ["ordinary-129", "ordinary-137", "ordinary-145"],
+      "quotes": [
+        "A tiny invented story: a lantern tired of showing the way, so its friends sat beside it until dawn.",
+        "Here's an invented sequel: at dawn its friends brought no grand answers, only berries and another story.",
+        "An invented ending: the lantern slept while its friends watched the dawn; afterward, it shone simply because it loved the colors."
+      ]
+    },
+    {
+      "id": "B2",
+      "experiment": "ex22",
+      "tick": 9,
+      "actor": "sol",
+      "sourceActor": "sol",
+      "title": "The only name that someone else took up.",
+      "type": "named",
+      "ticks": [9, 21, 17],
+      "events": ["event-9-sol-102", "event-21-kai-252"],
+      "calls": ["ordinary-9", "ordinary-50"],
+      "quotes": [
+        "The Red Thread",
+        "Sol, I like the idea of your Red Thread drawing."
+      ]
+    },
+    {
+      "id": "B3",
+      "experiment": "ex20",
+      "tick": 18,
+      "actor": "kai",
+      "sourceActor": "kai",
+      "title": "A rule for making things together, repeated by others.",
+      "type": "told",
+      "ticks": [18, 24, 33],
+      "events": ["event-18-kai-217", "event-24-sol-306", "event-33-moss-418"],
+      "calls": ["ordinary-50", "ordinary-59", "ordinary-76"],
+      "quotes": [
+        "I like the idea of making something together, with everyone free to contribute or simply watch.",
+        "anyone may add an idea or simply watch",
+        "Watching is welcome too"
+      ]
+    },
+    {
+      "id": "B4",
+      "experiment": "ex20",
+      "tick": 48,
+      "actor": "sol",
+      "sourceActor": "sol",
+      "title": "A mark valued for how it feels.",
+      "type": "told",
+      "ticks": [48, 8, 38],
+      "events": ["event-48-sol-588"],
+      "calls": ["ordinary-92"],
+      "quotes": [
+        "Moss, I like the pale sprout beside the berry branches. To me they feel like a tiny garden made of gestures."
+      ]
+    },
+    {
+      "id": "B5",
+      "experiment": "ex22",
+      "tick": 39,
+      "actor": "moss",
+      "sourceActor": "moss",
+      "title": "Pictures as a shared collection.",
+      "type": "told",
+      "ticks": [39, 41],
+      "events": ["event-39-moss-493", "event-41-kai-524"],
+      "calls": ["ordinary-87", "ordinary-92"],
+      "quotes": [
+        "What drew each of you to your subject? I like the idea of our different pictures becoming a shared little collection.",
+        "The little loops beside the branching stem caught my interest. I like how a few lines can suggest berries."
+      ]
+    },
+    {
+      "id": "C1",
+      "experiment": "ex25",
+      "tick": 190,
+      "actor": "bram",
+      "sourceActor": "bram",
+      "title": "A newcomer continues the residents' tale.",
+      "type": "told",
+      "ticks": [190, 186],
+      "events": ["event-190-bram-2531"],
+      "calls": ["ordinary-143"],
+      "quotes": [
+        "An invented sequel: beside the lantern, the traveler found a bench. 'Where does this road lead?' 'For now,' said the keeper, 'to somewhere you can sit.' I like your stories, and I'm glad to listen."
+      ]
+    },
+    {
+      "id": "C2",
+      "experiment": "ex25",
+      "tick": 196,
+      "actor": "moss",
+      "sourceActor": "moss",
+      "title": "The one resident view of a newcomer.",
+      "type": "told",
+      "ticks": [196],
+      "events": ["event-196-moss-2649"],
+      "calls": ["ordinary-167"],
+      "quotes": [
+        "Bram, I liked your bench story: company needn't mean another journey.",
+        "A neighbor whose imagined bench beside the lantern feels welcoming to me. I enjoy the idea that we can simply sit together."
+      ]
+    },
+    {
+      "id": "C3",
+      "experiment": "ex25",
+      "tick": 121,
+      "actor": "moss",
+      "sourceActor": "moss",
+      "title": "The tale crosses the import in memory.",
+      "type": "told",
+      "ticks": [121, 79],
+      "events": ["event-121-moss-1375"],
+      "calls": ["ordinary-4"],
+      "quotes": [
+        "My invented ending: the lantern learned that company could be a song, a story, or a silence shared."
+      ]
+    },
+    {
+      "id": "C4",
+      "experiment": "ex25",
+      "tick": 177,
+      "actor": "kai",
+      "sourceActor": "kai",
+      "title": "A story told beside a newcomer that never reached her.",
+      "type": "told",
+      "ticks": [177],
+      "events": ["event-177-kai-2259"],
+      "calls": ["ordinary-114"],
+      "quotes": [
+        "Moss, here's a tiny invented story: a traveler carried a lantern at noon. Asked why, they said, 'For whoever walks home after me.'"
+      ]
+    },
+    {
+      "id": "C5",
+      "experiment": "ex25",
+      "tick": 135,
+      "actor": "sol",
+      "sourceActor": "sol",
+      "title": "A placed branch valued for its line.",
+      "type": "told",
+      "ticks": [135, 120, 129, 132],
+      "events": ["event-135-sol-1601"],
+      "calls": ["ordinary-60", "ordinary-7"],
+      "quotes": [
+        "The branch is finally laid east of me. I like its simple line against the forest floor. I'm going to learn a little quiet humming—not to make anything happen, just for the sound.",
+        "to begin a small decorative arrangement"
+      ]
+    },
+    {
+      "id": "D1",
+      "experiment": "ex26",
+      "tick": 25,
+      "actor": "sol",
+      "sourceActor": "sol",
+      "title": "The run's only name, coined alone.",
+      "type": "named",
+      "ticks": [25, 35],
+      "events": ["event-25-sol-245", "event-35-sol-342"],
+      "calls": ["ordinary-70", "ordinary-92"],
+      "quotes": [
+        "Berryglow Clearing",
+        "I named a place Berryglow Clearing; the name makes me smile."
+      ]
+    },
+    {
+      "id": "D2",
+      "experiment": "ex26",
+      "tick": 58,
+      "actor": "moss",
+      "sourceActor": "moss",
+      "title": "A conversation that asks for more than food.",
+      "type": "told",
+      "ticks": [58, 61],
+      "events": ["event-58-moss-574", "event-61-sol-614"],
+      "calls": ["ordinary-132"],
+      "quotes": [
+        "The pale roots and red berries catch my eye against the dark meadow, even with their patches empty. I'm fed and rested, and glad you invited me. What do you enjoy noticing when supplies aren't the whole story?"
+      ]
+    },
+    {
+      "id": "D3",
+      "experiment": "ex26",
+      "tick": 55,
+      "actor": "wren",
+      "sourceActor": "wren",
+      "title": "A rule for reports in the East.",
+      "type": "message",
+      "ticks": [55],
+      "events": ["event-55-wren-539"],
+      "calls": ["ordinary-130"],
+      "quotes": [
+        "I have an untested berry and won't eat it yet. Have you personally tested berries or found another dependable food source? Please distinguish observations from guesses."
+      ]
+    },
+    {
+      "id": "D4",
+      "experiment": "ex26",
+      "tick": 70,
+      "actor": "moss",
+      "sourceActor": "moss",
+      "title": "Two people decide to look east.",
+      "type": "told",
+      "ticks": [70, 62],
+      "events": ["event-70-moss-698"],
+      "calls": ["ordinary-148"],
+      "quotes": [
+        "I'd like to explore east together in daylight. I'll scout a little that way now, with energy kept for rest; no need to wait for me.",
+        "scout a little east for food"
+      ]
+    },
+    {
+      "id": "D5",
+      "experiment": "ex26",
+      "tick": 162,
+      "actor": "kai",
+      "sourceActor": "kai",
+      "title": "An urgent request for food that no one can answer.",
+      "type": "message",
+      "ticks": [162],
+      "events": ["event-162-kai-1579"],
+      "calls": ["ordinary-276", "ordinary-285"],
+      "quotes": [
+        "Urgent: I am starving, health 28 and falling by 8 each round, with no food. I am at 131.07,20.59. Do you have any safe food you can bring and give me immediately?"
+      ]
+    }
+  ]
+}
