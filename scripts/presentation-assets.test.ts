@@ -31,15 +31,16 @@ it('publishes call identifiers only for culture runs', () => {
       JSON.parse(assets.get('presentation/culture/index.json') ?? ''),
     ).runs,
   ).toEqual(['ex24']);
-  const run = parseRunPresentation(
-    JSON.parse(assets.get('presentation/culture/ex24.json') ?? ''),
-  );
+  const raw = JSON.parse(
+    assets.get('presentation/culture/ex24.json') ?? '',
+  ) as Record<string, unknown>;
   // Identifiers, actors and ticks only: no input, response or usage is published.
-  expect(
-    run.calls.every(
-      (entry) => entry.length === 3 && /^ordinary-\d+$/.test(entry[2]),
-    ),
-  ).toBe(true);
+  expect(Object.keys(raw).sort()).toEqual(['calls', 'id', 'version']);
+  const run = parseRunPresentation(raw);
+  expect(run.calls.length).toBeGreaterThan(0);
+  expect(run.calls.every((entry) => /^ordinary-\d+$/.test(entry[2]))).toBe(
+    true,
+  );
 });
 
 it('keeps the last accepted ordinary attempt of each decision', () => {
