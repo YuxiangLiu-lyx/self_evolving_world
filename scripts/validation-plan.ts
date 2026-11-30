@@ -34,6 +34,7 @@ export const GROUP_FILES: Readonly<Record<string, readonly string[]>> = {
     'continuous.spec.ts',
     'ashen.spec.ts',
     'culture-presentation.spec.ts',
+    'demo-offline.spec.ts',
   ],
   historical: ['continuous.spec.ts'],
 };

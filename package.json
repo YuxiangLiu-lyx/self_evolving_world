@@ -40,7 +40,8 @@
     "metrics:long": "tsx scripts/long-metrics.ts",
     "metrics:culture": "tsx scripts/culture-metrics.ts",
     "labels:culture": "tsx scripts/culture-labels.ts",
-    "compat:long": "tsx scripts/long-compatibility.ts"
+    "compat:long": "tsx scripts/long-compatibility.ts",
+    "demo:build": "tsx scripts/demo-build.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
