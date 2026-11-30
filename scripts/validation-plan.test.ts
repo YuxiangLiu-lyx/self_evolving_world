@@ -99,6 +99,15 @@ describe('dependency-scoped acceptance plans', () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+  it('binds published presentation data to the continuous viewer only', () => {
+    const selected = plan(['scripts/presentation-assets.ts']);
+    expect(selected.experiments).toEqual(['ex7']);
+    expect(selected.browserGroups).toEqual(['continuous']);
+    expect(selected.browserArchives).toEqual(['ex7']);
+    expect(plan(['scripts/presentation-assets.test.ts']).experiments).toEqual(
+      [],
+    );
+  });
   it('keeps isolated continuous runtime changes separate from grid protocols', () => {
     const selected = plan(['packages/world-core/src/continuous-nature.ts']);
     expect(selected.experiments).toEqual(['ex7']);

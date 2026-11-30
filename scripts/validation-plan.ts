@@ -30,7 +30,11 @@ export const GROUP_FILES: Readonly<Record<string, readonly string[]>> = {
   learning: ['learning.spec.ts'],
   evolution: ['evolution.spec.ts'],
   coevolution: ['coevolution.spec.ts'],
-  continuous: ['continuous.spec.ts', 'ashen.spec.ts'],
+  continuous: [
+    'continuous.spec.ts',
+    'ashen.spec.ts',
+    'culture-presentation.spec.ts',
+  ],
   historical: ['continuous.spec.ts'],
 };
 const allGroups = Object.keys(GROUP_FILES);
@@ -152,6 +156,11 @@ export function selectChecks(
       file.startsWith('apps/simulator/src/')
     ) {
       affect(protocolVersions(file), `Runtime dependency: ${file}`);
+      continue;
+    }
+    // Presentation data published beside continuous archives changes only the continuous viewer.
+    if (/^scripts\/presentation-/.test(file)) {
+      affect([7], `Published presentation data: ${file}`);
       continue;
     }
     // Validation, delivery and read-only metric tooling needs code checks only; run
@@ -284,6 +293,7 @@ export function browserInput(root: string, plan: CheckPlan): string {
           p === 'scripts/validation.ts' ||
           p === 'scripts/validate.ts' ||
           p === 'scripts/experiment-assets.ts' ||
+          p.startsWith('scripts/presentation-') ||
           versions.some((v) => runtimeInput(p, v)) ||
           plan.browserArchives.some((id, index) =>
             experimentInput(p, id, versions[index] ?? 7),

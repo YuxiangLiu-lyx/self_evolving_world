@@ -30,6 +30,7 @@ import { ReplayClient } from './replay-client.js';
 import { replayPlayback } from './replay-playback.js';
 import { parseReplay } from './timeline.js';
 import type { Timeline } from './timeline.js';
+import { observatoryCulture } from './observatory-culture.js';
 import './observatory.css';
 
 const root = document.getElementById('observatory');
@@ -48,6 +49,7 @@ el('learning').after(collectivePanel);
 const trialPanel = document.createElement('div');
 trialPanel.id = 'trial-diagnostic';
 el('object-state').before(trialPanel);
+const culture = observatoryCulture(root);
 function select(id: string): HTMLSelectElement {
   return el(id) as HTMLSelectElement;
 }
@@ -435,6 +437,7 @@ function render(): void {
       if (e.key === 'Enter') run();
     });
   });
+  culture.render({ frame: current, tasks });
 }
 /** Perspective is a projection of the displayed, already verified world. It
  * must not wait behind a seek or briefly show a different visibility mode. */
@@ -522,6 +525,7 @@ async function open(
   stop();
   const token = ++sequence;
   id = experiment;
+  culture.open(experiment);
   replay?.dispose();
   replay = undefined;
   cancelAnimationFrame(animation);
