@@ -1,7 +1,8 @@
 /**
  * Published presentation data of the culture archives: a read-only index built at
  * build time from retained archive files (see `scripts/presentation-assets.ts`).
- * It never carries model inputs or responses, only identifiers and verbatim fields.
+ * Besides identifiers it carries only named fields copied verbatim from the archive:
+ * spoken words, highlight quotes, request arguments and World Agent review fields.
  */
 export const PRESENTATION_VERSION = 1;
 export const PRESENTATION_INDEX = 'presentation/culture/index.json';
