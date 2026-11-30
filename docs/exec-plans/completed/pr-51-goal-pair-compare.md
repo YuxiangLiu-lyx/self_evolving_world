@@ -23,3 +23,11 @@ Third visualization item of the culture presentation (module plan in [PR-49](../
 
 - `observatory-compare.html?pair=ex23-ex24&round=70` shows EX23 with nobody speaking and EX24 with Moss's lantern story and `ordinary-129`, both at round 70.
 - All checks pass.
+
+## Results
+
+- R1: `presentation/culture/pairs.json` lists seeds 20261201 (ex19, ex20), 20261202 (ex21, ex22) and 20261203 (ex23, ex24). Seed 20261123 has no original-goal run, and ex25 is imported, so neither forms a pair.
+- R2–R4: `continuous-compare.ts` opens two replay workers and seeks both to every requested round. The speech list moved to `continuous-speech-list.ts`, which the observatory overlay also uses. ex21 holds round 44 with the note "EX21 ended at round 44; its last round is shown."
+- R5: the observatory header links to "Goal sentence pairs".
+- R6: 2 new browser tests (both sides' words and events at ex23 and ex24 rounds 70 and 73, the held ex21 round, switching to ex19 and ex20) and 1 unit test.
+- R7: see the PR validation. The request compatibility comparison of ex7–ex26 is identical.
