@@ -46,3 +46,12 @@ Item 6 (end-to-end tests and unchanged archives) applies to every PR: each adds 
 - Opening `observatory.html?experiment=ex24&round=70&actor=moss` shows Moss's lantern story in a bubble, its listeners and `ordinary-129`.
 - Opening ex20 at its invitation round and at its meeting round shows the place and the present people.
 - All checks pass and screenshots show readable bubbles that do not hide the controls.
+
+## Results
+
+- R1–R5: implemented in `continuous-speech.ts`, `observatory-speech.ts` and `observatory-culture.ts`. `observatory.ts` gained one import, one constructor call and two calls (archive opened, frame rendered). A bubble stays inside the stage and its tail points at the speaker; near the top it opens below the speaker.
+- R6: `scripts/presentation-assets.ts` publishes `presentation/culture/index.json` and one file per culture run (ex15–ex26) with `[actor, tick, call]` triples. An archive without culture runs publishes nothing.
+- R7: `apps/viewer/e2e/culture-presentation.spec.ts` (7 tests) compares every bubble of ex24 round 70, ex20 round 12, ex16 round 270, ex25 round 201 and ex26 round 55 with the archive (event, speaker, listeners, call, exact text), and checks collapse and expand, the toggle, the ex20 invitation place and its round-18 attendance. Unit tests cover the speech records and the call index; the index gives the labels' call for every verified label item with an event in ex20, ex24 and ex26.
+- R8: `pnpm validate` passed with every browser group, including the observatory test of all 20 continuous archives. The request compatibility comparison of ex7–ex26 is identical for all 20 archives (ex16 against its 400-round digest).
+
+Limitations: in personal view, listeners are those in the person's own observation. Bubbles of people standing close together can overlap; clicking one brings it to the front.
