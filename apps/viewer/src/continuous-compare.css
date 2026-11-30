@@ -1,0 +1,73 @@
+/* Goal sentence pairs: two replays side by side at one shared round. */
+.compare-layout {
+  max-width: 1720px;
+  margin: auto;
+  padding: 18px 26px;
+}
+.compare-controls {
+  margin-top: 0;
+}
+.compare-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+.compare-pane {
+  min-width: 0;
+}
+.pane-title h2 {
+  margin: 4px 0 10px;
+  font:
+    500 20px 'Fraunces',
+    Georgia,
+    serif;
+}
+.pane-stage {
+  height: min(46vh, 470px);
+  min-height: 320px;
+}
+.pane-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pane-stage .world-canvas[hidden],
+.pane-canvas[hidden] {
+  display: none;
+}
+.pane-note {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff3d6;
+  color: #6b4b10;
+  font-size: 12px;
+}
+.pane-note[hidden] {
+  display: none;
+}
+.compare-pane .speech-list {
+  grid-template-columns: 1fr;
+}
+.pane-events {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.pane-events .speech-list-title {
+  margin: 6px 0 0;
+  font:
+    500 20px 'Fraunces',
+    Georgia,
+    serif;
+}
+.pane-events .event-entry small {
+  display: block;
+}
+@media (max-width: 900px) {
+  .compare-panes {
+    grid-template-columns: 1fr;
+  }
+}

@@ -66,6 +66,11 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
       host.navigate(id, round, null);
     },
   });
+  const pairs = document.createElement('a');
+  pairs.id = 'compare-link';
+  pairs.href = './observatory-compare.html';
+  pairs.textContent = 'Goal sentence pairs ↗';
+  html('#ashen-link').before(pairs);
   const load = presentationLoader();
   let data: RunPresentation | null = null,
     marks: Bookmark[] = [],

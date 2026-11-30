@@ -9,28 +9,21 @@ import {
   speechRecords,
 } from './continuous-speech.js';
 import type { AttendanceRecord, SpeechRecord } from './continuous-speech.js';
+import {
+  attendanceEntry,
+  node,
+  speechAudience,
+  speechEntry,
+  speechHeader,
+  speechMeeting,
+  speechSource,
+} from './continuous-speech-list.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 export interface SpeechState {
   frame: SceneFrame;
   tasks: Record<string, V7Cursor>;
   calls: readonly (readonly [string, number, string])[] | null;
-}
-const KIND_LABEL: Record<SpeechRecord['kind'], string> = {
-  tell: 'said',
-  message: 'message',
-  invitation: 'invitation',
-};
-
-function node<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className: string,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  e.className = className;
-  if (text !== undefined) e.textContent = text;
-  return e;
 }
 function shape(
   tag: string,
@@ -124,26 +117,6 @@ export function speechView(host: {
     return a ? a.position : fallback.position;
   }
   let indexed = false;
-  function source(record: SpeechRecord): string {
-    const call = record.call ?? (indexed ? 'no call' : 'call not indexed');
-    return `Round ${String(record.tick)} · ${call} · ${record.event}`;
-  }
-  function audience(record: SpeechRecord, name: (id: string) => string) {
-    const people = record.listeners.map(name).join(', ');
-    return record.kind === 'message'
-      ? `Delivered to ${people || 'nobody'}`
-      : `Heard by ${people || 'nobody'}`;
-  }
-  function header(record: SpeechRecord, name: (id: string) => string) {
-    return record.kind === 'message'
-      ? `${name(record.speaker)} → ${record.listeners.map(name).join(', ')} · message`
-      : `${name(record.speaker)} · ${KIND_LABEL[record.kind]}`;
-  }
-  function meeting(record: SpeechRecord): string | null {
-    return record.meeting
-      ? `Meet at (${String(record.meeting.x)}, ${String(record.meeting.y)}) · round ${String(record.meeting.round)}`
-      : null;
-  }
   function bubble(
     record: SpeechRecord,
     name: (id: string) => string,
@@ -160,7 +133,7 @@ export function speechView(host: {
     b.dataset.x = String(at.x);
     b.dataset.y = String(at.y);
     b.dataset.stack = String(stack);
-    b.append(node('header', 'speech-head', header(record, name)));
+    b.append(node('header', 'speech-head', speechHeader(record, name)));
     if (record.subject)
       b.append(node('strong', 'speech-subject', record.subject));
     const open = expanded.has(record.event);
@@ -187,54 +160,15 @@ export function speechView(host: {
       });
       b.append(more);
     }
-    const place = meeting(record);
+    const place = speechMeeting(record);
     if (place) b.append(node('p', 'speech-meta', place));
-    b.append(node('p', 'speech-meta', audience(record, name)));
-    b.append(node('small', 'speech-source', source(record)));
+    b.append(node('p', 'speech-meta', speechAudience(record, name)));
+    b.append(node('small', 'speech-source', speechSource(record, indexed)));
     b.addEventListener('click', () => {
       for (const other of bubbles.children) other.classList.remove('front');
       b.classList.add('front');
     });
     return b;
-  }
-  function entry(record: SpeechRecord, name: (id: string) => string) {
-    const e = node('article', `speech-entry kind-${record.kind}`);
-    e.dataset.speechEntry = record.event;
-    e.append(node('small', 'speech-head', header(record, name)));
-    if (record.subject)
-      e.append(node('strong', 'speech-subject', record.subject));
-    e.append(node('p', 'speech-text', record.text || '(no spoken note)'));
-    const place = meeting(record);
-    if (place) e.append(node('p', 'speech-meta', place));
-    e.append(node('p', 'speech-meta', audience(record, name)));
-    e.append(node('small', 'speech-source', source(record)));
-    return e;
-  }
-  function attendanceEntry(a: AttendanceRecord, name: (id: string) => string) {
-    const e = node('article', 'speech-entry kind-attendance');
-    e.dataset.attendanceEntry = a.event;
-    e.append(
-      node(
-        'small',
-        'speech-head',
-        `Meeting · host ${a.host ? name(a.host) : 'unknown'} · round ${String(a.round)}`,
-      ),
-    );
-    e.append(
-      node(
-        'p',
-        'speech-meta',
-        `Present: ${a.present.map(name).join(', ') || 'nobody'} · came from elsewhere: ${a.came.map(name).join(', ') || 'nobody'}`,
-      ),
-    );
-    e.append(
-      node(
-        'small',
-        'speech-source',
-        `Round ${String(a.tick)} · ${a.event} · ${a.invitation}`,
-      ),
-    );
-    return e;
   }
   function drawLayer(
     frame: SceneFrame,
@@ -343,7 +277,7 @@ export function speechView(host: {
     if (records.length || attendance.length) {
       list.append(node('h3', 'speech-list-title', 'Words this round'));
       list.append(
-        ...records.map((r) => entry(r, name)),
+        ...records.map((r) => speechEntry(r, name, indexed)),
         ...attendance.map((a) => attendanceEntry(a, name)),
       );
     }

@@ -16,6 +16,10 @@ export default defineConfig(() => {
           ashen: resolve(import.meta.dirname, 'ashen.html'),
           classic: resolve(import.meta.dirname, 'classic.html'),
           observatory: resolve(import.meta.dirname, 'observatory.html'),
+          observatoryCompare: resolve(
+            import.meta.dirname,
+            'observatory-compare.html',
+          ),
           forestLab: resolve(import.meta.dirname, 'forest-lab.html'),
         },
       },
