@@ -227,6 +227,7 @@ test('an invitation shows its place and round, and attendance highlights the peo
   await page.locator('#time').fill(String(meeting.round));
   await expect(page.locator('#round')).toHaveText(
     new RegExp(`^${String(meeting.round)} / `),
+    { timeout: 120_000 },
   );
   const ids = (selector: string, attribute: string) =>
     page
@@ -352,7 +353,10 @@ test('clicking a timeline mark moves the replay to its round and person', async 
     'Round 73 · Kai',
   );
   await mark.click();
-  await expect(page.locator('#round')).toHaveText('73 / 80');
+  // Moving from round 10 verifies 63 rounds; slower machines need more than the default wait.
+  await expect(page.locator('#round')).toHaveText('73 / 80', {
+    timeout: 120_000,
+  });
   await expect(page.locator('#actor')).toHaveValue('kai');
   const entry = page.locator(
     '#culture-now [data-timeline-entry="event-73-kai-808"][data-category="continuation"]',
@@ -428,7 +432,9 @@ test('the highlight drawer opens a bookmark in another run', async ({
   ).toBeVisible();
   expect(new URL(page.url()).searchParams.get('bookmark')).toBe('C1');
   await page.locator('#bookmark-card [data-bookmark-round="186"]').click();
-  await expect(page.locator('#round')).toHaveText('186 / 220');
+  await expect(page.locator('#round')).toHaveText('186 / 220', {
+    timeout: 120_000,
+  });
   await expect(
     page.locator('#bookmark-card[data-bookmark="C1"]'),
   ).toBeVisible();
