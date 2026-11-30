@@ -63,7 +63,8 @@ export function runPresentation(
 
 /**
  * Presentation files for the published culture runs. `runs` lists the archives that
- * passed the publication integrity check; nothing here changes an archive.
+ * passed the publication integrity check; nothing here changes an archive. An archive
+ * without culture runs publishes nothing.
  */
 export function presentationAssets(
   runs: readonly { id: string; directory: string }[],
@@ -78,6 +79,7 @@ export function presentationAssets(
       JSON.stringify(runPresentation(run.id, run.directory)),
     );
   }
+  if (!published.length) return assets;
   const index: PresentationIndex = {
     version: PRESENTATION_VERSION,
     runs: published,
