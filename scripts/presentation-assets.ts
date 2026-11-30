@@ -13,6 +13,8 @@ import type {
   Bookmark,
   BookmarkQuote,
   GoalPair,
+  GrowthEntry,
+  GrowthRequest,
   LabelWindow,
   PresentationIndex,
   RunPresentation,
@@ -37,25 +39,44 @@ interface ArchiveEvent {
   tick: number;
   actor: string | null;
   type: string;
+  interface: string | null;
   success: boolean;
   description: string;
   target: string | null;
   data: Record<string, unknown>;
 }
-/** Every recorded round's events, keyed by tick, from the archive's indexed segments. */
-export function archiveEvents(directory: string): Map<number, ArchiveEvent[]> {
+/** Every recorded round's events and each actor's round cursor start (the decision
+ * tick of the plan that produced the round's action), keyed by tick. */
+export function archiveRounds(directory: string): {
+  events: Map<number, ArchiveEvent[]>;
+  starts: Map<number, Record<string, number>>;
+} {
   const index = object(read(resolve(directory, 'replay.json')));
-  const rounds = new Map<number, ArchiveEvent[]>();
+  const events = new Map<number, ArchiveEvent[]>();
+  const starts = new Map<number, Record<string, number>>();
   const segments = Array.isArray(index.segments) ? index.segments : [];
   for (const part of segments) {
     const segment = object(read(resolve(directory, text(object(part).path))));
     for (const round of Array.isArray(segment.rounds) ? segment.rounds : []) {
       const r = object(round);
-      if (typeof r.tick === 'number' && Array.isArray(r.events))
-        rounds.set(r.tick, r.events as ArchiveEvent[]);
+      if (typeof r.tick !== 'number' || !Array.isArray(r.events)) continue;
+      events.set(r.tick, r.events as ArchiveEvent[]);
+      starts.set(
+        r.tick,
+        Object.fromEntries(
+          Object.entries(object(r.tasks)).flatMap(([actor, cursor]) => {
+            const start = object(cursor).startedAt;
+            return typeof start === 'number' ? [[actor, start]] : [];
+          }),
+        ),
+      );
     }
   }
-  return rounds;
+  return { events, starts };
+}
+/** Every recorded round's events, keyed by tick. */
+export function archiveEvents(directory: string): Map<number, ArchiveEvent[]> {
+  return archiveRounds(directory).events;
 }
 
 /** Whether an archive is a culture run: its configuration enables the culture scenario. */
@@ -123,6 +144,170 @@ export function decisionCalls(execution: unknown): RunPresentation['calls'] {
   return [...accepted.values()].sort(
     (x, y) => x[1] - y[1] || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0),
   );
+}
+
+/** A JSON document stored as a string, or an empty object. */
+function parsed(value: unknown): Record<string, unknown> {
+  try {
+    return object(JSON.parse(text(value)) as unknown);
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * World growth of a run, one entry per tick with a World Agent review or a development
+ * handoff: each request as the World Agent received it with its review, each handoff's
+ * declared packages, and for each installed ability who mastered it and in how many rounds
+ * each person's action with it succeeded. Every text is copied verbatim from the archive.
+ */
+export function growthEntries(
+  directory: string,
+  rounds: ReturnType<typeof archiveRounds>,
+  calls: RunPresentation['calls'],
+): GrowthEntry[] {
+  const { events, starts } = rounds;
+  const execution = object(read(resolve(directory, 'execution.json')));
+  const attempts = (
+    Array.isArray(execution.attempts) ? execution.attempts : []
+  ).map(object);
+  const developments = (
+    Array.isArray(execution.developments) ? execution.developments : []
+  ).map(object);
+  const world = object(execution.world);
+  const abilities = (Array.isArray(world.abilities) ? world.abilities : []).map(
+    object,
+  );
+  const callOf = new Map(
+    calls.map(([actor, tick, id]) => [`${actor}\u0000${String(tick)}`, id]),
+  );
+  const learned = new Map<string, { actor: string; tick: number }[]>();
+  const used = new Map<string, Map<string, Set<number>>>();
+  for (const [tick, list] of events)
+    for (const e of list) {
+      const ability = text(e.data.ability);
+      if (e.type === 'mastered' && e.actor && ability)
+        learned.set(ability, [
+          ...(learned.get(ability) ?? []),
+          { actor: e.actor, tick },
+        ]);
+      if (e.success && e.actor && e.interface) {
+        const byActor = used.get(e.interface) ?? new Map<string, Set<number>>();
+        const rounds = byActor.get(e.actor) ?? new Set<number>();
+        rounds.add(tick);
+        byActor.set(e.actor, rounds);
+        used.set(e.interface, byActor);
+      }
+    }
+  const reviewed = attempts.filter(
+    (a) => a.role === 'world' && a.status === 'accepted',
+  );
+  const ticks = [
+    ...new Set([
+      ...reviewed.map((a) => Number(a.tick)),
+      ...developments.map((d) => Number(d.tick)),
+    ]),
+  ].sort((a, b) => a - b);
+  return ticks.map((tick): GrowthEntry => {
+    // The World Agent's final call of this tick: query batches precede the result.
+    const final = reviewed
+      .filter((a) => a.tick === tick)
+      .map((a) => {
+        const id = text(a.id);
+        const call = object(read(resolve(directory, 'calls', `${id}.json`)));
+        return {
+          id,
+          call,
+          result: parsed(object(call.response).text).result_json,
+        };
+      })
+      .filter((c) => typeof c.result === 'string')
+      .at(-1);
+    const reviews = final
+      ? (Array.isArray(parsed(final.result).reviews)
+          ? (parsed(final.result).reviews as unknown[])
+          : []
+        ).map(object)
+      : [];
+    const asked = final
+      ? object(object(object(final.call.input).packet).requests)
+      : {};
+    const requests = Object.entries(asked).map(
+      ([actor, value]): GrowthRequest => {
+        const review = reviews.find((r) => r.actor === actor);
+        // The request action resolves in the round after the review; that round's
+        // cursor names the decision, and so the call, that produced it.
+        const round = tick + 1;
+        const requested = events
+          .get(round)
+          ?.find((e) => e.type === 'requested' && e.actor === actor);
+        const start = starts.get(round)?.[actor];
+        return {
+          actor,
+          round: requested ? round : null,
+          event: requested?.id ?? null,
+          call:
+            requested && start !== undefined
+              ? (callOf.get(`${actor}\u0000${String(start)}`) ?? null)
+              : null,
+          fields: Object.entries(object(object(value).args)).map(
+            ([k, v]): [string, string] => [k, text(v)],
+          ),
+          decision: review ? text(review.decision) || null : null,
+          ability:
+            review && typeof review.ability === 'string'
+              ? review.ability
+              : null,
+          reason: review ? text(review.reason) || null : null,
+          specification:
+            review && typeof review.specification === 'string'
+              ? review.specification
+              : null,
+        };
+      },
+    );
+    const handoffs = developments
+      .filter((d) => Number(d.tick) === tick)
+      .map((d) => {
+        const path = resolve(
+          directory,
+          'development',
+          `${text(d.id)}-declaration.json`,
+        );
+        const declaration = existsSync(path) ? object(read(path)) : {};
+        return {
+          id: text(d.id),
+          status: text(d.status),
+          packages: Array.isArray(declaration.packages)
+            ? declaration.packages.map(text)
+            : [],
+          review: text(declaration.review) || text(d.reason),
+        };
+      });
+    const installed = handoffs
+      .filter((h) => h.status === 'accepted')
+      .flatMap((h) => h.packages);
+    return {
+      tick,
+      world: final?.id ?? null,
+      requests,
+      handoffs,
+      abilities: abilities
+        .filter((a) => installed.includes(text(a.revision)))
+        .map((a) => {
+          const id = text(a.id);
+          return {
+            id,
+            name: text(a.name),
+            package: text(a.revision),
+            learned: learned.get(id) ?? [],
+            uses: [...(used.get(id) ?? new Map<string, Set<number>>())].map(
+              ([actor, rounds]) => ({ actor, rounds: rounds.size }),
+            ),
+          };
+        }),
+    };
+  });
 }
 
 /** The run's label directory with the widest window (`exN-FROM-THROUGH[-suffix]`). */
@@ -251,15 +436,18 @@ export function runPresentation(
   root: string,
   id: string,
   directory: string,
-  events: Map<number, ArchiveEvent[]> = archiveEvents(directory),
+  rounds: ReturnType<typeof archiveRounds> = archiveRounds(directory),
 ): RunPresentation {
+  const { events } = rounds;
   const labels = labelWindow(root, id);
+  const calls = decisionCalls(read(resolve(directory, 'execution.json')));
   return {
     version: PRESENTATION_VERSION,
     id,
-    calls: decisionCalls(read(resolve(directory, 'execution.json'))),
+    calls,
     labels,
     timeline: labels ? timelineMarks(root, labels, events) : [],
+    growth: growthEntries(directory, rounds, calls),
   };
 }
 
@@ -387,11 +575,11 @@ export function presentationAssets(
   const culture = runs.filter((run) => cultureRun(run.directory));
   if (!culture.length) return assets;
   for (const run of culture) {
-    const value = archiveEvents(run.directory);
-    events.set(run.id, value);
+    const rounds = archiveRounds(run.directory);
+    events.set(run.id, rounds.events);
     assets.set(
       presentationPath(run.id),
-      JSON.stringify(runPresentation(root, run.id, run.directory, value)),
+      JSON.stringify(runPresentation(root, run.id, run.directory, rounds)),
     );
   }
   const index: PresentationIndex = {

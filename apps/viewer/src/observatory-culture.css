@@ -519,3 +519,123 @@
     width: auto;
   }
 }
+/* World growth: requests, World Agent decisions, handoffs, mastery and use. */
+.growth-panel {
+  margin-top: 14px;
+  background: #f7f8f1;
+  border: 1px solid #cdd6c6;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.growth-panel[hidden] {
+  display: none;
+}
+.growth-summary {
+  cursor: pointer;
+  font:
+    500 18px 'Fraunces',
+    Georgia,
+    serif;
+}
+.growth-note {
+  margin: 4px 0 10px;
+  font-size: 10.5px;
+  color: #6c7e6b;
+}
+.growth-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-height: 640px;
+  overflow: auto;
+  padding-right: 4px;
+}
+.growth-entry {
+  background: #fbfbf6;
+  border: 1px solid #dde3d4;
+  border-left: 3px solid #6250d6;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.growth-entry.later {
+  opacity: 0.62;
+}
+.growth-entry.current {
+  box-shadow: 0 0 0 2px #6250d6;
+}
+.growth-later[hidden] {
+  display: none;
+}
+.growth-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.growth-go {
+  padding: 3px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.growth-request h4 {
+  margin: 6px 0 2px;
+  font-size: 12px;
+}
+.growth-name {
+  margin: 0;
+  font-weight: 700;
+}
+.growth-function,
+.growth-reason {
+  margin: 3px 0;
+}
+.growth-decision {
+  margin-top: 6px;
+  padding-left: 8px;
+  border-left: 2px solid #9085e9;
+}
+.growth-handoff,
+.growth-ability {
+  margin-top: 8px;
+}
+.growth-learned,
+.growth-uses {
+  margin: 2px 0;
+}
+.growth-more summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: #4c6658;
+}
+.growth-fields {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 2px 8px;
+  margin: 4px 0;
+}
+.growth-fields dt {
+  font-weight: 700;
+  color: #4c6658;
+}
+.growth-fields dd {
+  margin: 0;
+}
+.growth-long {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+.growth-source {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: #7b8a70;
+}
+@media (max-width: 1050px) {
+  .growth-list {
+    grid-template-columns: 1fr;
+  }
+}

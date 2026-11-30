@@ -3,9 +3,11 @@ import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import {
   archiveEvents,
+  archiveRounds,
   cultureRun,
   decisionCalls,
   goalPairs,
+  growthEntries,
   labelWindow,
   presentationAssets,
   timelineMarks,
@@ -52,6 +54,7 @@ it('publishes presentation files only for culture runs', () => {
   // response or usage is published.
   expect(Object.keys(raw).sort()).toEqual([
     'calls',
+    'growth',
     'id',
     'labels',
     'timeline',
@@ -260,4 +263,40 @@ it('pairs the original and open goal runs of each seed, leaving imported runs ou
     { seed: 20261202, original: 'ex21', open: 'ex22' },
     { seed: 20261203, original: 'ex23', open: 'ex24' },
   ]);
+});
+
+it('records world growth with the request call, decision, packages, mastery and use', () => {
+  const directory = resolve(root, 'experiment/ex16');
+  const growth = growthEntries(
+    directory,
+    archiveRounds(directory),
+    decisionCalls(json('experiment/ex16/execution.json')),
+  );
+  const twist = growth.find((g) => g.tick === 221);
+  expect(twist?.world).toBe('world-312');
+  expect(
+    twist?.requests.map((r) => [r.actor, r.call, r.event, r.decision]),
+  ).toEqual([['wren', 'ordinary-304', 'event-222-wren-2487', 'develop']]);
+  expect(twist?.requests[0]?.fields[0]).toEqual(['name', 'hand-twist-cordage']);
+  expect(twist?.handoffs.map((h) => [h.id, h.status, h.packages])).toEqual([
+    ['development-6', 'accepted', ['hand-twist-fiber-cord@1']],
+  ]);
+  expect(
+    twist?.abilities.map((a) => [a.id, a.learned.map((l) => l.actor)]),
+  ).toEqual([['hand-twist-fiber-cord', ['wren', 'lin', 'kai']]]);
+  // A technical pause has a handoff but no reviewed request.
+  const pause = growth.find((g) => g.tick === 99);
+  expect(pause?.requests).toEqual([]);
+  expect(pause?.handoffs.map((h) => h.id)).toEqual(['development-4']);
+  // A request answered by reuse has a review but no handoff.
+  const ex26 = resolve(root, 'experiment/ex26');
+  const reuse = growthEntries(
+    ex26,
+    archiveRounds(ex26),
+    decisionCalls(json('experiment/ex26/execution.json')),
+  ).find((g) => g.tick === 53);
+  expect(reuse?.requests.map((r) => [r.decision, r.ability])).toEqual([
+    ['reuse', 'probe'],
+  ]);
+  expect(reuse?.handoffs).toEqual([]);
 });
