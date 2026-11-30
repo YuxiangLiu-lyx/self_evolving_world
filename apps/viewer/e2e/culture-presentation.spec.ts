@@ -227,6 +227,7 @@ test('an invitation shows its place and round, and attendance highlights the peo
   await page.locator('#time').fill(String(meeting.round));
   await expect(page.locator('#round')).toHaveText(
     new RegExp(`^${String(meeting.round)} / `),
+    { timeout: 120_000 },
   );
   const ids = (selector: string, attribute: string) =>
     page
@@ -246,4 +247,195 @@ test('an invitation shows its place and round, and attendance highlights the peo
   ).toContainText(
     `Round ${String(meeting.round)} · ${attendance.id} · ${sign}`,
   );
+});
+
+/* Timeline and highlight bookmarks. Expected marks are recomputed here from the
+ * verification files and the archive, independently of the build script. */
+const GROUPS: Record<string, string[]> = {
+  naming: ['naming', 'name-adoption'],
+  narrative: ['narrative'],
+  continuation: ['narrative-continuation'],
+  norm: ['norm', 'norm-repetition'],
+  invitation: ['invitation'],
+  work: ['valued-object'],
+};
+function expectedMarks(run: string, labels: string): string[] {
+  const verification = json(
+    `docs/presentation/labels/${labels}/verification.json`,
+  ) as {
+    entries: {
+      item: string;
+      verdict: string;
+      categories: string[];
+      confirmed?: string[];
+    }[];
+  };
+  const positives = json(
+    `docs/presentation/labels/${labels}/positives.json`,
+  ) as { items: { id: string; event: string | null }[] };
+  const marks: string[] = [];
+  for (const entry of verification.entries) {
+    const verified =
+      entry.verdict === 'agree'
+        ? entry.categories
+        : entry.verdict === 'partial'
+          ? (entry.confirmed ?? [])
+          : [];
+    const event = positives.items.find((i) => i.id === entry.item)?.event;
+    if (!event) continue;
+    for (const [group, names] of Object.entries(GROUPS))
+      if (verified.some((c) => names.includes(c)))
+        marks.push(`${event} ${group}`);
+  }
+  const index = json(`experiment/${run}/replay.json`) as {
+    segments: { path: string }[];
+  };
+  for (const s of index.segments)
+    for (const round of (
+      json(`experiment/${run}/${s.path}`) as { rounds: ArchiveRound[] }
+    ).rounds)
+      for (const e of round.events)
+        if (e.type === 'attendance') marks.push(`${e.id} invitation`);
+  return marks.sort();
+}
+const shownMarks = (page: Page) =>
+  page
+    .locator('#culture-timeline [data-timeline-mark]')
+    .evaluateAll((nodes) =>
+      nodes
+        .map(
+          (n) =>
+            `${n.getAttribute('data-timeline-mark') ?? ''} ${n.getAttribute('data-category') ?? ''}`,
+        )
+        .sort(),
+    );
+
+for (const [run, labels, tick, actor] of [
+  ['ex24', 'ex24-1-80', 70, 'moss'],
+  ['ex16', 'ex16-1-400', 60, 'moss'],
+  ['ex25', 'ex25-121-220', 190, 'bram'],
+] as const)
+  test(`${run} timeline marks exactly the verified labels of ${labels}`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    await openRound(page, run, tick, actor);
+    await expect(page.locator('#culture-timeline')).toBeVisible();
+    await expect
+      .poll(() => shownMarks(page))
+      .toEqual(expectedMarks(run, labels));
+    await expect(page.locator('#culture-timeline .ct-note')).toContainText(
+      `docs/presentation/labels/${labels}`,
+    );
+  });
+
+test('a run without verified labels says so', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openRound(page, 'ex17', 10, 'lin');
+  await expect(page.locator('#culture-timeline .ct-note')).toHaveText(
+    'No verified labels exist for this run; only attendance events are shown.',
+  );
+  await expect(
+    page.locator('#culture-timeline [data-timeline-mark]'),
+  ).toHaveCount(0);
+});
+
+test('clicking a timeline mark moves the replay to its round and person', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await openRound(page, 'ex24', 10, 'lin');
+  const mark = page.locator(
+    '#culture-timeline [data-timeline-mark="event-73-kai-808"][data-category="continuation"]',
+  );
+  await mark.hover();
+  await expect(page.locator('#culture-tooltip')).toContainText(
+    'Round 73 · Kai',
+  );
+  await mark.click();
+  // Moving from round 10 verifies 63 rounds; slower machines need more than the default wait.
+  await expect(page.locator('#round')).toHaveText('73 / 80', {
+    timeout: 120_000,
+  });
+  await expect(page.locator('#actor')).toHaveValue('kai');
+  const entry = page.locator(
+    '#culture-now [data-timeline-entry="event-73-kai-808"][data-category="continuation"]',
+  );
+  const event = archiveRound('ex24', 73).events.find(
+    (e) => e.id === 'event-73-kai-808',
+  );
+  expect(await entry.locator('.ct-entry-text').textContent()).toBe(
+    event?.data.text,
+  );
+});
+
+interface AuthoredBookmark {
+  id: string;
+  experiment: string;
+  tick: number;
+  actor: string;
+  title: string;
+  quotes: string[];
+}
+const AUTHORED = (
+  json('docs/presentation/bookmarks.json') as { bookmarks: AuthoredBookmark[] }
+).bookmarks;
+
+test('every highlight has a bookmark link that opens its round with verbatim quotes', async ({
+  page,
+}) => {
+  test.setTimeout(600_000);
+  expect(AUTHORED.map((b) => b.id)).toHaveLength(20);
+  for (const b of AUTHORED) {
+    await page.goto(
+      `/observatory.html?experiment=${b.experiment}&round=${String(b.tick)}&actor=${b.actor}&bookmark=${b.id}`,
+    );
+    await expect(page.locator('#round')).toHaveText(
+      new RegExp(`^${String(b.tick)} / `),
+      { timeout: 120_000 },
+    );
+    const card = page.locator(`#bookmark-card[data-bookmark="${b.id}"]`);
+    await expect(card).toBeVisible();
+    await expect(card.locator('h3')).toHaveText(b.title);
+    expect(await card.locator('.bookmark-quote').allTextContents()).toEqual(
+      b.quotes,
+    );
+    await expect(page.locator('#actor')).toHaveValue(b.actor);
+  }
+});
+
+test('the highlight drawer opens a bookmark in another run', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await openRound(page, 'ex16', 60, 'moss');
+  await page.locator('#bookmarks-toggle').click();
+  const links = page.locator('#bookmarks-panel [data-bookmark]');
+  await expect(links).toHaveCount(20);
+  expect(
+    await links.evaluateAll((nodes) =>
+      nodes.map((n) => n.getAttribute('href')),
+    ),
+  ).toEqual(
+    AUTHORED.map(
+      (b) =>
+        `./observatory.html?experiment=${b.experiment}&round=${String(b.tick)}&actor=${b.actor}&bookmark=${b.id}`,
+    ),
+  );
+  await page.locator('#bookmarks-panel [data-bookmark="C1"]').click();
+  await expect(page.locator('#round')).toHaveText('190 / 220', {
+    timeout: 120_000,
+  });
+  await expect(page.locator('#archive')).toHaveValue('ex25');
+  await expect(
+    page.locator('#bookmark-card[data-bookmark="C1"]'),
+  ).toBeVisible();
+  expect(new URL(page.url()).searchParams.get('bookmark')).toBe('C1');
+  await page.locator('#bookmark-card [data-bookmark-round="186"]').click();
+  await expect(page.locator('#round')).toHaveText('186 / 220', {
+    timeout: 120_000,
+  });
+  await expect(
+    page.locator('#bookmark-card[data-bookmark="C1"]'),
+  ).toBeVisible();
 });

@@ -2,11 +2,15 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import {
+  archiveEvents,
   cultureRun,
   decisionCalls,
+  labelWindow,
   presentationAssets,
+  timelineMarks,
 } from './presentation-assets.js';
 import {
+  parseBookmarks,
   parsePresentationIndex,
   parseRunPresentation,
 } from '../apps/viewer/src/observatory-presentation.js';
@@ -15,17 +19,25 @@ const root = process.cwd();
 const json = (path: string): unknown =>
   JSON.parse(readFileSync(resolve(root, path), 'utf8')) as unknown;
 
-it('publishes call identifiers only for culture runs', () => {
+it('publishes presentation files only for culture runs', () => {
   const runs = ['ex13', 'ex24'].map((id) => ({
     id,
     directory: resolve(root, 'experiment', id),
   }));
   expect(runs.map((r) => cultureRun(r.directory))).toEqual([false, true]);
-  const assets = presentationAssets(runs);
+  const assets = presentationAssets(root, runs);
   expect([...assets.keys()].sort()).toEqual([
+    'presentation/culture/bookmarks.json',
     'presentation/culture/ex24.json',
     'presentation/culture/index.json',
   ]);
+  // Bookmarks of runs outside the published set are left out.
+  expect(
+    parseBookmarks(
+      JSON.parse(assets.get('presentation/culture/bookmarks.json') ?? ''),
+    ).map((b) => b.id),
+  ).toEqual(['B1']);
+  expect(presentationAssets(root, runs.slice(0, 1)).size).toBe(0);
   expect(
     parsePresentationIndex(
       JSON.parse(assets.get('presentation/culture/index.json') ?? ''),
@@ -34,8 +46,15 @@ it('publishes call identifiers only for culture runs', () => {
   const raw = JSON.parse(
     assets.get('presentation/culture/ex24.json') ?? '',
   ) as Record<string, unknown>;
-  // Identifiers, actors and ticks only: no input, response or usage is published.
-  expect(Object.keys(raw).sort()).toEqual(['calls', 'id', 'version']);
+  // Identifiers, verified label marks and archived words only: no model input,
+  // response or usage is published.
+  expect(Object.keys(raw).sort()).toEqual([
+    'calls',
+    'id',
+    'labels',
+    'timeline',
+    'version',
+  ]);
   const run = parseRunPresentation(raw);
   expect(run.calls.length).toBeGreaterThan(0);
   expect(run.calls.every((entry) => /^ordinary-\d+$/.test(entry[2]))).toBe(
@@ -130,4 +149,95 @@ it('attributes every verified label item to the same call as the labels', () => 
       ).toBe(item.call);
     }
   }
+});
+
+it('chooses the widest verified label window of a run', () => {
+  expect(labelWindow(root, 'ex16')?.directory).toBe('ex16-1-400');
+  expect(labelWindow(root, 'ex25')).toEqual({
+    directory: 'ex25-121-220',
+    from: 121,
+    through: 220,
+  });
+  expect(labelWindow(root, 'ex17')).toBeNull();
+});
+
+it('marks only verified categories, with the archived words of each event', () => {
+  const window = labelWindow(root, 'ex25');
+  if (!window) throw new Error('Missing ex25 labels.');
+  const marks = timelineMarks(
+    root,
+    window,
+    archiveEvents(resolve(root, 'experiment/ex25')),
+  );
+  // u0003 is partial: only its narrative label was confirmed, not the continuation.
+  expect(
+    marks.filter((m) => m.item === 'u0003').map((m) => m.category),
+  ).toEqual(['narrative']);
+  const bram = marks.filter((m) => m.event === 'event-190-bram-2531');
+  expect(bram.map((m) => m.category)).toEqual(['narrative', 'continuation']);
+  expect(bram[0]?.call).toBe('ordinary-143');
+  expect(
+    bram[0]?.text.startsWith('An invented sequel: beside the lantern'),
+  ).toBe(true);
+  // Private views have no event and never appear.
+  expect(marks.some((m) => m.labels.includes('private-view'))).toBe(false);
+  // Disagreed entries add nothing: every mark's label was verified.
+  const verification = json(
+    'docs/presentation/labels/ex25-121-220/verification.json',
+  ) as { entries: { item: string; verdict: string }[] };
+  const disagreed = new Set(
+    verification.entries
+      .filter((e) => e.verdict === 'disagree')
+      .map((e) => e.item),
+  );
+  expect(marks.some((m) => m.item !== null && disagreed.has(m.item))).toBe(
+    false,
+  );
+});
+
+it('resolves every highlight quote to an archived event or call', () => {
+  const runs = ['ex16', 'ex20', 'ex22', 'ex24', 'ex25', 'ex26'].map((id) => ({
+    id,
+    directory: resolve(root, 'experiment', id),
+  }));
+  const bookmarks = parseBookmarks(
+    JSON.parse(
+      presentationAssets(root, runs).get(
+        'presentation/culture/bookmarks.json',
+      ) ?? '',
+    ),
+  );
+  expect(bookmarks.map((b) => b.id)).toEqual([
+    'A1',
+    'A2',
+    'A3',
+    'A4',
+    'A5',
+    'B1',
+    'B2',
+    'B3',
+    'B4',
+    'B5',
+    'C1',
+    'C2',
+    'C3',
+    'C4',
+    'C5',
+    'D1',
+    'D2',
+    'D3',
+    'D4',
+    'D5',
+  ]);
+  const a3 = bookmarks.find((b) => b.id === 'A3');
+  expect(a3?.quotes).toEqual([
+    {
+      text: 'no additional shelter effect has been established.',
+      kind: 'response',
+      source: 'ordinary-517',
+      tick: 383,
+    },
+  ]);
+  const d4 = bookmarks.find((b) => b.id === 'D4');
+  expect(d4?.quotes.map((q) => q.kind)).toEqual(['event', 'input']);
 });

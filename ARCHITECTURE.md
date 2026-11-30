@@ -323,6 +323,12 @@ places and attendance in an overlay that mirrors the scene camera. At build time
 publisher calls `scripts/presentation-assets.ts`, which writes
 `presentation/culture/index.json` and one file per culture run with `[actor, tick, call]`
 triples from `execution.json`; no model input or response is published.
+`observatory-timeline.ts` draws the run's verified label marks below the map and
+`observatory-bookmarks.ts` the highlight drawer and chapter card, reusing the Ashen bookmark
+record form. The build reads the widest label window of each culture run and
+`docs/presentation/bookmarks.json`, keeps only verified categories of items with archived
+events, and resolves every bookmark quote to a cited event or call; any mismatch fails the
+build. The observatory passes the add-on one navigation callback.
 
 ### Bounded long-development requests
 

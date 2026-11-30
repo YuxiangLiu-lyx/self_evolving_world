@@ -95,6 +95,18 @@ describe('dependency-scoped acceptance plans', () => {
       expect(plan(['docs/presentation/ex13/README.md']).browserGroups).toEqual(
         [],
       );
+      for (const input of [
+        'docs/presentation/bookmarks.json',
+        'docs/presentation/labels/ex24-1-80/verification.json',
+        'docs/presentation/labels/ex16-1-80-b/positives.json',
+      ])
+        expect(plan([input]).browserGroups).toEqual(['continuous']);
+      for (const prose of [
+        'docs/presentation/labels/ex24-1-80/timeline-verified.md',
+        'docs/presentation/labels/ex24-1-80/labels.json',
+        'docs/presentation/highlights.md',
+      ])
+        expect(plan([prose]).browserGroups).toEqual([]);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

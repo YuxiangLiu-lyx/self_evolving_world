@@ -49,7 +49,14 @@ el('learning').after(collectivePanel);
 const trialPanel = document.createElement('div');
 trialPanel.id = 'trial-diagnostic';
 el('object-state').before(trialPanel);
-const culture = observatoryCulture(root);
+const culture = observatoryCulture(root, {
+  navigate(experiment, round, person) {
+    stop();
+    if (person) actor = person;
+    if (experiment === id) void seek(round);
+    else void open(experiment, round, actor);
+  },
+});
 function select(id: string): HTMLSelectElement {
   return el(id) as HTMLSelectElement;
 }
@@ -437,7 +444,7 @@ function render(): void {
       if (e.key === 'Enter') run();
     });
   });
-  culture.render({ frame: current, tasks });
+  culture.render({ frame: current, tasks, minimum, maximum });
 }
 /** Perspective is a projection of the displayed, already verified world. It
  * must not wait behind a seek or briefly show a different visibility mode. */
