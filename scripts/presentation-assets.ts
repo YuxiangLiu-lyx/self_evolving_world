@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   BOOKMARKS_PATH,
+  PAIRS_PATH,
   CATEGORY_LABELS,
   CULTURE_CATEGORIES,
   PRESENTATION_INDEX,
@@ -11,6 +12,7 @@ import {
 import type {
   Bookmark,
   BookmarkQuote,
+  GoalPair,
   LabelWindow,
   PresentationIndex,
   RunPresentation,
@@ -60,6 +62,40 @@ export function archiveEvents(directory: string): Map<number, ArchiveEvent[]> {
 export function cultureRun(directory: string): boolean {
   const config = object(read(resolve(directory, 'configuration.json')));
   return !!object(config.longDevelopment).culture;
+}
+
+/**
+ * Goal sentence pairs: two culture runs of one seed, one with the original goal sentence
+ * (`goal: 'original'`) and one with the open goal (`goal: 'open'`), neither imported from
+ * another run. Seeds with any other combination form no pair.
+ */
+export function goalPairs(
+  runs: readonly { id: string; directory: string }[],
+): GoalPair[] {
+  const bySeed = new Map<number, { original: string[]; open: string[] }>();
+  for (const run of runs) {
+    const config = object(read(resolve(run.directory, 'configuration.json')));
+    const manifest = object(read(resolve(run.directory, 'manifest.json')));
+    const goal = object(object(config.longDevelopment).culture).goal;
+    if (manifest.importedFrom || typeof config.seed !== 'number') continue;
+    if (goal !== 'original' && goal !== 'open') continue;
+    const entry = bySeed.get(config.seed) ?? { original: [], open: [] };
+    entry[goal].push(run.id);
+    bySeed.set(config.seed, entry);
+  }
+  return [...bySeed]
+    .flatMap(([seed, entry]) =>
+      entry.original.length === 1 && entry.open.length === 1
+        ? [
+            {
+              seed,
+              original: entry.original[0] ?? '',
+              open: entry.open[0] ?? '',
+            },
+          ]
+        : [],
+    )
+    .sort((a, b) => a.seed - b.seed);
 }
 
 /**
@@ -363,6 +399,13 @@ export function presentationAssets(
     runs: culture.map((run) => run.id),
   };
   assets.set(PRESENTATION_INDEX, JSON.stringify(index));
+  assets.set(
+    PAIRS_PATH,
+    JSON.stringify({
+      version: PRESENTATION_VERSION,
+      pairs: goalPairs(culture),
+    }),
+  );
   const source = resolve(root, BOOKMARKS_SOURCE);
   if (existsSync(source)) {
     const authored = object(read(source));

@@ -433,3 +433,99 @@ test('the highlight drawer opens a bookmark in another run', async ({
     page.locator('#bookmark-card[data-bookmark="C1"]'),
   ).toBeVisible();
 });
+
+/* Goal sentence pairs, side by side at one shared round. */
+async function paneSpeech(page: Page, side: string): Promise<string[]> {
+  return page
+    .locator(`[data-pane="${side}"] [data-speech-entry]`)
+    .evaluateAll((nodes) =>
+      nodes.map(
+        (n) =>
+          `${n.getAttribute('data-speech-entry') ?? ''} ${n.querySelector('.speech-text')?.textContent ?? ''}`,
+      ),
+    );
+}
+const expectedPane = (run: string, tick: number): string[] =>
+  expectedSpeech(run, tick).map(
+    (s) => `${s.event} ${s.text || '(no spoken note)'}`,
+  );
+
+test('a goal sentence pair replays both archives at the same round with their own words', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  await page.goto('/observatory-compare.html?pair=ex23-ex24&round=70');
+  await expect(page.locator('#status')).toHaveText(
+    'Verified recorded state of both archives at round 70',
+    { timeout: 120_000 },
+  );
+  await expect(page.locator('[data-pane="original"]')).toHaveAttribute(
+    'data-run',
+    'ex23',
+  );
+  await expect(page.locator('[data-pane="open"]')).toHaveAttribute(
+    'data-run',
+    'ex24',
+  );
+  for (const side of ['original', 'open'])
+    await expect(page.locator(`[data-pane="${side}"]`)).toHaveAttribute(
+      'data-tick',
+      '70',
+    );
+  expect(await paneSpeech(page, 'original')).toEqual(expectedPane('ex23', 70));
+  expect(await paneSpeech(page, 'open')).toEqual(expectedPane('ex24', 70));
+  await expect(
+    page.locator('[data-pane="open"] [data-speech-entry="event-70-moss-784"]'),
+  ).toHaveAttribute('data-call', 'ordinary-129');
+  await page.locator('#time').fill('73');
+  await expect(page.locator('#status')).toHaveText(
+    'Verified recorded state of both archives at round 73',
+    { timeout: 120_000 },
+  );
+  expect(await paneSpeech(page, 'original')).toEqual(expectedPane('ex23', 73));
+  expect(await paneSpeech(page, 'open')).toEqual(expectedPane('ex24', 73));
+  // Events of each side are the archived events of that round, minus the listed exclusions.
+  const shown = await page
+    .locator('[data-pane="open"] .pane-events [data-event]')
+    .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-event')));
+  expect(shown).toEqual(
+    archiveRound('ex24', 73)
+      .events.filter(
+        (e) => !['heard', 'wellbeing', 'satisfaction'].includes(e.type),
+      )
+      .map((e) => e.id),
+  );
+});
+
+test('a shorter run of a pair holds its last round and says so', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  await page.goto('/observatory-compare.html?pair=ex21-ex22&round=60');
+  await expect(page.locator('#status')).toHaveText(
+    'Verified recorded state of both archives at round 60',
+    { timeout: 120_000 },
+  );
+  await expect(page.locator('[data-pane="original"]')).toHaveAttribute(
+    'data-tick',
+    '44',
+  );
+  await expect(page.locator('[data-pane="original"] .pane-note')).toHaveText(
+    'EX21 ended at round 44; its last round is shown.',
+  );
+  await expect(page.locator('[data-pane="open"]')).toHaveAttribute(
+    'data-tick',
+    '60',
+  );
+  await expect(page.locator('[data-pane="open"] .pane-note')).toBeHidden();
+  await page.locator('#pair').selectOption('ex19-ex20');
+  await expect(page.locator('[data-pane="open"]')).toHaveAttribute(
+    'data-run',
+    'ex20',
+  );
+  await expect(page.locator('#status')).toHaveText(
+    'Verified recorded state of both archives at round 60',
+    { timeout: 120_000 },
+  );
+  expect(new URL(page.url()).searchParams.get('pair')).toBe('ex19-ex20');
+});

@@ -329,6 +329,9 @@ record form. The build reads the widest label window of each culture run and
 `docs/presentation/bookmarks.json`, keeps only verified categories of items with archived
 events, and resolves every bookmark quote to a cited event or call; any mismatch fails the
 build. The observatory passes the add-on one navigation callback.
+The separate `observatory-compare.html` entry (`continuous-compare.ts`) opens a published
+goal sentence pair in two replay workers at one shared round and lists each side's words
+through `continuous-speech-list.ts`, which the observatory overlay shares.
 
 ### Bounded long-development requests
 

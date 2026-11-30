@@ -5,6 +5,7 @@ import {
   archiveEvents,
   cultureRun,
   decisionCalls,
+  goalPairs,
   labelWindow,
   presentationAssets,
   timelineMarks,
@@ -30,6 +31,7 @@ it('publishes presentation files only for culture runs', () => {
     'presentation/culture/bookmarks.json',
     'presentation/culture/ex24.json',
     'presentation/culture/index.json',
+    'presentation/culture/pairs.json',
   ]);
   // Bookmarks of runs outside the published set are left out.
   expect(
@@ -240,4 +242,22 @@ it('resolves every highlight quote to an archived event or call', () => {
   ]);
   const d4 = bookmarks.find((b) => b.id === 'D4');
   expect(d4?.quotes.map((q) => q.kind)).toEqual(['event', 'input']);
+});
+
+it('pairs the original and open goal runs of each seed, leaving imported runs out', () => {
+  const runs = [
+    'ex16',
+    'ex19',
+    'ex20',
+    'ex21',
+    'ex22',
+    'ex23',
+    'ex24',
+    'ex25',
+  ].map((id) => ({ id, directory: resolve(root, 'experiment', id) }));
+  expect(goalPairs(runs)).toEqual([
+    { seed: 20261201, original: 'ex19', open: 'ex20' },
+    { seed: 20261202, original: 'ex21', open: 'ex22' },
+    { seed: 20261203, original: 'ex23', open: 'ex24' },
+  ]);
 });

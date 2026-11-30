@@ -6,6 +6,7 @@
 export const PRESENTATION_VERSION = 1;
 export const PRESENTATION_INDEX = 'presentation/culture/index.json';
 export const BOOKMARKS_PATH = 'presentation/culture/bookmarks.json';
+export const PAIRS_PATH = 'presentation/culture/pairs.json';
 export const presentationPath = (id: string): string =>
   `presentation/culture/${id}.json`;
 
@@ -85,6 +86,13 @@ export interface Bookmark {
   /** Cited calls with their recorded decision tick and status (accepted, rejected or failed). */
   calls: { id: string; tick: number; status: string }[];
   quotes: BookmarkQuote[];
+}
+
+/** Two runs of one seed: the original goal sentence and the open goal. */
+export interface GoalPair {
+  seed: number;
+  original: string;
+  open: string;
 }
 
 const record = (value: unknown): Record<string, unknown> => {
@@ -209,6 +217,21 @@ export function parseBookmarks(value: unknown): Bookmark[] {
           tick: tick(q.tick),
         };
       }),
+    };
+  });
+}
+
+export function parsePairs(value: unknown): GoalPair[] {
+  const data = record(value);
+  if (data.version !== PRESENTATION_VERSION || !Array.isArray(data.pairs))
+    throw new Error('Invalid goal sentence pairs.');
+  return data.pairs.map((value) => {
+    const p = record(value);
+    if (!Number.isSafeInteger(p.seed)) throw new Error('Invalid pair seed.');
+    return {
+      seed: p.seed as number,
+      original: runId(p.original),
+      open: runId(p.open),
     };
   });
 }
