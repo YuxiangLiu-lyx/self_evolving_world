@@ -23,3 +23,10 @@ Fourth visualization item of the culture presentation (module plan in [PR-49](..
 
 - `observatory.html?experiment=ex16&round=222&actor=wren` marks the round-221 entry: "hand-twist-cordage", World Agent decision `develop`, `development-6` with `hand-twist-fiber-cord@1`, mastered by Wren (224), Lin (261) and Kai (340), used by Wren in 12 rounds and Lin in 2, with `ordinary-304` and `event-222-wren-2487`.
 - All checks pass.
+
+## Results
+
+- R1–R4: `growthEntries` in `scripts/presentation-assets.ts` builds 15 entries for ex16 (12 reviewed requests, 15 handoffs, three of them technical pauses) and 9 for ex26 (8 reviewed requests, the round-53 one answered by reuse of `probe`, and 9 handoffs, one failed). Every reviewed request of ex15–ex26 resolves to its `requested` event and call through the next round's cursor.
+- R5: `observatory-growth.ts` renders the panel once per run and only re-marks entries when the round changes, so open details and the scroll position stay.
+- R6: 4 new browser tests (Wren's cord at ex16 tick 221 and knot at tick 234, Kai's emergency search at ex26 tick 154, all ex16 entries with navigation) and 1 unit test.
+- R7: see the PR validation. The request compatibility comparison of ex7–ex26 is identical.
