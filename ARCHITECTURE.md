@@ -322,7 +322,7 @@ as the culture labels do. `observatory-speech.ts` draws bubbles, listener rings,
 places and attendance in an overlay that mirrors the scene camera. At build time the asset
 publisher calls `scripts/presentation-assets.ts`, which writes
 `presentation/culture/index.json` and one file per culture run with `[actor, tick, call]`
-triples from `execution.json`; no model input or response is published.
+triples from `execution.json`; no model input is published.
 `observatory-timeline.ts` draws the run's verified label marks below the map and
 `observatory-bookmarks.ts` the highlight drawer and chapter card, reusing the Ashen bookmark
 record form. The build reads the widest label window of each culture run and
@@ -332,6 +332,11 @@ build. The observatory passes the add-on one navigation callback.
 The separate `observatory-compare.html` entry (`continuous-compare.ts`) opens a published
 goal sentence pair in two replay workers at one shared round and lists each side's words
 through `continuous-speech-list.ts`, which the observatory overlay shares.
+`observatory-growth.ts` lists each run's World Agent reviews and development handoffs. The
+build copies the request arguments and the World Agent's review fields from the final
+World Agent call of each tick, the declared packages and developer review, and counts
+`mastered` events and successful uses of each installed ability from the replay. These
+named fields are the only model output the presentation files carry besides spoken words.
 
 ### Bounded long-development requests
 

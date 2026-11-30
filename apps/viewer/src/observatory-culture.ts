@@ -1,6 +1,7 @@
 import type { V7Cursor } from '@self-evolving-world/world-core';
 import type { SceneFrame } from './continuous-scene.js';
 import { bookmarksView } from './observatory-bookmarks.js';
+import { growthView } from './observatory-growth.js';
 import { presentationLoader } from './observatory-presentation.js';
 import type { Bookmark, RunPresentation } from './observatory-presentation.js';
 import { speechView } from './observatory-speech.js';
@@ -66,6 +67,13 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
       host.navigate(id, round, null);
     },
   });
+  // Created after the timeline so that it follows the timeline below the map.
+  const growth = growthView({
+    after: html('#culture-timeline'),
+    navigate: (round, person) => {
+      host.navigate(id, round, person);
+    },
+  });
   const pairs = document.createElement('a');
   pairs.id = 'compare-link';
   pairs.href = './observatory-compare.html';
@@ -102,6 +110,7 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
       names,
     });
     bookmarks.update(id, frame.tick, names);
+    growth.update({ id, run: data, tick: frame.tick, names });
   }
   return {
     /** A newly opened archive; its presentation data arrives asynchronously. */

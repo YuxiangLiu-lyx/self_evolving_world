@@ -1,7 +1,8 @@
 /**
  * Published presentation data of the culture archives: a read-only index built at
  * build time from retained archive files (see `scripts/presentation-assets.ts`).
- * It never carries model inputs or responses, only identifiers and verbatim fields.
+ * Besides identifiers it carries only named fields copied verbatim from the archive:
+ * spoken words, highlight quotes, request arguments and World Agent review fields.
  */
 export const PRESENTATION_VERSION = 1;
 export const PRESENTATION_INDEX = 'presentation/culture/index.json';
@@ -54,6 +55,44 @@ export interface LabelWindow {
   from: number;
   through: number;
 }
+/** A person's request as the World Agent received it, with its review. */
+export interface GrowthRequest {
+  actor: string;
+  /** The round and `requested` event of the request action (the round after the review). */
+  round: number | null;
+  event: string | null;
+  /** The accepted ordinary call whose plan produced the request action. */
+  call: string | null;
+  /** Every argument of the request, verbatim, in recorded order. */
+  fields: [string, string][];
+  decision: string | null;
+  ability: string | null;
+  reason: string | null;
+  specification: string | null;
+}
+export interface GrowthHandoff {
+  id: string;
+  status: string;
+  packages: string[];
+  /** The developer's declared review, or the recorded reason when no declaration exists. */
+  review: string;
+}
+export interface GrowthAbility {
+  id: string;
+  name: string;
+  package: string;
+  learned: { actor: string; tick: number }[];
+  /** Rounds in which a person's action with this interface succeeded. */
+  uses: { actor: string; rounds: number }[];
+}
+/** One decision point of world growth: World Agent reviews and development handoffs of one tick. */
+export interface GrowthEntry {
+  tick: number;
+  world: string | null;
+  requests: GrowthRequest[];
+  handoffs: GrowthHandoff[];
+  abilities: GrowthAbility[];
+}
 /** One run. `calls` holds the accepted ordinary call of each decision as
  * `[actor, decision tick, call id]`. */
 export interface RunPresentation {
@@ -62,6 +101,7 @@ export interface RunPresentation {
   calls: [string, number, string][];
   labels: LabelWindow | null;
   timeline: TimelineMark[];
+  growth: GrowthEntry[];
 }
 /** Where a quote is found: an event, or a call's decision (`response`) or the input
  * the person received (`input`). */
@@ -142,12 +182,66 @@ function parseMark(value: unknown): TimelineMark {
     text: string(m.text),
   };
 }
+function list(value: unknown): unknown[] {
+  if (!Array.isArray(value)) throw new Error('Invalid presentation list.');
+  return value;
+}
+function parseGrowth(value: unknown): GrowthEntry {
+  const g = record(value);
+  return {
+    tick: tick(g.tick),
+    world: nullable(g.world),
+    requests: list(g.requests).map((value) => {
+      const r = record(value);
+      return {
+        actor: string(r.actor),
+        round: r.round === null ? null : tick(r.round),
+        event: nullable(r.event),
+        call: nullable(r.call),
+        fields: list(r.fields).map((pair): [string, string] => {
+          const [k, v] = list(pair);
+          return [string(k), string(v)];
+        }),
+        decision: nullable(r.decision),
+        ability: nullable(r.ability),
+        reason: nullable(r.reason),
+        specification: nullable(r.specification),
+      };
+    }),
+    handoffs: list(g.handoffs).map((value) => {
+      const h = record(value);
+      return {
+        id: string(h.id),
+        status: string(h.status),
+        packages: strings(h.packages),
+        review: string(h.review),
+      };
+    }),
+    abilities: list(g.abilities).map((value) => {
+      const a = record(value);
+      return {
+        id: string(a.id),
+        name: string(a.name),
+        package: string(a.package),
+        learned: list(a.learned).map((value) => {
+          const l = record(value);
+          return { actor: string(l.actor), tick: tick(l.tick) };
+        }),
+        uses: list(a.uses).map((value) => {
+          const u = record(value);
+          return { actor: string(u.actor), rounds: tick(u.rounds) };
+        }),
+      };
+    }),
+  };
+}
 export function parseRunPresentation(value: unknown): RunPresentation {
   const data = record(value);
   if (
     data.version !== PRESENTATION_VERSION ||
     !Array.isArray(data.calls) ||
-    !Array.isArray(data.timeline)
+    !Array.isArray(data.timeline) ||
+    !Array.isArray(data.growth)
   )
     throw new Error('Invalid run presentation.');
   const calls = data.calls.map((entry): [string, number, string] => {
@@ -178,6 +272,7 @@ export function parseRunPresentation(value: unknown): RunPresentation {
     calls,
     labels,
     timeline: data.timeline.map(parseMark),
+    growth: data.growth.map(parseGrowth),
   };
 }
 export function parseBookmarks(value: unknown): Bookmark[] {

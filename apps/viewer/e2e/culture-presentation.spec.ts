@@ -535,3 +535,211 @@ test('a shorter run of a pair holds its last round and says so', async ({
   );
   expect(new URL(page.url()).searchParams.get('pair')).toBe('ex19-ex20');
 });
+
+/* World growth: requests, World Agent decisions, handoffs, mastery and use, recomputed
+ * here from execution.json, the World Agent calls, declarations and replay events. */
+interface Attempt {
+  id: string;
+  role: string;
+  actor: string;
+  tick: number;
+  status: string;
+}
+function expectedGrowth(run: string, tick: number) {
+  const execution = json(`experiment/${run}/execution.json`) as {
+    attempts: Attempt[];
+    developments: { id: string; tick: number; status: string }[];
+    world: { abilities: { id: string; revision: string }[] };
+  };
+  const final = execution.attempts
+    .filter(
+      (a) => a.role === 'world' && a.status === 'accepted' && a.tick === tick,
+    )
+    .map((a) => ({
+      id: a.id,
+      call: json(`experiment/${run}/calls/${a.id}.json`) as {
+        input: {
+          packet: {
+            requests: Record<string, { args: Record<string, string> }>;
+          };
+        };
+        response: { text: string };
+      },
+    }))
+    .filter(
+      (c) =>
+        typeof (JSON.parse(c.call.response.text) as { result_json: unknown })
+          .result_json === 'string',
+    )
+    .at(-1);
+  if (!final)
+    throw new Error(`No World Agent review at ${run} ${String(tick)}.`);
+  const reviews = (
+    JSON.parse(
+      (JSON.parse(final.call.response.text) as { result_json: string })
+        .result_json,
+    ) as { reviews: { actor: string; decision: string }[] }
+  ).reviews;
+  const handoffs = execution.developments
+    .filter((d) => d.tick === tick)
+    .map((d) => ({
+      ...d,
+      packages: (
+        json(`experiment/${run}/development/${d.id}-declaration.json`) as {
+          packages: string[];
+        }
+      ).packages,
+    }));
+  const installed = handoffs
+    .filter((h) => h.status === 'accepted')
+    .flatMap((h) => h.packages);
+  const index = json(`experiment/${run}/replay.json`) as {
+    segments: { path: string }[];
+  };
+  const rounds = index.segments.flatMap(
+    (s) =>
+      (
+        json(`experiment/${run}/${s.path}`) as {
+          rounds: (ArchiveRound & {
+            events: (ArchiveEvent & { interface: string | null })[];
+          })[];
+        }
+      ).rounds,
+  );
+  const abilities = execution.world.abilities
+    .filter((a) => installed.includes(a.revision))
+    .map((a) => {
+      const learned = rounds.flatMap((r) =>
+        r.events
+          .filter((e) => e.type === 'mastered' && e.data.ability === a.id)
+          .map((e) => `${e.actor ?? ''}@${String(r.tick)}`),
+      );
+      const uses = new Map<string, Set<number>>();
+      for (const r of rounds)
+        for (const e of r.events)
+          if (e.success && e.actor && e.interface === a.id)
+            uses.set(e.actor, (uses.get(e.actor) ?? new Set()).add(r.tick));
+      return {
+        id: a.id,
+        learned: learned.join(' '),
+        uses: [...uses]
+          .map(([actor, set]) => `${actor}:${String(set.size)}`)
+          .join(' '),
+      };
+    });
+  const requested = (actor: string) => {
+    const round = rounds.find((r) => r.tick === tick + 1);
+    const event = round?.events.find(
+      (e) => e.type === 'requested' && e.actor === actor,
+    );
+    const start = round?.tasks[actor]?.startedAt;
+    return {
+      event: event?.id ?? null,
+      call:
+        event && start !== undefined ? acceptedCall(run, actor, start) : null,
+    };
+  };
+  return {
+    world: final.id,
+    requests: Object.entries(final.call.input.packet.requests).map(
+      ([actor, r]) => ({
+        actor,
+        name: r.args.name ?? '',
+        function: r.args.function ?? '',
+        decision: reviews.find((v) => v.actor === actor)?.decision ?? '',
+        ...requested(actor),
+      }),
+    ),
+    handoffs,
+    abilities,
+  };
+}
+
+for (const [run, tick, label] of [
+  ['ex16', 221, "Wren's hand-twisted cord"],
+  ['ex16', 234, "Wren's cord knot"],
+  ['ex26', 154, "Kai's emergency food search"],
+] as const)
+  test(`world growth shows ${label} as recorded`, async ({ page }) => {
+    test.setTimeout(180_000);
+    const expected = expectedGrowth(run, tick);
+    await openRound(page, run, tick + 1, expected.requests[0]?.actor ?? 'lin');
+    const card = page.locator(
+      `#world-growth [data-growth-tick="${String(tick)}"]`,
+    );
+    await expect(card).toHaveClass(/current/);
+    await expect(card.locator('.growth-source').last()).toHaveText(
+      `World Agent call ${expected.world}`,
+    );
+    for (const r of expected.requests) {
+      const box = card.locator(`[data-requester="${r.actor}"]`);
+      expect(await box.locator('[data-field="name"]').textContent()).toBe(
+        r.name,
+      );
+      expect(await box.locator('[data-field="function"]').textContent()).toBe(
+        r.function,
+      );
+      await expect(box.locator('.growth-decision')).toHaveAttribute(
+        'data-decision',
+        r.decision,
+      );
+      await expect(box.locator('.growth-source')).toHaveText(
+        `Round ${String(tick + 1)} · ${r.call ?? 'no call'} · ${r.event ?? ''}`,
+      );
+    }
+    for (const h of expected.handoffs)
+      await expect(card.locator(`[data-handoff="${h.id}"] strong`)).toHaveText(
+        `${h.id} · ${h.status} · ${h.packages.join(', ')}`,
+      );
+    expect(expected.abilities.length).toBeGreaterThan(0);
+    for (const a of expected.abilities) {
+      const box = card.locator(`[data-ability="${a.id}"]`);
+      await expect(box.locator('.growth-learned')).toHaveAttribute(
+        'data-learned',
+        a.learned,
+      );
+      await expect(box.locator('.growth-uses')).toHaveAttribute(
+        'data-uses',
+        a.uses,
+      );
+    }
+  });
+
+test('world growth lists every review and handoff of a run and moves to a request round', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  const execution = json('experiment/ex16/execution.json') as {
+    attempts: Attempt[];
+    developments: { tick: number }[];
+  };
+  const ticks = [
+    ...new Set([
+      ...execution.attempts
+        .filter((a) => a.role === 'world' && a.status === 'accepted')
+        .map((a) => a.tick),
+      ...execution.developments.map((d) => d.tick),
+    ]),
+  ]
+    .sort((a, b) => a - b)
+    .map(String);
+  await openRound(page, 'ex16', 100, 'wren');
+  expect(
+    await page
+      .locator('#world-growth [data-growth-tick]')
+      .evaluateAll((nodes) =>
+        nodes.map((n) => n.getAttribute('data-growth-tick')),
+      ),
+  ).toEqual(ticks);
+  await expect(
+    page.locator('#world-growth [data-growth-tick="221"]'),
+  ).toHaveClass(/later/);
+  await page.locator('#world-growth [data-growth-go="235"]').click();
+  await expect(page.locator('#round')).toHaveText('235 / 400', {
+    timeout: 120_000,
+  });
+  await expect(page.locator('#actor')).toHaveValue('wren');
+  await expect(
+    page.locator('#world-growth [data-growth-tick="234"]'),
+  ).toHaveClass(/current/);
+});
