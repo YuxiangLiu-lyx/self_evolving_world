@@ -10,6 +10,8 @@ import {
   growthEntries,
   labelWindow,
   presentationAssets,
+  STORY_THREADS,
+  storyThread,
   timelineMarks,
 } from './presentation-assets.js';
 import {
@@ -34,6 +36,7 @@ it('publishes presentation files only for culture runs', () => {
     'presentation/culture/ex24.json',
     'presentation/culture/index.json',
     'presentation/culture/pairs.json',
+    'presentation/culture/stories.json',
   ]);
   // Bookmarks of runs outside the published set are left out.
   expect(
@@ -299,4 +302,30 @@ it('records world growth with the request call, decision, packages, mastery and 
     ['reuse', 'probe'],
   ]);
   expect(reuse?.handoffs).toEqual([]);
+});
+
+it('joins the lantern thread across the import with verified continuations only', () => {
+  const runs = ['ex18', 'ex25'].map((id) => ({
+    id,
+    directory: resolve(root, 'experiment', id),
+  }));
+  const [lantern] = STORY_THREADS;
+  if (!lantern) throw new Error('Missing lantern thread.');
+  const thread = storyThread(root, lantern, runs, (run) =>
+    archiveRounds(resolve(root, 'experiment', run)),
+  );
+  const byKey = new Map(thread.segments.map((s) => [s.key, s]));
+  // Moss's round-121 ending in ex25 continues Kai's round-79 tale in ex18.
+  expect(byKey.get('ex25/u0001')?.continues).toBe('ex18/u0040');
+  // Partial entries keep their narrative label but no unverified continuation edge.
+  expect(byKey.get('ex25/u0015')?.continues).toBeNull();
+  // Kai's round-184 part has no "lantern" but continues a member, so it joins.
+  expect(byKey.get('ex25/u0013')?.text.toLowerCase().includes('lantern')).toBe(
+    false,
+  );
+  expect(byKey.get('ex25/u0013')?.continues).toBe('ex25/u0010');
+  expect(thread.segments.filter((s) => s.newcomer).map((s) => s.key)).toEqual([
+    'ex25/u0018',
+  ]);
+  expect(thread.people.bram).toBe('Bram');
 });

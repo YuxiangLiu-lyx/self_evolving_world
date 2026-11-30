@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import {
   BOOKMARKS_PATH,
   PAIRS_PATH,
+  STORIES_PATH,
   CATEGORY_LABELS,
   CULTURE_CATEGORIES,
   PRESENTATION_INDEX,
@@ -18,6 +19,8 @@ import type {
   LabelWindow,
   PresentationIndex,
   RunPresentation,
+  StorySegment,
+  StoryThread,
   TimelineMark,
 } from '../apps/viewer/src/observatory-presentation.js';
 
@@ -561,6 +564,194 @@ export function resolveBookmarks(
   });
 }
 
+/** Declared story threads: verified narratives whose archived words contain the motif,
+ * with every verified continuation of them, across the listed runs. */
+export const STORY_THREADS = [
+  {
+    id: 'lantern',
+    title: 'The lantern story',
+    motif: 'lantern',
+    runs: ['ex18', 'ex25'],
+  },
+] as const;
+
+/**
+ * A story thread from the verified labels of its runs. A segment is a verified
+ * `narrative` or `narrative-continuation` item with an archived event; it joins the thread
+ * when its archived words contain the motif or when it verifiably continues a member. An
+ * edge exists only where the continuation label was verified; a link across runs (an
+ * imported run continuing its source) is matched by the source's tick, call and person.
+ */
+export function storyThread(
+  root: string,
+  thread: (typeof STORY_THREADS)[number],
+  runs: readonly { id: string; directory: string }[],
+  roundsOf: (run: string) => ReturnType<typeof archiveRounds>,
+): StoryThread {
+  type Candidate = StorySegment & {
+    links: {
+      run: string;
+      item: string | null;
+      tick: number;
+      call: string;
+      by: string;
+    }[];
+    continuation: boolean;
+  };
+  const candidates: Candidate[] = [];
+  const windows: { id: string; labels: string }[] = [];
+  const people: Record<string, string> = {};
+  for (const run of thread.runs) {
+    const directory = runs.find((r) => r.id === run)?.directory;
+    const window = labelWindow(root, run);
+    if (!directory || !window)
+      throw new Error(`Story ${thread.id}: ${run} has no published labels.`);
+    windows.push({ id: run, labels: window.directory });
+    const initial = object(read(resolve(directory, 'initial.json')));
+    for (const actor of Array.isArray(initial.actors) ? initial.actors : []) {
+      const a = object(actor);
+      people[text(a.id)] = text(a.name);
+    }
+    const manifest = object(read(resolve(directory, 'manifest.json')));
+    const newcomers = new Set(
+      (Array.isArray(object(manifest.newcomers).placements)
+        ? (object(manifest.newcomers).placements as unknown[])
+        : []
+      ).map((p) => text(object(p).id)),
+    );
+    const { events } = roundsOf(run);
+    const labels = resolve(root, LABELS_SOURCE, window.directory);
+    const verification = object(read(join(labels, 'verification.json')));
+    const positives = object(read(join(labels, 'positives.json')));
+    const items = new Map(
+      (Array.isArray(positives.items) ? positives.items : []).map((value) => {
+        const item = object(value);
+        return [text(item.id), item] as const;
+      }),
+    );
+    for (const value of Array.isArray(verification.entries)
+      ? verification.entries
+      : []) {
+      const entry = object(value);
+      const list = (v: unknown) =>
+        Array.isArray(v)
+          ? v.filter((c): c is string => typeof c === 'string')
+          : [];
+      const verified =
+        entry.verdict === 'agree'
+          ? list(entry.categories)
+          : entry.verdict === 'partial'
+            ? list(entry.confirmed)
+            : [];
+      const story = verified.filter(
+        (c) => c === 'narrative' || c === 'narrative-continuation',
+      );
+      const item = text(entry.item);
+      const positive = items.get(item);
+      const eventId = text(positive?.event);
+      if (!story.length || !eventId || typeof entry.tick !== 'number') continue;
+      const event = events.get(entry.tick)?.find((e) => e.id === eventId);
+      if (!event)
+        throw new Error(`Story ${thread.id}: ${eventId} is not archived.`);
+      const words = eventWords(event);
+      const heard =
+        event.type === 'message'
+          ? [text(event.data.recipient) || (event.target ?? '')]
+          : (events.get(entry.tick) ?? [])
+              .filter((e) => e.type === 'heard' && e.data.source === eventId)
+              .map((e) => e.actor ?? '');
+      candidates.push({
+        key: `${run}/${item}`,
+        run,
+        tick: entry.tick,
+        person: text(entry.person),
+        newcomer: newcomers.has(text(entry.person)),
+        call: text(entry.call) || null,
+        event: eventId,
+        item,
+        categories: story,
+        subject: words.subject,
+        text: words.text,
+        heard,
+        continues: null,
+        continuation: story.includes('narrative-continuation'),
+        links: (Array.isArray(positive?.links) ? positive.links : [])
+          .map(object)
+          .filter((l) => l.field === 'continues')
+          .map((l) => ({
+            run,
+            item: text(l.item) || null,
+            tick: Number(l.tick),
+            call: text(l.call),
+            by: text(l.by),
+          })),
+      });
+    }
+  }
+  const target = (c: Candidate): Candidate | undefined => {
+    if (!c.continuation) return undefined;
+    for (const link of c.links) {
+      const found = link.item
+        ? candidates.find((x) => x.run === c.run && x.item === link.item)
+        : candidates.find(
+            (x) =>
+              x.run !== c.run &&
+              x.tick === link.tick &&
+              x.call === link.call &&
+              x.person === link.by,
+          );
+      if (found) return found;
+    }
+    return undefined;
+  };
+  const motif = thread.motif.toLowerCase();
+  const members = new Set(
+    candidates
+      .filter((c) =>
+        `${c.subject ?? ''} ${c.text}`.toLowerCase().includes(motif),
+      )
+      .map((c) => c.key),
+  );
+  for (let grown = true; grown;) {
+    grown = false;
+    for (const c of candidates) {
+      const t = target(c);
+      if (!members.has(c.key) && t && members.has(t.key)) {
+        members.add(c.key);
+        grown = true;
+      }
+    }
+  }
+  return {
+    id: thread.id,
+    title: thread.title,
+    motif: thread.motif,
+    runs: windows,
+    people,
+    segments: candidates
+      .filter((c) => members.has(c.key))
+      .sort((a, b) => a.tick - b.tick || (a.key < b.key ? -1 : 1))
+      .map((c): StorySegment => {
+        const t = target(c);
+        return {
+          key: c.key,
+          run: c.run,
+          tick: c.tick,
+          person: c.person,
+          newcomer: c.newcomer,
+          call: c.call,
+          event: c.event,
+          item: c.item,
+          categories: c.categories,
+          subject: c.subject,
+          text: c.text,
+          heard: c.heard,
+          continues: t && members.has(t.key) ? t.key : null,
+        };
+      }),
+  };
+}
+
 /**
  * Presentation files for the published culture runs. `runs` lists the archives that
  * passed the publication integrity check; nothing here changes an archive. An archive
@@ -572,11 +763,13 @@ export function presentationAssets(
 ): Map<string, string> {
   const assets = new Map<string, string>();
   const events = new Map<string, Map<number, ArchiveEvent[]>>();
+  const archived = new Map<string, ReturnType<typeof archiveRounds>>();
   const culture = runs.filter((run) => cultureRun(run.directory));
   if (!culture.length) return assets;
   for (const run of culture) {
     const rounds = archiveRounds(run.directory);
     events.set(run.id, rounds.events);
+    archived.set(run.id, rounds);
     assets.set(
       presentationPath(run.id),
       JSON.stringify(runPresentation(root, run.id, run.directory, rounds)),
@@ -587,6 +780,19 @@ export function presentationAssets(
     runs: culture.map((run) => run.id),
   };
   assets.set(PRESENTATION_INDEX, JSON.stringify(index));
+  const threads = STORY_THREADS.filter((t) =>
+    t.runs.every((run) => archived.has(run)),
+  ).map((t) =>
+    storyThread(root, t, culture, (run) => {
+      const value = archived.get(run);
+      if (!value) throw new Error(`Story run ${run} is not published.`);
+      return value;
+    }),
+  );
+  assets.set(
+    STORIES_PATH,
+    JSON.stringify({ version: PRESENTATION_VERSION, threads }),
+  );
   assets.set(
     PAIRS_PATH,
     JSON.stringify({

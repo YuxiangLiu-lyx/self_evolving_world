@@ -20,6 +20,10 @@ export default defineConfig(() => {
             import.meta.dirname,
             'observatory-compare.html',
           ),
+          observatoryStory: resolve(
+            import.meta.dirname,
+            'observatory-story.html',
+          ),
           forestLab: resolve(import.meta.dirname, 'forest-lab.html'),
         },
       },
