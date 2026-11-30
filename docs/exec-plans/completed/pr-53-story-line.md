@@ -23,3 +23,10 @@ Fifth visualization item of the culture presentation (module plan in [PR-49](../
 
 - The page shows 13 parts by Kai, Lin, Moss and Bram. Moss's round-121 ending in ex25 continues Kai's round-79 tale in ex18. Bram's round-190 part is marked and continues Lin's round-186 part.
 - All checks pass.
+
+## Results
+
+- R1–R3: `storyThread` builds the lantern thread from `ex18-1-120` and `ex25-121-220`. It has 13 parts: 4 in ex18 (rounds 79–109) and 9 in ex25 (rounds 121–190), with 9 verified continuation edges. Kai's round-184 part has no "lantern" in it but joins as a verified continuation of Moss's round-178 part. Lin's partial entries at rounds 124 and 186 keep their narrative label without an edge.
+- R4–R5: `continuous-story.ts` renders the line; the observatory header links to "Story line". Bram's round-190 part carries the newcomer badge and continues Lin's round-186 part.
+- R6: 1 new browser test and 1 unit test.
+- R7: see the PR validation. The request compatibility comparison of ex7–ex26 is identical.

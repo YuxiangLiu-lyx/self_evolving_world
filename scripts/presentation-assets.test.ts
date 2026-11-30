@@ -309,9 +309,7 @@ it('joins the lantern thread across the import with verified continuations only'
     id,
     directory: resolve(root, 'experiment', id),
   }));
-  const [lantern] = STORY_THREADS;
-  if (!lantern) throw new Error('Missing lantern thread.');
-  const thread = storyThread(root, lantern, runs, (run) =>
+  const thread = storyThread(root, STORY_THREADS[0], runs, (run) =>
     archiveRounds(resolve(root, 'experiment', run)),
   );
   const byKey = new Map(thread.segments.map((s) => [s.key, s]));
