@@ -25,3 +25,10 @@ Second visualization item of the culture presentation (module plan in [PR-49](..
 
 - `observatory.html?experiment=ex24&round=70&actor=moss&bookmark=B1` shows the B1 chapter card with three verbatim quotes and the ex24 timeline with Moss's round-70 narrative mark.
 - Every mark matches the verification files; all checks pass.
+
+## Results
+
+- R1–R4: `observatory-timeline.ts` draws the marks of `ex15-1-70-b`, `ex16-1-400`, `ex18-1-120`, `ex19-1-80` … `ex24-1-80`, `ex25-121-220` and `ex26-1-162`. ex17 has no labels and says so. Every label item text matched its archived event; the build would fail otherwise. The palette (categorical slots 1–6 on #f7f8f1) passed the validator. Its contrast warning is answered by the row names and the full-text list of the current round.
+- R5–R6: all 20 highlights resolve: 27 quotes to events, 3 to call decisions (A3, C2, C5), 1 to a call's input (D4). D5 cites the rejected `ordinary-285`, shown with its status. The drawer groups bookmarks by experiment A–D in the order of `highlights.md`.
+- R7: 7 new browser tests in `culture-presentation.spec.ts` (every mark of ex16, ex24 and ex25, the ex17 note, mark navigation, all 20 bookmark links and quotes, the cross-run drawer) and 3 new unit tests.
+- R8: see the PR validation. The request compatibility comparison of ex7–ex26 is identical.
