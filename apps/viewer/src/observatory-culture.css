@@ -67,7 +67,6 @@
 }
 .speech-bubble {
   position: absolute;
-  transform: translate(-50%, calc(-100% - 26px));
   width: max-content;
   max-width: 260px;
   padding: 8px 10px 7px;
@@ -83,12 +82,19 @@
 .speech-bubble::after {
   content: '';
   position: absolute;
-  left: 50%;
+  left: var(--tail, 50%);
   bottom: -7px;
   margin-left: -7px;
   border: 7px solid transparent;
   border-bottom: 0;
   border-top-color: #fffbeef2;
+}
+.speech-bubble.below::after {
+  top: -7px;
+  bottom: auto;
+  border: 7px solid transparent;
+  border-top: 0;
+  border-bottom-color: #fffbeef2;
 }
 .speech-bubble.kind-message {
   background: #eef6fdf2;
@@ -96,11 +102,19 @@
 .speech-bubble.kind-message::after {
   border-top-color: #eef6fdf2;
 }
+.speech-bubble.kind-message.below::after {
+  border-top-color: transparent;
+  border-bottom-color: #eef6fdf2;
+}
 .speech-bubble.kind-invitation {
   background: #f8f0fcf2;
 }
 .speech-bubble.kind-invitation::after {
   border-top-color: #f8f0fcf2;
+}
+.speech-bubble.kind-invitation.below::after {
+  border-top-color: transparent;
+  border-bottom-color: #f8f0fcf2;
 }
 .speech-bubble.front {
   z-index: 2;

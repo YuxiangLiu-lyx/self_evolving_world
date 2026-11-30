@@ -83,13 +83,29 @@ export function speechView(host: {
         y = Number(bubble.dataset.y);
       if (!matrix) continue;
       const p = new DOMPoint(x, y).matrixTransform(matrix);
-      const left = p.x - stage.left,
-        top = p.y - stage.top - Number(bubble.dataset.stack ?? 0) * 12;
+      const anchor = p.x - stage.left,
+        head = p.y - stage.top - Number(bubble.dataset.stack ?? 0) * 12;
+      // Keep the whole bubble on the stage; its tail still points at the speaker.
+      const width = bubble.offsetWidth,
+        height = bubble.offsetHeight,
+        margin = 6,
+        gap = 26;
+      const left = Math.max(
+        margin,
+        Math.min(stage.width - width - margin, anchor - width / 2),
+      );
+      const below = head - gap - height < margin;
+      const top = below ? head + gap / 2 : head - gap - height;
+      bubble.classList.toggle('below', below);
       bubble.style.left = `${String(Math.round(left))}px`;
       bubble.style.top = `${String(Math.round(top))}px`;
+      bubble.style.setProperty(
+        '--tail',
+        `${String(Math.round(Math.max(12, Math.min(width - 12, anchor - left))))}px`,
+      );
       bubble.classList.toggle(
         'offstage',
-        left < 0 || left > stage.width || top < 0 || top > stage.height,
+        anchor < 0 || anchor > stage.width || head < 0 || head > stage.height,
       );
     }
   }
