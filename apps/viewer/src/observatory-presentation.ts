@@ -8,6 +8,10 @@ export const PRESENTATION_VERSION = 1;
 export const PRESENTATION_INDEX = 'presentation/culture/index.json';
 export const BOOKMARKS_PATH = 'presentation/culture/bookmarks.json';
 export const PAIRS_PATH = 'presentation/culture/pairs.json';
+export const STORIES_PATH = 'presentation/culture/stories.json';
+/** Every archive is immutable; this tag holds all of ex7–ex26 for raw call links. */
+export const ARCHIVE_BLOB =
+  'https://github.com/YuxiangLiu-lyx/self_evolving_world/blob/final-project-2026-11-28/';
 export const presentationPath = (id: string): string =>
   `presentation/culture/${id}.json`;
 
@@ -133,6 +137,35 @@ export interface GoalPair {
   seed: number;
   original: string;
   open: string;
+}
+
+/** One told or sent part of a story thread, with its verified labels. */
+export interface StorySegment {
+  /** `run/item` of its verified label entry. */
+  key: string;
+  run: string;
+  tick: number;
+  person: string;
+  newcomer: boolean;
+  call: string | null;
+  event: string;
+  item: string;
+  categories: string[];
+  subject: string | null;
+  text: string;
+  /** People with a `heard` event of these words (or a message's recipient). */
+  heard: string[];
+  /** The segment this one continues, when the continuation label was verified. */
+  continues: string | null;
+}
+export interface StoryThread {
+  id: string;
+  title: string;
+  motif: string;
+  runs: { id: string; labels: string }[];
+  /** Display names of everyone in the thread's runs, from their initial worlds. */
+  people: Record<string, string>;
+  segments: StorySegment[];
 }
 
 const record = (value: unknown): Record<string, unknown> => {
@@ -327,6 +360,45 @@ export function parsePairs(value: unknown): GoalPair[] {
       seed: p.seed as number,
       original: runId(p.original),
       open: runId(p.open),
+    };
+  });
+}
+
+export function parseStories(value: unknown): StoryThread[] {
+  const data = record(value);
+  if (data.version !== PRESENTATION_VERSION || !Array.isArray(data.threads))
+    throw new Error('Invalid story threads.');
+  return data.threads.map((value) => {
+    const t = record(value);
+    return {
+      id: string(t.id),
+      title: string(t.title),
+      motif: string(t.motif),
+      runs: list(t.runs).map((value) => {
+        const r = record(value);
+        return { id: runId(r.id), labels: string(r.labels) };
+      }),
+      people: Object.fromEntries(
+        Object.entries(record(t.people)).map(([k, v]) => [k, string(v)]),
+      ),
+      segments: list(t.segments).map((value) => {
+        const g = record(value);
+        return {
+          key: string(g.key),
+          run: runId(g.run),
+          tick: tick(g.tick),
+          person: string(g.person),
+          newcomer: g.newcomer === true,
+          call: nullable(g.call),
+          event: string(g.event),
+          item: string(g.item),
+          categories: strings(g.categories),
+          subject: nullable(g.subject),
+          text: string(g.text),
+          heard: strings(g.heard),
+          continues: nullable(g.continues),
+        };
+      }),
     };
   });
 }

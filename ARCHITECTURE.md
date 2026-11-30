@@ -337,6 +337,10 @@ build copies the request arguments and the World Agent's review fields from the 
 World Agent call of each tick, the declared packages and developer review, and counts
 `mastered` events and successful uses of each installed ability from the replay. These
 named fields are the only model output the presentation files carry besides spoken words.
+The `observatory-story.html` entry (`continuous-story.ts`) shows the declared story threads
+the build assembles from verified narrative labels (`STORY_THREADS`), with each part linked
+to its replay round and to its call file in the repository at an immutable tag; call files
+are not copied into the build.
 
 ### Bounded long-development requests
 

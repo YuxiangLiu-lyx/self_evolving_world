@@ -78,7 +78,11 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
   pairs.id = 'compare-link';
   pairs.href = './observatory-compare.html';
   pairs.textContent = 'Goal sentence pairs ↗';
-  html('#ashen-link').before(pairs);
+  const story = document.createElement('a');
+  story.id = 'story-link';
+  story.href = './observatory-story.html';
+  story.textContent = 'Story line ↗';
+  html('#ashen-link').before(pairs, story);
   const load = presentationLoader();
   let data: RunPresentation | null = null,
     marks: Bookmark[] = [],

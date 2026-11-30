@@ -743,3 +743,175 @@ test('world growth lists every review and handoff of a run and moves to a reques
     page.locator('#world-growth [data-growth-tick="234"]'),
   ).toHaveClass(/current/);
 });
+
+/* The lantern story line, recomputed from the verified labels of ex18 and ex25. */
+function expectedStory(): { key: string; continues: string | null }[] {
+  const parts: {
+    key: string;
+    run: string;
+    tick: number;
+    person: string;
+    call: string;
+    text: string;
+    continuation: boolean;
+    link: {
+      item: string | null;
+      tick: number;
+      call: string;
+      by: string;
+    } | null;
+  }[] = [];
+  for (const [run, labels] of [
+    ['ex18', 'ex18-1-120'],
+    ['ex25', 'ex25-121-220'],
+  ] as const) {
+    const verification = json(
+      `docs/presentation/labels/${labels}/verification.json`,
+    ) as {
+      entries: {
+        item: string;
+        tick: number;
+        call: string;
+        person: string;
+        verdict: string;
+        categories: string[];
+        confirmed?: string[];
+      }[];
+    };
+    const positives = json(
+      `docs/presentation/labels/${labels}/positives.json`,
+    ) as {
+      items: {
+        id: string;
+        event: string | null;
+        links: {
+          field: string;
+          item: string | null;
+          tick: number;
+          call: string;
+          by: string;
+        }[];
+      }[];
+    };
+    for (const e of verification.entries) {
+      const verified =
+        e.verdict === 'agree'
+          ? e.categories
+          : e.verdict === 'partial'
+            ? (e.confirmed ?? [])
+            : [];
+      const item = positives.items.find((i) => i.id === e.item);
+      if (
+        !item?.event ||
+        !verified.some(
+          (c) => c === 'narrative' || c === 'narrative-continuation',
+        )
+      )
+        continue;
+      const event = archiveRound(run, e.tick).events.find(
+        (x) => x.id === item.event,
+      );
+      parts.push({
+        key: `${run}/${e.item}`,
+        run,
+        tick: e.tick,
+        person: e.person,
+        call: e.call,
+        text: typeof event?.data.text === 'string' ? event.data.text : '',
+        continuation: verified.includes('narrative-continuation'),
+        link: item.links.find((l) => l.field === 'continues') ?? null,
+      });
+    }
+  }
+  const parent = (p: (typeof parts)[number]) => {
+    const l = p.link;
+    if (!p.continuation || !l) return undefined;
+    return l.item
+      ? parts.find(
+          (x) => x.run === p.run && x.key === `${p.run}/${l.item ?? ''}`,
+        )
+      : parts.find(
+          (x) =>
+            x.run !== p.run &&
+            x.tick === l.tick &&
+            x.call === l.call &&
+            x.person === l.by,
+        );
+  };
+  const members = new Set(
+    parts
+      .filter((p) => p.text.toLowerCase().includes('lantern'))
+      .map((p) => p.key),
+  );
+  for (let grown = true; grown;) {
+    grown = false;
+    for (const p of parts) {
+      const q = parent(p);
+      if (!members.has(p.key) && q && members.has(q.key)) {
+        members.add(p.key);
+        grown = true;
+      }
+    }
+  }
+  return parts
+    .filter((p) => members.has(p.key))
+    .sort((a, b) => a.tick - b.tick || (a.key < b.key ? -1 : 1))
+    .map((p) => {
+      const q = parent(p);
+      return { key: p.key, continues: q && members.has(q.key) ? q.key : null };
+    });
+}
+
+test('the lantern story line joins verified parts across ex18 and ex25 and marks the newcomer', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  const expected = expectedStory();
+  await page.goto('/observatory-story.html?thread=lantern');
+  await expect(page.locator('#status')).toHaveText(
+    `The lantern story · ${String(expected.length)} verified parts`,
+  );
+  expect(
+    await page
+      .locator('[data-segment]')
+      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-segment'))),
+  ).toEqual(expected.map((p) => p.key));
+  for (const p of expected) {
+    const segment = page.locator(`[data-segment="${p.key}"]`);
+    if (p.continues)
+      await expect(segment.locator('[data-continues]')).toHaveAttribute(
+        'data-continues',
+        p.continues,
+      );
+    else await expect(segment.locator('[data-continues]')).toHaveCount(0);
+  }
+  await expect(page.locator('.story-edges [data-edge]')).toHaveCount(
+    expected.filter((p) => p.continues).length,
+  );
+  // Only Bram's part is a newcomer's, and it continues Lin's round-186 part.
+  await expect(page.locator('.story-segment.newcomer')).toHaveCount(1);
+  const bram = page.locator('[data-segment="ex25/u0018"]');
+  await expect(bram).toHaveClass(/newcomer/);
+  await expect(bram.locator('.newcomer-badge')).toHaveText('Newcomer');
+  await expect(bram.locator('[data-continues]')).toHaveAttribute(
+    'data-continues',
+    'ex25/u0015',
+  );
+  const event = archiveRound('ex25', 190).events.find(
+    (e) => e.id === 'event-190-bram-2531',
+  );
+  expect(await bram.locator('.segment-text').textContent()).toBe(
+    event?.data.text,
+  );
+  await expect(bram.locator('[data-call]')).toHaveAttribute(
+    'href',
+    'https://github.com/YuxiangLiu-lyx/self_evolving_world/blob/final-project-2026-11-28/experiment/ex25/calls/ordinary-143.json',
+  );
+  await bram.locator('[data-replay]').click();
+  await expect(page.locator('#round')).toHaveText('190 / 220', {
+    timeout: 120_000,
+  });
+  await expect(
+    page.locator('#speech-bubbles [data-speech-event="event-190-bram-2531"]'),
+  ).toHaveAttribute('data-call', 'ordinary-143');
+});
