@@ -310,6 +310,20 @@ and separate presentation evidence are described in the
 [presentation guide](docs/presentation/ex9/README.md) and
 [ADR 0025](docs/decisions/0025-ex9-presentation.md).
 
+### Culture presentation
+
+`observatory-culture.ts` is the observatory's culture add-on. `observatory.ts` creates it
+once and calls it when an archive opens and after each render; the add-on mounts into the
+existing stage, toolbar and event column and reads only verified frames and published
+presentation data. `continuous-speech.ts` derives speech records from a round's recorded
+`told`, `message`, `invited`, `heard` and `attendance` events, unchanged, and attributes
+each action to the accepted ordinary call of the decision its round cursor started from,
+as the culture labels do. `observatory-speech.ts` draws bubbles, listener rings, meeting
+places and attendance in an overlay that mirrors the scene camera. At build time the asset
+publisher calls `scripts/presentation-assets.ts`, which writes
+`presentation/culture/index.json` and one file per culture run with `[actor, tick, call]`
+triples from `execution.json`; no model input or response is published.
+
 ### Bounded long-development requests
 
 The optional `long-development-v1` path reuses the continuous runner and registry.

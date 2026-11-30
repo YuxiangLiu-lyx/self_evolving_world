@@ -1,0 +1,198 @@
+/* Culture presentation add-on: speech overlay and lists. Colors follow the observatory. */
+.speech-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.speech-layer[hidden] {
+  display: none;
+}
+.speech-link {
+  stroke: #f5e6b7;
+  stroke-width: 0.06;
+  stroke-dasharray: 0.2 0.12;
+  opacity: 0.85;
+}
+.speech-link.kind-message {
+  stroke: #b9d7f0;
+}
+.speech-speaker {
+  fill: none;
+  stroke: #ffe6a3;
+  stroke-width: 0.09;
+}
+.speech-speaker.kind-message {
+  stroke: #b9d7f0;
+}
+.speech-speaker.kind-invitation {
+  stroke: #e4c1f0;
+}
+.speech-listener {
+  fill: none;
+  stroke: #fff8df;
+  stroke-width: 0.06;
+  stroke-dasharray: 0.12 0.08;
+}
+.speech-meeting {
+  fill: #e4c1f01f;
+  stroke: #e4c1f0;
+  stroke-width: 0.08;
+  stroke-dasharray: 0.3 0.18;
+}
+.speech-meeting-label {
+  font:
+    600 0.42px 'DM Sans',
+    sans-serif;
+  fill: #f7e8ff;
+  paint-order: stroke;
+  stroke: #3f2d4a;
+  stroke-width: 0.1px;
+}
+.attendance-present {
+  fill: #ffd36b33;
+  stroke: #ffd36b;
+  stroke-width: 0.12;
+}
+.attendance-came {
+  stroke: #ffb347;
+  stroke-width: 0.18;
+}
+.speech-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.speech-bubble {
+  position: absolute;
+  width: max-content;
+  max-width: 260px;
+  padding: 8px 10px 7px;
+  border-radius: 10px;
+  background: #fffbeef2;
+  color: #1f3d33;
+  box-shadow: 0 6px 16px #10261f55;
+  font-size: 11.5px;
+  line-height: 1.4;
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+}
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: var(--tail, 50%);
+  bottom: -7px;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-bottom: 0;
+  border-top-color: #fffbeef2;
+}
+.speech-bubble.below::after {
+  top: -7px;
+  bottom: auto;
+  border: 7px solid transparent;
+  border-top: 0;
+  border-bottom-color: #fffbeef2;
+}
+.speech-bubble.kind-message {
+  background: #eef6fdf2;
+}
+.speech-bubble.kind-message::after {
+  border-top-color: #eef6fdf2;
+}
+.speech-bubble.kind-message.below::after {
+  border-top-color: transparent;
+  border-bottom-color: #eef6fdf2;
+}
+.speech-bubble.kind-invitation {
+  background: #f8f0fcf2;
+}
+.speech-bubble.kind-invitation::after {
+  border-top-color: #f8f0fcf2;
+}
+.speech-bubble.kind-invitation.below::after {
+  border-top-color: transparent;
+  border-bottom-color: #f8f0fcf2;
+}
+.speech-bubble.front {
+  z-index: 2;
+}
+.speech-bubble.offstage {
+  visibility: hidden;
+}
+.speech-bubbles[hidden] {
+  display: none;
+}
+.speech-head {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #557063;
+  margin-bottom: 3px;
+}
+.speech-subject {
+  display: block;
+  font-size: 11.5px;
+}
+.speech-text {
+  margin: 0;
+}
+.speech-meta {
+  margin: 4px 0 0;
+  font-size: 10px;
+  color: #4c6658;
+}
+.speech-source {
+  display: block;
+  margin-top: 3px;
+  font-size: 9.5px;
+  color: #7b8a70;
+  font-variant-numeric: tabular-nums;
+}
+.speech-more {
+  margin-top: 4px;
+  padding: 2px 8px;
+  font-size: 10px;
+}
+.speech-list {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.speech-list[hidden] {
+  display: none;
+}
+.speech-list-title {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font:
+    500 20px 'Fraunces',
+    Georgia,
+    serif;
+}
+.speech-entry {
+  background: #fbf8ec;
+  border: 1px solid #ddd5bd;
+  border-left: 3px solid #d8b55f;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.speech-entry.kind-message {
+  border-left-color: #7fa9cc;
+}
+.speech-entry.kind-invitation,
+.speech-entry.kind-attendance {
+  border-left-color: #b98ccc;
+}
+@media (max-width: 750px) {
+  .speech-list {
+    grid-template-columns: 1fr;
+  }
+}

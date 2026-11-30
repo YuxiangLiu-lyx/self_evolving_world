@@ -6,11 +6,13 @@ import {
   checkExperimentIntegrity,
   readExperimentJson,
 } from './experiments.js';
+import { presentationAssets } from './presentation-assets.js';
 
 /** Publish validated data, never application source or private model output. */
 export function experimentAssets(root: string): Map<string, string> {
   const assets = new Map<string, string>();
   const entries = [];
+  const continuous: { id: string; directory: string }[] = [];
   for (const id of experimentIds(root)) {
     const manifest = jsonObject(
       readExperimentJson(resolve(root, 'experiment', id, 'manifest.json')),
@@ -22,6 +24,8 @@ export function experimentAssets(root: string): Map<string, string> {
     if (existsSync(story))
       assets.set(`presentation/${id}/story.json`, readFileSync(story, 'utf8'));
     entries.push({ ...record.config, createdAt: record.manifest.createdAt });
+    if (manifest.version === 7)
+      continuous.push({ id, directory: record.directory });
     const exposed =
       manifest.version === 7
         ? [
@@ -41,6 +45,8 @@ export function experimentAssets(root: string): Map<string, string> {
       );
     }
   }
+  for (const [path, source] of presentationAssets(continuous))
+    assets.set(path, source);
   assets.set(
     'experiments/index.json',
     JSON.stringify({ version: 1, experiments: entries }),
