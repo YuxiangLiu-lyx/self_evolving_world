@@ -17,7 +17,8 @@ import { pathToFileURL } from 'node:url';
  * 127.0.0.1 by Node; no network access is needed.
  */
 export const DEMO_PORT = 4180;
-export const DEMO_DIRECTORY = 'demo-build';
+/** Below `dist/`, which git, ESLint, Prettier and markdownlint already ignore. */
+export const DEMO_DIRECTORY = 'dist/demo';
 
 /** A standalone Node server for the copied site. It serves files below its root only. */
 export const SERVER_SOURCE = `#!/usr/bin/env node

@@ -6,7 +6,7 @@ Seventh visualization item of the culture presentation (module plan in [PR-49](.
 
 ## Requirements
 
-- R1: `pnpm demo:build` runs `pnpm build` (skipped with `--skip-build`) and writes `demo-build/` (git-ignored, or `--out DIR`) with:
+- R1: `pnpm demo:build` runs `pnpm build` (skipped with `--skip-build`) and writes `dist/demo/` (ignored like every `dist/` folder, or `--out DIR`) with:
   - `site/`, a copy of the production viewer with every published archive and presentation file;
   - `serve.mjs`, a dependency-free Node server bound to 127.0.0.1:4180 (`--port`, `--root`) that serves files below its root only;
   - `start-demo.command`, which starts the server and opens the observatory;
@@ -39,7 +39,7 @@ Seventh visualization item of the culture presentation (module plan in [PR-49](.
 
 ## Results
 
-- R1: `scripts/demo-build.ts` (`pnpm demo:build`) wrote a 119 MB `demo-build/`; `node demo-build/serve.mjs` served it on 127.0.0.1:4180. ESLint, Prettier and markdownlint ignore the generated folder, as they ignore `dist/`.
+- R1: `scripts/demo-build.ts` (`pnpm demo:build`) wrote a 119 MB `dist/demo/`; `node dist/demo/serve.mjs` served it on 127.0.0.1:4180. Git, ESLint, Prettier and markdownlint already ignore `dist/`, so no tool configuration changes. The validation planner treats the packaging script as delivery tooling: it changes no archive, reconstruction or scene.
 - R2: `apps/viewer/e2e/demo-offline.spec.ts` serves the production build through `SERVER_SOURCE` with every other host blocked. It opens bookmark B1, the ex23–ex24 pair, the story line and ex16 round 222; no other host was requested.
 - R3: `scripts/demo-build.test.ts` (2 tests).
 - R4: `docs/presentation/demo-script.md`. All 11 links in it were opened through the offline server. Each showed its described round, bookmark card, bubbles (with their calls) and current growth entry, with no console error.

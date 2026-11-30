@@ -12,7 +12,6 @@
     "test-results/**",
     "playwright-report/**",
     "validation-results/**",
-    "demo-build/**",
     // Claude Code import file: a single `@AGENTS.md` line by design.
     "CLAUDE.md",
   ],

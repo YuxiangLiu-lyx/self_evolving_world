@@ -11,7 +11,6 @@ export default tseslint.config(
       'playwright-report/**',
       'validation-results/**',
       'experiment-results/**',
-      'demo-build/**',
     ],
   },
   js.configs.recommended,

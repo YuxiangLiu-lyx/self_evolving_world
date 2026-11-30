@@ -341,7 +341,7 @@ The `observatory-story.html` entry (`continuous-story.ts`) shows the declared st
 the build assembles from verified narrative labels (`STORY_THREADS`), with each part linked
 to its replay round and to its call file in the repository at an immutable tag; call files
 are not copied into the build.
-`scripts/demo-build.ts` copies the production build into `demo-build/` with a
+`scripts/demo-build.ts` copies the production build into `dist/demo/` with a
 dependency-free local server, so the presentation runs offline from 127.0.0.1; module
 scripts and workers do not run from `file://`.
 

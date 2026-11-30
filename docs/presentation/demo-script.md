@@ -4,8 +4,8 @@ This is a presenter's walkthrough of the culture experiments ex16–ex26. It cov
 
 ## Before you start
 
-1. Build the offline copy once: `pnpm demo:build` (or `pnpm demo:build -- --skip-build` after `pnpm build`). It writes `demo-build/` with the site, `serve.mjs`, `start-demo.command` and a README.
-2. Start it: double-click `demo-build/start-demo.command`, or run `node demo-build/serve.mjs`. The server binds `http://127.0.0.1:4180` and needs no network.
+1. Build the offline copy once: `pnpm demo:build` (or `pnpm demo:build -- --skip-build` after `pnpm build`). It writes `dist/demo/` with the site, `serve.mjs`, `start-demo.command` and a README.
+2. Start it: double-click `dist/demo/start-demo.command`, or run `node dist/demo/serve.mjs`. The server binds `http://127.0.0.1:4180` and needs no network.
 3. Use a window at least 1440 pixels wide. Open the links of steps 1–7 in tabs in advance; each replay verifies its saved rounds when opened, which takes a few seconds for late rounds.
 4. Labels and their verdicts were checked by agents, not yet by a person. [human-check.md](human-check.md) lists every cited moment for that check; say so if asked.
 
@@ -76,5 +76,5 @@ All links below are relative to `http://127.0.0.1:4180/`.
 ## If something goes wrong
 
 - A page stays on "Verifying saved state …": wait; late rounds of ex16 replay up to 100 rounds from their segment start.
-- Port 4180 is busy: `node demo-build/serve.mjs --port 4190` and use that port in the links.
+- Port 4180 is busy: `node dist/demo/serve.mjs --port 4190` and use that port in the links.
 - The call links open GitHub and need network; every call file is also in the repository under the path shown beside the link.
