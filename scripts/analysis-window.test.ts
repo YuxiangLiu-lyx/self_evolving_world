@@ -1,10 +1,15 @@
 import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import {
   checkAnalysis,
   parseAnalysis,
   windowMaterial,
 } from './experiment-review.js';
+
+// Each test hashes the retained ex16 windows (tens of megabytes): about 2 s on a
+// developer machine, but up to 5.3 s on a shared CI runner beside other archive-heavy
+// files, past Vitest's 5 s default. The limit is raised; the checks stay the same.
+vi.setConfig({ testTimeout: 60_000 });
 
 const root = process.cwd();
 const earlier = JSON.parse(
