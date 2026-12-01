@@ -102,7 +102,8 @@ it('flags files that look like they hold a credential, but not redacted ones', (
   const texts: Record<string, string> = {
     'a.json': '{"authorization":"Bearer [redacted]"}',
     'b.ts': `const key = 'sk-${'a'.repeat(32)}';`,
-    'c.txt': '-----BEGIN OPENSSH PRIVATE KEY-----',
+    // Built at run time so that this test file itself never matches the check.
+    'c.txt': `${'-'.repeat(5)}BEGIN OPENSSH PRIVATE KEY${'-'.repeat(5)}`,
     'd.png': 'binary',
   };
   expect(
