@@ -915,3 +915,64 @@ test('the lantern story line joins verified parts across ex18 and ex25 and marks
     page.locator('#speech-bubbles [data-speech-event="event-190-bram-2531"]'),
   ).toHaveAttribute('data-call', 'ordinary-143');
 });
+
+/* The 3-minute cut of docs/presentation/demo-script.md, on a 1280 × 720 projector screen. */
+async function onScreen(page: Page, selector: string): Promise<void> {
+  // Within the window, allowing a pixel of rounding after scrollIntoView.
+  await expect
+    .poll(
+      () =>
+        page
+          .locator(selector)
+          .first()
+          .evaluate((node) => {
+            const box = node.getBoundingClientRect();
+            return box.top >= -1 && box.bottom <= innerHeight + 1;
+          }),
+      { message: `${selector} is on the first screen` },
+    )
+    .toBe(true);
+}
+test('the 3-minute cut shows its key moments on the first screen of a 1280 × 720 window', async ({
+  page,
+}) => {
+  test.setTimeout(300_000);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/observatory-compare.html?pair=ex23-ex24&round=70');
+  await expect(page.locator('#status')).toHaveText(
+    'Verified recorded state of both archives at round 70',
+    { timeout: 120_000 },
+  );
+  await onScreen(
+    page,
+    '[data-pane="open"] [data-speech-entry="event-70-moss-784"]',
+  );
+  await onScreen(page, '[data-pane="original"] .pane-words');
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
+    ),
+  ).toBe(true);
+  await page.goto('/observatory-story.html?thread=lantern#segment-ex25-u0018');
+  await expect(page.locator('#status')).toContainText('verified parts');
+  await onScreen(page, '[data-segment="ex25/u0018"]');
+  await page.goto(
+    '/observatory.html?experiment=ex16&round=222&actor=wren#world-growth',
+  );
+  await expect(page.locator('#round')).toHaveText('222 / 400', {
+    timeout: 120_000,
+  });
+  await onScreen(page, '#world-growth [data-growth-tick="221"]');
+  await page.goto(
+    '/observatory.html?experiment=ex16&round=400&actor=wren&bookmark=A4#bookmark-card',
+  );
+  await expect(page.locator('#round')).toHaveText('400 / 400', {
+    timeout: 120_000,
+  });
+  await onScreen(page, '#bookmark-card[data-bookmark="A4"]');
+  await expect(
+    page.locator('#bookmark-card .bookmark-quote').nth(1),
+  ).toHaveText(
+    'The frapped 2-turn lashing held 10 N (separate) for 60 s between both hands.',
+  );
+});
