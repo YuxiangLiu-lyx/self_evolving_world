@@ -115,6 +115,17 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
     });
     bookmarks.update(id, frame.tick, names);
     growth.update({ id, run: data, tick: frame.tick, names });
+    reveal();
+  }
+  // A link to a section (#world-growth, #culture-timeline, #bookmark-card) arrives before
+  // the section is filled; scroll to it once, when it first becomes visible.
+  let revealed = !location.hash;
+  function reveal(): void {
+    if (revealed) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!(target instanceof HTMLElement) || target.hidden) return;
+    revealed = true;
+    target.scrollIntoView();
   }
   return {
     /** A newly opened archive; its presentation data arrives asynchronously. */

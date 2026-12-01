@@ -23,9 +23,17 @@
     Georgia,
     serif;
 }
-.pane-stage {
+/* Qualified so it outranks the observatory's .world-stage minimum height. */
+.compare-pane .pane-stage {
   height: min(46vh, 470px);
   min-height: 320px;
+}
+/* On short screens (1280 × 720 projectors) the words of the round stay on the first screen. */
+@media (max-height: 820px) {
+  .compare-pane .pane-stage {
+    height: 240px;
+    min-height: 220px;
+  }
 }
 .pane-canvas {
   position: absolute;

@@ -181,6 +181,9 @@ function show(thread: StoryThread): void {
   history.replaceState(null, '', url);
   el('status').textContent =
     `${thread.title} · ${String(thread.segments.length)} verified parts`;
+  // A link to one part (#segment-RUN-ITEM) arrives before the parts exist; scroll now.
+  if (location.hash.startsWith('#segment-'))
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 window.addEventListener('resize', () => {
   if (current) edges(current);
