@@ -199,6 +199,8 @@ describe('heterogeneous evolution runtime', () => {
     expect(accepted.developments).toHaveLength(1);
     expect(() => acceptDevelopment(accepted, {})).toThrow();
   });
+  // Audits and replays all 120 rounds of the ex5 archive: about 2 s on a developer machine,
+  // up to 5.4 s on a shared CI runner beside other archive-heavy files, past the 5 s default.
   it('audits every retained private input of the archived run and rejects bypassed reviews or simulated provenance', () => {
     const archived = readEvolutionExecution(
       JSON.parse(readFileSync('experiment/ex5/execution.json', 'utf8')),
@@ -247,5 +249,5 @@ describe('heterogeneous evolution runtime', () => {
         ),
       }),
     ).toThrow('bypassed');
-  });
+  }, 60_000);
 });
