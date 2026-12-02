@@ -97,6 +97,7 @@ Pages:
                             highlight bookmarks and world growth
   observatory-compare.html  Goal sentence pairs side by side
   observatory-story.html    The lantern story line
+  cinema.html               Cinema shots for presenting (keys: arrows, space, 1-5)
   ashen.html                Ashen-style replay preview of ex9 and ex13
 
 Browsers do not run module scripts or workers from file:// pages, which is why the pages

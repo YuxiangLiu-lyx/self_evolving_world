@@ -23,6 +23,9 @@ import type {
   StoryThread,
   TimelineMark,
 } from '../apps/viewer/src/observatory-presentation.js';
+import { CINEMA_PATH } from '../apps/viewer/src/continuous-cinema-data.js';
+import { CINEMA_SOURCE, resolveCinema } from './presentation-cinema.js';
+import type { CinemaRun } from './presentation-cinema.js';
 
 /** Authored highlight bookmarks; quotes are resolved against the archives at build time. */
 export const BOOKMARKS_SOURCE = 'docs/presentation/bookmarks.json';
@@ -766,14 +769,19 @@ export function presentationAssets(
   const archived = new Map<string, ReturnType<typeof archiveRounds>>();
   const culture = runs.filter((run) => cultureRun(run.directory));
   if (!culture.length) return assets;
+  const cinemaRuns = new Map<string, CinemaRun>();
   for (const run of culture) {
     const rounds = archiveRounds(run.directory);
     events.set(run.id, rounds.events);
     archived.set(run.id, rounds);
-    assets.set(
-      presentationPath(run.id),
-      JSON.stringify(runPresentation(root, run.id, run.directory, rounds)),
-    );
+    const presentation = runPresentation(root, run.id, run.directory, rounds);
+    cinemaRuns.set(run.id, {
+      directory: run.directory,
+      ...rounds,
+      calls: presentation.calls,
+      growth: presentation.growth,
+    });
+    assets.set(presentationPath(run.id), JSON.stringify(presentation));
   }
   const index: PresentationIndex = {
     version: PRESENTATION_VERSION,
@@ -817,6 +825,11 @@ export function presentationAssets(
         }),
       }),
     );
+  }
+  const cinema = resolve(root, CINEMA_SOURCE);
+  if (existsSync(cinema)) {
+    const shots = resolveCinema(read(cinema), cinemaRuns);
+    if (shots.shots.length) assets.set(CINEMA_PATH, JSON.stringify(shots));
   }
   return assets;
 }

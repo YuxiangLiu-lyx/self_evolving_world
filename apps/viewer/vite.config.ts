@@ -25,6 +25,7 @@ export default defineConfig(() => {
             'observatory-story.html',
           ),
           forestLab: resolve(import.meta.dirname, 'forest-lab.html'),
+          cinema: resolve(import.meta.dirname, 'cinema.html'),
         },
       },
     },
