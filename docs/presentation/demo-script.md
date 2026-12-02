@@ -1,6 +1,6 @@
 # Demo script: culture experiments in the replay viewer (8 or 3 minutes)
 
-This is a presenter's walkthrough of the culture experiments ex16–ex26. It covers the speech bubbles, the verified culture timeline, highlight bookmarks, goal-sentence pairs, the lantern story line and world growth. Every text on screen is copied from the archives, and every item shows its round and its call. The figures below are the ones the pages show; the conclusions are those of [summary-a-d.md](summary-a-d.md).
+This is a presenter's walkthrough of the culture experiments ex16–ex26, with a 3-minute version on the cinema page. It covers the speech bubbles, the verified culture timeline, highlight bookmarks, goal-sentence pairs, the lantern story line and world growth. Every text on screen is copied from the archives, and every item shows its round and its call. The figures below are the ones the pages show; the conclusions are those of [summary-a-d.md](summary-a-d.md).
 
 ## Before you start
 
@@ -41,6 +41,39 @@ Three segments of about one minute each, for a short slot. Open the three links 
 - Say: "Nobody was given a rope. Wren asked for each step in words, the World Agent approved it, and the record shows who learned it, how often it was used, and what the finished lashing held."
 
 If the window is smaller than 1280 × 720, zoom the browser to 90% (⌘ − or Ctrl −). The pages reflow without horizontal scrolling.
+
+## 3-minute cinema version
+
+Shots 1–3 of the cinema page, in one browser tab in full screen, for a slot where the screen should carry the story. Open [`cinema.html?shot=one-sentence-apart`](http://127.0.0.1:4180/cinema.html?shot=one-sentence-apart) before the talk: each shot replays and verifies its rounds when it opens, which takes a few seconds (shot 3 also replays round 400). The shots were checked at 1920 × 1080 and 1280 × 720.
+
+Keys: → or PageDown for the next beat (presentation clickers send these), ← to go back, space to play or pause, 1–5 to jump to a shot, A for "About these shots". The controls show only while the mouse or a key is in use. Every word on screen is copied from the archive. The corner shows the run, round, event and call of each beat. A source card ends each shot. Art, camera, lighting and the motion between recorded rounds are presentation.
+
+### 1. One sentence apart (0:00–1:05)
+
+- Press 1. The title names ex23 (original goal sentence, left) and ex24 (open goal, right), rounds 68–76, at night in rain.
+- → Moss's tale at round 70 on the right, "… a lantern tired of showing the way, so its friends sat beside it until dawn …", heard by Sol and Kai (`event-70-moss-784`, `ordinary-129`). Nobody speaks on the left that round.
+- → Ivo on the left at round 71 reports a shaped-branch soil trial.
+- → Kai's sequel at round 73 and Sol's ending at round 75, both on the right.
+- Last beat: both goal sentences side by side, verbatim. Only the open-goal request also records `longContext.leaning: belonging`.
+- Say: "Same seed, same world. The goal sentence differs, and the open-goal request also names a value leaning. In these rounds only the open-goal run told a story, and three people told it together."
+
+### 2. The tale reaches a newcomer (1:05–2:05)
+
+- Press 2. ex25, rounds 186–196, from afternoon rain into night.
+- → Lin's part at round 186. Bram stands at the edge of the group with a thin listener ring, and the line under the words reads "heard by Moss, Ivo, Bram".
+- → Bram's sequel at round 190, "An invented sequel: beside the lantern, the traveler found a bench. …" (`ordinary-143`), heard by Lin, Moss, Ivo and Tova.
+- → Moss replies at round 196 ("Bram, I liked your bench story …"), then the private view, labelled as such: "A neighbor whose imagined bench beside the lantern feels welcoming to me. …" (`ordinary-167`). Nobody heard it.
+- Say: "Bram joined without any memory of the tale. Here Bram hears Lin's part, tells a sequel four rounds later, and Moss privately notes the newcomer as welcoming."
+
+### 3. The world grows a rope (2:05–3:00)
+
+- Press 3. ex16, rounds 221–235, then a cut to round 400 (autumn, dusk, rain).
+- → Wren's request "hand-twist-cordage", the World Agent's `develop` (`world-312`, first sentence of its reason) and the new capability `hand-twist-fiber-cord@1` (`development-6`).
+- → Learning, mastery, the fiber sample, twisting, the released 0.3 m cord and "Held 10 N for 60 s between both hands. A pass means only this force for this time, not a safe load."
+- → The knot request at round 234 and `hand-tie-cord-knot@1`; then round 400: "The frapped 2-turn lashing held 10 N (separate) for 60 s between both hands. …"
+- Say: "Nobody was given a rope. Wren asked for each step in words, the World Agent added it to the world, and the record shows what the finished lashing held, and only that."
+
+Autoplay (space) runs the three shots in 91, 71 and 126 seconds, about 4 minutes 50 seconds in all. For three minutes, step with → about every four seconds (15, 11 and 17 beats) and press the next digit instead of waiting on a source card. If the browser is not available, play the recorded videos from `pnpm cinema:record` (`dist/cinema/1-one-sentence-apart.webm`, `2-the-tale-reaches-a-newcomer.webm`, `3-the-world-grows-a-rope.webm`).
 
 ## Full walkthrough (8 minutes)
 

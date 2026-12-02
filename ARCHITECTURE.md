@@ -341,6 +341,17 @@ The `observatory-story.html` entry (`continuous-story.ts`) shows the declared st
 the build assembles from verified narrative labels (`STORY_THREADS`), with each part linked
 to its replay round and to its call file in the repository at an immutable tag; call files
 are not copied into the build.
+The `cinema.html` entry (`continuous-cinema.ts` with its `-data`, `-art` and `-scene`
+modules) plays the shots authored in `docs/presentation/cinema.json`, which hold archive
+references only. `scripts/presentation-cinema.ts` resolves each beat at build time: words
+and listeners from replay events, calls by round cursor, private views from replay memory,
+World Agent fields from the growth entries, and the goal sentence and `longContext` fields
+of one request per run for the goal card (the scenario's fixed request text, not model
+output). It publishes `presentation/cinema/shots.json`; any mismatch fails the build. The
+page replays every shown round in the verifying worker, draws its own canvas scene from
+those worlds with the Ashen sprite sheets (no Ashen code) and interpolates positions only
+between recorded rounds. `scripts/cinema-record.ts` records a built viewer's shots as
+videos and screenshots into `dist/cinema/`.
 `scripts/demo-build.ts` copies the production build into `dist/demo/` with a
 dependency-free local server, so the presentation runs offline from 127.0.0.1; module
 scripts and workers do not run from `file://`.

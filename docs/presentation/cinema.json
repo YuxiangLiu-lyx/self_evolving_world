@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "shots": [
+    {
+      "id": "one-sentence-apart",
+      "title": "One sentence apart",
+      "summary": "Same seed, same world: the original goal sentence on the left, the open goal on the right.",
+      "panes": [
+        { "run": "ex23", "label": "Original goal sentence" },
+        { "run": "ex24", "label": "Open goal" }
+      ],
+      "beats": [
+        { "open": 68, "pane": 1, "focus": ["moss", "sol", "kai"] },
+        { "speech": "event-70-moss-784", "pane": 1 },
+        { "speech": "event-71-ivo-796", "pane": 0 },
+        { "speech": "event-73-kai-808", "pane": 1 },
+        { "speech": "event-75-sol-827", "pane": 1 },
+        { "goals": "moss", "round": 76 }
+      ]
+    },
+    {
+      "id": "the-tale-reaches-a-newcomer",
+      "title": "The tale reaches a newcomer",
+      "summary": "Bram, a newcomer, hears Lin's part of the lantern story and then tells a sequel.",
+      "panes": [{ "run": "ex25", "label": "Open goal, with newcomers" }],
+      "beats": [
+        { "open": 186, "focus": ["lin", "bram", "moss", "ivo"] },
+        { "speech": "event-186-lin-2454", "camera": "group" },
+        { "speech": "event-190-bram-2531" },
+        { "speech": "event-196-moss-2649" },
+        { "view": "moss", "subject": "bram", "round": 196 }
+      ]
+    },
+    {
+      "id": "the-world-grows-a-rope",
+      "title": "The world grows a rope",
+      "summary": "Wren asks for a way to twist cord. The World Agent develops it; Wren learns it, makes a cord and tests it.",
+      "panes": [{ "run": "ex16", "label": "Open goal" }],
+      "beats": [
+        { "open": 221, "focus": ["wren"], "camera": "group" },
+        { "request": 221, "actor": "wren" },
+        { "decision": 221, "actor": "wren" },
+        { "ability": 221, "actor": "wren" },
+        { "card": "event-222-wren-2488", "heading": "Learning" },
+        { "card": "event-224-wren-2502", "heading": "Mastered" },
+        { "card": "event-225-wren-2521", "heading": "Fiber sample" },
+        { "card": "event-227-wren-2541", "heading": "Twisting" },
+        { "card": "event-229-wren-2562", "heading": "Cord released" },
+        { "card": "event-232-wren-2597", "heading": "Load trial" },
+        { "request": 234, "actor": "wren" },
+        { "ability": 234, "actor": "wren" },
+        {
+          "card": "event-400-world-4573",
+          "heading": "Round 400",
+          "cut": true,
+          "camera": "group"
+        },
+        { "card": "event-400-wren-4568", "heading": "Lashing trial" }
+      ]
+    },
+    {
+      "id": "quiet-camp",
+      "title": "Quiet camp",
+      "summary": "Moss finishes a small grass mat and invites quiet company. Three people are there at the agreed round.",
+      "panes": [{ "run": "ex16", "label": "Open goal" }],
+      "beats": [
+        { "open": 42, "focus": ["moss"], "camera": "group" },
+        { "card": "event-42-moss-494", "heading": "Weaving" },
+        { "card": "event-43-moss-503", "heading": "Mat finished" },
+        { "speech": "event-50-moss-570" },
+        { "speech": "event-51-moss-601" },
+        { "speech": "event-51-kai-600", "camera": "group" },
+        { "card": "event-60-world-690", "heading": "Attendance" },
+        { "speech": "event-60-ivo-685" },
+        { "speech": "event-61-moss-703" },
+        { "speech": "event-70-sol-783" }
+      ]
+    },
+    {
+      "id": "a-name-spreads",
+      "title": "A name spreads",
+      "summary": "Sol gives a berry bush a name. Twelve rounds later Kai uses it.",
+      "panes": [{ "run": "ex22", "label": "Open goal" }],
+      "beats": [
+        { "open": 8, "focus": ["sol"], "camera": "group" },
+        { "card": "event-9-sol-102", "heading": "Name" },
+        {
+          "speech": "event-21-kai-252",
+          "camera": "group",
+          "focus": ["kai", "sol", "moss"]
+        }
+      ]
+    }
+  ]
+}

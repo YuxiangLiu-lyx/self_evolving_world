@@ -1,0 +1,32 @@
+{
+  "page": "cinema.html",
+  "images": "No image file is added for the cinema shots. The page draws the Ashen sheets already published in presentation/ex9/assets/; their source repository, commit, checksums and reuse terms are in presentation/ex9/assets/provenance.json.",
+  "reuse": "User-authorized reuse from their Ashen repository, as recorded for ex9. Crops, the magenta chroma key on prop sheets and the hue shifts below are applied at display time; the image bytes are unchanged.",
+  "people": {
+    "ivo": "field-people.png rows 0-1",
+    "lin": "field-people.png rows 2-3",
+    "moss": "field-people.png rows 4-5",
+    "kai": "elder.png rows 0-1",
+    "wren": "elder.png rows 2-3",
+    "sol": "elder.png rows 4-5",
+    "bram": "field-people.png rows 0-1; pixels with hue 45-175 degrees and saturation of at least 0.1 are rotated by 175 degrees",
+    "tova": "field-people.png rows 2-3; pixels with hue 185-260 degrees and saturation of at least 0.1 are rotated by 145 degrees"
+  },
+  "props": {
+    "tree": "trees.png cell 4",
+    "rock": "details.png cell 3",
+    "plant": "details.png cell 6",
+    "ground": "materials.png, the 627 x 627 quadrant at (627, 0)"
+  },
+  "procedural": "Drawn in code from each object's recorded kind, position, size, colors and state: fruit on fruit-bearing plants, mushrooms, signs, the fiber mat, branch screens, food racks, plots, placed material, caves, animal silhouettes, water ripples, rain, lighting and the soft edge light on people.",
+  "colors": {
+    "lin": "#8fb6e0",
+    "moss": "#e57f50",
+    "sol": "#e5b53f",
+    "kai": "#4fb8a8",
+    "wren": "#e0607a",
+    "ivo": "#98c862",
+    "bram": "#b293f5",
+    "tova": "#f093c0"
+  }
+}

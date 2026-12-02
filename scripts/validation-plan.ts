@@ -35,13 +35,14 @@ export const GROUP_FILES: Readonly<Record<string, readonly string[]>> = {
     'ashen.spec.ts',
     'culture-presentation.spec.ts',
     'demo-offline.spec.ts',
+    'cinema.spec.ts',
   ],
   historical: ['continuous.spec.ts'],
 };
 const allGroups = Object.keys(GROUP_FILES);
-/** Validation, delivery (including the offline demo and submission packaging) and read-only metric tooling. */
+/** Validation, delivery (including the offline demo, submission packaging and cinema recording) and read-only metric tooling. */
 const TOOLING =
-  /^scripts\/(validat|harness|check-|pr-policy|publish-pr|github|documentation|unit-reporter|experiment-review|long-metrics|long-compatibility|culture-metrics|culture-labels|demo-build|submission-build)/;
+  /^scripts\/(validat|harness|check-|pr-policy|publish-pr|github|documentation|unit-reporter|experiment-review|long-metrics|long-compatibility|culture-metrics|culture-labels|demo-build|submission-build|cinema-record)/;
 const record = (value: unknown): Record<string, unknown> | null =>
   value && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
@@ -78,10 +79,10 @@ export function toolingManifestChange(before: string, after: string): boolean {
     changed.every((k) => tool(sa[k]) && tool(sb[k]))
   );
 }
-/** Published story JSON, highlight bookmarks and verified label files are viewer
- * inputs; screenshots and prose remain evidence. */
+/** Published story JSON, highlight bookmarks, cinema shots and verified label files are
+ * viewer inputs; screenshots and prose remain evidence. */
 export const presentationInput = (path: string): boolean =>
-  /^docs\/presentation\/(ex[1-9]\d*\/story\.json|bookmarks\.json|labels\/ex[1-9]\d*-[\w-]+\/(verification|positives)\.json)$/.test(
+  /^docs\/presentation\/(ex[1-9]\d*\/story\.json|bookmarks\.json|cinema\.json|labels\/ex[1-9]\d*-[\w-]+\/(verification|positives)\.json)$/.test(
     path,
   );
 const groupFor = (v: number): string =>
