@@ -467,7 +467,8 @@ export async function runBuiltInDeveloper(options: {
           schemaName: 'developer_turn',
           schema: DEVELOPER_SCHEMA,
           maxOutputTokens: 16_000,
-          textLimit: 400_000,
+          // The plan-funded stream reader accepts at most 100,000 characters.
+          textLimit: 100_000,
         },
         { attempt: options.handoff.attempt },
       );
