@@ -43,7 +43,8 @@
     "compat:long": "tsx scripts/long-compatibility.ts",
     "demo:build": "tsx scripts/demo-build.ts",
     "submission:build": "tsx scripts/submission-build.ts",
-    "cinema:record": "tsx scripts/cinema-record.ts"
+    "cinema:record": "tsx scripts/cinema-record.ts",
+    "experiment:replay": "tsx scripts/decision-replay.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
