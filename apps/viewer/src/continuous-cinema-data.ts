@@ -44,7 +44,7 @@ export interface CinemaBeat {
   heading: string;
   /** Verbatim archive text: the words, the event description or the private view. */
   text: string;
-  /** The text is the first sentence of a longer recorded text. */
+  /** The text is whole sentences of a longer recorded text, not all of it. */
   excerpt: boolean;
   /** Verbatim archive values shown beside the text, as [label, value]. */
   fields: [string, string][];
@@ -55,6 +55,17 @@ export interface CinemaPane {
   run: string;
   label: string;
 }
+/** A shorter selection of a shot's moments for a talk: it plays by itself. */
+export interface CinemaTalk {
+  /** Playing time to aim for; screens are never held too briefly to reach it. */
+  seconds: number;
+  /** One line under the title, where the cut needs its own. */
+  summary: string;
+  rounds: number[];
+  beats: CinemaBeat[];
+  /** Spoken lines recorded in the talk's rounds, per pane (shown or not). */
+  spoken: number[];
+}
 export interface CinemaShot {
   id: string;
   title: string;
@@ -63,6 +74,7 @@ export interface CinemaShot {
   /** Every round the shot shows, ascending, for prefetching verified worlds. */
   rounds: number[];
   beats: CinemaBeat[];
+  talk: CinemaTalk | null;
 }
 export interface CinemaData {
   version: typeof CINEMA_VERSION;
@@ -115,6 +127,52 @@ function source(value: unknown): CinemaSource {
   return { run: string(s.run), round: round(s.round), kind, id: string(s.id) };
 }
 
+function beat(value: unknown): CinemaBeat {
+  const b = record(value);
+  const kind = KINDS.find((k) => k === b.kind);
+  const camera = (['wide', 'group', 'close'] as const).find(
+    (c) => c === b.camera,
+  );
+  if (!kind || !camera) throw new Error('Invalid cinema beat.');
+  return {
+    kind,
+    pane: round(b.pane),
+    round: round(b.round),
+    camera,
+    focus: list(b.focus).map(string),
+    cut: b.cut === true,
+    speaker: b.speaker === null ? null : string(b.speaker),
+    subject: b.subject === null ? null : string(b.subject),
+    listeners: list(b.listeners).map(string),
+    heading: string(b.heading),
+    text: string(b.text),
+    excerpt: b.excerpt === true,
+    fields: pairs(b.fields),
+    goals: list(b.goals).map((g) => {
+      const goal = record(g);
+      return {
+        pane: round(goal.pane),
+        actor: string(goal.actor),
+        goal: string(goal.goal),
+        fields: pairs(goal.fields),
+        source: source(goal.source),
+      };
+    }),
+    sources: list(b.sources).map(source),
+  };
+}
+function talk(value: unknown): CinemaTalk | null {
+  if (value === null) return null;
+  const t = record(value);
+  return {
+    seconds: round(t.seconds),
+    summary: string(t.summary),
+    rounds: list(t.rounds).map(round),
+    beats: list(t.beats).map(beat),
+    spoken: list(t.spoken).map(round),
+  };
+}
+
 export function parseCinema(value: unknown): CinemaData {
   const data = record(value);
   if (data.version !== CINEMA_VERSION) throw new Error('Invalid cinema data.');
@@ -131,40 +189,8 @@ export function parseCinema(value: unknown): CinemaData {
           return { run: string(pane.run), label: string(pane.label) };
         }),
         rounds: list(s.rounds).map(round),
-        beats: list(s.beats).map((value) => {
-          const b = record(value);
-          const kind = KINDS.find((k) => k === b.kind);
-          const camera = (['wide', 'group', 'close'] as const).find(
-            (c) => c === b.camera,
-          );
-          if (!kind || !camera) throw new Error('Invalid cinema beat.');
-          return {
-            kind,
-            pane: round(b.pane),
-            round: round(b.round),
-            camera,
-            focus: list(b.focus).map(string),
-            cut: b.cut === true,
-            speaker: b.speaker === null ? null : string(b.speaker),
-            subject: b.subject === null ? null : string(b.subject),
-            listeners: list(b.listeners).map(string),
-            heading: string(b.heading),
-            text: string(b.text),
-            excerpt: b.excerpt === true,
-            fields: pairs(b.fields),
-            goals: list(b.goals).map((g) => {
-              const goal = record(g);
-              return {
-                pane: round(goal.pane),
-                actor: string(goal.actor),
-                goal: string(goal.goal),
-                fields: pairs(goal.fields),
-                source: source(goal.source),
-              };
-            }),
-            sources: list(b.sources).map(source),
-          };
-        }),
+        beats: list(s.beats).map(beat),
+        talk: talk(s.talk),
       };
     }),
   };
@@ -245,4 +271,56 @@ export function subtitleScreens(text: string, limit: number): string[] {
 /** Reading time of one screen in seconds, for autoplay. */
 export function screenSeconds(text: string): number {
   return Math.min(8, Math.max(2.8, 0.9 + text.length / 19));
+}
+
+/** The fastest a talk screen may be read: 20 characters per second plus time to find it. */
+export function talkMinimum(characters: number): number {
+  return Math.max(2.5, 0.7 + characters / 20);
+}
+/**
+ * Seconds each talk screen holds. Every screen gets at least its reading time; time left
+ * before the target is shared in proportion to text length, up to a slow 11 characters
+ * per second. A talk cut whose minimum exceeds the target simply runs longer.
+ */
+export function talkHolds(
+  characters: readonly number[],
+  travel: number,
+  target: number,
+): number[] {
+  const least = characters.map(talkMinimum);
+  const spare = target - travel - least.reduce((a, b) => a + b, 0);
+  const total = characters.reduce((a, b) => a + b, 0);
+  if (spare <= 0 || total === 0) return least;
+  return least.map((m, i) =>
+    Math.max(
+      m,
+      Math.min(
+        m + (spare * (characters[i] ?? 0)) / total,
+        2 + (characters[i] ?? 0) / 11,
+      ),
+    ),
+  );
+}
+
+/** Seconds the clock needs to travel forward between two recorded rounds. */
+export function travelSeconds(rounds: number): number {
+  return rounds <= 0 ? 0.45 : Math.min(3.2, 0.7 + rounds * 0.3);
+}
+
+/** Pixel-art props share one grid: this many art pixels per world unit. */
+export const ART_PIXELS = 81;
+/** Whole device pixels per art pixel at a camera scale (CSS pixels per world unit). */
+export function blockSize(scale: number, dpr: number): number {
+  return Math.max(1, Math.round((scale * dpr) / ART_PIXELS));
+}
+/** The camera scale nearest to `scale` at which an art pixel is a whole number of device
+ * pixels, and at most `limit`. */
+export function snapScale(
+  scale: number,
+  dpr: number,
+  limit = Infinity,
+): number {
+  let block = blockSize(scale, dpr);
+  while (block > 1 && (block * ART_PIXELS) / dpr > limit + 1e-6) block--;
+  return (block * ART_PIXELS) / dpr;
 }

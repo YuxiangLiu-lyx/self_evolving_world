@@ -30,6 +30,7 @@ interface Authored {
   id: string;
   panes: { run: string }[];
   beats: Record<string, unknown>[];
+  talk?: { seconds: number; beats: Record<string, unknown>[] };
 }
 const spec = json('docs/presentation/cinema.json') as { shots: Authored[] };
 const rounds = new Map<string, ArchiveRound[]>();
@@ -170,6 +171,9 @@ async function legible(page: Page, kind: string): Promise<void> {
   expect(box.y + box.height).toBeLessThanOrEqual(size.height + 1);
   for (const corner of await page.locator('.cinema-corner').all()) {
     const c = await corner.boundingBox();
+    // The goal card replaces the labels, which are then transparent.
+    if ((await corner.evaluate((e) => getComputedStyle(e).opacity)) === '0')
+      continue;
     if (c && kind !== 'source')
       expect(overlaps(box, c), `${selector} clears the corner label`).toBe(
         false,
@@ -301,6 +305,14 @@ test('presenter keys step, play, switch shots and show the note', async ({
 }) => {
   test.setTimeout(240_000);
   await page.goto('./cinema.html?shot=a-name-spreads');
+  // While rounds load, the progress is readable on the dark screen.
+  await page.waitForFunction(() => {
+    const status = document.querySelector('#status');
+    return (
+      status?.textContent.startsWith('Verifying') &&
+      getComputedStyle(status).opacity === '1'
+    );
+  });
   await arrived(page, 0);
   await page.keyboard.press('ArrowRight');
   await arrived(page, 1);
@@ -370,4 +382,85 @@ test('text stays legible and clear of the labels at 1920 × 1080', async ({
     await page.waitForTimeout(700);
     await legible(page, (await cinema(page).getAttribute('data-kind')) ?? '');
   }
+});
+
+for (const shot of spec.shots.filter((s) => s.talk)) {
+  test(`${shot.id} talk cut plays its archived words by itself near its target`, async ({
+    page,
+  }) => {
+    test.setTimeout(300_000);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(`./cinema.html?shot=${shot.id}&cut=talk`);
+    await arrived(page, 0);
+    await expect(cinema(page)).toHaveAttribute('data-state', 'playing');
+    const started = Date.now();
+    const steps = Number(await cinema(page).getAttribute('data-steps'));
+    expect(steps).toBeGreaterThanOrEqual(5);
+    expect(steps).toBeLessThanOrEqual(7);
+    const shown = new Map<number, string[]>();
+    const want = expected({ ...shot, beats: shot.talk?.beats ?? [] });
+    for (let i = 0; i < steps; i++) {
+      await arrived(page, i);
+      const kind = (await cinema(page).getAttribute('data-kind')) ?? '';
+      const beat = Number(await cinema(page).getAttribute('data-beat'));
+      await legible(page, kind);
+      const words = await page
+        .locator(`${OVERLAY[kind] ?? '#title'} .words`)
+        .allTextContents();
+      shown.set(beat, [...(shown.get(beat) ?? []), ...words]);
+      // Every settled pane shows an art pixel as a whole number of device pixels.
+      const blocks = (await cinema(page).getAttribute('data-blocks')) ?? '';
+      for (const b of blocks.split(' ').map(Number))
+        expect(Math.abs(b - Math.round(b))).toBeLessThan(1e-6);
+    }
+    want.forEach((w, i) => {
+      if (w.text === null) return;
+      const got = shown.get(i)?.join(' ') ?? '';
+      const all = w.text.replace(/\s+/g, ' ').trim();
+      if (Array.isArray(shot.talk?.beats[i]?.sentences)) {
+        // Part of the recorded words, between sentence boundaries.
+        const at = all.indexOf(got);
+        expect(got.length).toBeGreaterThan(0);
+        expect(at).toBeGreaterThanOrEqual(0);
+        expect(at === 0 || /[.!?]['"]? $/.test(all.slice(0, at))).toBe(true);
+        expect(got).toMatch(/[.!?]['"]?$/);
+      } else expect(got).toBe(all);
+    });
+    await expect(cinema(page)).toHaveAttribute('data-state', 'ended', {
+      timeout: 60_000,
+    });
+    const seconds = (Date.now() - started) / 1000;
+    expect(Math.abs(seconds - (shot.talk?.seconds ?? 0))).toBeLessThan(8);
+  });
+}
+
+test('the split talk cut says how many lines each side spoke, and → opens the next shot', async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  await page.goto(
+    './cinema.html?shot=one-sentence-apart&cut=talk&autoplay=0&beat=99',
+  );
+  await page.waitForFunction(
+    () =>
+      document.querySelector<HTMLElement>('#cinema')?.dataset.arrived ===
+      'true',
+    null,
+    { timeout: 240_000 },
+  );
+  const spoken = (run: string) =>
+    Array.from({ length: 9 }, (_, i) => 68 + i)
+      .flatMap((t) => round(run, t).events)
+      .filter((e) => e.type === 'told' || e.type === 'invited').length;
+  await expect(page.locator('.cinema-corner .spoken').nth(0)).toHaveText(
+    `${String(spoken('ex23'))} spoken lines in rounds 68–76, none shown here`,
+  );
+  await expect(page.locator('.cinema-corner .spoken').nth(1)).toHaveText(
+    `${String(spoken('ex24'))} spoken lines in rounds 68–76, 3 shown in part`,
+  );
+  await page.keyboard.press('PageDown');
+  await expect(cinema(page)).toHaveAttribute(
+    'data-shot',
+    'the-tale-reaches-a-newcomer',
+  );
 });

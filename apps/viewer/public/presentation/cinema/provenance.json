@@ -1,7 +1,7 @@
 {
   "page": "cinema.html",
   "images": "No image file is added for the cinema shots. The page draws the Ashen sheets already published in presentation/ex9/assets/; their source repository, commit, checksums and reuse terms are in presentation/ex9/assets/provenance.json.",
-  "reuse": "User-authorized reuse from their Ashen repository, as recorded for ex9. Crops, the magenta chroma key on prop sheets and the hue shifts below are applied at display time; the image bytes are unchanged.",
+  "reuse": "User-authorized reuse from their Ashen repository, as recorded for ex9. Crops, the magenta chroma key and its purple rim, the resampling below and the hue shifts are applied at display time; the image bytes are unchanged.",
   "people": {
     "ivo": "field-people.png rows 0-1",
     "lin": "field-people.png rows 2-3",
@@ -16,9 +16,10 @@
     "tree": "trees.png cell 4",
     "rock": "details.png cell 3",
     "plant": "details.png cell 6",
-    "ground": "materials.png, the 627 x 627 quadrant at (627, 0)"
+    "ground": "materials.png, the 627 x 627 quadrant at (627, 0)",
+    "water": "details.png, the 313 x 313 square at (0, 940)"
   },
-  "procedural": "Drawn in code from each object's recorded kind, position, size, colors and state: fruit on fruit-bearing plants, mushrooms, signs, the fiber mat, branch screens, food racks, plots, placed material, caves, animal silhouettes, water ripples, rain, lighting and the soft edge light on people.",
+  "procedural": "Drawn in code from each object's recorded kind, position, size, colors and state, on the same pixel grid: fruit on fruit-bearing plants, signs, the fiber mat, branch screens, food racks, plots, placed material and animal silhouettes. Caves are built from the rock sprite. Mushrooms, water ripples, rain, lighting, shadows and the soft edge light on people are smooth.",
   "colors": {
     "lin": "#8fb6e0",
     "moss": "#e57f50",
@@ -28,5 +29,6 @@
     "ivo": "#98c862",
     "bram": "#b293f5",
     "tova": "#f093c0"
-  }
+  },
+  "pixelGrid": "Tree, rock, plant and water are resampled once by area averaging to 81 art pixels per world unit, with hard edges; strongly reduced props get their contrast and dark outline back. They are drawn without smoothing at one whole number of device pixels per art pixel. Pale background specks inside the tree sprite are filled with a bark color, and the ground tile's edges are blended so that it tiles."
 }

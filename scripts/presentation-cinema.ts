@@ -8,6 +8,7 @@ import type {
   CinemaGoal,
   CinemaShot,
   CinemaSource,
+  CinemaTalk,
 } from '../apps/viewer/src/continuous-cinema-data.js';
 import type { GrowthEntry } from '../apps/viewer/src/observatory-presentation.js';
 
@@ -69,6 +70,15 @@ function callAt(run: CinemaRun, actor: string, tick: number): string | null {
 }
 
 const SPOKEN = new Set(['told', 'invited']);
+
+/** All the words, or the whole consecutive sentences `[first, last]` (from 1) of them. */
+function chosenSentences(words: string, chosen: unknown): string {
+  if (!Array.isArray(chosen)) return words;
+  const [first, last] = chosen.map(Number);
+  const sentences = words.split(/(?<=[.!?]['"’”)]?) (?=\S)/);
+  if (!first || !last || first > last || last > sentences.length) return '';
+  return sentences.slice(first - 1, last).join(' ');
+}
 
 /** Every string in a value, including JSON documents nested in strings. */
 function strings(value: unknown): string[] {
@@ -160,8 +170,8 @@ function resolveShot(
     goals: [],
     sources: [],
   });
-  const beats = (Array.isArray(s.beats) ? s.beats : []).map(
-    (value): CinemaBeat => {
+  const resolveBeats = (authored: unknown): CinemaBeat[] =>
+    (Array.isArray(authored) ? authored : []).map((value): CinemaBeat => {
       const b = object(value);
       const pane = typeof b.pane === 'number' ? b.pane : 0;
       const { id: runId, run } = runOf(pane);
@@ -204,6 +214,8 @@ function resolveShot(
             return fail(`${e.id} is not spoken words.`);
           if (!call) return fail(`${e.id} has no attributed call.`);
           const meeting = object(e.data.meeting);
+          const words = chosenSentences(text(e.data.text), b.sentences);
+          if (!words) return fail(`${e.id} has no such sentences.`);
           return {
             ...base(pane, e.tick),
             kind: 'speech',
@@ -212,7 +224,8 @@ function resolveShot(
             speaker: e.actor,
             listeners: [...new Set(heard)],
             heading: e.type === 'invited' ? 'Invitation' : '',
-            text: text(e.data.text),
+            text: words,
+            excerpt: words !== text(e.data.text),
             fields:
               e.type === 'invited' && typeof meeting.round === 'number'
                 ? [['Meet at round', String(meeting.round)]]
@@ -398,16 +411,23 @@ function resolveShot(
         };
       }
       return fail('has an unknown beat.');
-    },
-  );
-  if (!beats.length) fail('has no beats.');
-  // Jumps in time cut; an authored cut always wins.
-  beats.forEach((b, i) => {
-    const previous = beats[i - 1];
-    if (previous && b.round - previous.round > CUT_GAP) b.cut = true;
-    if (previous && b.round < previous.round)
-      fail(`beat ${String(i)} goes back in time.`);
-  });
+    });
+  /** Checks the order, cuts across jumps in time and lists every round shown. */
+  const order = (list: CinemaBeat[]): number[] => {
+    if (!list.length) fail('has no beats.');
+    const rounds = new Set<number>();
+    list.forEach((b, i) => {
+      const previous = list[i - 1];
+      if (previous && b.round - previous.round > CUT_GAP) b.cut = true;
+      if (previous && b.round < previous.round)
+        fail(`beat ${String(i)} goes back in time.`);
+      const from = previous && !b.cut ? previous.round : b.round;
+      for (let r = from; r <= b.round; r++) rounds.add(r);
+    });
+    return [...rounds].sort((a, b) => a - b);
+  };
+  const beats = resolveBeats(s.beats);
+  const rounds = order(beats);
   const last = beats.at(-1) ?? fail('has no beats.');
   const seen = new Set<string>();
   const sources = beats
@@ -426,18 +446,34 @@ function resolveShot(
     heading: 'Sources',
     sources,
   });
-  const rounds = new Set<number>();
-  beats.forEach((b, i) => {
-    const previous = beats[i - 1];
-    const from = previous && !b.cut ? previous.round : b.round;
-    for (let r = from; r <= b.round; r++) rounds.add(r);
-  });
+  const cut = object(s.talk);
+  let talk: CinemaTalk | null = null;
+  if (Array.isArray(cut.beats)) {
+    const chosen = resolveBeats(cut.beats);
+    const shown = order(chosen);
+    talk = {
+      seconds: Number(cut.seconds),
+      summary: text(cut.summary) || text(s.summary),
+      rounds: shown,
+      beats: chosen,
+      spoken: panes.map(
+        (_, p) =>
+          shown.flatMap((r) =>
+            (runOf(p).run.events.get(r) ?? []).filter(
+              (e) => e.success && SPOKEN.has(e.type),
+            ),
+          ).length,
+      ),
+    };
+    if (!Number.isSafeInteger(talk.seconds)) fail('talk needs seconds.');
+  }
   return {
     id,
     title: text(s.title),
     summary: text(s.summary),
     panes,
-    rounds: [...rounds].sort((a, b) => a - b),
+    rounds,
     beats,
+    talk,
   };
 }

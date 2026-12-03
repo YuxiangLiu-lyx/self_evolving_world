@@ -3,7 +3,15 @@ import type {
   V7Point,
   V7World,
 } from '@self-evolving-world/world-core';
-import { drawSprite, personColor, variant } from './continuous-cinema-art.js';
+import {
+  drawPixels,
+  drawSprite,
+  GROUND,
+  personColor,
+  raster,
+  variant,
+} from './continuous-cinema-art.js';
+import { ART_PIXELS, blockSize } from './continuous-cinema-data.js';
 import type { CinemaArt } from './continuous-cinema-art.js';
 
 /*
@@ -129,6 +137,8 @@ interface Hole {
   y: number;
   rx: number;
   ry: number;
+  /** World y of the feet (or the mat's centre). */
+  foot: number;
 }
 
 export function drawCinema(
@@ -147,13 +157,17 @@ export function drawCinema(
   const sx = (x: number) => (x - view.x) * s + W / 2;
   const sy = (y: number) => (y - view.y) * s + H / 2;
   const wind = climate.wind;
+  /** Sway in whole art pixels at the top of a prop. */
   const sway = (seed: number, amount: number) =>
-    amount * (0.25 + wind) * Math.sin(time * (1.1 + seed) + seed * 9);
+    Math.round(
+      amount * (0.25 + wind) * Math.sin(time * (1.1 + seed) + seed * 9),
+    );
   const night = 1 - smooth(0.02, 0.42, climate.daylight);
   // Sprite variants are cached per tenth of night, so frames never run filters.
   const step = Math.round(night * 10) / 10;
   const autumn = climate.season === 'autumn';
-  const pixelated = s >= 90;
+  // Device pixels per art pixel: one whole number for every pixel-art prop in the frame.
+  const block = blockSize(s, dpr);
 
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   c.imageSmoothingEnabled = true;
@@ -180,8 +194,7 @@ export function drawCinema(
     const ground = c.createPattern(art.ground, 'repeat');
     const water = c.createPattern(art.water, 'repeat');
     if (ground && water) {
-      ground.setTransform(new DOMMatrix([6 / 627, 0, 0, 6 / 627, 0, 0]));
-      water.setTransform(new DOMMatrix([2 / 313, 0, 0, 2 / 313, 0, 0]));
+      ground.setTransform(new DOMMatrix([6 / GROUND, 0, 0, 6 / GROUND, 0, 0]));
       fills = { ground, water };
       patterns.set(c, fills);
     }
@@ -197,22 +210,48 @@ export function drawCinema(
     gy1 = Math.min(wh, Math.ceil(y1));
   const water = (x: number, y: number) =>
     WATER.has(world.terrain[y]?.[x] ?? '');
+  if (fills) {
+    // Texture inside the recorded water only, in device pixels; its edges keep the smooth blend.
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.imageSmoothingEnabled = false;
+    fills.water.setTransform(
+      new DOMMatrix([
+        block,
+        0,
+        0,
+        block,
+        Math.round(sx(0) * dpr),
+        Math.round(sy(0) * dpr),
+      ]),
+    );
+    c.globalAlpha = 0.3;
+    c.fillStyle = fills.water;
+    c.beginPath();
+    for (let y = gy0; y < gy1; y++)
+      for (let x = gx0; x < gx1; x++)
+        if (
+          water(x, y) &&
+          water(x - 1, y) &&
+          water(x + 1, y) &&
+          water(x, y - 1) &&
+          water(x, y + 1)
+        ) {
+          const left = Math.round(sx(x) * dpr),
+            top = Math.round(sy(y) * dpr);
+          c.rect(
+            left,
+            top,
+            Math.round(sx(x + 1) * dpr) - left,
+            Math.round(sy(y + 1) * dpr) - top,
+          );
+        }
+    c.fill();
+    c.restore();
+  }
   for (let y = gy0; y < gy1; y++)
     for (let x = gx0; x < gx1; x++) {
       if (!water(x, y)) continue;
-      // Texture inside the recorded water only; its edges keep the smooth blend.
-      if (
-        fills &&
-        water(x - 1, y) &&
-        water(x + 1, y) &&
-        water(x, y - 1) &&
-        water(x, y + 1)
-      ) {
-        c.globalAlpha = 0.3;
-        c.fillStyle = fills.water;
-        c.fillRect(x, y, 1, 1);
-        c.globalAlpha = 1;
-      }
       const seed = hash(`${String(x)},${String(y)}`);
       if (seed > 0.4) continue;
       const phase = (time * 0.25 + seed * 7) % 1;
@@ -256,7 +295,6 @@ export function drawCinema(
     const { x, y } = o.spatial;
     if (x < x0 - 2 || x > x1 + 2 || y < y0 - 2 || y > y1 + 2) continue;
     if (FLAT.has(o.kind)) {
-      flat(c, o);
       flats.push(o);
     } else if (o.kind === 'plant' && FLAT_PLANT.test(resourceOf(o)))
       patch(c, o, 0.32);
@@ -265,17 +303,38 @@ export function drawCinema(
   }
   c.restore();
 
+  for (const o of flats)
+    blocky(
+      c,
+      o,
+      'flat',
+      sx(o.spatial.x),
+      sy(o.spatial.y),
+      0.9,
+      block,
+      dpr,
+      (g, u, v) => {
+        if (o.kind === 'fiber-mat') {
+          mat(g, o, u, v);
+          return;
+        }
+        const k = ART_PIXELS;
+        g.setTransform(k, 0, 0, k, u - o.spatial.x * k, v - o.spatial.y * k);
+        flat(g, o);
+      },
+    );
+
   // Depth-sorted upright things and people.
   const drawables: Drawable[] = [];
   const tags: Tag[] = [];
   const focus = frame.people.filter((p) => frame.focus.includes(p.id));
   // Where a canopy covers a person or the mat, it is cut away softly so nothing hides them.
-  const keys: (Hole & { foot: number })[] = [
+  const keys: Hole[] = [
     ...frame.people.map((p) => ({
       x: sx(p.point.x),
       y: sy(p.point.y) - 0.72 * s,
-      rx: 0.42 * s,
-      ry: 0.86 * s,
+      rx: 0.26 * s,
+      ry: 0.84 * s,
       foot: p.point.y,
     })),
     ...flats
@@ -298,30 +357,48 @@ export function drawCinema(
     );
   const visible = (x: number, y: number, h: number) =>
     sx(x) > -h && sx(x) < W + h && sy(y) > -20 && sy(y) - h < H + 20;
-  const herb = variant(
-    art.herb,
-    `brightness(${(0.74 - 0.08 * step).toFixed(2)}) saturate(0.85)${autumn ? ' sepia(0.35)' : ''}`,
-  );
-  const tree = autumn
-    ? variant(art.tree, 'sepia(0.42) saturate(1.25) hue-rotate(-12deg)')
-    : art.tree;
+  /** Art pixels for a height in world units, and that height on screen. */
+  const tall = (units: number) => Math.max(1, Math.round(units * ART_PIXELS));
+  const shown = (pixels: number) => (pixels * block) / dpr;
+  const herb = (pixels: number) =>
+    variant(
+      raster(art.herb, pixels),
+      `brightness(${(0.74 - 0.08 * step).toFixed(2)}) saturate(0.85)${autumn ? ' sepia(0.35)' : ''}`,
+    );
+  const tree = (pixels: number) =>
+    autumn
+      ? variant(
+          raster(art.tree, pixels),
+          'sepia(0.42) saturate(1.25) hue-rotate(-12deg)',
+        )
+      : raster(art.tree, pixels);
   for (const o of world.objects) {
     const { x, y } = o.spatial;
     const radius =
       o.spatial.shape.kind === 'circle' ? o.spatial.shape.radius : 0.4;
     const seed = hash(o.id);
     if (o.kind === 'tree') {
-      const h = (2.2 + radius * 1.1) * (0.9 + seed * 0.2) * s;
+      // Three sizes per recorded radius, each rastered once on the shared grid.
+      const pixels = tall(
+        (2.2 + radius * 1.1) * (0.93 + Math.floor(seed * 3) * 0.07),
+      );
+      const h = shown(pixels);
       if (!visible(x, y, h)) continue;
       const tx = sx(x),
         ty = sy(y);
       const holes = holesIn(tx, ty, h * 0.95, h, y);
       const paint = (g: CanvasRenderingContext2D) => {
-        g.imageSmoothingEnabled = !pixelated;
         shadow(g, tx, ty, radius * 1.6 * s, 0.35);
-        g.translate(tx, ty);
-        g.rotate(sway(seed, 0.012));
-        drawSprite(g, tree, 0, 0, h, seed > 0.5);
+        drawPixels(
+          g,
+          tree(pixels),
+          tx,
+          ty,
+          block,
+          dpr,
+          seed > 0.5,
+          sway(seed, 1.6),
+        );
       };
       drawables.push({
         y,
@@ -333,6 +410,7 @@ export function drawCinema(
               { x: tx - h * 0.7, y: ty - h * 1.05, w: h * 1.4, h: h * 1.25 },
               paint,
               holes,
+              { x: Math.round(tx * dpr), y: Math.round(ty * dpr), block },
             );
           else {
             c.save();
@@ -344,7 +422,8 @@ export function drawCinema(
     } else if (o.kind === 'plant') {
       const resource = resourceOf(o);
       if (FLAT_PLANT.test(resource) || /fish/.test(resource)) continue;
-      const h = (0.3 + radius * 0.34) * s;
+      const pixels = tall(0.36 + radius * 0.38);
+      const h = shown(pixels);
       if (!visible(x, y, h)) continue;
       drawables.push({
         y,
@@ -353,40 +432,57 @@ export function drawCinema(
             mushrooms(c, sx(x), sy(y), s, o.visual.color, seed);
             return;
           }
+          drawPixels(
+            c,
+            herb(pixels),
+            sx(x),
+            sy(y),
+            block,
+            dpr,
+            seed > 0.5,
+            sway(seed, 1),
+          );
+          if (!FRUIT.test(resource)) return;
+          // Fruit in the plant's recorded color with a dark rim, on the same grid.
           c.save();
-          c.imageSmoothingEnabled = !pixelated;
-          c.translate(sx(x), sy(y));
-          c.rotate(sway(seed, 0.05));
-          drawSprite(c, herb, 0, 0, h, seed > 0.5);
-          if (FRUIT.test(resource)) {
-            // Small fruit in the plant's recorded color.
-            const r = Math.max(1, Math.min(3.2, h * 0.035));
-            for (let n = 0; n < 7; n++) {
-              const fx = (hash(`${o.id}${String(n)}`) - 0.5) * h * 0.8,
-                fy = -h * (0.25 + hash(`${String(n)}${o.id}`) * 0.5);
-              c.fillStyle = 'rgba(0, 0, 0, 0.35)';
-              c.beginPath();
-              c.arc(fx + r * 0.3, fy + r * 0.3, r, 0, Math.PI * 2);
-              c.fill();
-              c.fillStyle = o.visual.color;
-              c.beginPath();
-              c.arc(fx, fy, r, 0, Math.PI * 2);
-              c.fill();
-            }
+          c.setTransform(1, 0, 0, 1, 0, 0);
+          const px = Math.round(sx(x) * dpr),
+            py = Math.round(sy(y) * dpr);
+          for (let n = 0; n < 5; n++) {
+            const fx = Math.round(
+                (hash(`${String(n)}x${o.id}`) - 0.5) * pixels * 0.55,
+              ),
+              fy = Math.round(
+                pixels * (0.25 + hash(`${String(n)}${o.id}`) * 0.5),
+              );
+            c.fillStyle = 'rgba(0, 0, 0, 0.45)';
+            c.fillRect(
+              px + (fx - 1) * block,
+              py - (fy + 1) * block,
+              4 * block,
+              4 * block,
+            );
+            c.fillStyle = o.visual.color;
+            c.fillRect(px + fx * block, py - fy * block, 2 * block, 2 * block);
           }
           c.restore();
         },
       });
     } else if (o.kind === 'rock') {
-      const h = (0.3 + radius * 0.6) * s;
-      if (!visible(x, y, h)) continue;
+      const pixels = tall(0.3 + radius * 0.6);
+      if (!visible(x, y, shown(pixels))) continue;
       drawables.push({
         y,
         draw: () => {
-          c.save();
-          c.imageSmoothingEnabled = !pixelated;
-          drawSprite(c, art.rock, sx(x), sy(y), h, seed > 0.5);
-          c.restore();
+          drawPixels(
+            c,
+            raster(art.rock, pixels),
+            sx(x),
+            sy(y),
+            block,
+            dpr,
+            seed > 0.5,
+          );
         },
       });
     } else if (o.visual.component === 'sign') {
@@ -399,7 +495,9 @@ export function drawCinema(
         draw: () => {
           c.save();
           c.globalAlpha = hides ? 0.35 : 1;
-          sign(c, o, sx(x), sy(y), s, h);
+          blocky(c, o, 'sign', sx(x), sy(y), 1, block, dpr, (g, u, v) => {
+            sign(g, o, u, v, ART_PIXELS, 0.72 * ART_PIXELS);
+          });
           c.restore();
         },
       });
@@ -417,7 +515,22 @@ export function drawCinema(
       drawables.push({
         y,
         draw: () => {
-          animal(c, sx(x), sy(y), s, o, seed, time);
+          // Four breathing poses, drawn on the shared grid.
+          const pose = Math.floor(time * 1.5 + seed * 4) % 4;
+          shadow(c, sx(x), sy(y), 0.3 * s, 0.3);
+          blocky(
+            c,
+            o,
+            `pose${String(pose)}`,
+            sx(x),
+            sy(y),
+            1.2,
+            block,
+            dpr,
+            (g, u, v) => {
+              animal(g, u, v, ART_PIXELS, o, seed, pose * 1.3);
+            },
+          );
         },
       });
     } else if (o.kind === 'cave') {
@@ -425,7 +538,7 @@ export function drawCinema(
       drawables.push({
         y: y + 1,
         draw: () => {
-          cave(c, art, o, sx, sy, s, pixelated);
+          cave(c, art, o, sx, sy, s, block, dpr);
         },
       });
     } else if (o.kind === 'branch-screen') {
@@ -433,7 +546,17 @@ export function drawCinema(
       drawables.push({
         y,
         draw: () => {
-          screen(c, o, sx, sy, s, time, wind);
+          blocky(c, o, 'screen', sx(x), sy(y), 1.4, block, dpr, (g, u, v) => {
+            screen(
+              g,
+              o,
+              (wx) => u + (wx - x) * ART_PIXELS,
+              (wy) => v + (wy - y) * ART_PIXELS,
+              ART_PIXELS,
+              0,
+              wind,
+            );
+          });
         },
       });
     } else if (o.kind === 'ventilated-food-rack') {
@@ -441,7 +564,9 @@ export function drawCinema(
       drawables.push({
         y,
         draw: () => {
-          rack(c, o, sx(x), sy(y), s);
+          blocky(c, o, 'rack', sx(x), sy(y), 1, block, dpr, (g, u, v) => {
+            rack(g, o, u, v, ART_PIXELS);
+          });
         },
       });
     } else if (!FLAT.has(o.kind) && visible(x, y, s)) {
@@ -489,10 +614,11 @@ export function drawCinema(
         person(c, art, p, sx(x), sy(y), s, ring, look, time);
       },
     });
-    if (frame.names)
+    // A label needs a person: none for someone almost wholly below the frame.
+    if (frame.names && sy(y) - 0.75 * s < H)
       tags.push({
         x: sx(x),
-        y: sy(y) - 1.56 * s - 6,
+        y: sy(y) - 1.5 * s - labelSize(s, H),
         text: p.name,
         color: personColor(p.id),
         kind: p.id === frame.speaker ? 'speaker' : 'name',
@@ -530,13 +656,60 @@ export function drawCinema(
     );
   const people = placed.filter((t) => t.kind !== 'sign');
   for (const t of placed) {
+    // A private view's panel covers the left: a sign label half under it is left out.
+    if (t.kind === 'sign' && frame.leader && t.x < frame.leader.x + 110)
+      continue;
     if (
       t.kind === 'sign' &&
       people.some((p) => Math.abs(p.x - t.x) < 110 && Math.abs(p.y - t.y) < 26)
     )
       continue;
-    tag(c, t, s, W);
+    tag(c, t, s, W, H);
   }
+}
+
+const drawn = new Map<string, HTMLCanvasElement>();
+/**
+ * A small recorded object drawn once at one pixel per art pixel with hard edges, then
+ * enlarged like every other prop. `paint` gets its foot point on the small canvas.
+ */
+function blocky(
+  c: CanvasRenderingContext2D,
+  o: V7Object,
+  pose: string,
+  x: number,
+  y: number,
+  reach: number,
+  block: number,
+  dpr: number,
+  paint: (g: CanvasRenderingContext2D, u: number, v: number) => void,
+): void {
+  const half = Math.ceil(reach * ART_PIXELS);
+  const key = `${o.id}|${o.visual.state}|${o.visual.color}|${pose}`;
+  let image = drawn.get(key);
+  if (!image) {
+    image = document.createElement('canvas');
+    image.width = image.height = 2 * half;
+    const g = image.getContext('2d', { willReadFrequently: true });
+    if (!g) return;
+    paint(g, half, Math.round(half * 1.5));
+    const pixels = g.getImageData(0, 0, 2 * half, 2 * half);
+    for (let i = 3; i < pixels.data.length; i += 4)
+      pixels.data[i] = (pixels.data[i] ?? 0) >= 110 ? 255 : 0;
+    g.putImageData(pixels, 0, 0);
+    drawn.set(key, image);
+  }
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.imageSmoothingEnabled = false;
+  c.drawImage(
+    image,
+    Math.round(x * dpr) - half * block,
+    Math.round(y * dpr) - Math.round(half * 1.5) * block,
+    2 * half * block,
+    2 * half * block,
+  );
+  c.restore();
 }
 
 let scratch: HTMLCanvasElement | undefined;
@@ -547,6 +720,7 @@ function cutout(
   box: { x: number; y: number; w: number; h: number },
   paint: (g: CanvasRenderingContext2D) => void,
   holes: readonly Hole[],
+  grid: { x: number; y: number; block: number },
 ): void {
   const W = c.canvas.width,
     H = c.canvas.height;
@@ -568,19 +742,37 @@ function cutout(
   g.save();
   paint(g);
   g.restore();
+  // The opening follows the prop's own pixel grid: a clear core and two stepped rims.
   g.globalCompositeOperation = 'destination-out';
+  g.setTransform(1, 0, 0, 1, 0, 0);
   for (const h of holes) {
-    g.save();
-    g.translate(h.x, h.y);
-    g.scale(1, h.ry / h.rx);
-    const fade = g.createRadialGradient(0, 0, h.rx * 0.5, 0, 0, h.rx);
-    fade.addColorStop(0, 'rgba(0, 0, 0, 0.92)');
-    fade.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    g.fillStyle = fade;
-    g.beginPath();
-    g.arc(0, 0, h.rx, 0, Math.PI * 2);
-    g.fill();
-    g.restore();
+    const cx =
+        grid.x + Math.round((h.x * dpr - grid.x) / grid.block) * grid.block,
+      cy = grid.y + Math.round((h.y * dpr - grid.y) / grid.block) * grid.block;
+    for (const [grow, alpha] of [
+      [0, 1],
+      [2, 0.6],
+      [4, 0.35],
+    ] as const) {
+      g.fillStyle = `rgba(0, 0, 0, ${String(alpha)})`;
+      const rows = Math.round((h.ry * dpr) / grid.block) + grow,
+        wide = Math.round((h.rx * dpr) / grid.block) + grow;
+      for (let r = -rows; r < rows; r++) {
+        // A standing figure's outline rather than an oval, with a leaf-like uneven edge.
+        const half =
+          Math.round(wide * (1 - Math.abs((r + 0.5) / rows) ** 4) ** 0.5) +
+          Math.floor(
+            hash(`${String(r)}:${String(Math.round(h.foot * 10))}`) * 3,
+          );
+        if (half)
+          g.fillRect(
+            cx - half * grid.block,
+            cy + r * grid.block,
+            2 * half * grid.block,
+            grid.block,
+          );
+      }
+    }
   }
   g.globalCompositeOperation = 'source-over';
   c.save();
@@ -602,6 +794,33 @@ function shadow(
   c.fill();
 }
 
+/** The recorded grass mat: an opaque over-under weave; unfinished weaving leaves its last rows open. */
+function mat(
+  g: CanvasRenderingContext2D,
+  o: V7Object,
+  u: number,
+  v: number,
+): void {
+  const shape = o.spatial.shape;
+  const size = Math.round(
+    (shape.kind === 'rectangle' ? shape.width : shape.radius * 2) * ART_PIXELS,
+  );
+  const left = u - Math.round(size / 2),
+    top = v - Math.round(size / 2);
+  const rows = o.visual.state === 'weaving' ? Math.round(size * 0.75) : size;
+  g.fillStyle = o.visual.accent;
+  g.fillRect(left - 1, top - 1, size + 2, rows + 2);
+  for (let y = 0; y < rows; y += 3)
+    for (let x = 0; x < size; x += 3) {
+      g.fillStyle = o.visual.color;
+      g.fillRect(left + x, top + y, 3, 3);
+      // A darker strand edge, alternating with the weave.
+      g.fillStyle = 'rgba(70, 52, 28, 0.45)';
+      if (((x + y) / 3) % 2) g.fillRect(left + x, top + y + 2, 3, 1);
+      else g.fillRect(left + x + 2, top + y, 1, 3);
+    }
+}
+
 function flat(c: CanvasRenderingContext2D, o: V7Object): void {
   const { x, y, angle } = o.spatial;
   const shape = o.spatial.shape;
@@ -610,31 +829,7 @@ function flat(c: CanvasRenderingContext2D, o: V7Object): void {
   c.save();
   c.translate(x, y);
   c.rotate(angle);
-  if (o.kind === 'fiber-mat') {
-    // A woven square in the mat's recorded colors; unfinished weaving leaves its last rows open.
-    const done = o.visual.state !== 'weaving';
-    const n = 8,
-      cell = w / n;
-    c.fillStyle = 'rgba(0, 0, 0, 0.3)';
-    c.fillRect(-w / 2 + 0.02, -h / 2 + 0.03, w, h);
-    for (let i = 0; i < n; i++)
-      for (let j = 0; j < n; j++) {
-        if (!done && j >= n - 2) continue;
-        c.fillStyle = o.visual.color;
-        c.globalAlpha = (i + j) % 2 ? 0.78 : 1;
-        c.fillRect(
-          -w / 2 + i * cell,
-          -h / 2 + j * cell,
-          cell + 0.002,
-          cell + 0.002,
-        );
-      }
-    c.globalAlpha = 0.5;
-    c.strokeStyle = o.visual.accent;
-    c.lineWidth = 0.008;
-    c.strokeRect(-w / 2, -h / 2, w, done ? h : h * 0.75);
-    c.globalAlpha = 1;
-  } else if (o.kind === 'placed-loose-material') {
+  if (o.kind === 'placed-loose-material') {
     c.strokeStyle = o.visual.color;
     c.lineWidth = Math.max(0.04, Math.min(w, h));
     c.lineCap = 'round';
@@ -743,7 +938,6 @@ function animal(
   const k = s * (kind === 'boar' ? 0.85 : 0.95);
   const dir = seed > 0.5 ? 1 : -1;
   const bob = Math.sin(time * 1.2 + seed * 7) * 0.012;
-  shadow(c, x, y, 0.32 * k, 0.3);
   c.save();
   c.translate(x, y);
   c.scale(dir * k, k);
@@ -845,7 +1039,8 @@ function cave(
   sx: (x: number) => number,
   sy: (y: number) => number,
   s: number,
-  pixelated: boolean,
+  block: number,
+  dpr: number,
 ): void {
   const shape = o.spatial.shape;
   const w = shape.kind === 'rectangle' ? shape.width : shape.radius * 2;
@@ -859,17 +1054,17 @@ function cave(
   c.lineTo(x + w * 0.2 * s, y);
   c.lineTo(x - w * 0.2 * s, y);
   c.fill();
-  c.imageSmoothingEnabled = !pixelated;
   const stones = 9;
   for (let k = 0; k < stones; k++) {
     const a = Math.PI + (Math.PI * k) / (stones - 1);
-    const size = (0.9 + hash(`${o.id}${String(k)}`) * 0.6) * s * 0.55;
-    drawSprite(
+    const units = (0.9 + hash(`${o.id}${String(k)}`) * 0.6) * 0.55;
+    drawPixels(
       c,
-      art.rock,
+      raster(art.rock, Math.round(units * ART_PIXELS)),
       x + Math.cos(a) * w * 0.34 * s,
-      y + Math.sin(a) * h * 0.36 * s + size * 0.35,
-      size,
+      y + Math.sin(a) * h * 0.36 * s + units * s * 0.35,
+      block,
+      dpr,
       k % 2 === 0,
     );
   }
@@ -994,7 +1189,7 @@ function person(
   const glow = Math.round(source.height * (ring === 'subject' ? 0.075 : 0.04));
   const sprite = variant(
     source,
-    look === 'dim' ? 'brightness(0.72) saturate(0.7)' : look,
+    look === 'dim' ? 'brightness(0.86) saturate(0.82)' : look,
     look === 'dim' ? 0 : glow,
     ring === 'subject'
       ? 'rgba(255, 238, 205, 0.75)'
@@ -1105,11 +1300,20 @@ function rain(
   }
   c.restore();
 }
-function tag(c: CanvasRenderingContext2D, t: Tag, s: number, W: number): void {
+/** Name labels follow the figure and the frame height, so they read alike at every size. */
+const labelSize = (s: number, H: number): number =>
+  Math.round(Math.max(H * 0.0195, Math.min(H * 0.028, s * 0.15)));
+function tag(
+  c: CanvasRenderingContext2D,
+  t: Tag,
+  s: number,
+  W: number,
+  H: number,
+): void {
   const size =
     t.kind === 'sign'
-      ? Math.round(Math.max(12, Math.min(16, s * 0.11)))
-      : Math.round(Math.max(13, Math.min(21, s * 0.15)));
+      ? Math.round(Math.max(H * 0.016, Math.min(H * 0.02, s * 0.11)))
+      : labelSize(s, H);
   c.save();
   c.font = `${t.kind === 'speaker' ? '700' : '600'} ${String(size)}px Inter, "Segoe UI", system-ui, sans-serif`;
   if (t.kind === 'sign')
@@ -1122,7 +1326,7 @@ function tag(c: CanvasRenderingContext2D, t: Tag, s: number, W: number): void {
   const dot = t.kind === 'sign' ? 0 : size * 0.32;
   const total = width + padX * 2 + dot * 2.4;
   // Labels cut by the frame edge are left out rather than shown in part.
-  if (t.x - total / 2 < 6 || t.x + total / 2 > W - 6) {
+  if (t.x - total / 2 < 6 || t.x + total / 2 > W - 6 || t.y - h / 2 < 4) {
     c.restore();
     return;
   }
