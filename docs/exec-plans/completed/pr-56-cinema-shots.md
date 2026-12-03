@@ -42,7 +42,7 @@ For the live presentation the user asked for a set of short, good-looking "demo 
 - Shot 4 starts at round 42, the last recorded weaving round, because the mat was woven in rounds 31 and 37–43. The quiet camp has no fire: no fire object exists in the archive. Most shots are at night or in rain because the archive records them so. Daylight, rain, wind and season come from `forestClimate` for each verified round.
 - R4: the six residents use the six Ashen characters. Bram and Tova reuse two of them with a display-time hue shift of their clothing, recorded in `apps/viewer/public/presentation/cinema/provenance.json`. Filters and edge light are baked into cached sprite copies, so the page runs at 51–57 frames per second in headless Chromium at 1920 × 1080.
 - R5–R7: the camera keeps people at least 22% of the frame high in group and close shots, changes zoom by at most 1.6× between beats, and gives the two arms of shot 1 one fixed scale. Canopies are cut away softly where they would cover a person or the mat. During spoken words everyone but the speaker is dimmed. Subtitles break before connecting words and keep short and hyphenated words together.
-- Review: a subagent that had not seen the code reviewed 126 screenshots, as a demanding design reviewer. Its findings were addressed, with one exception (integer pixel-art scaling, item 15). The addressed findings:
+- Review: a subagent that had not seen the code reviewed ten contact sheets and 28 full-size screenshots, as a demanding design reviewer. Changes were made for the findings below, some of them only in part; integer pixel-art scaling (item 15) was left for PR-57. The reviewer did not see the result. The findings:
   - night footage too dark: the scene now averages 55–75 of 255;
   - see-through canopies over people;
   - zoom jumps and over-wide key moments;
@@ -67,3 +67,12 @@ For the live presentation the user asked for a set of short, good-looking "demo 
 - The art is a presentation layer. The motion between recorded rounds is a straight interpolation, facing follows the recorded angle, and props are drawn from each object's recorded kind, size, colours and state, not from new art.
 - Pixel-art props are scaled to fit world sizes rather than to whole-number multiples, so close shots show large pixels next to painted people.
 - Autoplay takes about 4 minutes 50 seconds for shots 1–3. The 3-minute version in the demo script steps by hand.
+
+## Correction (PR-57)
+
+The first version of this record and the description of PR #52 claimed more inspection than was done.
+
+- The author looked at contact sheets and selected frames during the work, and at one video frame of the final set, not at every screen of the final screenshots.
+- The reviewer opened 28 full-size frames; the other screens were seen as thumbnails.
+- Of the existing pages' evidence screenshots, one was opened, and none was compared with an earlier image.
+- The video durations above include a 2.5-second tail after playback ended.

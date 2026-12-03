@@ -3,10 +3,15 @@ import type { V7Point, V7World } from '@self-evolving-world/world-core';
 import { loadCinemaArt, personColor } from './continuous-cinema-art.js';
 import type { CinemaArt } from './continuous-cinema-art.js';
 import {
+  ART_PIXELS,
+  blockSize,
   CINEMA_PATH,
   parseCinema,
   screenSeconds,
+  snapScale,
   subtitleScreens,
+  talkHolds,
+  travelSeconds,
 } from './continuous-cinema-data.js';
 import type {
   CinemaBeat,
@@ -29,6 +34,8 @@ const ABOUT =
   'Art, camera, lighting and the motion between recorded rounds are presentation. Words, private views, event texts, rounds, positions, objects, weather and call ids come from the archives, replayed and verified in this browser before each shot plays. No line, event or action is added.';
 /** Characters per subtitle screen: two lines at both 1920 × 1080 and 1280 × 720. */
 const LIMITS = { single: 116, split: 108, card: 200, view: 170 };
+/** The talk cut allows a third line, so fewer thoughts are split across screens. */
+const TALK_LIMITS = { ...LIMITS, single: 130, split: 132 };
 
 interface Step {
   beat: number;
@@ -86,13 +93,21 @@ const aboutText = overlays.about.querySelector('p');
 if (aboutText) aboutText.textContent = ABOUT;
 
 const params = new URLSearchParams(location.search);
-const autoplay = params.get('autoplay') === '1';
+/** `cut=talk`: the shorter cut of shots 1–3, which plays by itself. */
+const talking = params.get('cut') === 'talk';
+const autoplay = talking
+  ? params.get('autoplay') !== '0'
+  : params.get('autoplay') === '1';
+root.dataset.cut = talking ? 'talk' : 'complete';
 const clients = new Map<string, ReplayClient>();
 const frameCache = new Map<string, Map<number, V7World>>();
 let art: CinemaArt | undefined;
 let data: CinemaData | undefined;
 let shot: CinemaShot | undefined;
+let shotAt = 0;
 let steps: Step[] = [];
+/** Seconds each talk step holds; empty in the complete cut. */
+let holds: number[] = [];
 let panes: Pane[] = [];
 let index = 0;
 let clock = 0;
@@ -123,15 +138,16 @@ const currentBeat = (): CinemaBeat | undefined => {
 
 function expand(s: CinemaShot): Step[] {
   const split = s.panes.length > 1;
+  const limits = talking && s.talk ? TALK_LIMITS : LIMITS;
   return s.beats.flatMap((b, beat) => {
     const limit =
       b.kind === 'card'
-        ? LIMITS.card
+        ? limits.card
         : b.kind === 'view'
-          ? LIMITS.view
+          ? limits.view
           : split
-            ? LIMITS.split
-            : LIMITS.single;
+            ? limits.split
+            : limits.single;
     const screens =
       b.kind === 'speech' ||
       b.kind === 'request' ||
@@ -148,8 +164,53 @@ function expand(s: CinemaShot): Step[] {
   });
 }
 
+/** Characters a viewer has to read on a step, card labels and goal fields included. */
+function readingLength(step: Step, beat: CinemaBeat): number {
+  if (beat.kind === 'open')
+    return (shot?.title.length ?? 0) + (shot?.summary.length ?? 0);
+  const own = step.screen === 0 ? beat.heading.length : 0;
+  const fields = beat.fields.reduce((a, [k, v]) => a + k.length + v.length, 0);
+  const goals = beat.goals.reduce(
+    (a, g) =>
+      a +
+      g.goal.length +
+      g.fields.reduce((b, [k, v]) => b + k.length + v.length, 0),
+    0,
+  );
+  return step.text.length + own + (step.screen === 0 ? fields : 0) + goals;
+}
+
+/** Hold times of a talk cut: by text length, aiming at its playing time. */
+function talkTimes(s: CinemaShot, seconds: number): number[] {
+  let travelling = 0;
+  steps.forEach((step, i) => {
+    const before = steps[i - 1];
+    const beat = s.beats[step.beat],
+      previous = before ? s.beats[before.beat] : undefined;
+    if (!beat || !previous || before?.beat === step.beat) return;
+    travelling += beat.cut
+      ? CUT_SECONDS
+      : travelSeconds(beat.round - previous.round);
+  });
+  const held = talkHolds(
+    steps.map((step) => {
+      const beat = s.beats[step.beat];
+      return beat ? readingLength(step, beat) : 0;
+    }),
+    travelling,
+    seconds,
+  );
+  // The planned playing time, from the first screen to the end of the last hold.
+  root.dataset.seconds = (travelling + held.reduce((a, b) => a + b, 0)).toFixed(
+    1,
+  );
+  return held;
+}
+
 /** Seconds a step holds once its round is reached, for autoplay. */
 function holdSeconds(step: Step, beat: CinemaBeat): number {
+  const timed = holds[index];
+  if (timed !== undefined) return timed;
   switch (beat.kind) {
     case 'open':
       return 5.5;
@@ -280,55 +341,84 @@ function framingBeat(pane: number, at: number): CinemaBeat | undefined {
   for (let i = current; i >= 0; i--) if (own(beats[i])) return beats[i];
   for (let i = current + 1; i < beats.length; i++)
     if (own(beats[i])) return beats[i];
-  return beat;
+  // A side the talk cut does not quote keeps the framing it has in the complete cut.
+  return data?.shots[shotAt]?.beats.find(own) ?? beat;
 }
 
 /** Framings by pane, step and size, so consecutive beats can be compared. */
 const framed = new Map<string, CinemaView>();
-function targetView(p: Pane, pane: number): CinemaView {
+const ratio = (): number => Math.min(2, window.devicePixelRatio || 1);
+function targetView(p: Pane, pane: number, at = index): CinemaView {
   const W = Math.max(1, p.canvas.clientWidth),
     H = Math.max(1, p.canvas.clientHeight);
-  const key = (at: number) =>
-    `${shot?.id ?? ''}:${String(pane)}:${String(at)}:${String(W)}x${String(H)}`;
-  const cached = framed.get(key(index));
+  const key = `${shot?.id ?? ''}:${String(pane)}:${String(at)}:${String(W)}x${String(H)}@${String(ratio())}`;
+  const cached = framed.get(key);
   if (cached) return { ...cached };
-  const view = frameFor(p, pane, index, W, H);
+  const beat = shot?.beats[steps[at]?.beat ?? 0];
+  // The screens of one beat keep one framing.
+  if (at > 0 && steps[at - 1]?.beat === steps[at]?.beat) {
+    const same = targetView(p, pane, at - 1);
+    framed.set(key, same);
+    return { ...same };
+  }
+  let view = frameFor(p, pane, at, W, H);
   // Consecutive beats change zoom by at most 1.6x, except into a cut or out of the title.
-  const beat = shot?.beats[steps[index]?.beat ?? 0];
-  const before = shot?.beats[steps[index - 1]?.beat ?? 0];
-  if (index > 0 && beat && !beat.cut && before?.kind !== 'open') {
-    const previous =
-      framed.get(key(index - 1)) ?? frameFor(p, pane, index - 1, W, H);
-    view.scale = Math.min(
-      previous.scale * 1.6,
-      Math.max(previous.scale / 1.6, view.scale),
-    );
+  const before = shot?.beats[steps[at - 1]?.beat ?? 0];
+  if (at > 0 && beat && !beat.cut && before?.kind !== 'open') {
+    const previous = targetView(p, pane, at - 1).scale;
+    // One step of the pixel grid is always allowed, however coarse the screen makes it.
+    const single =
+      Math.abs(view.scale - previous) <= ART_PIXELS / ratio() + 1e-6;
+    if (single) {
+      // Keep the beat's own framing.
+    } else if (view.scale > previous * 1.6 + 1e-6)
+      view = frameFor(
+        p,
+        pane,
+        at,
+        W,
+        H,
+        snapScale(previous * 1.6, ratio(), previous * 1.6),
+      );
+    else if (view.scale < previous / 1.6 - 1e-6) {
+      const step = ART_PIXELS / ratio();
+      view = frameFor(
+        p,
+        pane,
+        at,
+        W,
+        H,
+        Math.ceil(previous / 1.6 / step - 1e-6) * step,
+      );
+    }
   }
   // Keep the camera over the recorded world.
   const world = worldAt(p, beat?.round ?? clock);
   const halfW = W / 2 / view.scale,
     halfH = H / 2 / view.scale;
   const clamp = (v: number, half: number, size: number) =>
-    half * 2 >= size + 1
-      ? size / 2
-      : Math.min(size + 0.5 - half, Math.max(half - 0.5, v));
+    half * 2 >= size ? size / 2 : Math.min(size - half, Math.max(half, v));
   view.x = clamp(view.x, halfW, world.config.width);
   view.y = clamp(view.y, halfH, world.config.height);
-  framed.set(key(index), view);
+  framed.set(key, view);
   return { ...view };
 }
 
 /** The camera for one pane at one step. People stay at least 22% of the frame high in
- * group and close shots; titles are wide; split panes share one fixed scale. */
+ * group and close shots; titles are wide; split panes share one fixed scale. Every scale is
+ * a whole multiple of the pixel-art grid; `forced` replaces the beat's own scale. */
 function frameFor(
   p: Pane,
   pane: number,
   at: number,
   W: number,
   H: number,
+  forced?: number,
 ): CinemaView {
   const beat = shot?.beats[steps[at]?.beat ?? 0];
-  const framing = framingBeat(pane, at) ?? beat;
+  // The goal card quotes one person's goal: both sides show that person below the card.
+  const framing =
+    beat?.kind === 'goals' ? beat : (framingBeat(pane, at) ?? beat);
   const world = worldAt(p, beat?.round ?? clock);
   const position = (id: string) =>
     world.actors.find((a) => a.id === id)?.position;
@@ -382,6 +472,11 @@ function frameFor(
         .slice(0, -1);
     }
     scale = Math.max(scale, min * H);
+    const wanted = scale;
+    scale = forced ?? snapScale(wanted, ratio(), wanted * 1.08);
+    // On a small screen the next multiple down can leave one or two people tiny.
+    if (!forced && scale < min * H - 1e-6 && group.length <= 2)
+      scale = snapScale(wanted + (ART_PIXELS * 0.5) / ratio(), ratio());
     const cx = (box.x0 + box.x1) / 2,
       cy = (box.y0 + box.y1) / 2;
     return {
@@ -392,34 +487,32 @@ function frameFor(
   };
   if (split) {
     // Both arms at one scale for the whole shot: only the camera pans.
-    const scale = 0.17 * H;
-    const view = fit(
-      0.17,
-      0.17,
+    const scale = snapScale(0.17 * H, ratio());
+    return fit(
+      scale / H,
+      scale / H,
       0.06,
       0.94,
-      kind === 'goals' ? 0.5 : 0.1,
-      0.68,
+      kind === 'goals' ? 0.62 : 0.2,
+      kind === 'goals' ? 0.94 : 0.72,
     );
-    return { ...view, scale };
   }
   if (kind === 'open') return fit(0.07, 0.12, 0.4, 0.96, 0.12, 0.7);
   if (kind === 'source') return fit(0.07, 0.11, 0.05, 0.95, 0.1, 0.9);
   if (kind === 'view') return fit(0.15, 0.22, 0.5, 0.97, 0.12, 0.82);
   const mode = framing?.camera ?? 'close';
   if (kind === 'card') {
-    // Cards sit on the left: the person stands on the right third, larger, with a slight
-    // change of size from beat to beat.
-    const scale = H * (at % 2 ? 0.3 : 0.27);
+    // Cards sit on the left; the person stands on the right third at one size throughout.
+    const scale = forced ?? snapScale(H * 0.25, ratio());
     if (mode === 'group') return fit(0.15, 0.22, 0.48, 0.97, 0.12, 0.84);
     return {
       x: subject.x - (0.66 - 0.5) * (W / scale),
-      y: subject.y - ((at % 2 ? 0.76 : 0.8) - 0.5) * (H / scale),
+      y: subject.y - (0.8 - 0.5) * (H / scale),
       scale,
     };
   }
   if (mode === 'close') {
-    const scale = H * 0.24;
+    const scale = forced ?? snapScale(H * 0.24, ratio());
     const others = people.slice(1);
     const lean = others.length
       ? Math.max(
@@ -520,10 +613,11 @@ function words(
   for (const token of text.split(' ')) {
     const last = groups.at(-1);
     const previous = last?.split(' ').at(-1) ?? '';
+    // "I", "a" and "of" stay with the next word, and a number with its unit.
     if (
       last !== undefined &&
-      previous.length <= 2 &&
-      !/[.,;:!?]$/.test(previous)
+      ((previous.length <= 2 && !/[.,;:!?]$/.test(previous)) ||
+        (/^[\d.]+$/.test(previous) && /^[a-zA-Z]{1,2}[.,;]?$/.test(token)))
     )
       groups[groups.length - 1] = `${last} ${token}`;
     else groups.push(token);
@@ -552,12 +646,11 @@ function present(): void {
   root.dataset.kind = beat.kind;
   if (beat.kind === 'open') {
     const o = overlays.title;
-    const position = (data?.shots.indexOf(shot) ?? 0) + 1;
     o.replaceChildren(
       node(
         'div',
         'eyebrow',
-        `Shot ${String(position)} of ${String(data?.shots.length ?? 0)}`,
+        `Shot ${String(shotAt + 1)} of ${String(playable().length)}`,
       ),
       node('h1', '', shot.title),
       node('p', 'summary', shot.summary),
@@ -579,6 +672,7 @@ function present(): void {
     name.style.color = personColor(speaker);
     who.append(name);
     if (beat.heading) who.append(node('span', 'kind', beat.heading));
+    if (beat.excerpt) who.append(node('span', 'kind', 'Excerpt'));
     for (const [label, value] of beat.fields)
       who.append(node('span', 'chip', `${label}: ${value}`));
     if (step.screens > 1)
@@ -710,6 +804,8 @@ function present(): void {
             `Goal sentence of ${nameOf(g.actor)}'s request · ${g.source.id}`,
           ),
         );
+        const note = spokenNote(g.pane);
+        if (note) column.append(node('div', 'spoken', note));
         return column;
       }),
     );
@@ -773,6 +869,17 @@ function present(): void {
   o.hidden = false;
 }
 
+/** In a split talk cut, how many lines a side spoke and how many are quoted: a side that is
+ * not quoted was not silent. */
+function spokenNote(pane: number): string {
+  const spoken = data?.shots[shotAt]?.talk?.spoken[pane];
+  if (!talking || panes.length < 2 || spoken === undefined || !shot) return '';
+  const shown = shot.beats.filter(
+    (b) => b.kind === 'speech' && b.pane === pane,
+  ).length;
+  return `${String(spoken)} spoken lines in rounds ${String(shot.rounds[0] ?? 0)}–${String(shot.rounds.at(-1) ?? 0)}, ${shown ? `${String(shown)} shown in part` : 'none shown here'}`;
+}
+
 function updateCorners(arrived: boolean): void {
   const beat = currentBeat();
   panes.forEach((p, i) => {
@@ -790,6 +897,8 @@ function updateCorners(arrived: boolean): void {
         node('span', 'ids', ids),
       );
       p.corner.replaceChildren(node('div', 'run', first), line);
+      const note = spokenNote(i);
+      if (note) p.corner.append(node('div', 'spoken', note));
     }
     p.element.classList.toggle(
       'inactive',
@@ -817,20 +926,31 @@ function updateHud(): void {
       : 'paused';
 }
 
+/** How long a jump in time shows its round on black. */
+const CUT_SECONDS = 1.6;
 let cutTimer = 0;
-function cutTo(apply: () => void): void {
+/** A hard cut through black; a jump forward in time names the round it lands on. */
+function cutTo(apply: () => void, round?: number): void {
+  fade.textContent = round === undefined ? '' : `Round ${String(round)}`;
   fade.classList.add('on');
   window.clearTimeout(cutTimer);
-  cutTimer = window.setTimeout(() => {
-    apply();
-    fade.classList.remove('on');
-  }, 380);
+  cutTimer = window.setTimeout(
+    () => {
+      apply();
+      fade.classList.remove('on');
+    },
+    round === undefined ? 380 : CUT_SECONDS * 1000,
+  );
 }
 
 function arrive(): void {
   travel = null;
   arrivedAt = performance.now();
   root.dataset.arrived = 'true';
+  // Device pixels per art pixel at the settled camera scale of each pane: whole numbers.
+  root.dataset.blocks = panes
+    .map((p, i) => String((targetView(p, i).scale * ratio()) / ART_PIXELS))
+    .join(' ');
   present();
   updateCorners(true);
   updateHud();
@@ -856,11 +976,14 @@ function go(next: number): void {
     return;
   }
   if (beat.cut || backwards || Math.abs(beat.round - clock) > 40) {
-    cutTo(() => {
-      clock = beat.round;
-      for (const p of panes) p.view = null;
-      arrive();
-    });
+    cutTo(
+      () => {
+        clock = beat.round;
+        for (const p of panes) p.view = null;
+        arrive();
+      },
+      beat.cut && !backwards ? beat.round : undefined,
+    );
     return;
   }
   const distance = beat.round - clock;
@@ -874,22 +997,33 @@ function go(next: number): void {
     from: clock,
     to: beat.round,
     start: performance.now(),
-    duration: Math.min(3200, 700 + distance * 300),
+    duration: travelSeconds(distance) * 1000,
   };
 }
 
 async function open(position: number): Promise<void> {
   if (!data) return;
-  const next = data.shots[position];
-  if (!next) return;
+  const published = data.shots[position];
+  if (!published) return;
+  const next: CinemaShot =
+    talking && published.talk
+      ? {
+          ...published,
+          summary: published.talk.summary,
+          beats: published.talk.beats,
+          rounds: published.talk.rounds,
+        }
+      : published;
   const token = ++loadToken;
   shot = next;
+  shotAt = position;
   root.dataset.shot = next.id;
-  root.dataset.state = 'loading';
   root.dataset.arrived = 'false';
   hideOverlays();
   fade.classList.add('on');
   steps = expand(next);
+  holds =
+    talking && published.talk ? talkTimes(next, published.talk.seconds) : [];
   index = 0;
   playing = false;
   travel = null;
@@ -897,14 +1031,24 @@ async function open(position: number): Promise<void> {
   buildPanes(next);
   renderShotButtons();
   updateHud();
+  // Last, so the verification progress shows on the dark screen while rounds load.
+  root.dataset.state = 'loading';
   const total = next.rounds.length * next.panes.length;
   let done = 0;
-  for (const p of panes) {
-    const frames = await verify(p.run, next.rounds, token, (round) => {
-      done++;
-      status.textContent = `Verifying ${p.run.toUpperCase()} round ${String(round)} (${String(done)} of ${String(total)})`;
-    });
-    if (!frames || token !== loadToken) return;
+  // Each run has its own worker, so the two arms of a split shot verify side by side.
+  const loaded = await Promise.all(
+    panes.map((p) =>
+      verify(p.run, next.rounds, token, (round) => {
+        if (token !== loadToken) return;
+        done++;
+        status.textContent = `Verifying ${p.run.toUpperCase()} round ${String(round)} (${String(done)} of ${String(total)})`;
+      }),
+    ),
+  );
+  if (token !== loadToken) return;
+  for (const [i, frames] of loaded.entries()) {
+    const p = panes[i];
+    if (!frames || !p) return;
     p.frames = frames;
   }
   names = new Map(
@@ -926,13 +1070,38 @@ async function open(position: number): Promise<void> {
   fade.classList.remove('on');
   playing = autoplay;
   arrive();
+  if (talking) void preload(token);
+}
+
+/** The shots of this cut, in order: all five, or those with a talk cut. */
+function playable(): CinemaShot[] {
+  return (data?.shots ?? []).filter((s) => !talking || s.talk);
+}
+
+/** Replays the other talk shots in the background, so switching does not wait. */
+async function preload(token: number): Promise<void> {
+  for (const s of playable())
+    if (s.talk && s.id !== shot?.id)
+      for (const p of s.panes) {
+        const ready = await verify(
+          p.run,
+          s.talk.rounds,
+          token,
+          () => undefined,
+        );
+        if (!ready) return;
+      }
 }
 
 function renderShotButtons(): void {
   const box = el('shots');
   box.replaceChildren(
-    ...(data?.shots ?? []).map((s, i) => {
-      const button = node('button', s === shot ? 'current' : '', String(i + 1));
+    ...playable().map((s, i) => {
+      const button = node(
+        'button',
+        s.id === shot?.id ? 'current' : '',
+        String(i + 1),
+      );
       button.setAttribute('type', 'button');
       button.title = s.title;
       button.setAttribute('aria-label', `Shot ${String(i + 1)}: ${s.title}`);
@@ -945,7 +1114,7 @@ function renderShotButtons(): void {
 }
 
 async function openShot(position: number): Promise<void> {
-  if (!data?.shots[position]) return;
+  if (!data?.shots[position] || position >= playable().length) return;
   const id = data.shots[position].id;
   const url = new URL(location.href);
   url.searchParams.set('shot', id);
@@ -1013,7 +1182,9 @@ function frame(now: number): void {
     const hold = arrivedAt ? Math.min(1, (now - arrivedAt) / 8000) : 0;
     panes.forEach((p, i) => {
       const target = targetView(p, i);
-      target.scale *= 1 + 0.07 * hold;
+      // A slow push-in that stays short of the next pixel block, so props never jump in size.
+      target.scale *=
+        1 + Math.min(0.07, 0.4 / blockSize(target.scale, ratio())) * hold;
       const k = 1 - Math.exp(-dt / 0.85);
       if (!p.view) p.view = { ...target };
       else {
@@ -1078,6 +1249,11 @@ window.addEventListener('keydown', (event) => {
   showHud();
   if (event.key === 'ArrowRight' || event.key === 'PageDown') {
     event.preventDefault();
+    // A clicker has no digits: at the end of a talk cut the next press opens the next shot.
+    if (talking && arrivedAt && index === steps.length - 1) {
+      void openShot(shotAt + 1);
+      return;
+    }
     playing = false;
     go(index + 1);
   } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {

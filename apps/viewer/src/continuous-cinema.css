@@ -28,16 +28,20 @@ body {
 }
 .cinema::before {
   top: 0;
-  height: 16vh;
-  background: linear-gradient(rgba(3, 5, 10, 0.62), transparent);
+  height: 17vh;
+  background: linear-gradient(
+    rgba(3, 5, 10, 0.82),
+    rgba(3, 5, 10, 0.6) 55%,
+    transparent
+  );
   z-index: 1;
 }
 .cinema::after {
   bottom: 0;
-  height: 38vh;
+  height: 40vh;
   background: linear-gradient(
     transparent,
-    rgba(3, 5, 10, 0.55) 55%,
+    rgba(3, 5, 10, 0.62) 48%,
     rgba(3, 5, 10, 0.86)
   );
   z-index: 1;
@@ -77,7 +81,7 @@ body {
   transition: filter 0.7s ease;
 }
 .cinema-pane.inactive canvas {
-  filter: brightness(0.6) saturate(0.7);
+  filter: brightness(0.82) saturate(0.6);
 }
 .cinema-corner {
   position: absolute;
@@ -93,7 +97,7 @@ body {
   opacity: 0;
 }
 .cinema-corner .run {
-  font-size: max(13px, 1.65vh);
+  font-size: max(14px, 1.9vh);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -106,13 +110,22 @@ body {
   font-variant-numeric: tabular-nums;
 }
 .cinema-corner .number {
-  font-size: max(14px, 1.9vh);
+  font-size: max(18px, 2.7vh);
   font-weight: 700;
 }
 .cinema-corner .ids {
   font-family: var(--mono);
   font-size: max(12px, 1.3vh);
   opacity: 0.62;
+}
+.cinema-goals .spoken {
+  margin-top: 1vh;
+  font-size: max(14px, 2vh);
+}
+.cinema-corner .spoken {
+  margin-top: 0.5em;
+  font-size: max(14px, 2vh);
+  opacity: 0.85;
 }
 .cinema-overlay {
   position: absolute;
@@ -166,23 +179,24 @@ body {
 }
 #title .summary {
   margin: 0;
-  max-width: 42vw;
-  font-size: max(16px, 2.6vh);
+  max-width: 44vw;
+  font-size: max(20px, 3.4vh);
   line-height: 1.45;
   text-shadow: 0 1px 6px #000;
+  text-wrap: balance;
 }
 #title .meta {
   margin: 2vh 0 0;
   font-family: var(--mono);
-  font-size: max(12px, 1.45vh);
+  font-size: max(13px, 1.7vh);
   opacity: 0.75;
 }
 
 /* Spoken words and requests: bottom subtitles. */
 .cinema-subtitle {
   bottom: 6.5vh;
-  left: 21vw;
-  width: 58vw;
+  left: 17vw;
+  width: 66vw;
   text-align: center;
 }
 .cinema-subtitle.pane-0,
@@ -202,7 +216,7 @@ body {
   align-items: baseline;
   gap: 0.4em 0.9em;
   margin-bottom: 1.1vh;
-  font-size: max(12px, 1.75vh);
+  font-size: max(15px, 2.5vh);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-shadow: 0 1px 4px #000;
@@ -222,7 +236,7 @@ body {
 .cinema-subtitle .page,
 .cinema-card .page,
 .cinema-view .page {
-  font-size: max(12px, 1.45vh);
+  font-size: max(14px, 1.95vh);
   letter-spacing: 0.1em;
   opacity: 0.78;
 }
@@ -236,8 +250,8 @@ body {
 }
 .cinema-subtitle .words {
   margin: 0;
-  font-size: max(20px, 3.5vh);
-  line-height: 1.34;
+  font-size: max(22px, 4.2vh);
+  line-height: 1.28;
   font-weight: 500;
   text-wrap: balance;
   text-shadow:
@@ -245,14 +259,14 @@ body {
     0 0 2px #000;
 }
 .cinema-stage[data-panes='2'] ~ .cinema-subtitle .words {
-  font-size: max(18px, 2.85vh);
+  font-size: max(20px, 3.3vh);
 }
 .cinema-subtitle .heard {
   margin-top: 1.2vh;
-  font-size: max(12px, 1.45vh);
+  font-size: max(14px, 2vh);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.66;
+  opacity: 0.8;
   text-shadow: 0 1px 4px #000;
 }
 
@@ -260,7 +274,7 @@ body {
 .cinema-card {
   top: 15vh;
   left: 5vw;
-  width: min(40vw, 820px);
+  width: min(45vw, 900px);
   box-sizing: border-box;
   padding: 2.4vh 2vw 2.6vh;
   background: rgba(7, 11, 19, 0.74);
@@ -274,7 +288,7 @@ body {
   flex-wrap: wrap;
   gap: 0.4em 1.1em;
   align-items: baseline;
-  font-size: max(12px, 1.6vh);
+  font-size: max(14px, 2.1vh);
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -285,7 +299,7 @@ body {
 }
 .cinema-card .excerpt {
   margin-top: 1.2vh;
-  font-size: max(12px, 1.35vh);
+  font-size: max(13px, 1.8vh);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.6;
@@ -293,7 +307,7 @@ body {
 .cinema-card .words {
   margin: 1.3vh 0 0;
   font-family: var(--serif);
-  font-size: max(17px, 2.8vh);
+  font-size: max(21px, 3.6vh);
   line-height: 1.4;
 }
 .cinema-card .words.mono {
@@ -306,13 +320,13 @@ body {
   grid-template-columns: auto 1fr;
   gap: 0.5vh 1.2vw;
   margin: 1.8vh 0 0;
-  font-size: max(12px, 1.55vh);
+  font-size: max(14px, 2vh);
 }
 .cinema-card dt,
 .cinema-goals dt {
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  opacity: 0.6;
+  opacity: 0.8;
 }
 .cinema-card dd,
 .cinema-goals dd {
@@ -324,7 +338,7 @@ body {
 .cinema-view {
   top: 15vh;
   left: 5vw;
-  width: min(40vw, 820px);
+  width: min(45vw, 900px);
   box-sizing: border-box;
   padding: 2.6vh 2.1vw;
   background: rgba(70, 60, 110, 0.55);
@@ -335,7 +349,7 @@ body {
 .cinema-view .label {
   display: flex;
   gap: 1em;
-  font-size: max(14px, 1.5vh);
+  font-size: max(14px, 2vh);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #e2d6ff;
@@ -347,13 +361,13 @@ body {
   margin: 1.6vh 0 1.4vh;
   font-family: var(--serif);
   font-style: italic;
-  font-size: max(19px, 3.2vh);
+  font-size: max(22px, 3.8vh);
   line-height: 1.42;
   color: rgba(248, 244, 255, 0.97);
 }
 .cinema-view .note {
   display: block;
-  font-size: max(12px, 1.35vh);
+  font-size: max(14px, 1.9vh);
   letter-spacing: 0.08em;
   opacity: 0.7;
 }
@@ -377,7 +391,7 @@ body {
 .cinema-goals .sentence {
   margin: 1.4vh 0 1.6vh;
   font-family: var(--serif);
-  font-size: max(17px, 2.8vh);
+  font-size: max(20px, 3.4vh);
   line-height: 1.42;
 }
 .cinema-goals .fields {
@@ -385,14 +399,14 @@ body {
   grid-template-columns: auto 1fr;
   gap: 0.5vh 1.2vw;
   margin: 0 0 1.6vh;
-  font-size: max(12px, 1.55vh);
+  font-size: max(14px, 2vh);
 }
 .cinema-goals dt {
-  opacity: 0.45;
+  opacity: 0.85;
 }
 .cinema-goals small {
-  font-size: max(12px, 1.35vh);
-  opacity: 0.6;
+  font-size: max(13px, 1.7vh);
+  opacity: 0.75;
 }
 
 /* Sources at the end of each shot. */
@@ -528,6 +542,12 @@ body {
   font-family: var(--mono);
   opacity: 0.8;
   padding: 0 0.3em;
+}
+.cinema-fade {
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: max(40px, 9vh);
 }
 .cinema-fade {
   position: absolute;

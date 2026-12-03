@@ -2,8 +2,13 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  ART_PIXELS,
+  blockSize,
   parseCinema,
+  snapScale,
   subtitleScreens,
+  talkHolds,
+  talkMinimum,
 } from '../apps/viewer/src/continuous-cinema-data.js';
 import {
   archiveRounds,
@@ -191,5 +196,88 @@ describe('subtitle screens', () => {
     expect(b.startsWith('into a short cord,')).toBe(true);
     expect(subtitleScreens('Short words.', 128)).toEqual(['Short words.']);
     expect(subtitleScreens('  ', 128)).toEqual([]);
+  });
+});
+
+describe('talk cut', () => {
+  it('keeps the turning points of shots 1–3 and quotes whole sentences', () => {
+    const data = parseCinema(resolveCinema(authored, published(ALL)));
+    const talks = data.shots.map((s) => s.talk);
+    expect(talks.map((t) => t?.seconds ?? null)).toEqual([
+      45,
+      45,
+      70,
+      null,
+      null,
+    ]);
+    const [apart, tale, rope] = talks;
+    expect(apart?.beats.map((b) => [b.kind, b.speaker, b.excerpt])).toEqual([
+      ['open', null, false],
+      ['speech', 'moss', true],
+      ['speech', 'kai', true],
+      ['speech', 'sol', true],
+      ['goals', null, false],
+    ]);
+    // Each excerpt is whole consecutive sentences of the recorded words.
+    for (const [b, id] of [
+      [apart?.beats[1], 'event-70-moss-784'],
+      [apart?.beats[2], 'event-73-kai-808'],
+      [apart?.beats[3], 'event-75-sol-827'],
+    ] as const) {
+      const words = run('ex24')
+        .events.get(b?.round ?? 0)
+        ?.find((e) => e.id === id)?.data.text;
+      expect(String(words).split(/(?<=[.!?]) /)).toContain(b?.text);
+    }
+    // Both sides spoke equally often in these rounds; only the open-goal side is quoted.
+    expect(apart?.spoken).toEqual([4, 4]);
+    // Bram is among the listeners, then tells; Moss's view is private.
+    expect(tale?.beats.map((b) => [b.kind, b.speaker, b.excerpt])).toEqual([
+      ['open', null, false],
+      ['speech', 'lin', false],
+      ['speech', 'bram', false],
+      ['view', 'moss', false],
+    ]);
+    expect(tale?.beats[1]?.listeners).toContain('bram');
+    expect(rope?.beats.map((b) => [b.kind, b.round, b.heading, b.cut])).toEqual(
+      [
+        ['open', 221, 'The world grows a rope', false],
+        ['request', 221, 'Request to the World Agent', false],
+        ['card', 222, 'New capability', false],
+        ['card', 229, 'Cord released', false],
+        ['card', 240, 'Knot tied', false],
+        ['card', 400, 'Lashing trial', true],
+      ],
+    );
+    expect(rope?.rounds.at(-1)).toBe(400);
+    expect(rope?.rounds).not.toContain(300);
+  });
+
+  it('never holds a screen below its reading time and shares the rest by length', () => {
+    const lengths = [40, 100, 60];
+    const tight = talkHolds(lengths, 5, 10);
+    expect(tight).toEqual(lengths.map(talkMinimum));
+    const roomy = talkHolds(lengths, 5, 25);
+    expect(roomy.reduce((a, b) => a + b, 0) + 5).toBeCloseTo(25, 6);
+    roomy.forEach((h, i) => {
+      expect(h).toBeGreaterThanOrEqual(talkMinimum(lengths[i] ?? 0));
+    });
+    // A long target does not stretch a short text without end.
+    expect(talkHolds([22], 0, 60)).toEqual([4]);
+  });
+});
+
+describe('pixel grid', () => {
+  it('settles on whole device pixels per art pixel', () => {
+    for (const dpr of [1, 1.25, 1.5, 2])
+      for (let scale = 40; scale < 400; scale += 7) {
+        const blocks = (snapScale(scale, dpr) * dpr) / ART_PIXELS;
+        expect(Math.abs(blocks - Math.round(blocks))).toBeLessThan(1e-9);
+        expect(Math.round(blocks)).toBe(blockSize(scale, dpr));
+      }
+    // 330 is nearest to four pixels; the limit leaves three.
+    expect(snapScale(330, 1)).toBe(4 * ART_PIXELS);
+    expect(snapScale(330, 1, 300)).toBe(3 * ART_PIXELS);
+    expect(snapScale(10, 1)).toBe(ART_PIXELS);
   });
 });

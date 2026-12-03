@@ -3,6 +3,8 @@
  * chroma-keyed and (for the two newcomers) hue-shifted at display time. No image file is
  * added or changed; `presentation/cinema/provenance.json` records the mapping.
  */
+import { ART_PIXELS } from './continuous-cinema-data.js';
+
 export interface CinemaSprite {
   image: HTMLCanvasElement;
   x: number;
@@ -83,6 +85,12 @@ async function sheet(file: string, keyed: boolean): Promise<HTMLCanvasElement> {
         g = d[i + 1] ?? 0,
         b = d[i + 2] ?? 0;
       if (r > 65 && b > 65 && g < Math.min(r, b) * 0.84) d[i + 3] = 0;
+      else if (Math.min(r, b) > g) {
+        // The key's purple rim becomes a neutral dark outline.
+        const spill = Math.min(r, b) - g;
+        d[i] = r - spill;
+        d[i + 2] = b - spill;
+      }
     }
     c.putImageData(pixels, 0, 0);
   }
@@ -229,17 +237,17 @@ export function loadCinemaArt(): Promise<CinemaArt> {
     };
     // The ground texture is lifted once here; the scene grades it per frame.
     const ground = document.createElement('canvas');
-    ground.width = ground.height = 627;
+    ground.width = ground.height = GROUND;
     const lift = ground.getContext('2d');
     if (lift) {
       lift.filter = 'brightness(1.25)';
-      lift.drawImage(materials, 627, 0, 627, 627, 0, 0, 627, 627);
+      lift.drawImage(seamless(materials, 627, 0, 627), 0, 0);
     }
-    const water = document.createElement('canvas');
-    water.width = water.height = 313;
-    water
-      .getContext('2d')
-      ?.drawImage(details, 0, 940, 313, 313, 0, 0, 313, 313);
+    // Two world units of the water tile, on the art-pixel grid.
+    const water = raster(
+      { image: details, x: 0, y: 940, width: 313, height: 313, foot: 0 },
+      2 * ART_PIXELS,
+    ).image;
     const people: Record<string, CinemaSprite[]> = {};
     for (const [id, p] of Object.entries(PEOPLE)) {
       const rows = ROWS[p.sheet];
@@ -254,8 +262,10 @@ export function loadCinemaArt(): Promise<CinemaArt> {
         return crop(image, (i % 4) * 256, y, 256, end - y);
       });
     }
+    const tree = cell(trees, 4);
+    fillSpecks(tree);
     return {
-      tree: cell(trees, 4),
+      tree,
       rock: cell(details, 3),
       herb: cell(details, 6),
       ground,
@@ -265,7 +275,211 @@ export function loadCinemaArt(): Promise<CinemaArt> {
   })());
 }
 
-/** Draws a sprite with its foot at (x, y), `height` pixels tall. */
+/** Restores contrast and a dark one-pixel outline on a strongly reduced raster. */
+function outline(image: ImageData): void {
+  const { width, height, data } = image;
+  const solid = (x: number, y: number) =>
+    x >= 0 &&
+    y >= 0 &&
+    x < width &&
+    y < height &&
+    (data[(y * width + x) * 4 + 3] ?? 0) > 0;
+  let sum = 0,
+    count = 0;
+  for (let i = 0; i < data.length; i += 4)
+    if ((data[i + 3] ?? 0) > 0) {
+      sum += ((data[i] ?? 0) + (data[i + 1] ?? 0) + (data[i + 2] ?? 0)) / 3;
+      count++;
+    }
+  const mean = count ? sum / count : 0;
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      if (!solid(x, y)) continue;
+      const edge =
+        !solid(x - 1, y) ||
+        !solid(x + 1, y) ||
+        !solid(x, y - 1) ||
+        !solid(x, y + 1);
+      const i = (y * width + x) * 4;
+      for (let k = 0; k < 3; k++) {
+        const v = mean + ((data[i + k] ?? 0) - mean) * 1.45;
+        data[i + k] = Math.max(0, Math.min(255, v * (edge ? 0.42 : 1)));
+      }
+    }
+}
+
+/** Width of the ground tile once its edges are blended into each other. */
+export const GROUND = 595;
+/** A square of a sheet whose last columns and rows fade into its first, so it tiles unseen. */
+function seamless(
+  image: HTMLCanvasElement,
+  x: number,
+  y: number,
+  size: number,
+): HTMLCanvasElement {
+  const c = image.getContext('2d', { willReadFrequently: true });
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = GROUND;
+  const o = canvas.getContext('2d');
+  if (!c || !o) throw new Error('Canvas is unavailable.');
+  const source = c.getImageData(x, y, size, size).data;
+  const out = o.createImageData(GROUND, GROUND);
+  const band = size - GROUND;
+  const at = (u: number, v: number, k: number) =>
+    source[(v * size + u) * 4 + k] ?? 0;
+  for (let v = 0; v < GROUND; v++)
+    for (let u = 0; u < GROUND; u++)
+      for (let k = 0; k < 4; k++) {
+        const fu = Math.min(1, u / band),
+          fv = Math.min(1, v / band);
+        const row = (w: number) =>
+          fu < 1
+            ? at(u + GROUND, w, k) * (1 - fu) + at(u, w, k) * fu
+            : at(u, w, k);
+        out.data[(v * GROUND + u) * 4 + k] =
+          fv < 1 ? row(v + GROUND) * (1 - fv) + row(v) * fv : row(v);
+      }
+  o.putImageData(out, 0, 0);
+  return canvas;
+}
+
+/** Pale background left in the forks of the tree sprite becomes bark-dark. */
+function fillSpecks(s: CinemaSprite): void {
+  const c = s.image.getContext('2d', { willReadFrequently: true });
+  if (!c) return;
+  const pixels = c.getImageData(s.x, s.y, s.width, s.height);
+  const d = pixels.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i] ?? 0,
+      g = d[i + 1] ?? 0,
+      b = d[i + 2] ?? 0;
+    if (
+      (d[i + 3] ?? 0) > 0 &&
+      Math.min(r, g, b) > 95 &&
+      Math.max(r, g, b) - Math.min(r, g, b) < 58
+    ) {
+      d[i] = 46;
+      d[i + 1] = 34;
+      d[i + 2] = 24;
+    }
+  }
+  c.putImageData(pixels, s.x, s.y);
+}
+
+const rasters = new WeakMap<CinemaSprite, Map<number, CinemaSprite>>();
+/**
+ * A pixel-art prop resampled once to `height` art pixels by averaging the source area under
+ * each art pixel, with hard edges. The sheets' own pixels differ from prop to prop; after
+ * this every prop lies on the same grid and is only ever enlarged by whole numbers.
+ */
+export function raster(s: CinemaSprite, height: number): CinemaSprite {
+  const sizes = rasters.get(s) ?? new Map<number, CinemaSprite>();
+  rasters.set(s, sizes);
+  const cached = sizes.get(height);
+  if (cached) return cached;
+  const ratio = s.height / height;
+  const width = Math.max(1, Math.round(s.width / ratio));
+  const source = s.image
+    .getContext('2d', { willReadFrequently: true })
+    ?.getImageData(s.x, s.y, s.width, s.height).data;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const c = canvas.getContext('2d');
+  if (!c || !source) throw new Error('Canvas is unavailable.');
+  const out = c.createImageData(width, height);
+  const stepX = s.width / width;
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const sum = [0, 0, 0];
+      let alpha = 0,
+        count = 0;
+      for (
+        let v = Math.floor(y * ratio);
+        v < Math.max(Math.floor(y * ratio) + 1, Math.floor((y + 1) * ratio));
+        v++
+      )
+        for (
+          let u = Math.floor(x * stepX);
+          u < Math.max(Math.floor(x * stepX) + 1, Math.floor((x + 1) * stepX));
+          u++
+        ) {
+          const i = (v * s.width + u) * 4,
+            a = (source[i + 3] ?? 0) / 255;
+          for (let k = 0; k < 3; k++)
+            sum[k] = (sum[k] ?? 0) + (source[i + k] ?? 0) * a;
+          alpha += a;
+          count++;
+        }
+      const i = (y * width + x) * 4;
+      for (let k = 0; k < 3; k++)
+        out.data[i + k] = alpha ? Math.round((sum[k] ?? 0) / alpha) : 0;
+      out.data[i + 3] = alpha / count >= 0.5 ? 255 : 0;
+    }
+  // Averaging many source pixels washes out a small prop's outline and contrast.
+  if (ratio > 2.5) outline(out);
+  c.putImageData(out, 0, 0);
+  const made = {
+    image: canvas,
+    x: 0,
+    y: 0,
+    width,
+    height,
+    foot: s.foot / ratio,
+  };
+  sizes.set(height, made);
+  return made;
+}
+
+/**
+ * Draws a rastered prop with its foot at (x, y) in CSS pixels: every art pixel is `block`
+ * whole device pixels, on whole device positions and without smoothing. Sway moves the
+ * upper rows sideways by whole art pixels instead of rotating the grid.
+ */
+export function drawPixels(
+  c: CanvasRenderingContext2D,
+  s: CinemaSprite,
+  x: number,
+  y: number,
+  block: number,
+  dpr: number,
+  flip: boolean,
+  lean = 0,
+): void {
+  const foot = Math.round(flip ? s.width - s.foot : s.foot);
+  const left = Math.round(x * dpr) - foot * block,
+    top = Math.round(y * dpr) - s.height * block;
+  const bands = lean ? 4 : 1;
+  c.save();
+  c.imageSmoothingEnabled = false;
+  for (let i = 0; i < bands; i++) {
+    const from = Math.round((s.height * i) / bands),
+      rows = Math.round((s.height * (i + 1)) / bands) - from;
+    const shift = Math.round(lean * (1 - (i + 0.5) / bands)) * block;
+    c.setTransform(
+      flip ? -1 : 1,
+      0,
+      0,
+      1,
+      flip ? left + shift + s.width * block : left + shift,
+      top + from * block,
+    );
+    c.drawImage(
+      s.image,
+      0,
+      from,
+      s.width,
+      rows,
+      0,
+      0,
+      s.width * block,
+      rows * block,
+    );
+  }
+  c.restore();
+}
+
+/** Draws a painted sprite with its foot at (x, y), `height` pixels tall. */
 export function drawSprite(
   c: CanvasRenderingContext2D,
   s: CinemaSprite,

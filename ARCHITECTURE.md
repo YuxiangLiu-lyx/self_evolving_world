@@ -350,7 +350,10 @@ of one request per run for the goal card (the scenario's fixed request text, not
 output). It publishes `presentation/cinema/shots.json`; any mismatch fails the build. The
 page replays every shown round in the verifying worker, draws its own canvas scene from
 those worlds with the Ashen sprite sheets (no Ashen code) and interpolates positions only
-between recorded rounds. `scripts/cinema-record.ts` records a built viewer's shots as
+between recorded rounds. A shot's `talk` list is resolved the
+same way and may name whole consecutive sentences of a speech; the page derives its hold
+times from text length. Pixel-art props are resampled once to 81 art pixels per world unit
+and drawn at one whole-number block size, and the camera settles on multiples of it. `scripts/cinema-record.ts` records a built viewer's shots as
 videos and screenshots into `dist/cinema/`.
 `scripts/demo-build.ts` copies the production build into `dist/demo/` with a
 dependency-free local server, so the presentation runs offline from 127.0.0.1; module
