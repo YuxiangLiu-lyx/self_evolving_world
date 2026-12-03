@@ -298,7 +298,7 @@ export class Launcher {
       pending &&
       !existsSync(this.#declarationPath(dir, pending))
     )
-      void this.#develop();
+      this.#guard(this.#develop());
     else
       this.#spawn(
         pending
@@ -376,7 +376,7 @@ export class Launcher {
     child.on('exit', (code) => {
       if (this.active !== run) return;
       run.worker = null;
-      void this.#exited(code);
+      this.#guard(this.#exited(code));
     });
   }
   async #exited(code: number | null): Promise<void> {
@@ -443,22 +443,36 @@ export class Launcher {
   #stopped(message: string): void {
     const run = this.active;
     if (!run) return;
-    try {
-      const paths = runPaths(run.dir);
-      void loadRunPackages(run.dir).then((packages) => {
+    run.message = message;
+    rmSync(resolve(runPaths(run.dir).run, 'stop'), { force: true });
+    // The run counts as stopped only once its checkpoint is written (or could not be).
+    void loadRunPackages(run.dir)
+      .then((packages) => {
+        const paths = runPaths(run.dir);
         const rebuilt = rebuildShowcase(
           paths,
           () => undefined,
           (w) => runRegistry(w, packages),
         );
         writeCheckpoint(paths, rebuilt.state, message);
+      })
+      .catch((error: unknown) => {
+        run.message = `${message} The stop checkpoint failed (${this.redact(error instanceof Error ? error.message : String(error))}); resume rebuilds from the newest valid checkpoint.`;
+      })
+      .finally(() => {
+        run.state = 'stopped';
       });
-    } catch {
-      // The newest checkpoint stays; resume rebuilds from it.
-    }
-    run.state = 'stopped';
-    run.message = message;
-    rmSync(resolve(runPaths(run.dir).run, 'stop'), { force: true });
+  }
+  /** Any error of the supervisor marks the run failed instead of ending the launcher. */
+  #guard(task: Promise<void>): void {
+    const run = this.active;
+    void task.catch((error: unknown) => {
+      if (!run) return;
+      run.state = 'failed';
+      run.message = this.redact(
+        `The launcher could not continue the run: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    });
   }
   /** Run the developer for the waiting handoff, then hand its result to a new worker. */
   async #develop(): Promise<void> {

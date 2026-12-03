@@ -26,6 +26,9 @@ survives a stop or a crash, without a hosted service.
   times in ten minutes, and checkpoints after a stop. A run's own registry supplies its generated
   packages. Its call budgets per role are enforced before each request; the world's attempt
   budgets stay as a far backstop.
+- **Saved settings and gateways.** `pnpm world -- --start settings.json` starts a run from a saved
+  configuration (keys from environment variables). The Anthropic provider also accepts an
+  optional base URL, for a gateway (and the tests' fake server).
 - **Keys.** The launcher keeps keys in memory. A worker receives them on its standard input,
   never in its environment, arguments or files; key variables are removed from every child's
   environment.

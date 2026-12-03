@@ -28,6 +28,32 @@ Open the address it prints (`http://127.0.0.1:4190/` by default; `pnpm world -- 
 chooses another port). The first start builds the page and, if it is missing, the observatory
 (`pnpm build`), which takes a minute or two.
 
+### Start from saved settings
+
+`pnpm world -- --start <settings.json>` serves the page and starts a run with saved settings, as
+**Start** does. Keys come from the environment variables below. Two examples, 3 people for 20
+rounds each:
+
+- [`try-configs/chatgpt-signin.json`](try-configs/chatgpt-signin.json): ChatGPT sign-in for all
+  three roles.
+
+  ```sh
+  pnpm experiment:login
+  pnpm world -- --start docs/try-configs/chatgpt-signin.json
+  ```
+
+- [`try-configs/api-keys.json`](try-configs/api-keys.json): one Anthropic key, a different
+  model per role (Claude Haiku 5.5 for decisions, Claude Sonnet 5.5 for the World Agent, Claude
+  Opus 5.5 for the developer).
+
+  ```sh
+  read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+  pnpm world -- --start docs/try-configs/api-keys.json
+  ```
+
+  To use another provider for a role, change its `kind`, `model` and, for an OpenAI-compatible
+  server, `baseUrl`, and set that role's key variable (for example `SEW_DECISION_API_KEY`).
+
 ## Sign-in and API keys
 
 Each role has a provider:
@@ -36,7 +62,7 @@ Each role has a provider:
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | ChatGPT sign-in   | Nothing. Press **Sign in with ChatGPT**: it runs `pnpm experiment:login` (a browser window opens). The page shows only whether a session exists.                   |
 | OpenAI-compatible | A base URL, a model name and, for hosted services, a key. `https://api.openai.com/v1`, `https://openrouter.ai/api/v1`, `http://localhost:11434/v1` (Ollama), vLLM. |
-| Anthropic         | A model name and a key. The Messages API with structured JSON output.                                                                                              |
+| Anthropic         | A model name and a key. The Messages API with structured JSON output; optionally a gateway base URL.                                                               |
 
 Type a key into the role's key field and press **Use key**, or set an environment variable
 before `pnpm world`:

@@ -50,3 +50,31 @@ model separately for decision agents, the World Agent and the developer.
 
 - `pnpm validate` passes with the new tests.
 - The genesis with the six culture v2 people on the ring equals `long-culture-v2`'s.
+
+## Results
+
+- `pnpm world` (`scripts/world.ts`, `world-server.ts`, `world-run.ts`, `world-config.ts`), the
+  page (`apps/viewer/world.html`, `world-launcher.ts`, `vite.world.config.ts`), the genesis
+  (`apps/simulator/src/long-launcher.ts`), [docs/try.md](../../try.md) and two example settings
+  in `docs/try-configs/` for `pnpm world -- --start`.
+- Tests: 5 genesis tests (the six culture v2 people on the ring give exactly the
+  `long-culture-v2` world) and 6 launcher tests. The end-to-end run used an OpenAI-compatible fake
+  server for decisions, an Anthropic fake server for the World Agent and the ChatGPT sign-in
+  transport with an injected fetch for the developer; the developer registered its package with
+  one reply and one validation and the run completed. A run stopped near round 4 resumed to round
+  24 with as many decision requests as answered decisions. A decision budget of 2 stopped the run
+  after 2 requests. No fake key appeared in any run file.
+- A page check with Playwright against a fake 30-round run found the map (4 people), the status,
+  calls per role, outputs per model, the request list and 16 feed events, no console error and no
+  horizontal overflow at 420 px. The screenshot itself was not viewed (a refused read, recorded
+  in `validation-results/handoffs/refusals.md`).
+- `pnpm validate` passed locally before the `--start` option, the example settings and the
+  supervisor's error guard were added; the launcher tests pass after them.
+
+## Limitations
+
+- No real provider was called; the ChatGPT sign-in, OpenAI-compatible and Anthropic paths were
+  exercised only against fakes.
+- The observatory cannot replay rounds in which a generated capability acts (its registry lacks
+  the run's packages); the launcher page shows the live map only, not a scrubbable history.
+- One run at a time; a run's settings cannot change after it starts.
