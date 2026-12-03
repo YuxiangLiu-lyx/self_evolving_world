@@ -107,6 +107,16 @@ API with `fetch`; `provider-role.ts` adds one repair retry, the provider ledger,
 the connection test and `pipelineProvider`, a `V7Provider` built on `continuousRequest`. No
 experiment or showcase path uses it.
 
+### Built-in developer
+
+The built-in developer ([ADR-0041](docs/decisions/0041-built-in-developer.md)) implements one
+capability package per development handoff of a local run. `scripts/world-developer.ts` runs the
+bounded loop (or an external `claude -p` or `codex exec`) on the developer role's model;
+`world-developer-sandbox.ts` is its only file access; `world-developer-check.ts` is the fixed
+validation command run in a child process with `world-developer.vitest.config.ts`;
+`world-registry.ts` copies validated packages with file hashes to `runs/<run>/registry/` and
+loads them from there only. Repository packages and the world core never change.
+
 ## Survival programs
 
 The optional [survival extension](docs/SURVIVAL_EXPERIMENT.md) uses core survival.ts for immutable vital transitions and program.ts for finite behavior parsing, scheduling and deterministic reconstruction. Base skills remain in world.ts; its internal round resolver can retain idle/dead occupancy without generating synthetic base actions. Public APIs expose createSurvivalWorld, stepSurvivalRound and bounded program-run operations. No core module imports Node, networking, clocks or external AI.
