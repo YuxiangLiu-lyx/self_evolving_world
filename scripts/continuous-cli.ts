@@ -26,6 +26,7 @@ import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { initialOpenWorld } from '../apps/simulator/src/open-scenario.js';
 import { openPreflight } from './open-preflight.js';
+import { SHOWCASE } from '../apps/simulator/src/long-showcase.js';
 import type { V7World } from '@self-evolving-world/world-core';
 import { selectModel } from '../apps/simulator/src/responses.js';
 import { continuousProvider } from '../apps/simulator/src/continuous-provider.js';
@@ -164,6 +165,15 @@ try {
         baseline: openPreflight(LONG_IMPORT.rounds, genesis),
         stationary: longPreflight(genesis, { requireHardship: false }),
         importedFrom: source.proof,
+      };
+    else if (long === 'long-culture-v2-showcase')
+      // The cold basin kills a person who stays, by design: the oracle reports deaths over the
+      // planned rounds instead of failing (docs/presentation/showcase-design.md).
+      preflight = {
+        baseline: openPreflight(SHOWCASE.rounds, genesis, undefined, {
+          report: true,
+        }),
+        stationary: longPreflight(genesis, { requireHardship: false }),
       };
     else
       preflight = {
