@@ -192,7 +192,7 @@ function talkTimes(s: CinemaShot, seconds: number): number[] {
       ? CUT_SECONDS
       : travelSeconds(beat.round - previous.round);
   });
-  return talkHolds(
+  const held = talkHolds(
     steps.map((step) => {
       const beat = s.beats[step.beat];
       return beat ? readingLength(step, beat) : 0;
@@ -200,6 +200,11 @@ function talkTimes(s: CinemaShot, seconds: number): number[] {
     travelling,
     seconds,
   );
+  // The planned playing time, from the first screen to the end of the last hold.
+  root.dataset.seconds = (travelling + held.reduce((a, b) => a + b, 0)).toFixed(
+    1,
+  );
+  return held;
 }
 
 /** Seconds a step holds once its round is reached, for autoplay. */
@@ -1030,12 +1035,20 @@ async function open(position: number): Promise<void> {
   root.dataset.state = 'loading';
   const total = next.rounds.length * next.panes.length;
   let done = 0;
-  for (const p of panes) {
-    const frames = await verify(p.run, next.rounds, token, (round) => {
-      done++;
-      status.textContent = `Verifying ${p.run.toUpperCase()} round ${String(round)} (${String(done)} of ${String(total)})`;
-    });
-    if (!frames || token !== loadToken) return;
+  // Each run has its own worker, so the two arms of a split shot verify side by side.
+  const loaded = await Promise.all(
+    panes.map((p) =>
+      verify(p.run, next.rounds, token, (round) => {
+        if (token !== loadToken) return;
+        done++;
+        status.textContent = `Verifying ${p.run.toUpperCase()} round ${String(round)} (${String(done)} of ${String(total)})`;
+      }),
+    ),
+  );
+  if (token !== loadToken) return;
+  for (const [i, frames] of loaded.entries()) {
+    const p = panes[i];
+    if (!frames || !p) return;
     p.frames = frames;
   }
   names = new Map(

@@ -38,6 +38,8 @@ The user accepted the cinema page and asked for a shorter cut for the talk, unif
 - Review: a subagent that had not seen the code reviewed the first set (59 files at full size, 139 as thumbnails) and then verified the second (49 at full size, 125 as thumbnails). It confirmed the pixel grid by measurement and found no remaining must-fix for the talk cut at 1920 × 1080. It did not see the last corrections (tighter canopy openings, brighter listeners, darker label areas, plots on the grid, no label cut by the top edge) or any motion.
 - R8: `dist/cinema/talk/` has one 1920 × 1080 video per shot and `all-in-one.webm`. The videos keep about half a second of the loading screen; `all-in-one.webm` lasts 2 min 54 s.
 
+- CI: the first run of PR #53 was cancelled at the 45-minute job limit without a reported test failure. On slow cores with two workers the cinema tests took 11.4 minutes. They now open the page 12 times instead of 19 and take 9.3 minutes, with the 1920 × 1080 layout checked for the first screen of every kind in every shot. The two arms of shot 1 are verified side by side, which shortened its loading from 6.1 to 3.4 seconds. The limit itself was not changed.
+
 ## Limitations
 
 - The reviewer recommended adding Ivo's round-71 line to shot 1, so that the left side is heard. It was left out because the user named the beats to keep; it would add about six seconds.
