@@ -95,6 +95,18 @@ The simulator owns [OAuth](apps/simulator/src/chatgpt-auth.ts) and the [Response
 
 OAuth uses the documented loopback/PKCE flow, verified identity and explicit plan permission. The credential file stays in the user's application configuration directory, outside the repository and viewer. The transport uses only the public Responses API, requests streaming with storage disabled, requires a completed response, and permits no model tools or continuation. Complete JSON responses undergo the same checks if returned despite streaming being requested. Missing Content-Type is handled by recognizing SSE or JSON from the bounded body, without relaxing completion or action checks. The output records the received format. The CLI saves bounded response evidence with bearer redaction for offline diagnosis, including failures. Captured metadata and recorded transport errors are also redacted, and credential-bearing decisions are rejected; response capture does not issue new requests. [ADR-0007](docs/decisions/0007-single-round-model-adapter.md) explains these choices and limitations.
 
+### Local providers
+
+The opt-in provider layer ([ADR-0040](docs/decisions/0040-local-providers.md)) lets a local run
+choose a provider and model per role (decision agents, World Agent, developer) without changing
+the experiments' transport. `provider-config.ts` validates key-free configurations;
+`provider-keys.ts` holds keys in memory only and redacts them; `provider-schema.ts` validates
+replies strictly and adapts schemas for Anthropic; `provider-transports.ts` sends a neutral
+request through the existing plan-funded Responses transport, Chat Completions or the Messages
+API with `fetch`; `provider-role.ts` adds one repair retry, the provider ledger, outcome counts,
+the connection test and `pipelineProvider`, a `V7Provider` built on `continuousRequest`. No
+experiment or showcase path uses it.
+
 ## Survival programs
 
 The optional [survival extension](docs/SURVIVAL_EXPERIMENT.md) uses core survival.ts for immutable vital transitions and program.ts for finite behavior parsing, scheduling and deterministic reconstruction. Base skills remain in world.ts; its internal round resolver can retain idle/dead occupancy without generating synthetic base actions. Public APIs expose createSurvivalWorld, stepSurvivalRound and bounded program-run operations. No core module imports Node, networking, clocks or external AI.

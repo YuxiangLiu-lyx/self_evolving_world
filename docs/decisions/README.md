@@ -66,3 +66,4 @@ For a material change to an accepted decision, create a new ADR and mark the old
 - [0030](0030-checkpoint-import.md): import a retained checkpoint as a new genesis, with inherited development scopes and newcomers.
 - [0031](0031-villages.md): two villages on a wide map with a separation proof, herd groups, a first-window setting and a larger computation budget for this tag.
 - [0032](0032-showcase-run.md): the showcase tag's local cold, arrivals and reactions, durable writes, call reuse on resume and a supervised resumable run.
+- [0040](0040-local-providers.md): provider layer for local runs (ChatGPT sign-in, OpenAI-compatible, Anthropic), strict JSON validation with one repair, a provider ledger and in-memory keys.
