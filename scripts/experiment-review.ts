@@ -255,12 +255,31 @@ export function checkAnalysis(root: string, id: string, taskId: string): void {
       'Analysis identity or readable report differs from its record.',
     );
 }
+/** Each replay study keeps its results beside a readable report. */
+function checkReplays(directory: string): void {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isFile() && /^(call-ledger\.json|README\.md)$/.test(entry.name))
+      continue;
+    const files = entry.isDirectory()
+      ? readdirSync(resolve(directory, entry.name))
+      : [];
+    if (!files.includes('results.json') || !files.includes('report.md'))
+      throw new Error(
+        `Replay study ${entry.name} needs results.json and report.md.`,
+      );
+  }
+}
 export function checkAnalyses(root: string): void {
   const directory = resolve(root, 'experiment/analyses');
   if (!existsSync(directory)) return;
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     if (!entry.isDirectory())
       throw new Error('Analysis archives must be experiment directories.');
+    // Decision replays cover several archives; `pnpm experiment:replay -- verify` checks them.
+    if (entry.name === 'replay') {
+      checkReplays(resolve(directory, entry.name));
+      continue;
+    }
     const id = experimentId(entry.name);
     const files = readdirSync(resolve(directory, id));
     for (const file of files) {

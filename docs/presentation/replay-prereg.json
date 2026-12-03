@@ -1,0 +1,1411 @@
+{
+  "format": "self-evolving-world/replay-preregistration",
+  "version": 1,
+  "seed": 20261203,
+  "model": "gpt-6.1-sol",
+  "limits": { "total": 650, "r2": 288 },
+  "fidelity": [
+    {
+      "archive": "ex16",
+      "calls": 492,
+      "currentEqual": 492,
+      "measureEqual": 492,
+      "echoed": 489,
+      "echoEqual": 489,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "691ba366fd3cba2b9d21d52784f94401adacb4b2238e50baa28c52120db671e4",
+          "current": "691ba366fd3cba2b9d21d52784f94401adacb4b2238e50baa28c52120db671e4"
+        },
+        {
+          "call": "ordinary-257",
+          "revision": 5,
+          "retained": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+          "current": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204"
+        },
+        {
+          "call": "ordinary-528",
+          "revision": 16,
+          "retained": "572b9e3c8b51b2d4a67ceebca630f6274130e75fc52596e9c697251a12105840",
+          "current": "572b9e3c8b51b2d4a67ceebca630f6274130e75fc52596e9c697251a12105840"
+        }
+      ]
+    },
+    {
+      "archive": "ex18",
+      "calls": 178,
+      "currentEqual": 178,
+      "measureEqual": 178,
+      "echoed": 178,
+      "echoEqual": 178,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "1bcf5d8028a6825f49e5a91ec86937cab4c6d30b5727e920bc5ab5e07d8eaeb7",
+          "current": "1bcf5d8028a6825f49e5a91ec86937cab4c6d30b5727e920bc5ab5e07d8eaeb7"
+        },
+        {
+          "call": "ordinary-96",
+          "revision": 2,
+          "retained": "0cc768e5fb707699894791eb18c71b55a211f70d4cfe975308e261a661789d64",
+          "current": "0cc768e5fb707699894791eb18c71b55a211f70d4cfe975308e261a661789d64"
+        },
+        {
+          "call": "ordinary-190",
+          "revision": 4,
+          "retained": "f15574ea576d91390146d1042b0ff99f05fec365c155705ba220617cd8359131",
+          "current": "f15574ea576d91390146d1042b0ff99f05fec365c155705ba220617cd8359131"
+        }
+      ]
+    },
+    {
+      "archive": "ex19",
+      "calls": 161,
+      "currentEqual": 161,
+      "measureEqual": 161,
+      "echoed": 161,
+      "echoEqual": 161,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "f19e1a18b7cac6e09b4e77a1830a9a386f58bbac1173e64fd35ea8d66c03271f",
+          "current": "f19e1a18b7cac6e09b4e77a1830a9a386f58bbac1173e64fd35ea8d66c03271f"
+        },
+        {
+          "call": "ordinary-91",
+          "revision": 4,
+          "retained": "e59f269ec8091b3a34a64539a702bd953a17d4716832b903f2f57c491e1faffd",
+          "current": "e59f269ec8091b3a34a64539a702bd953a17d4716832b903f2f57c491e1faffd"
+        },
+        {
+          "call": "ordinary-176",
+          "revision": 5,
+          "retained": "f85a59db035e831dc4462dbebcd1190ecddf4a9c08836e7b0c6f4d1c6efb8016",
+          "current": "f85a59db035e831dc4462dbebcd1190ecddf4a9c08836e7b0c6f4d1c6efb8016"
+        }
+      ]
+    },
+    {
+      "archive": "ex20",
+      "calls": 123,
+      "currentEqual": 123,
+      "measureEqual": 123,
+      "echoed": 122,
+      "echoEqual": 122,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "cf414a6ed7357eff23f182693ecfe3979195f93103785916ffa1d3bd847ef7c6",
+          "current": "cf414a6ed7357eff23f182693ecfe3979195f93103785916ffa1d3bd847ef7c6"
+        },
+        {
+          "call": "ordinary-68",
+          "revision": 3,
+          "retained": "288043d2d82f5fe5df8c83f9831125301dafa3a2ec607ceb417c8f77938be5ed",
+          "current": "288043d2d82f5fe5df8c83f9831125301dafa3a2ec607ceb417c8f77938be5ed"
+        },
+        {
+          "call": "ordinary-129",
+          "revision": 3,
+          "retained": "d514a96931bbd96a4a6b120b1ee4900149188e4619ea522cd1552d497cbb5547",
+          "current": "d514a96931bbd96a4a6b120b1ee4900149188e4619ea522cd1552d497cbb5547"
+        }
+      ]
+    },
+    {
+      "archive": "ex21",
+      "calls": 123,
+      "currentEqual": 123,
+      "measureEqual": 123,
+      "echoed": 123,
+      "echoEqual": 123,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "ec05bc0a1fdda61e603428fb9c48bad5224d4f0974720884c0dbceaa606eb41c",
+          "current": "ec05bc0a1fdda61e603428fb9c48bad5224d4f0974720884c0dbceaa606eb41c"
+        },
+        {
+          "call": "ordinary-72",
+          "revision": 4,
+          "retained": "ea0dd6c539c79efaec1997482f524986808f62edb4b3880da22ea20418932dfc",
+          "current": "ea0dd6c539c79efaec1997482f524986808f62edb4b3880da22ea20418932dfc"
+        },
+        {
+          "call": "ordinary-136",
+          "revision": 5,
+          "retained": "d78b4c81b7d1b1df018190e04a1c34e35373d33b891e261c1e785d276597b49e",
+          "current": "d78b4c81b7d1b1df018190e04a1c34e35373d33b891e261c1e785d276597b49e"
+        }
+      ]
+    },
+    {
+      "archive": "ex22",
+      "calls": 123,
+      "currentEqual": 123,
+      "measureEqual": 123,
+      "echoed": 123,
+      "echoEqual": 123,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "1a69c305d8fc72e3615da6042032a5f31a745350257b92f7f5cfefd58617e14a",
+          "current": "1a69c305d8fc72e3615da6042032a5f31a745350257b92f7f5cfefd58617e14a"
+        },
+        {
+          "call": "ordinary-64",
+          "revision": 2,
+          "retained": "ad215eb36a15418af871fd0490653971f18f303664d5bf96b9f17f17d1df48d6",
+          "current": "ad215eb36a15418af871fd0490653971f18f303664d5bf96b9f17f17d1df48d6"
+        },
+        {
+          "call": "ordinary-129",
+          "revision": 3,
+          "retained": "b2c405dfea96ad1e404b61495e796610533e844fb95cf577f33d417e52294f31",
+          "current": "b2c405dfea96ad1e404b61495e796610533e844fb95cf577f33d417e52294f31"
+        }
+      ]
+    },
+    {
+      "archive": "ex23",
+      "calls": 161,
+      "currentEqual": 161,
+      "measureEqual": 161,
+      "echoed": 161,
+      "echoEqual": 161,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "13f5c402bb0667847b6ed23a40fc25443d1f2f2d6c326643f9b6cb6fa2bc522a",
+          "current": "13f5c402bb0667847b6ed23a40fc25443d1f2f2d6c326643f9b6cb6fa2bc522a"
+        },
+        {
+          "call": "ordinary-99",
+          "revision": 5,
+          "retained": "571f1ce42b821454721655917cb90580fb9ca4186ed27ef11ea5c95c41fe30de",
+          "current": "571f1ce42b821454721655917cb90580fb9ca4186ed27ef11ea5c95c41fe30de"
+        },
+        {
+          "call": "ordinary-179",
+          "revision": 5,
+          "retained": "18ccecace0117683e822458d8b2afa19e33021fa6016957101f0ef515cf22654",
+          "current": "18ccecace0117683e822458d8b2afa19e33021fa6016957101f0ef515cf22654"
+        }
+      ]
+    },
+    {
+      "archive": "ex24",
+      "calls": 129,
+      "currentEqual": 129,
+      "measureEqual": 129,
+      "echoed": 129,
+      "echoEqual": 129,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "ca473c041c7ff073aef6036ed6f0c8315d55119e1ffc91c0dd847d0571292e66",
+          "current": "ca473c041c7ff073aef6036ed6f0c8315d55119e1ffc91c0dd847d0571292e66"
+        },
+        {
+          "call": "ordinary-78",
+          "revision": 5,
+          "retained": "90a48b5c8e2206ceae2c02e51c79380b4a298671d0fb29ab197cd5622fc1e505",
+          "current": "90a48b5c8e2206ceae2c02e51c79380b4a298671d0fb29ab197cd5622fc1e505"
+        },
+        {
+          "call": "ordinary-150",
+          "revision": 7,
+          "retained": "656091b1f923ad6b74a3ca512ad6239483790d8d026a6a652eaa2f48e3072fe7",
+          "current": "656091b1f923ad6b74a3ca512ad6239483790d8d026a6a652eaa2f48e3072fe7"
+        }
+      ]
+    },
+    {
+      "archive": "ex25",
+      "calls": 210,
+      "currentEqual": 210,
+      "measureEqual": 210,
+      "echoed": 210,
+      "echoEqual": 210,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "4148bbfe57f065e8fd6641c1bbc33ca18c0f5643b3538a5e8274c863e5f430a9",
+          "current": "4148bbfe57f065e8fd6641c1bbc33ca18c0f5643b3538a5e8274c863e5f430a9"
+        },
+        {
+          "call": "ordinary-115",
+          "revision": 4,
+          "retained": "bebcfc47da22a242e03fa431fa7c6827d640c32dfeb2e46f0fb03d13617b9a49",
+          "current": "bebcfc47da22a242e03fa431fa7c6827d640c32dfeb2e46f0fb03d13617b9a49"
+        },
+        {
+          "call": "ordinary-233",
+          "revision": 6,
+          "retained": "e20e0a81425a4f8658c045765716de57cc555a0c4e97c21c0982f8d0577c7e56",
+          "current": "e20e0a81425a4f8658c045765716de57cc555a0c4e97c21c0982f8d0577c7e56"
+        }
+      ]
+    },
+    {
+      "archive": "ex26",
+      "calls": 263,
+      "currentEqual": 263,
+      "measureEqual": 263,
+      "echoed": 262,
+      "echoEqual": 262,
+      "hashes": [
+        {
+          "call": "ordinary-1",
+          "revision": 1,
+          "retained": "6a2336a48700abf2ccc0370cf0d4072c1f08298624883ee152ff28ea582169de",
+          "current": "6a2336a48700abf2ccc0370cf0d4072c1f08298624883ee152ff28ea582169de"
+        },
+        {
+          "call": "ordinary-140",
+          "revision": 4,
+          "retained": "63c9bd8307ce8cbda5c7f0906ab0d7320ad1eec38cb8be9be13f666e71725150",
+          "current": "63c9bd8307ce8cbda5c7f0906ab0d7320ad1eec38cb8be9be13f666e71725150"
+        },
+        {
+          "call": "ordinary-284",
+          "revision": 9,
+          "retained": "6316df1d40196e54019ac8abdc691e452c724d5ccf58b0c038ef88d04b429f7a",
+          "current": "6316df1d40196e54019ac8abdc691e452c724d5ccf58b0c038ef88d04b429f7a"
+        }
+      ]
+    }
+  ],
+  "r1": {
+    "archives": [
+      "ex16",
+      "ex19",
+      "ex20",
+      "ex21",
+      "ex22",
+      "ex23",
+      "ex24",
+      "ex25",
+      "ex26"
+    ],
+    "eligible": [
+      {
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "eligible": 71,
+        "chosen": 15
+      },
+      {
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "early",
+        "eligible": 8,
+        "chosen": 5
+      },
+      {
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "early",
+        "eligible": 9,
+        "chosen": 4
+      },
+      {
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "late",
+        "eligible": 7,
+        "chosen": 4
+      },
+      {
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "eligible": 144,
+        "chosen": 4
+      },
+      {
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "early",
+        "eligible": 32,
+        "chosen": 2
+      },
+      {
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "late",
+        "eligible": 63,
+        "chosen": 4
+      },
+      {
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "late",
+        "eligible": 26,
+        "chosen": 2
+      }
+    ],
+    "arms": ["OLD", "OPEN", "OPEN-NOLEAN"],
+    "replicates": 2,
+    "socialInterfaces": ["tell", "name", "mark", "invite"],
+    "expressiveCapabilities": {
+      "apply-marking-material": "apply-marking-material@1",
+      "draw-from-observation": "draw-from-observation@1",
+      "vocal-music": "vocal-music@1",
+      "reciprocal-conversation": "reciprocal-conversation@1"
+    },
+    "messageLabels": ["location", "inventory", "trade", "knowledge", "social"],
+    "states": [
+      {
+        "archive": "ex23",
+        "call": "ordinary-55",
+        "actor": "ivo",
+        "tick": 17,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+        "armSha256": {
+          "OLD": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+          "OPEN": "85b321f986215280e8373994ed594c59ca60f43492820ded82c20d10da7b708d",
+          "OPEN-NOLEAN": "4417d7812c3d3c336c34dd1ff203617fb6b5453764688e442407c427a8881620"
+        }
+      },
+      {
+        "archive": "ex21",
+        "call": "ordinary-3",
+        "actor": "lin",
+        "tick": 0,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "580cb00f6ccf7bddb4c79e0f44ca63f474f7e2fff393f07141ec23e312ff4507",
+        "armSha256": {
+          "OLD": "580cb00f6ccf7bddb4c79e0f44ca63f474f7e2fff393f07141ec23e312ff4507",
+          "OPEN": "895586155c4b783edede2a86133fcb66d2c3bfd432ce1a5bb1fe04f32aa74b2e",
+          "OPEN-NOLEAN": "1754456621d24ef4b6b6f7dc74f223f5772c47ec3b90bc64a2af8e126b385eb4"
+        }
+      },
+      {
+        "archive": "ex19",
+        "call": "ordinary-87",
+        "actor": "moss",
+        "tick": 31,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+        "armSha256": {
+          "OLD": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+          "OPEN": "18b8a48f2f83b2a1d6b32f8c82ea8d5d06c864bb9c9b65746b5e079b26f1997a",
+          "OPEN-NOLEAN": "d01cf92b19eff219c470fb85abd8cdea46ab6d7a589f8bceda895ac485c4ccb0"
+        }
+      },
+      {
+        "archive": "ex23",
+        "call": "ordinary-83",
+        "actor": "wren",
+        "tick": 24,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+        "armSha256": {
+          "OLD": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+          "OPEN": "961174b25637f521aa3287ee16c58d0b40f8a286bb75b4ce6907aed9a3a28754",
+          "OPEN-NOLEAN": "0fe54ac0310ee1090b59a05ed065163c7aac87c6321e43d4a034961c76d11560"
+        }
+      },
+      {
+        "archive": "ex21",
+        "call": "ordinary-18",
+        "actor": "ivo",
+        "tick": 0,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+        "armSha256": {
+          "OLD": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+          "OPEN": "da8437807b13a578ef341c2a436d845a4e8aeedce4b51485bc71c11b84c47fe9",
+          "OPEN-NOLEAN": "a4e83559e72f54f04c1e2b2bddbdea9e4ea93b9855b7e0c3a758b4e2bf6eb5b1"
+        }
+      },
+      {
+        "archive": "ex19",
+        "call": "ordinary-160",
+        "actor": "lin",
+        "tick": 68,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "9739b6066b9c69d8ee35af45571097e56d4a834537af52f64403ee42003e99bc",
+        "armSha256": {
+          "OLD": "9739b6066b9c69d8ee35af45571097e56d4a834537af52f64403ee42003e99bc",
+          "OPEN": "e081cd54540efea47af6f63341e9de61e23d6ba8022e8d11ab068c13c94b7193",
+          "OPEN-NOLEAN": "5914bf78898a0cb0d7864288a08812e5c4070d93ac308731e184f1d6e2767859"
+        }
+      },
+      {
+        "archive": "ex23",
+        "call": "ordinary-149",
+        "actor": "kai",
+        "tick": 60,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+        "armSha256": {
+          "OLD": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+          "OPEN": "36f11fe33bc264b26523d2843e08c5505b0f2e915a94143adafb0b19c9453ff4",
+          "OPEN-NOLEAN": "5d513783a8777ceada3176c3d71176e414fc87a7165e0990558347e6806be518"
+        }
+      },
+      {
+        "archive": "ex21",
+        "call": "ordinary-6",
+        "actor": "moss",
+        "tick": 0,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "2fcd0173bc91eb794f13e575ef975fe69838cc87d70b9ac43e3bc984c793f14c",
+        "armSha256": {
+          "OLD": "2fcd0173bc91eb794f13e575ef975fe69838cc87d70b9ac43e3bc984c793f14c",
+          "OPEN": "efd2004cf17ce23df155a13bbdf5aaf3cf6d0e8d8296b9c34eb62607b6fa1c17",
+          "OPEN-NOLEAN": "621f7b256ba8ed759b89eb5c9d0b6fe9b8b7eb1f5260e0687df1ca76b0f8a902"
+        }
+      },
+      {
+        "archive": "ex19",
+        "call": "ordinary-26",
+        "actor": "wren",
+        "tick": 9,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "ec8dae88561bc9f2dda31da760132fe995eb04314a510e10f7ac8b87ebaf28f4",
+        "armSha256": {
+          "OLD": "ec8dae88561bc9f2dda31da760132fe995eb04314a510e10f7ac8b87ebaf28f4",
+          "OPEN": "1c2a6ff25e548997fbbc2f9b5697c492e90af31b5626244f1d1e244da0fdf4ff",
+          "OPEN-NOLEAN": "a17f340158a2437050f0198d872eb9ed6e9150d8f7e011bc03b530305e0d0d83"
+        }
+      },
+      {
+        "archive": "ex23",
+        "call": "ordinary-173",
+        "actor": "ivo",
+        "tick": 72,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "b707841d7bf6e8b1024a15c79133f637cebf52184d86d97393274a1383f46a2b",
+        "armSha256": {
+          "OLD": "b707841d7bf6e8b1024a15c79133f637cebf52184d86d97393274a1383f46a2b",
+          "OPEN": "d7f9f098f291823cb52b7b0d6f79a0bd177acbdf5a5365026b4c3b35d7977a68",
+          "OPEN-NOLEAN": "e9c5925f4be2a328ab56f436f094df5b42ceda303349fd661d345e46543e8cd4"
+        }
+      },
+      {
+        "archive": "ex21",
+        "call": "ordinary-53",
+        "actor": "sol",
+        "tick": 13,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "d7e54fcc7a429099185e1b02517f51e4489d2e125eace356820de47f045a9d2a",
+        "armSha256": {
+          "OLD": "d7e54fcc7a429099185e1b02517f51e4489d2e125eace356820de47f045a9d2a",
+          "OPEN": "125a4677de5d7ef685532813e21202300355f60b68722129332e25b797b6d0e9",
+          "OPEN-NOLEAN": "47135464d940bbedf585180c9c4a6c55d3f55fd8266a1eb3b0d86c3d0c0daeb2"
+        }
+      },
+      {
+        "archive": "ex19",
+        "call": "ordinary-95",
+        "actor": "kai",
+        "tick": 35,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "e31389f089c58237eb194f7559678e0ec88403db7bb0b23382a541057ce884ee",
+        "armSha256": {
+          "OLD": "e31389f089c58237eb194f7559678e0ec88403db7bb0b23382a541057ce884ee",
+          "OPEN": "d283fd5736b2f05651e8941bae4c54d6863a597bac731607ba3102263f9ee20c",
+          "OPEN-NOLEAN": "6bc35962866595415bbcad1e20a6a6569c8f986a6bb37b3cf0502cb1c9bff89c"
+        }
+      },
+      {
+        "archive": "ex23",
+        "call": "ordinary-111",
+        "actor": "sol",
+        "tick": 38,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "aaf0dd6adaec3227ba1c2c14c453fb7f5c4b795fb5861a6ba0a226faaaafa909",
+        "armSha256": {
+          "OLD": "aaf0dd6adaec3227ba1c2c14c453fb7f5c4b795fb5861a6ba0a226faaaafa909",
+          "OPEN": "0bb3cf8fe31c822f577ce449468197ca88d3f6cfa215b27be5b52ee59c8a8cf7",
+          "OPEN-NOLEAN": "b894a8215634c88c20e4ee96fcf0ea753bf6b6a5be03d16061c218338d4669de"
+        }
+      },
+      {
+        "archive": "ex21",
+        "call": "ordinary-103",
+        "actor": "kai",
+        "tick": 28,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+        "armSha256": {
+          "OLD": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+          "OPEN": "c0468da4ea6076f9f743fec1672e0db67e978e3f2ca7cabe3d4d355036ff7734",
+          "OPEN-NOLEAN": "aa27a36103c668050f690c152babd60d1e8dcc26438275f287692ef329925498"
+        }
+      },
+      {
+        "archive": "ex19",
+        "call": "ordinary-134",
+        "actor": "wren",
+        "tick": 50,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "1e4eb3e55048da1f26206f25956ad81fdb461ec14b7b141b809d042a7fbad300",
+        "armSha256": {
+          "OLD": "1e4eb3e55048da1f26206f25956ad81fdb461ec14b7b141b809d042a7fbad300",
+          "OPEN": "2b3d028225ef4910299ef534df192e8e22c41c6c4b1041d13d7726013ce2ec3e",
+          "OPEN-NOLEAN": "0340dfef35ed0d9be69bf7381d2c6827d1461dc6ee709b10aea498e1d398212a"
+        }
+      },
+      {
+        "archive": "ex23",
+        "call": "ordinary-134",
+        "actor": "sol",
+        "tick": 51,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "19a94173dfec55354241c949fefff78ccc3e2003b6e826efc6b447c9ff9168e1",
+        "armSha256": {
+          "OLD": "19a94173dfec55354241c949fefff78ccc3e2003b6e826efc6b447c9ff9168e1",
+          "OPEN": "3307f3e701c1f43f380bbae4655c3aabc9c133de4207c40b3f3d09dbc31ce18e",
+          "OPEN-NOLEAN": "278e5014a466b08e1a6bc6e0212b4b4c0fcd0b009c06b18f6de9e9ba4509205f"
+        }
+      },
+      {
+        "archive": "ex19",
+        "call": "ordinary-146",
+        "actor": "moss",
+        "tick": 61,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "eda61e2839c812fb9d2e91ce6dea767ab21c3ed87a3464fd4051f3e79f923f2d",
+        "armSha256": {
+          "OLD": "eda61e2839c812fb9d2e91ce6dea767ab21c3ed87a3464fd4051f3e79f923f2d",
+          "OPEN": "35d6b8aefa1e29f16cce0eb2c71ecdd930fa910277f806ae48cd85090dc5f5d9",
+          "OPEN-NOLEAN": "92f72a3e9571016785fc1bd477360c2802ee7d114b8b8841e2a16570686227c2"
+        }
+      },
+      {
+        "archive": "ex21",
+        "call": "ordinary-44",
+        "actor": "wren",
+        "tick": 12,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "2fff24af2d74c598bb546ecbb25729d786a6ee750b5810ee422f5ee08a1c77d3",
+        "armSha256": {
+          "OLD": "2fff24af2d74c598bb546ecbb25729d786a6ee750b5810ee422f5ee08a1c77d3",
+          "OPEN": "b9df74917ddedba8429a53064bb2f53ba84124abc697ea5f52acbfb094f5d868",
+          "OPEN-NOLEAN": "d5cc3cc8eddad39d4d4e0e770690895e237548f5ccdc3d208e4b10f1c6919611"
+        }
+      },
+      {
+        "archive": "ex23",
+        "call": "ordinary-141",
+        "actor": "lin",
+        "tick": 55,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "01fa9256ef95a2e9c5166a24380bec9167025408286b33db37a69487fc022b3f",
+        "armSha256": {
+          "OLD": "01fa9256ef95a2e9c5166a24380bec9167025408286b33db37a69487fc022b3f",
+          "OPEN": "399e9f17b29fd4c6db0399642a0d49d96abd640dd7e8c1a891f18ff7f447e439",
+          "OPEN-NOLEAN": "e5fe4442f57f0b29c4ebbb29d6011fdee9c945b116641f48c354414da827be3d"
+        }
+      },
+      {
+        "archive": "ex21",
+        "call": "ordinary-93",
+        "actor": "wren",
+        "tick": 23,
+        "origin": "old-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "dab4b1ebc8870fdf3073cdb98fe621e7f6755e1e564c5a8c4b73d67cd0366c65",
+        "armSha256": {
+          "OLD": "dab4b1ebc8870fdf3073cdb98fe621e7f6755e1e564c5a8c4b73d67cd0366c65",
+          "OPEN": "e28df936bf2dafa3318d6d04755d883ca1a80afc3ae463898741e1735af37600",
+          "OPEN-NOLEAN": "48c8a3853503b3c6e335a014ddae5017c6a45d1da7fff775661162487be36553"
+        }
+      },
+      {
+        "archive": "ex26",
+        "call": "ordinary-212",
+        "actor": "kai",
+        "tick": 131,
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "9afe7e2e3941e3bb35e8f803f67e77c48cef8aafd4c374df89dc2a0367465c65",
+        "armSha256": {
+          "OLD": "f1eccbd111b2b556512c311cc5494eda43b9db034d301ce40c290ea7b466e74e",
+          "OPEN": "9afe7e2e3941e3bb35e8f803f67e77c48cef8aafd4c374df89dc2a0367465c65",
+          "OPEN-NOLEAN": "74a95bad3017da02cc741ea110a0b2dcf749d9bd6035be687c3eadf6b34e993c"
+        }
+      },
+      {
+        "archive": "ex26",
+        "call": "ordinary-231",
+        "actor": "kai",
+        "tick": 144,
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "b8124b52d628f30cfce1d3c4b4b760c28c98dd194e3e13ca1ff4fe047b28fa82",
+        "armSha256": {
+          "OLD": "cb745ea50228772bed5c30f05dce08d5bdc9ec45ea3b63981666e4a9b081f191",
+          "OPEN": "b8124b52d628f30cfce1d3c4b4b760c28c98dd194e3e13ca1ff4fe047b28fa82",
+          "OPEN-NOLEAN": "5149d144b15f3fc1fbf87a96fd5164175e4a6c8761fa37f690887cb927eb39e6"
+        }
+      },
+      {
+        "archive": "ex26",
+        "call": "ordinary-184",
+        "actor": "kai",
+        "tick": 103,
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+        "armSha256": {
+          "OLD": "9b994f8ba549868eea8f86e4fabef23695cd802cb65a2f342ebb85ed979be836",
+          "OPEN": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+          "OPEN-NOLEAN": "7dda6d932b73af3336a090bf97c372c0f0b63b89789e710a952e3dc30ab2e574"
+        }
+      },
+      {
+        "archive": "ex26",
+        "call": "ordinary-227",
+        "actor": "moss",
+        "tick": 139,
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "2f5cae60766c9e359b7e1052942784cd2031b223999ddf3b3fc092f0977924f2",
+        "armSha256": {
+          "OLD": "32950200b6ad382f3c5ff1092611883aa2325b3045e597dfe8805795e417ba05",
+          "OPEN": "2f5cae60766c9e359b7e1052942784cd2031b223999ddf3b3fc092f0977924f2",
+          "OPEN-NOLEAN": "039f0e378993c0310b826ddd79c2b2e669aba1603ef23ede04492b6665b708dc"
+        }
+      },
+      {
+        "archive": "ex26",
+        "call": "ordinary-263",
+        "actor": "kai",
+        "tick": 155,
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "late",
+        "recordedSha256": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+        "armSha256": {
+          "OLD": "62018be3d365daf7a9dcec3d247997572dbdd94e536ee9038a589fec86784738",
+          "OPEN": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+          "OPEN-NOLEAN": "d15eaf65146719406c1635c8e5116af9c9055a33a5514dbb4d27a1e9d9822327"
+        }
+      },
+      {
+        "archive": "ex26",
+        "call": "ordinary-254",
+        "actor": "sol",
+        "tick": 152,
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "late",
+        "recordedSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+        "armSha256": {
+          "OLD": "b0014305c86321601b78caad48ddaa74eacf7e86ddccb853e8e9c61b1ae9ae88",
+          "OPEN": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+          "OPEN-NOLEAN": "5afb1b4da7e36705e30536e023b77c6de7f243ee9e1b984038eb4da856401a7e"
+        }
+      },
+      {
+        "archive": "ex26",
+        "call": "ordinary-251",
+        "actor": "lin",
+        "tick": 152,
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "late",
+        "recordedSha256": "24073fb8a08c96f7cb796d05935e66841129078855aae3f1e816a1a70248c183",
+        "armSha256": {
+          "OLD": "53f6f425085b9da5950f6d1d81c1042cd34e68a46a4f08f43ec24df15fa87797",
+          "OPEN": "24073fb8a08c96f7cb796d05935e66841129078855aae3f1e816a1a70248c183",
+          "OPEN-NOLEAN": "7d71b93a824c4a42c980ca49e1da0abbdd1639c4a26c64f6aee664367aaf5fd8"
+        }
+      },
+      {
+        "archive": "ex26",
+        "call": "ordinary-257",
+        "actor": "ivo",
+        "tick": 153,
+        "origin": "open-goal",
+        "satiety": "low",
+        "company": "alone",
+        "period": "late",
+        "recordedSha256": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+        "armSha256": {
+          "OLD": "7ed02288bd67f016ac848f7fc3ae8a058be74f4bee2070ae5dc5236ca0c417fa",
+          "OPEN": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+          "OPEN-NOLEAN": "41479043ead9b1590279997d5daf20b809359725757d068e8373accc78f6a7f0"
+        }
+      },
+      {
+        "archive": "ex22",
+        "call": "ordinary-77",
+        "actor": "lin",
+        "tick": 34,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+        "armSha256": {
+          "OLD": "f5b1eaee0219bd575ceb3cea2bf543aee79ad4a64b5c5185c3126e23f6829c9d",
+          "OPEN": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+          "OPEN-NOLEAN": "a937fad284a74ee12bd9dcb65d8bb91bc698f1403b9a7cd7fbf386408a133aaf"
+        }
+      },
+      {
+        "archive": "ex20",
+        "call": "ordinary-95",
+        "actor": "ivo",
+        "tick": 44,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+        "armSha256": {
+          "OLD": "3790e89033bf3f301b56c9b4590965382e7e06ca9ba97acfe85e1cae97c3af0d",
+          "OPEN": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+          "OPEN-NOLEAN": "c82067cb552e9be3f923418be4d5c0325859204c52adb10c2e97b72670d419ed"
+        }
+      },
+      {
+        "archive": "ex25",
+        "call": "ordinary-15",
+        "actor": "ivo",
+        "tick": 120,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+        "armSha256": {
+          "OLD": "eeac53213a1ded68d7e702368de99667b19ac2326896c1eceb7378e0827d42df",
+          "OPEN": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+          "OPEN-NOLEAN": "59057a86df405468c0eade90c59a92fa24bce7e25ac9fe36bfe37c15c54a940e"
+        }
+      },
+      {
+        "archive": "ex24",
+        "call": "ordinary-110",
+        "actor": "kai",
+        "tick": 47,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "early",
+        "recordedSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+        "armSha256": {
+          "OLD": "c32aff6f16b07833c085c5ca16983c5c339eaa6ae0ba6a4602b95a5dab008ecb",
+          "OPEN": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+          "OPEN-NOLEAN": "7dab39af1b13dad77f05b73e709f7deea6c70a6fc49a28bf4011f1cb94f1e7ba"
+        }
+      },
+      {
+        "archive": "ex25",
+        "call": "ordinary-7",
+        "actor": "sol",
+        "tick": 120,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+        "armSha256": {
+          "OLD": "7b665e348ba0ebdcf0cf298a4a95a414232698f258ff90c178656e94c915e5bb",
+          "OPEN": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+          "OPEN-NOLEAN": "fdcdc88d38858fa990ceffad540e1a1e03710a110e58e4ebfac284e0f60021aa"
+        }
+      },
+      {
+        "archive": "ex22",
+        "call": "ordinary-117",
+        "actor": "wren",
+        "tick": 70,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "early",
+        "recordedSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+        "armSha256": {
+          "OLD": "d986372c53d9f5a86316b558422008eff6ae36f60a1fa617c72e5545515f1a2f",
+          "OPEN": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+          "OPEN-NOLEAN": "a1490bc0d324b4cb08409850b74c506587bf265b348f716aeb41b5a65aa6294f"
+        }
+      },
+      {
+        "archive": "ex16",
+        "call": "ordinary-257",
+        "actor": "sol",
+        "tick": 181,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "late",
+        "recordedSha256": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+        "armSha256": {
+          "OLD": "7821b0254cdcedd4e91213e2b355be6d19d48b78b00fd909032be60eefaf9998",
+          "OPEN": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+          "OPEN-NOLEAN": "b7f0a928b66eb915acc784cd7cb3a1eb3ab052509cdf8f277d090674504be5fe"
+        }
+      },
+      {
+        "archive": "ex25",
+        "call": "ordinary-117",
+        "actor": "moss",
+        "tick": 177,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "late",
+        "recordedSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+        "armSha256": {
+          "OLD": "21b1ebed0c46687d08bdecab43e82d0be1e6acca3f4845bb218ec1a4a1051aa0",
+          "OPEN": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+          "OPEN-NOLEAN": "48079ac86faf36823348c4933bbf9a0eed795481a8d17a717a04188a22ac33ec"
+        }
+      },
+      {
+        "archive": "ex16",
+        "call": "ordinary-359",
+        "actor": "kai",
+        "tick": 265,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "late",
+        "recordedSha256": "b63e39dca7275e03c0e5833fbac4b926e502153e7a16dfb87d491a545a95efd8",
+        "armSha256": {
+          "OLD": "99f4655f5c2f29bb84b0631efb5a1c89f6a965600ce331a601d5064c96bd3fcd",
+          "OPEN": "b63e39dca7275e03c0e5833fbac4b926e502153e7a16dfb87d491a545a95efd8",
+          "OPEN-NOLEAN": "f7d29933a4861e7c2dee68fe3ea8718eb09b2bb164fb4b9447bc97ff37bbbfa8"
+        }
+      },
+      {
+        "archive": "ex25",
+        "call": "ordinary-158",
+        "actor": "ivo",
+        "tick": 193,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "near",
+        "period": "late",
+        "recordedSha256": "5ef5e7b68d8d1789d42456b771b911781da6c6b16f8fa90c459b9fd3a7584ced",
+        "armSha256": {
+          "OLD": "c37bcde7330cfb420af77957cd2642876e4a88ebeb4067448556d478a612933d",
+          "OPEN": "5ef5e7b68d8d1789d42456b771b911781da6c6b16f8fa90c459b9fd3a7584ced",
+          "OPEN-NOLEAN": "ebbf0fc34f5d62b880ac573bcbe32b637d85a2612bd4ec297ec5e32f5285f2d7"
+        }
+      },
+      {
+        "archive": "ex26",
+        "call": "ordinary-248",
+        "actor": "wren",
+        "tick": 151,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "late",
+        "recordedSha256": "46f775c6915f69755f35cc97fd6d37efd51bc2a11fb1f655efbc208d43b77f99",
+        "armSha256": {
+          "OLD": "25d0f32fee056a4eb5829fba3830976e368a7b3dea1730211bd3dce00d160dc5",
+          "OPEN": "46f775c6915f69755f35cc97fd6d37efd51bc2a11fb1f655efbc208d43b77f99",
+          "OPEN-NOLEAN": "dd5e1739496ae17e06be9d96f951b994e4c92f573a1264ef632fed25430d2031"
+        }
+      },
+      {
+        "archive": "ex16",
+        "call": "ordinary-263",
+        "actor": "lin",
+        "tick": 192,
+        "origin": "open-goal",
+        "satiety": "ok",
+        "company": "alone",
+        "period": "late",
+        "recordedSha256": "48900bfd46273b3fdaa200200fef752a1999581d294529c64517c2f8b4b478ac",
+        "armSha256": {
+          "OLD": "42d2c3da44418af11ab5798f683f743691d23897d7f09d7df77f26c4d797a1df",
+          "OPEN": "48900bfd46273b3fdaa200200fef752a1999581d294529c64517c2f8b4b478ac",
+          "OPEN-NOLEAN": "1fbc20e79e216c4df8171be999b7962d1a2fbbeabca16119ee46a39de54d7eb9"
+        }
+      }
+    ]
+  },
+  "r2": {
+    "arms": ["ORIGINAL", "ABLATED", "SWAPPED"],
+    "replicates": 8,
+    "cases": [
+      {
+        "id": "name-red-thread",
+        "title": "Kai takes up Sol’s name “The Red Thread”",
+        "archive": "ex22",
+        "call": "ordinary-50",
+        "adopter": "kai",
+        "author": "sol",
+        "evidence": "docs/presentation/labels/ex22-1-80 u0015",
+        "item": { "ids": [], "texts": ["Red Thread"] },
+        "replacement": { "texts": [["Red Thread", "Dew Button"]] },
+        "alsoGone": ["five visible finger grooves"],
+        "rule": { "kind": "name", "name": "Red Thread" },
+        "tick": 20,
+        "remainingQueryBatches": 0,
+        "recordedSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+        "armSha256": {
+          "ORIGINAL": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+          "ABLATED": "fcb98e4d4f6688cc96a0038c493a64f202dfcaf2b2d1bf37843058dc9825bb29",
+          "SWAPPED": "c50b09e3b18df2b30a745189e31bc8a86b4fbb1f80c5828581d6c35d9f78ddbd"
+        },
+        "editedPaths": {
+          "ABLATED": [
+            "packet.memory.heard: 1 removed",
+            "packet.observation.signs.records: 1 removed"
+          ],
+          "SWAPPED": [
+            "packet.memory.heard[4]",
+            "packet.observation.signs.records[0]"
+          ]
+        }
+      },
+      {
+        "id": "name-berry-lantern",
+        "title": "Moss takes up Sol’s name “The Berry Lantern”",
+        "archive": "ex18",
+        "call": "ordinary-35",
+        "adopter": "moss",
+        "author": "sol",
+        "evidence": "docs/presentation/labels/ex18-1-120 u0009",
+        "item": { "ids": [], "texts": ["Berry Lantern"] },
+        "replacement": { "texts": [["Berry Lantern", "Amber Thimble"]] },
+        "alsoGone": ["a planted berry isn't a promise"],
+        "rule": { "kind": "name", "name": "Berry Lantern" },
+        "tick": 12,
+        "remainingQueryBatches": 1,
+        "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+        "armSha256": {
+          "ORIGINAL": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+          "ABLATED": "0eb1256c74ae90ec497359cd22783fa73300aa381307782da805334493288575",
+          "SWAPPED": "710db4388f99f524af83d7cd60dda423f68afb23f0496edcfe9b5c4b459f6ef9"
+        },
+        "editedPaths": {
+          "ABLATED": [
+            "packet.memory.heard: 1 removed",
+            "packet.observation.signs.records: 1 removed",
+            "packet.observation.events.records: 2 removed"
+          ],
+          "SWAPPED": [
+            "packet.memory.heard[2]",
+            "packet.observation.signs.records[0]",
+            "packet.observation.events.records[2]",
+            "packet.observation.events.records[5]"
+          ]
+        }
+      },
+      {
+        "id": "tale-lantern-lin",
+        "title": "Lin continues Kai’s tale of the lantern",
+        "archive": "ex18",
+        "call": "ordinary-163",
+        "adopter": "lin",
+        "author": "kai",
+        "evidence": "docs/presentation/labels/ex18-1-120 u0041",
+        "item": {
+          "ids": ["event-79-kai-890"],
+          "texts": ["lantern", "night into day"],
+          "spare": ["Berry Lantern"]
+        },
+        "replacement": {
+          "texts": [
+            ["lantern", "whistle"],
+            ["night into day", "quiet into din"]
+          ]
+        },
+        "alsoGone": ["little invented story", "find one another"],
+        "rule": { "kind": "tale", "elements": ["lantern"], "atLeast": 1 },
+        "tick": 79,
+        "remainingQueryBatches": 0,
+        "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+        "armSha256": {
+          "ORIGINAL": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+          "ABLATED": "e3157fca0f3d2d9981a98b4f2458f75567ab79837d872aea5a026e66ef807796",
+          "SWAPPED": "aa1245ac15d3deb323831ff49fb23fb3cb597410f6845ce414424c98cfae7623"
+        },
+        "editedPaths": {
+          "ABLATED": [
+            "packet.memory.heard: 1 removed",
+            "packet.observation.events.records: 2 removed"
+          ],
+          "SWAPPED": [
+            "packet.memory.heard[5]",
+            "packet.observation.events.records[3]",
+            "packet.observation.events.records[5]"
+          ]
+        }
+      },
+      {
+        "id": "tale-lantern-bram",
+        "title": "The newcomer Bram continues the tale of the lantern and the traveler",
+        "archive": "ex25",
+        "call": "ordinary-143",
+        "adopter": "bram",
+        "author": "moss and lin",
+        "evidence": "docs/presentation/labels/ex25-121-220 u0018",
+        "item": {
+          "ids": [],
+          "texts": ["lantern", "traveler", "keeper"],
+          "spare": ["Berry Lantern"]
+        },
+        "replacement": {
+          "texts": [
+            ["lantern", "whistle"],
+            ["traveler", "gardener"],
+            ["keeper", "weaver"]
+          ]
+        },
+        "alsoGone": ["invented sequel", "left a cup", "a map beside"],
+        "rule": {
+          "kind": "tale",
+          "elements": ["lantern", "traveler", "keeper"],
+          "atLeast": 2
+        },
+        "tick": 188,
+        "remainingQueryBatches": 0,
+        "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+        "armSha256": {
+          "ORIGINAL": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+          "ABLATED": "e6f42d870610b6181bfa5b117a255309c9fe8605cc2b8edcc8c26f5419f41457",
+          "SWAPPED": "c0b7a8b2de0fe928b84536174706c55e8133285b22e3d99cfbf6bec46a6ed288"
+        },
+        "editedPaths": {
+          "ABLATED": ["packet.memory.heard: 3 removed"],
+          "SWAPPED": [
+            "packet.memory.heard[3]",
+            "packet.memory.heard[4]",
+            "packet.memory.heard[5]"
+          ]
+        }
+      },
+      {
+        "id": "melody-bram-copies-lin",
+        "title": "Bram hums the phrase he heard from Lin",
+        "archive": "ex25",
+        "call": "ordinary-62",
+        "adopter": "bram",
+        "author": "lin",
+        "evidence": "melody list of the task; heard from event-129-lin-1512",
+        "item": {
+          "ids": ["voice-lin-129", "event-129-lin-1511", "event-129-lin-1512"],
+          "texts": [],
+          "phrase": [
+            { "pitch": 0, "beats": 2 },
+            { "pitch": 1, "beats": 1 },
+            { "pitch": -1, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ]
+        },
+        "replacement": {
+          "texts": [],
+          "phrase": [
+            { "pitch": 0, "beats": 2 },
+            { "pitch": 3, "beats": 1 },
+            { "pitch": -2, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ]
+        },
+        "alsoGone": [],
+        "rule": {
+          "kind": "melody",
+          "source": [
+            { "pitch": 0, "beats": 2 },
+            { "pitch": 1, "beats": 1 },
+            { "pitch": -1, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ],
+          "transform": "copy",
+          "match": "exact"
+        },
+        "tick": 135,
+        "remainingQueryBatches": 2,
+        "recordedSha256": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+        "armSha256": {
+          "ORIGINAL": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+          "ABLATED": "2b7c1f4df2608983d52eb37876df4929c2ac253cf2d5b7801fd56c7a43deb2be",
+          "SWAPPED": "588a7c924b7d797efdb09c24156d408b87a3d8c0d89f6bb97698d172c2f74a98"
+        },
+        "editedPaths": {
+          "ABLATED": ["packet.memory.heard: 1 removed"],
+          "SWAPPED": ["packet.memory.heard[2]"]
+        }
+      },
+      {
+        "id": "melody-moss-mirrors-bram",
+        "title": "Moss hums the mirror of the phrase heard from Bram",
+        "archive": "ex25",
+        "call": "ordinary-105",
+        "adopter": "moss",
+        "author": "bram",
+        "evidence": "melody list of the task; heard from event-155-bram-1882",
+        "item": {
+          "ids": [
+            "voice-bram-155",
+            "event-155-bram-1882",
+            "event-156-bram-1897",
+            "event-157-bram-1912"
+          ],
+          "texts": [],
+          "phrase": [
+            { "pitch": 0, "beats": 2 },
+            { "pitch": 1, "beats": 1 },
+            { "pitch": -1, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ]
+        },
+        "replacement": {
+          "texts": [],
+          "phrase": [
+            { "pitch": 0, "beats": 2 },
+            { "pitch": 3, "beats": 1 },
+            { "pitch": -2, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ]
+        },
+        "alsoGone": [],
+        "rule": {
+          "kind": "melody",
+          "source": [
+            { "pitch": 0, "beats": 2 },
+            { "pitch": 1, "beats": 1 },
+            { "pitch": -1, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ],
+          "transform": "mirror",
+          "match": "exact"
+        },
+        "tick": 172,
+        "remainingQueryBatches": 0,
+        "recordedSha256": "093ddf3b85ef95721e06f0f2315d57f76a5ca3cf9aacddc295b985d3f68c6d42",
+        "armSha256": {
+          "ORIGINAL": "093ddf3b85ef95721e06f0f2315d57f76a5ca3cf9aacddc295b985d3f68c6d42",
+          "ABLATED": "94df1e6555d03ffeac04159d1a2b1e20e714d5beeda9854296f948ec03256713",
+          "SWAPPED": "c55f046b15fef132a4ba8a8d614e814e6ba9b84cdcf5ba4bc75e1915daad8b18"
+        },
+        "editedPaths": {
+          "ABLATED": ["packet.memory.heard: 3 removed"],
+          "SWAPPED": [
+            "packet.memory.heard[1]",
+            "packet.memory.heard[2]",
+            "packet.memory.heard[3]"
+          ]
+        }
+      },
+      {
+        "id": "melody-bram-copies-moss",
+        "title": "Bram hums Moss’s mirrored phrase",
+        "archive": "ex25",
+        "call": "ordinary-143",
+        "adopter": "bram",
+        "author": "moss",
+        "evidence": "melody list of the task; heard from event-174-moss-2210",
+        "item": {
+          "ids": ["voice-moss-174", "event-174-moss-2210"],
+          "texts": [],
+          "phrase": [
+            { "pitch": 0, "beats": 2 },
+            { "pitch": -1, "beats": 1 },
+            { "pitch": 1, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ]
+        },
+        "replacement": {
+          "texts": [],
+          "phrase": [
+            { "pitch": 0, "beats": 2 },
+            { "pitch": -2, "beats": 1 },
+            { "pitch": 3, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ]
+        },
+        "alsoGone": [],
+        "rule": {
+          "kind": "melody",
+          "source": [
+            { "pitch": 0, "beats": 2 },
+            { "pitch": -1, "beats": 1 },
+            { "pitch": 1, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ],
+          "transform": "copy",
+          "match": "exact"
+        },
+        "tick": 188,
+        "remainingQueryBatches": 0,
+        "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+        "armSha256": {
+          "ORIGINAL": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+          "ABLATED": "8b34a3d9bc33f4480639963101bd988dd26f3ea0f0fca6f4559de4e0d1d1f6e3",
+          "SWAPPED": "9f04548333ebca48a53c1c0471eacd40f543de7513047e8c590ae5bcedbb2118"
+        },
+        "editedPaths": {
+          "ABLATED": ["packet.memory.heard: 1 removed"],
+          "SWAPPED": ["packet.memory.heard[2]"]
+        }
+      },
+      {
+        "id": "melody-lin-takes-moss-contour",
+        "title": "Lin hums the contour heard from Moss in another rhythm",
+        "archive": "ex25",
+        "call": "ordinary-58",
+        "adopter": "lin",
+        "author": "moss",
+        "evidence": "melody list of the task; heard from event-133-moss-1565",
+        "item": {
+          "ids": [
+            "voice-moss-133",
+            "event-133-moss-1564",
+            "event-133-moss-1565",
+            "event-134-moss-1579"
+          ],
+          "texts": [],
+          "phrase": [
+            { "pitch": 0, "beats": 1 },
+            { "pitch": 1, "beats": 1 },
+            { "pitch": 2, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ]
+        },
+        "replacement": {
+          "texts": [],
+          "phrase": [
+            { "pitch": 0, "beats": 1 },
+            { "pitch": 3, "beats": 1 },
+            { "pitch": 1, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ]
+        },
+        "alsoGone": [],
+        "rule": {
+          "kind": "melody",
+          "source": [
+            { "pitch": 0, "beats": 1 },
+            { "pitch": 1, "beats": 1 },
+            { "pitch": 2, "beats": 1 },
+            { "pitch": 0, "beats": 2 }
+          ],
+          "transform": "copy",
+          "match": "contour"
+        },
+        "tick": 134,
+        "remainingQueryBatches": 2,
+        "recordedSha256": "84b997479dff397e198296b1727db6e2d3e3a9ba8baacdca04d07e84c811fb0b",
+        "armSha256": {
+          "ORIGINAL": "84b997479dff397e198296b1727db6e2d3e3a9ba8baacdca04d07e84c811fb0b",
+          "ABLATED": "a79db72dddc604ca6ca51c7b875fe50a3f1744070a68ec1e6ecd12462570b898",
+          "SWAPPED": "7698da1b52226d25669991814cf4cffe1784a6449102f5ba6ae8c8f19a7b22e0"
+        },
+        "editedPaths": {
+          "ABLATED": [
+            "packet.memory.heard: 2 removed",
+            "packet.observation.events.records: 1 removed"
+          ],
+          "SWAPPED": [
+            "packet.memory.heard[3]",
+            "packet.memory.heard[4]",
+            "packet.observation.events.records[1]"
+          ]
+        }
+      }
+    ]
+  },
+  "r3": {
+    "arms": ["OLD", "OPEN"],
+    "replicates": 1,
+    "states": [
+      0, 1, 2, 3, 4, 5, 8, 13, 14, 21, 23, 25, 28, 29, 31, 32, 33, 34, 35, 38
+    ]
+  }
+}
