@@ -300,6 +300,10 @@ async function supervised(
       command: process.execPath,
       args: [
         resolve(root, 'node_modules/tsx/dist/cli.mjs'),
+        // The worker runs in the fixture directory; the repository's paths map the core to
+        // its source, as in vitest, so no build is needed.
+        '--tsconfig',
+        resolve(root, 'tsconfig.json'),
         resolve(root, 'scripts/long-showcase-fixture.ts'),
         directory,
         String(rounds),
