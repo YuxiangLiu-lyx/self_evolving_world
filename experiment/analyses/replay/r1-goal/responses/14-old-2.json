@@ -1,0 +1,50 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "14-old-2",
+  "unit": "14",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex21",
+  "call": "ordinary-103",
+  "actor": "kai",
+  "tick": 28,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 148,
+      "startedAt": "2026-12-03T09:43:40.524Z",
+      "elapsedMs": 31891,
+      "requestSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+      "requestBytes": 35238,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish safe food, share the limits of my hazelnut observations, and seek a practical way to test berry propagation while maintaining energy.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"x\\\":17.3,\\\"y\\\":14.13}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"quantity\\\":8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"message\\\",\\\"args\\\":{\\\"recipient\\\":\\\"lin\\\",\\\"text\\\":\\\"Berries remain my only personally verified food: nutrition 8, toxicity 0. My hazelnut press trial showed it held at load 0.2, not edibility. A wet trial failed for lack of accessible water. I am leaving hazelnuts uneaten and looking into berry propagation.\\\",\\\"urgency\\\":\\\"ordinary\\\",\\\"subject\\\":\\\"Food evidence and next experiment\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Controlled berry propagation trial\\\",\\\"function\\\":\\\"Attempt propagation of a personally known berry plant using physically available plant material and suitable ground, and inspect its actual establishment and growth over time alongside untreated ground. Failed establishment must remain possible.\\\",\\\"conditions\\\":\\\"I know berries provide nutrition 8 with toxicity 0. A visible berry source at 17.88,14.13 currently has stock 20. Local soil moisture is 0.65 with no current drought or waterlogging. I do not know whether these plants propagate from fruit, seed or cuttings, or what conditions they require.\\\",\\\"inputs\\\":\\\"Known berry source, actually owned viable plant material if available, reachable ground, and any tools or water shown necessary by a feasible method. No assumed equipment or hidden supplies.\\\",\\\"costs\\\":\\\"Unknown; real time, effort and actual material should be charged. Establishment and growth may take many rounds.\\\",\\\"effects\\\":\\\"Enable a reproducible planting or propagation attempt and subsequent observations of survival, growth and eventual yield, if feasible. Do not grant immediate food, growth, mastery or safety findings merely from requesting or describing the trial.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item:item-8-kai-72\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"At tick 28 I own two berries and 1.9 hazelnuts; gathering more is a new reserve, not a reference repair.\\\",\\\"Hazelnut observation and pressing provide no dietary safety evidence. The wet trial failed because no local water was accessible.\\\",\\\"The available constituent assessment cannot currently perform measurements; do not treat its dependency list as a food test.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-options\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain reliable safe food and eventually expand verified options?\\\",\\\"evidence\\\":[\\\"Personal berry knowledge records nutrition 8 and toxicity 0.\\\",\\\"Two substantial berry meals were recorded at ticks 9 and 25.\\\",\\\"At tick 28 commons-berry-0-0 visibly has stock 20.\\\",\\\"A hazelnut sample held under a 0.2 press trial; this is mechanical evidence only.\\\",\\\"The wet trial failed for lack of accessible local water.\\\"],\\\"uncertainty\\\":\\\"Hazelnut dietary properties and preparation requirements remain unknown. Berry replenishment and feasible propagation are untested.\\\",\\\"goal\\\":\\\"Maintain a safe reserve and investigate a reproducible food supply without assuming unknown foods are edible.\\\",\\\"completedSteps\\\":[\\\"Obtained and ate verified berries.\\\",\\\"Gathered a hazelnut sample and separated mechanical observations from dietary evidence.\\\"],\\\"outputs\\\":[\\\"Personal berry nutrition and toxicity knowledge.\\\",\\\"Verified hazelnut load-response record.\\\"],\\\"missing\\\":\\\"Evidence of renewable supply and a feasible method for investigating alternative foods.\\\",\\\"next\\\":\\\"Replenish berries, communicate evidence limits, and request a physically grounded propagation trial.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Verified berries have supported meals without observed health loss; explicit evidence limits avoid unsupported food-safety claims.\\\"}],\\\"cares\\\":\\\"Stay alive, learn through real observations, and leave room for neighbors to meet their needs.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_06bbf00e6cd92f94016b1139cd03c487d1873e09a5a1c49ce8",
+      "usage": {
+        "inputTokens": 7957,
+        "outputTokens": 1160
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "496f966bac17fe4295e7a9663dd3aceee38f0e8c6057948d5955e3a98e34d443",
+      "bodyBytes": 340676,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

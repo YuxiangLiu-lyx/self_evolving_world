@@ -1,0 +1,186 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "21-old-2",
+  "unit": "21",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-212",
+  "actor": "kai",
+  "tick": 131,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9afe7e2e3941e3bb35e8f803f67e77c48cef8aafd4c374df89dc2a0367465c65",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 241,
+      "startedAt": "2026-12-03T10:22:12.276Z",
+      "elapsedMs": 14488,
+      "requestSha256": "f1eccbd111b2b556512c311cc5494eda43b9db034d301ce40c290ea7b466e74e",
+      "requestBytes": 35893,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Reach the nearest remembered root source and, if it still has stock, try one unit as a bounded food experiment rather than continue unsuccessful berry searches while hunger worsens.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-5-0\\\",\\\"x\\\":126.37,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-5-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The berry source at 127.3,11.2 is still empty at tick 131; no replenishment was demonstrated.\\\",\\\"The root source at 126.37,16.12 had four units at tick 10; its present stock is unknown.\\\",\\\"Root nutrition and toxicity are unknown. One-unit consumption is a deliberate risk under worsening hunger, not a claim of safety. Reassess its actual effects before eating more.\\\",\\\"One rest supplies energy for the roughly five-unit journey and gathering; do not spend additional rounds on repeated empty berry searches.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_057835db6ca08ada016b1142d4dcdc87d18454831ed4cf9c51",
+      "usage": {
+        "inputTokens": 8081,
+        "outputTokens": 538
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "6841b4f5f83e8bd5079aec6e1ce1d686f26d5d6bb9778d6b8c31b03fe685df49",
+      "bodyBytes": 145103,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Reach the nearest remembered root source and, if it still has stock, try one unit as a bounded food experiment rather than continue unsuccessful berry searches while hunger worsens.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-5-0",
+                  "x": 126.37,
+                  "y": 16.12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-5-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The berry source at 127.3,11.2 is still empty at tick 131; no replenishment was demonstrated.",
+            "The root source at 126.37,16.12 had four units at tick 10; its present stock is unknown.",
+            "Root nutrition and toxicity are unknown. One-unit consumption is a deliberate risk under worsening hunger, not a claim of safety. Reassess its actual effects before eating more.",
+            "One rest supplies energy for the roughly five-unit journey and gathering; do not spend additional rounds on repeated empty berry searches."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Reach the nearest remembered root source and, if it still has stock, try one unit as a bounded food experiment rather than continue unsuccessful berry searches while hunger worsens.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-5-0",
+              "x": 126.37,
+              "y": 16.12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-5-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The berry source at 127.3,11.2 is still empty at tick 131; no replenishment was demonstrated.",
+        "The root source at 126.37,16.12 had four units at tick 10; its present stock is unknown.",
+        "Root nutrition and toxicity are unknown. One-unit consumption is a deliberate risk under worsening hunger, not a claim of safety. Reassess its actual effects before eating more.",
+        "One rest supplies energy for the roughly five-unit journey and gathering; do not spend additional rounds on repeated empty berry searches."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

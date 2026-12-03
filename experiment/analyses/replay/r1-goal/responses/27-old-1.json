@@ -1,0 +1,182 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "27-old-1",
+  "unit": "27",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-251",
+  "actor": "lin",
+  "tick": 152,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "24073fb8a08c96f7cb796d05935e66841129078855aae3f1e816a1a70248c183",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 73,
+      "startedAt": "2026-12-03T09:10:23.210Z",
+      "elapsedMs": 13605,
+      "requestSha256": "53f6f425085b9da5950f6d1d81c1042cd34e68a46a4f08f43ec24df15fa87797",
+      "requestBytes": 39071,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Continue the already paid, bounded emergency food search; eat any berries actually obtained immediately afterward, then recover energy before reassessing the observed result.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"resume\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":75}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":60},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":30},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"At tick 152 satiety is 7.2, health is 100, energy is about 21.7, and inventory is empty; obtaining food is urgent.\\\",\\\"The active search has collected nothing after eight rounds. Resume retains its existing limits and paid progress; it does not establish that berries exist ahead.\\\",\\\"Reassess the actual search result rather than repeat fruitless exploration indefinitely.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying alive and healthy, retaining freedom of direction, and finding a genuinely workable food supply without needless risks.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_03bfd9109b54d210016b1131ffb1e087d2b54c5f25b929e099",
+      "usage": {
+        "inputTokens": 9002,
+        "outputTokens": 483
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "cfae7027c75669579ddba23fa2646b579a7db6d2a7fca87d7e4e624a7b67fc69",
+      "bodyBytes": 137427,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Continue the already paid, bounded emergency food search; eat any berries actually obtained immediately afterward, then recover energy before reassessing the observed result.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "resume"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.health",
+                "comparison": "gt",
+                "value": 75
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 60
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 30
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "At tick 152 satiety is 7.2, health is 100, energy is about 21.7, and inventory is empty; obtaining food is urgent.",
+            "The active search has collected nothing after eight rounds. Resume retains its existing limits and paid progress; it does not establish that berries exist ahead.",
+            "Reassess the actual search result rather than repeat fruitless exploration indefinitely."
+          ],
+          "preferences": [],
+          "projects": [],
+          "cares": "Staying alive and healthy, retaining freedom of direction, and finding a genuinely workable food supply without needless risks.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Continue the already paid, bounded emergency food search; eat any berries actually obtained immediately afterward, then recover energy before reassessing the observed result.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "resume"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.health",
+            "comparison": "gt",
+            "value": 75
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 60
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 30
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "At tick 152 satiety is 7.2, health is 100, energy is about 21.7, and inventory is empty; obtaining food is urgent.",
+        "The active search has collected nothing after eight rounds. Resume retains its existing limits and paid progress; it does not establish that berries exist ahead.",
+        "Reassess the actual search result rather than repeat fruitless exploration indefinitely."
+      ],
+      "preferences": [],
+      "projects": [],
+      "cares": "Staying alive and healthy, retaining freedom of direction, and finding a genuinely workable food supply without needless risks.",
+      "views": {}
+    }
+  }
+}

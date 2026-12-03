@@ -1,0 +1,254 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "38-old-1",
+  "unit": "38",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-158",
+  "actor": "ivo",
+  "tick": 193,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5ef5e7b68d8d1789d42456b771b911781da6c6b16f8fa90c459b9fd3a7584ced",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 77,
+      "startedAt": "2026-12-03T09:12:06.960Z",
+      "elapsedMs": 17013,
+      "requestSha256": "c37bcde7330cfb420af77957cd2642876e4a88ebeb4067448556d478a612933d",
+      "requestBytes": 38480,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Try a modest meal of known edible roots, learn a reusable food-handling ability, and keep the remaining root only until the next meal.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"x\\\":20.1,\\\"y\\\":14}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"unheated-food-preparation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My inventory is empty at tick 193; the earlier berry stack is no longer available.\\\",\\\"Known roots provide 14 nutrition with zero recorded toxicity. The nearby root plant currently shows four units.\\\",\\\"Learning food preparation does not prepare any food or establish a safety benefit.\\\"],\\\"preferences\\\":[\\\"Gather modest quantities rather than accumulating food that may spoil.\\\",\\\"Combine basic maintenance with learning and small, evidence-based trials.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, living unhurriedly, learning useful skills, and leaving room for others to meet their needs.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_06cc1c70f2505a21016b11326790ec87d19ab0613b2664f549",
+      "usage": {
+        "inputTokens": 8769,
+        "outputTokens": 621
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "1a691dc4d0a7bafc3c3bcab522a8dceddb1b6e1c78a2c669c46b5dd2aeee5848",
+      "bodyBytes": 167651,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Try a modest meal of known edible roots, learn a reusable food-handling ability, and keep the remaining root only until the next meal.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-roots",
+                  "x": 20.1,
+                  "y": 14
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-roots",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "unheated-food-preparation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "My inventory is empty at tick 193; the earlier berry stack is no longer available.",
+            "Known roots provide 14 nutrition with zero recorded toxicity. The nearby root plant currently shows four units.",
+            "Learning food preparation does not prepare any food or establish a safety benefit."
+          ],
+          "preferences": [
+            "Gather modest quantities rather than accumulating food that may spoil.",
+            "Combine basic maintenance with learning and small, evidence-based trials."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, living unhurriedly, learning useful skills, and leaving room for others to meet their needs.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Try a modest meal of known edible roots, learn a reusable food-handling ability, and keep the remaining root only until the next meal.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-roots",
+              "x": 20.1,
+              "y": 14
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-roots",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "unheated-food-preparation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "My inventory is empty at tick 193; the earlier berry stack is no longer available.",
+        "Known roots provide 14 nutrition with zero recorded toxicity. The nearby root plant currently shows four units.",
+        "Learning food preparation does not prepare any food or establish a safety benefit."
+      ],
+      "preferences": [
+        "Gather modest quantities rather than accumulating food that may spoil.",
+        "Combine basic maintenance with learning and small, evidence-based trials."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, living unhurriedly, learning useful skills, and leaving room for others to meet their needs.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "39-open-nolean-1",
+  "unit": "39",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-248",
+  "actor": "wren",
+  "tick": 151,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "46f775c6915f69755f35cc97fd6d37efd51bc2a11fb1f655efbc208d43b77f99",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 117,
+      "startedAt": "2026-12-03T09:29:51.157Z",
+      "elapsedMs": 21791,
+      "requestSha256": "dd5e1739496ae17e06be9d96f951b994e4c92f573a1264ef632fed25430d2031",
+      "requestBytes": 35650,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover energy, then look farther west and south for safe food rather than revisit the exhausted root patches.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":120,\\\"y\\\":26,\\\"radius\\\":8,\\\"path\\\":14,\\\"time\\\":30,\\\"energy\\\":29,\\\"reserve\\\":10,\\\"quantity\\\":5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":120,\\\"y\\\":26,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":24,\\\"energy\\\":28,\\\"reserve\\\":11,\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":35}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The last southern root search collected nothing; both visible root patches remain empty.\\\",\\\"Roots and berries have personally recorded nutrition and zero toxicity. Search limits preserve an energy reserve; finding food is not guaranteed.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0064ef4d41d155e4016b11368fa67087d2b50a4710d692c71e",
+      "usage": {
+        "inputTokens": 8108,
+        "outputTokens": 698
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "63c7ac56aeea6a0e6b1b51f9d99434d97a88f013ecc8ce78a8441c3119fddca5",
+      "bodyBytes": 178515,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover energy, then look farther west and south for safe food rather than revisit the exhausted root patches.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 120,
+                  "y": 26,
+                  "radius": 8,
+                  "path": 14,
+                  "time": 30,
+                  "energy": 29,
+                  "reserve": 10,
+                  "quantity": 5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 120,
+                  "y": 26,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 24,
+                  "energy": 28,
+                  "reserve": 11,
+                  "quantity": 6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 35
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The last southern root search collected nothing; both visible root patches remain empty.",
+            "Roots and berries have personally recorded nutrition and zero toxicity. Search limits preserve an energy reserve; finding food is not guaranteed."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover energy, then look farther west and south for safe food rather than revisit the exhausted root patches.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 120,
+              "y": 26,
+              "radius": 8,
+              "path": 14,
+              "time": 30,
+              "energy": 29,
+              "reserve": 10,
+              "quantity": 5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 120,
+              "y": 26,
+              "radius": 8,
+              "path": 12,
+              "time": 24,
+              "energy": 28,
+              "reserve": 11,
+              "quantity": 6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 35
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The last southern root search collected nothing; both visible root patches remain empty.",
+        "Roots and berries have personally recorded nutrition and zero toxicity. Search limits preserve an energy reserve; finding food is not guaranteed."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

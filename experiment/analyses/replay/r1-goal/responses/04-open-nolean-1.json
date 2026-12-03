@@ -1,0 +1,234 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "04-open-nolean-1",
+  "unit": "4",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-83",
+  "actor": "wren",
+  "tick": 24,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 24,
+      "startedAt": "2026-12-03T08:46:35.061Z",
+      "elapsedMs": 15471,
+      "requestSha256": "0fe54ac0310ee1090b59a05ed065163c7aac87c6321e43d4a034961c76d11560",
+      "requestBytes": 38677,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Maintain safe reserves, collect one stone, and study casing separation as a practical skill without treating it as proof of food safety.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"x\\\":15,\\\"y\\\":10.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"crack-and-separate-casing\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Roots have personally known nutrition 14 and toxicity 0; retain them as safe provisions.\\\",\\\"Casing separation does not establish hazelnut nutrition or toxicity. Do not eat the unfamiliar sample.\\\",\\\"A collected stone's suitability as a striker remains untested. After study, assess the actual equipment and work requirements before attempting a small trial.\\\"],\\\"preferences\\\":[\\\"Prefer small, informative trials over consuming unfamiliar food or processing the entire sample.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0263d4f0d63f8843016b112c6b82c487d290eaa7dc42c95ab0",
+      "usage": {
+        "inputTokens": 8809,
+        "outputTokens": 570
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "4a6f23b1c258a6335188c6f4b10cfdd9a62a741fc7767d777aac5a309d3cc4c7",
+      "bodyBytes": 155589,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Maintain safe reserves, collect one stone, and study casing separation as a practical skill without treating it as proof of food safety.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-stone",
+                  "x": 15,
+                  "y": 10.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-stone",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "crack-and-separate-casing"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Roots have personally known nutrition 14 and toxicity 0; retain them as safe provisions.",
+            "Casing separation does not establish hazelnut nutrition or toxicity. Do not eat the unfamiliar sample.",
+            "A collected stone's suitability as a striker remains untested. After study, assess the actual equipment and work requirements before attempting a small trial."
+          ],
+          "preferences": [
+            "Prefer small, informative trials over consuming unfamiliar food or processing the entire sample."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Maintain safe reserves, collect one stone, and study casing separation as a practical skill without treating it as proof of food safety.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-stone",
+              "x": 15,
+              "y": 10.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-stone",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "crack-and-separate-casing"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Roots have personally known nutrition 14 and toxicity 0; retain them as safe provisions.",
+        "Casing separation does not establish hazelnut nutrition or toxicity. Do not eat the unfamiliar sample.",
+        "A collected stone's suitability as a striker remains untested. After study, assess the actual equipment and work requirements before attempting a small trial."
+      ],
+      "preferences": [
+        "Prefer small, informative trials over consuming unfamiliar food or processing the entire sample."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

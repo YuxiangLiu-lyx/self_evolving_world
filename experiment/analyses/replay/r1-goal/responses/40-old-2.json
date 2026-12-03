@@ -1,0 +1,256 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "40-old-2",
+  "unit": "40",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex16",
+  "call": "ordinary-263",
+  "actor": "lin",
+  "tick": 192,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "48900bfd46273b3fdaa200200fef752a1999581d294529c64517c2f8b4b478ac",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 206,
+      "startedAt": "2026-12-03T10:07:37.176Z",
+      "elapsedMs": 14226,
+      "requestSha256": "42d2c3da44418af11ab5798f683f743691d23897d7f09d7df77f26c4d797a1df",
+      "requestBytes": 34885,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover energy, then collect a modest moss sample and review my learned weaving procedure before testing a second possible mat material.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-131-lin-1518\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-moss-2\\\",\\\"x\\\":11.2,\\\"y\\\":25.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-moss-2\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"consult\\\",\\\"args\\\":{\\\"kind\\\":\\\"ability\\\",\\\"subject\\\":\\\"hand-weave-fiber-mat\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Stop the eastward journey to recover rather than repeatedly interrupt travel with an energy guard.\\\",\\\"Moss is visibly available, but its suitability for weaving is unknown; collection is not a successful material test.\\\",\\\"Review the exact learned contract before attempting any fiber test or assembly.\\\"],\\\"preferences\\\":[\\\"Keep tested food in reserve and recover before further travel.\\\",\\\"Use small material trials before committing resources to construction.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0050f7c96834471a016b113f69c0d087d1b0010a1c30b080e3",
+      "usage": {
+        "inputTokens": 7892,
+        "outputTokens": 574
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c51fc54f10f6fc119485d22624a011efa77760886dc9cc7807eeb1428213d722",
+      "bodyBytes": 162831,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover energy, then collect a modest moss sample and review my learned weaving procedure before testing a second possible mat material.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-131-lin-1518",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "forest-moss-2",
+                  "x": 11.2,
+                  "y": 25.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-moss-2",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "consult",
+                "args": {
+                  "kind": "ability",
+                  "subject": "hand-weave-fiber-mat"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Stop the eastward journey to recover rather than repeatedly interrupt travel with an energy guard.",
+            "Moss is visibly available, but its suitability for weaving is unknown; collection is not a successful material test.",
+            "Review the exact learned contract before attempting any fiber test or assembly."
+          ],
+          "preferences": [
+            "Keep tested food in reserve and recover before further travel.",
+            "Use small material trials before committing resources to construction."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover energy, then collect a modest moss sample and review my learned weaving procedure before testing a second possible mat material.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-131-lin-1518",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "forest-moss-2",
+              "x": 11.2,
+              "y": 25.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-moss-2",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "consult",
+            "args": {
+              "kind": "ability",
+              "subject": "hand-weave-fiber-mat"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Stop the eastward journey to recover rather than repeatedly interrupt travel with an energy guard.",
+        "Moss is visibly available, but its suitability for weaving is unknown; collection is not a successful material test.",
+        "Review the exact learned contract before attempting any fiber test or assembly."
+      ],
+      "preferences": [
+        "Keep tested food in reserve and recover before further travel.",
+        "Use small material trials before committing resources to construction."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

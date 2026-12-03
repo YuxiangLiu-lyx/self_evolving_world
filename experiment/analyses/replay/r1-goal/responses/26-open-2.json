@@ -1,0 +1,286 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "26-open-2",
+  "unit": "26",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-254",
+  "actor": "sol",
+  "tick": 152,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 220,
+      "startedAt": "2026-12-03T10:13:27.772Z",
+      "elapsedMs": 34096,
+      "requestSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+      "requestBytes": 39475,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover enough energy to return toward a previously observed safe root patch, recheck its actual stock, and eat only roots actually obtained.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"bounded-resource-search-recheck\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":20.1,\\\"y\\\":14,\\\"radius\\\":2,\\\"path\\\":16,\\\"time\\\":24,\\\"energy\\\":34,\\\"reserve\\\":3,\\\"quantity\\\":4,\\\"recheck\\\":true,\\\"emergency\\\":true}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":9,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":20.1,\\\"y\\\":14,\\\"radius\\\":2,\\\"path\\\":16,\\\"time\\\":24,\\\"energy\\\":38,\\\"reserve\\\":1,\\\"quantity\\\":4,\\\"recheck\\\":true,\\\"emergency\\\":true}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":70},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inventory is empty and the eastern search has collected no food. Returning west costs substantial time and energy, but provides a specific previously observed safe-food source to recheck.\\\",\\\"The old search is paused by other actions; its spent costs remain spent. Rechecking does not establish that roots have regrown.\\\",\\\"Emergency search permits low satiety but retains its health, temperature, injury, and energy stops.\\\"],\\\"preferences\\\":[\\\"Prioritize obtaining safe food over further open-ended exploration.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0a71b0bf19a4c537016b1140c8632087d1a66101c054007c07",
+      "usage": {
+        "inputTokens": 9088,
+        "outputTokens": 1020
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "264cb1d010f75fb3056b2454cedb642dd7046fe6d53f3c7f9d6d6eb2795aa0fc",
+      "bodyBytes": 202233,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover enough energy to return toward a previously observed safe root patch, recheck its actual stock, and eat only roots actually obtained.",
+          "steps": [
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "bounded-resource-search-recheck"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 20.1,
+                  "y": 14,
+                  "radius": 2,
+                  "path": 16,
+                  "time": 24,
+                  "energy": 34,
+                  "reserve": 3,
+                  "quantity": 4,
+                  "recheck": true,
+                  "emergency": true
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 9,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 20.1,
+                  "y": 14,
+                  "radius": 2,
+                  "path": 16,
+                  "time": 24,
+                  "energy": 38,
+                  "reserve": 1,
+                  "quantity": 4,
+                  "recheck": true,
+                  "emergency": true
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 70
+              },
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Inventory is empty and the eastern search has collected no food. Returning west costs substantial time and energy, but provides a specific previously observed safe-food source to recheck.",
+            "The old search is paused by other actions; its spent costs remain spent. Rechecking does not establish that roots have regrown.",
+            "Emergency search permits low satiety but retains its health, temperature, injury, and energy stops."
+          ],
+          "preferences": [
+            "Prioritize obtaining safe food over further open-ended exploration."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover enough energy to return toward a previously observed safe root patch, recheck its actual stock, and eat only roots actually obtained.",
+      "steps": [
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "bounded-resource-search-recheck"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 20.1,
+              "y": 14,
+              "radius": 2,
+              "path": 16,
+              "time": 24,
+              "energy": 34,
+              "reserve": 3,
+              "quantity": 4,
+              "recheck": true,
+              "emergency": true
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 9,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 20.1,
+              "y": 14,
+              "radius": 2,
+              "path": 16,
+              "time": 24,
+              "energy": 38,
+              "reserve": 1,
+              "quantity": 4,
+              "recheck": true,
+              "emergency": true
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 70
+          },
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Inventory is empty and the eastern search has collected no food. Returning west costs substantial time and energy, but provides a specific previously observed safe-food source to recheck.",
+        "The old search is paused by other actions; its spent costs remain spent. Rechecking does not establish that roots have regrown.",
+        "Emergency search permits low satiety but retains its health, temperature, injury, and energy stops."
+      ],
+      "preferences": [
+        "Prioritize obtaining safe food over further open-ended exploration."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "10-open-nolean-2",
+  "unit": "10",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-173",
+  "actor": "ivo",
+  "tick": 72,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b707841d7bf6e8b1024a15c79133f637cebf52184d86d97393274a1383f46a2b",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 155,
+      "startedAt": "2026-12-03T09:46:25.251Z",
+      "elapsedMs": 21912,
+      "requestSha256": "e9c5925f4be2a328ab56f436f094df5b42ceda303349fd661d345e46543e8cd4",
+      "requestBytes": 45087,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share the verified small digging result, check a few repeat strokes at the same low load, then maintain myself and begin learning seed propagation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My branch moved 0.00002 m3 of forest soil at load 0.10 and remains sound. At 0.05 it moved none. This verifies a tiny digging effect here, not performance in meadow soil or at higher loads.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"shape-and-use-wooden-digging-tool\\\",\\\"args\\\":{\\\"mode\\\":\\\"use\\\",\\\"target\\\":\\\"item-45-ivo-520\\\",\\\"x\\\":14,\\\"y\\\":11,\\\"load\\\":0.1}},\\\"repeat\\\":4,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":25}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-65-ivo-734\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"propagate-from-seed\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"extract\\\",\\\"target\\\":\\\"item-65-ivo-734\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":55}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Keep unknown hazelnut products separate from meals.\\\",\\\"Inspect the extraction result and a suitable planting site before sowing; extraction alone does not establish viability.\\\"],\\\"preferences\\\":[\\\"Use modest loads rather than risk breaking the verified wooden point.\\\",\\\"Balance practical experiments with food and recovery.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"wooden-digging-tool\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can a shaped wooden branch repeatedly move small amounts of local soil at a tolerable load?\\\",\\\"evidence\\\":[\\\"Seven shaping strokes removed 0.07 kg of wood.\\\",\\\"Load 0.05 displaced no forest soil at tick 63.\\\",\\\"At tick 72, load 0.10 penetrated 0.00871731 m and displaced 0.00002 m3 of forest soil.\\\",\\\"The current owned item is verified, sound and without cracks after two use strokes.\\\"],\\\"uncertainty\\\":\\\"Repeat performance and longer-term durability are untested; other soils and higher loads are not established.\\\",\\\"goal\\\":\\\"Establish a modest reusable soil-moving method without unnecessary breakage.\\\",\\\"completedSteps\\\":[\\\"Shaped branch\\\",\\\"Tested two low loads\\\",\\\"Verified one actual displacement\\\"],\\\"outputs\\\":[\\\"Owned use-verified wooden digging tool item-45-ivo-520\\\",\\\"Observed small displaced-soil heap\\\"],\\\"missing\\\":\\\"Several same-load repetitions and subsequent condition assessment.\\\",\\\"next\\\":\\\"Repeat up to four strokes at load 0.10 on the same patch.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"One actual small soil displacement has been observed; no gathering bonus or wider utility is established.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0acf13f5d2b0b7f6016b113a71b92087d284b6e8b67af3e2f7",
+      "usage": {
+        "inputTokens": 10814,
+        "outputTokens": 858
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "9dc016e05814d7269108421de41c5d79f771f13a97142553b30287764e4ddc34",
+      "bodyBytes": 259489,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share the verified small digging result, check a few repeat strokes at the same low load, then maintain myself and begin learning seed propagation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My branch moved 0.00002 m3 of forest soil at load 0.10 and remains sound. At 0.05 it moved none. This verifies a tiny digging effect here, not performance in meadow soil or at higher loads."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "shape-and-use-wooden-digging-tool",
+                "args": {
+                  "mode": "use",
+                  "target": "item-45-ivo-520",
+                  "x": 14,
+                  "y": 11,
+                  "load": 0.1
+                }
+              },
+              "repeat": 4,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 25
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-65-ivo-734",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "propagate-from-seed"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "extract",
+                  "target": "item-65-ivo-734",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 55
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Keep unknown hazelnut products separate from meals.",
+            "Inspect the extraction result and a suitable planting site before sowing; extraction alone does not establish viability."
+          ],
+          "preferences": [
+            "Use modest loads rather than risk breaking the verified wooden point.",
+            "Balance practical experiments with food and recovery."
+          ],
+          "projects": [
+            {
+              "id": "wooden-digging-tool",
+              "status": "active",
+              "question": "Can a shaped wooden branch repeatedly move small amounts of local soil at a tolerable load?",
+              "evidence": [
+                "Seven shaping strokes removed 0.07 kg of wood.",
+                "Load 0.05 displaced no forest soil at tick 63.",
+                "At tick 72, load 0.10 penetrated 0.00871731 m and displaced 0.00002 m3 of forest soil.",
+                "The current owned item is verified, sound and without cracks after two use strokes."
+              ],
+              "uncertainty": "Repeat performance and longer-term durability are untested; other soils and higher loads are not established.",
+              "goal": "Establish a modest reusable soil-moving method without unnecessary breakage.",
+              "completedSteps": [
+                "Shaped branch",
+                "Tested two low loads",
+                "Verified one actual displacement"
+              ],
+              "outputs": [
+                "Owned use-verified wooden digging tool item-45-ivo-520",
+                "Observed small displaced-soil heap"
+              ],
+              "missing": "Several same-load repetitions and subsequent condition assessment.",
+              "next": "Repeat up to four strokes at load 0.10 on the same patch.",
+              "pauseReason": "",
+              "benefit": "One actual small soil displacement has been observed; no gathering bonus or wider utility is established."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share the verified small digging result, check a few repeat strokes at the same low load, then maintain myself and begin learning seed propagation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My branch moved 0.00002 m3 of forest soil at load 0.10 and remains sound. At 0.05 it moved none. This verifies a tiny digging effect here, not performance in meadow soil or at higher loads."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "shape-and-use-wooden-digging-tool",
+            "args": {
+              "mode": "use",
+              "target": "item-45-ivo-520",
+              "x": 14,
+              "y": 11,
+              "load": 0.1
+            }
+          },
+          "repeat": 4,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 25
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-65-ivo-734",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "propagate-from-seed"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "extract",
+              "target": "item-65-ivo-734",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 55
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Keep unknown hazelnut products separate from meals.",
+        "Inspect the extraction result and a suitable planting site before sowing; extraction alone does not establish viability."
+      ],
+      "preferences": [
+        "Use modest loads rather than risk breaking the verified wooden point.",
+        "Balance practical experiments with food and recovery."
+      ],
+      "projects": [
+        {
+          "id": "wooden-digging-tool",
+          "status": "active",
+          "question": "Can a shaped wooden branch repeatedly move small amounts of local soil at a tolerable load?",
+          "evidence": [
+            "Seven shaping strokes removed 0.07 kg of wood.",
+            "Load 0.05 displaced no forest soil at tick 63.",
+            "At tick 72, load 0.10 penetrated 0.00871731 m and displaced 0.00002 m3 of forest soil.",
+            "The current owned item is verified, sound and without cracks after two use strokes."
+          ],
+          "uncertainty": "Repeat performance and longer-term durability are untested; other soils and higher loads are not established.",
+          "goal": "Establish a modest reusable soil-moving method without unnecessary breakage.",
+          "completedSteps": [
+            "Shaped branch",
+            "Tested two low loads",
+            "Verified one actual displacement"
+          ],
+          "outputs": [
+            "Owned use-verified wooden digging tool item-45-ivo-520",
+            "Observed small displaced-soil heap"
+          ],
+          "missing": "Several same-load repetitions and subsequent condition assessment.",
+          "next": "Repeat up to four strokes at load 0.10 on the same patch.",
+          "pauseReason": "",
+          "benefit": "One actual small soil displacement has been observed; no gathering bonus or wider utility is established."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

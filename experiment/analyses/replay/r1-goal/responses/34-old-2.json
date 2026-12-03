@@ -1,0 +1,54 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "34-old-2",
+  "unit": "34",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex22",
+  "call": "ordinary-117",
+  "actor": "wren",
+  "tick": 70,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 201,
+      "startedAt": "2026-12-03T10:05:23.570Z",
+      "elapsedMs": 30883,
+      "requestSha256": "d986372c53d9f5a86316b558422008eff6ae36f60a1fa617c72e5545515f1a2f",
+      "requestBytes": 44475,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish my known food reserve, recover from travel, and learn and trial sleeping safely through part of the dark interval.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"x\\\":17.63,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"quantity\\\":5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-wren-44\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"sleep-in-place\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"sleep-in-place\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"duration\\\":25}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The remembered root stock is dated; gathering must succeed against the actual source before it counts as replenishment.\\\",\\\"Shelling remains paused with its reserved material intact. Darkness currently prevents further surface work.\\\",\\\"Sleep has entry and ongoing safety checks; this trial does not assume shelter, protection, or benefits beyond its stated recovery.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-fieldcraft\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a reliable food reserve and learn to process nearby shelled foods?\\\",\\\"evidence\\\":[\\\"At tick 70 health is 100, satiety 73, and energy about 38.8; two owned roots remain.\\\",\\\"Three hazelnut units remain reserved in paused shelling work manual-27-wren-336.\\\",\\\"One bare-hand press left the shell intact; at tick 38 darkness prevented shelling before further charge.\\\",\\\"The commons root source at (17.63,16.12) had eight units when observed at tick 31; current stock is unknown.\\\"],\\\"uncertainty\\\":\\\"Current root stock, effective shelling equipment, and hazelnut food safety remain unverified.\\\",\\\"goal\\\":\\\"Maintain known food reserves while developing evidence-based shelling practice.\\\",\\\"completedSteps\\\":[\\\"Inspected three hazelnuts for visible condition.\\\",\\\"Tested a bare-hand press.\\\",\\\"Retained paused shelling work without discarding paid progress.\\\"],\\\"outputs\\\":[\\\"Recorded evidence that the tested bare-hand press left the shell intact.\\\"],\\\"missing\\\":\\\"Fresh food reserve and a successful daylight equipment trial.\\\",\\\"next\\\":\\\"Visit the remembered commons roots and attempt to gather five units; defer shelling until light permits checks.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Known roots have supported feeding; no nutritional benefit from hazelnuts has been established.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0bc6b9374601f7d0016b113ee4301887d2ba4af2a622b72f10",
+      "usage": {
+        "inputTokens": 10222,
+        "outputTokens": 1031
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "697fcd2d09d43fa890ce051a1936c9bf365119a73cc6ce91ead0ca55f92237c9",
+      "bodyBytes": 258058,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

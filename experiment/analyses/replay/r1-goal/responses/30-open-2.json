@@ -1,0 +1,274 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "30-open-2",
+  "unit": "30",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex20",
+  "call": "ordinary-95",
+  "actor": "ivo",
+  "tick": 44,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 245,
+      "startedAt": "2026-12-03T10:23:51.519Z",
+      "elapsedMs": 24146,
+      "requestSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+      "requestBytes": 30145,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish my berries, eat a modest meal, then spend a quiet while near the shared drawings and their makers.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"x\\\":17.88,\\\"y\\\":14.13}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":94},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":14.5,\\\"y\\\":16.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol and Moss, your branching marks and little sprout sound inviting. I'd like to look and sit quietly nearby for a while. No need to stop what you're doing.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":45,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are personally known to provide nutrition without toxicity.\\\",\\\"The drawings' descriptions came from their makers; their durability remains untested.\\\",\\\"Keep the remaining berries as a food reserve and reassess after this quiet interval.\\\"],\\\"preferences\\\":[\\\"Unhurried company without demanding participation.\\\",\\\"Maintain food reserves and avoid needless exertion.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy and safe, living calmly, and making room for quiet companionship and curiosity.\\\",\\\"views\\\":{\\\"sol\\\":\\\"An inviting maker of branching berry drawings; I would like to see the work.\\\",\\\"moss\\\":\\\"An experimental maker who welcomes quiet company as well as contributions.\\\"}}\"}",
+      "responseId": "resp_02b70652ce3a95e7016b11433814cc87d2b68ca297c1272f5a",
+      "usage": {
+        "inputTokens": 6947,
+        "outputTokens": 824
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "58f846aa8862bd67beed6a92f915fa45f070cd4b2369465b453b1a77f8cd0b41",
+      "bodyBytes": 195507,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish my berries, eat a modest meal, then spend a quiet while near the shared drawings and their makers.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-0-0",
+                  "x": 17.88,
+                  "y": 14.13
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-0-0",
+                  "quantity": 6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 94
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 14.5,
+                  "y": 16.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Sol and Moss, your branching marks and little sprout sound inviting. I'd like to look and sit quietly nearby for a while. No need to stop what you're doing."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 45,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are personally known to provide nutrition without toxicity.",
+            "The drawings' descriptions came from their makers; their durability remains untested.",
+            "Keep the remaining berries as a food reserve and reassess after this quiet interval."
+          ],
+          "preferences": [
+            "Unhurried company without demanding participation.",
+            "Maintain food reserves and avoid needless exertion."
+          ],
+          "projects": [],
+          "cares": "Staying healthy and safe, living calmly, and making room for quiet companionship and curiosity.",
+          "views": {
+            "sol": "An inviting maker of branching berry drawings; I would like to see the work.",
+            "moss": "An experimental maker who welcomes quiet company as well as contributions."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish my berries, eat a modest meal, then spend a quiet while near the shared drawings and their makers.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-0-0",
+              "x": 17.88,
+              "y": 14.13
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-0-0",
+              "quantity": 6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 94
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 14.5,
+              "y": 16.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Sol and Moss, your branching marks and little sprout sound inviting. I'd like to look and sit quietly nearby for a while. No need to stop what you're doing."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 45,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are personally known to provide nutrition without toxicity.",
+        "The drawings' descriptions came from their makers; their durability remains untested.",
+        "Keep the remaining berries as a food reserve and reassess after this quiet interval."
+      ],
+      "preferences": [
+        "Unhurried company without demanding participation.",
+        "Maintain food reserves and avoid needless exertion."
+      ],
+      "projects": [],
+      "cares": "Staying healthy and safe, living calmly, and making room for quiet companionship and curiosity.",
+      "views": {
+        "sol": "An inviting maker of branching berry drawings; I would like to see the work.",
+        "moss": "An experimental maker who welcomes quiet company as well as contributions."
+      }
+    }
+  }
+}

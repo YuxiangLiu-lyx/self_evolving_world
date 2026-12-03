@@ -1,0 +1,218 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "15-old-2",
+  "unit": "15",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex19",
+  "call": "ordinary-134",
+  "actor": "wren",
+  "tick": 50,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "1e4eb3e55048da1f26206f25956ad81fdb461ec14b7b141b809d042a7fbad300",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 213,
+      "startedAt": "2026-12-03T10:10:32.982Z",
+      "elapsedMs": 23662,
+      "requestSha256": "1e4eb3e55048da1f26206f25956ad81fdb461ec14b7b141b809d042a7fbad300",
+      "requestBytes": 42405,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Retry the one-root slicing pilot on a different nearby ground footprint, then obtain a paid observation after ten resting rounds.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"prepare\\\",\\\"inputStackId\\\":\\\"item-22-wren-250\\\",\\\"quantity\\\":1,\\\"controlQuantity\\\":0,\\\"toolId\\\":\\\"item-35-wren-416\\\",\\\"x\\\":13.65,\\\"y\\\":11.55}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous footprint was obstructed; that failed preparation spent nothing.\\\",\\\"The alternative footprint is within reach, but its suitability must be established by the actual preparation check.\\\",\\\"This single-root pilot has no paired control and cannot establish preservation efficacy or food safety.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"root-preservation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can a practical learned method make gathered roots last longer without unacceptable safety or material costs?\\\",\\\"evidence\\\":[\\\"The eight-round whole-root comparison recorded equal decay gains of 9.2054592 for exposed and carried roots.\\\",\\\"Thin-slice-food-drying-trial and cutting-edge-assessment were mastered through actual study.\\\",\\\"At tick 50 preparation at my position failed because the ground footprint was obstructed; nothing was spent.\\\",\\\"At tick 50 I carry two single-unit roots and one stone; health is 100 and satiety is 63.\\\"],\\\"uncertainty\\\":\\\"An unobstructed placement has not yet been established. The carried stone has not been personally inspected. Slicing effects, contamination and safety remain untested.\\\",\\\"goal\\\":\\\"Test practical preservation while retaining adequate food and avoiding unsupported safety claims.\\\",\\\"completedSteps\\\":[\\\"Learned and ran a paired whole-root exposure trial.\\\",\\\"Inspected, stopped and recovered the exposed root.\\\",\\\"Shared the negative comparison result.\\\",\\\"Learned slicing-trial and edge-assessment procedures and gathered one stone.\\\"],\\\"outputs\\\":[\\\"Whole-root comparison showed no decay advantage over eight rounds.\\\",\\\"Reusable personally learned trial procedures.\\\"],\\\"missing\\\":\\\"Successful slice preparation and paid observations; a fresh same-stack paired trial for comparative evidence.\\\",\\\"next\\\":\\\"Try a different nearby footprint; if preparation succeeds, inspect after ten resting rounds.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Negative comparative evidence and reusable learned procedures; no preservation or food-safety benefit established.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0ec4c08f20c68016016b1140198a1c87d29d5a6c1c54198cf9",
+      "usage": {
+        "inputTokens": 9896,
+        "outputTokens": 946
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d77046612e0c6a5488f9f38ab042c519ae0a48c44be17540c2e4fc40abf321a6",
+      "bodyBytes": 229758,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Retry the one-root slicing pilot on a different nearby ground footprint, then obtain a paid observation after ten resting rounds.",
+          "steps": [
+            {
+              "action": {
+                "interface": "thin-slice-food-drying-trial",
+                "args": {
+                  "mode": "prepare",
+                  "inputStackId": "item-22-wren-250",
+                  "quantity": 1,
+                  "controlQuantity": 0,
+                  "toolId": "item-35-wren-416",
+                  "x": 13.65,
+                  "y": 11.55
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "thin-slice-food-drying-trial",
+                "args": {
+                  "mode": "inspect"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous footprint was obstructed; that failed preparation spent nothing.",
+            "The alternative footprint is within reach, but its suitability must be established by the actual preparation check.",
+            "This single-root pilot has no paired control and cannot establish preservation efficacy or food safety."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "root-preservation",
+              "status": "active",
+              "question": "Can a practical learned method make gathered roots last longer without unacceptable safety or material costs?",
+              "evidence": [
+                "The eight-round whole-root comparison recorded equal decay gains of 9.2054592 for exposed and carried roots.",
+                "Thin-slice-food-drying-trial and cutting-edge-assessment were mastered through actual study.",
+                "At tick 50 preparation at my position failed because the ground footprint was obstructed; nothing was spent.",
+                "At tick 50 I carry two single-unit roots and one stone; health is 100 and satiety is 63."
+              ],
+              "uncertainty": "An unobstructed placement has not yet been established. The carried stone has not been personally inspected. Slicing effects, contamination and safety remain untested.",
+              "goal": "Test practical preservation while retaining adequate food and avoiding unsupported safety claims.",
+              "completedSteps": [
+                "Learned and ran a paired whole-root exposure trial.",
+                "Inspected, stopped and recovered the exposed root.",
+                "Shared the negative comparison result.",
+                "Learned slicing-trial and edge-assessment procedures and gathered one stone."
+              ],
+              "outputs": [
+                "Whole-root comparison showed no decay advantage over eight rounds.",
+                "Reusable personally learned trial procedures."
+              ],
+              "missing": "Successful slice preparation and paid observations; a fresh same-stack paired trial for comparative evidence.",
+              "next": "Try a different nearby footprint; if preparation succeeds, inspect after ten resting rounds.",
+              "pauseReason": "",
+              "benefit": "Negative comparative evidence and reusable learned procedures; no preservation or food-safety benefit established."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Retry the one-root slicing pilot on a different nearby ground footprint, then obtain a paid observation after ten resting rounds.",
+      "steps": [
+        {
+          "action": {
+            "interface": "thin-slice-food-drying-trial",
+            "args": {
+              "mode": "prepare",
+              "inputStackId": "item-22-wren-250",
+              "quantity": 1,
+              "controlQuantity": 0,
+              "toolId": "item-35-wren-416",
+              "x": 13.65,
+              "y": 11.55
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "thin-slice-food-drying-trial",
+            "args": {
+              "mode": "inspect"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous footprint was obstructed; that failed preparation spent nothing.",
+        "The alternative footprint is within reach, but its suitability must be established by the actual preparation check.",
+        "This single-root pilot has no paired control and cannot establish preservation efficacy or food safety."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "root-preservation",
+          "status": "active",
+          "question": "Can a practical learned method make gathered roots last longer without unacceptable safety or material costs?",
+          "evidence": [
+            "The eight-round whole-root comparison recorded equal decay gains of 9.2054592 for exposed and carried roots.",
+            "Thin-slice-food-drying-trial and cutting-edge-assessment were mastered through actual study.",
+            "At tick 50 preparation at my position failed because the ground footprint was obstructed; nothing was spent.",
+            "At tick 50 I carry two single-unit roots and one stone; health is 100 and satiety is 63."
+          ],
+          "uncertainty": "An unobstructed placement has not yet been established. The carried stone has not been personally inspected. Slicing effects, contamination and safety remain untested.",
+          "goal": "Test practical preservation while retaining adequate food and avoiding unsupported safety claims.",
+          "completedSteps": [
+            "Learned and ran a paired whole-root exposure trial.",
+            "Inspected, stopped and recovered the exposed root.",
+            "Shared the negative comparison result.",
+            "Learned slicing-trial and edge-assessment procedures and gathered one stone."
+          ],
+          "outputs": [
+            "Whole-root comparison showed no decay advantage over eight rounds.",
+            "Reusable personally learned trial procedures."
+          ],
+          "missing": "Successful slice preparation and paid observations; a fresh same-stack paired trial for comparative evidence.",
+          "next": "Try a different nearby footprint; if preparation succeeds, inspect after ten resting rounds.",
+          "pauseReason": "",
+          "benefit": "Negative comparative evidence and reusable learned procedures; no preservation or food-safety benefit established."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

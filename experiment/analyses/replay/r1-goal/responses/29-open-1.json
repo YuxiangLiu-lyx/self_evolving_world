@@ -1,0 +1,296 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "29-open-1",
+  "unit": "29",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex22",
+  "call": "ordinary-77",
+  "actor": "lin",
+  "tick": 34,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 60,
+      "startedAt": "2026-12-03T09:04:17.392Z",
+      "elapsedMs": 27708,
+      "requestSha256": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+      "requestBytes": 47111,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Visit the nearby drawings, share what I notice, then eat and rest in company without crowding anyone.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":13.3,\\\"y\\\":17.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"drawing-24-kai-294\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My root study has four short branching strokes. Your berry studies use loops and diamond-like shapes; I like how differently we chose our lines. I'd enjoy sitting here together for a while.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-17-lin-192\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Approach an unoccupied coordinate rather than anyone's position; navigation must respect observed obstacles.\\\",\\\"Keep the remaining roots as a finite reserve. Reassess food and surroundings after this visit.\\\"],\\\"preferences\\\":[\\\"Unhurried company and freely chosen creative exploration.\\\",\\\"Compare details without treating likeness or happiness as guaranteed outcomes.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"root-sketch\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"Can I make a small observational drawing of the meadow roots in nearby soil?\\\",\\\"evidence\\\":[\\\"At tick 29 the meadow-soil test retained a visible finger groove.\\\",\\\"At tick 31 direct observation recorded four visible subject strokes with total length 0.2006 in drawing-29-lin-371.\\\"],\\\"uncertainty\\\":\\\"Likeness and durability remain untested.\\\",\\\"goal\\\":\\\"Make a small drawing from direct observation using a tested soil patch.\\\",\\\"completedSteps\\\":[\\\"Learned draw-from-observation.\\\",\\\"Tested a reachable meadow-soil patch.\\\",\\\"Traced four branching strokes while observing the roots.\\\"],\\\"outputs\\\":[\\\"drawing-29-lin-371: completed four-stroke root study\\\"],\\\"missing\\\":\\\"Nothing for the original goal; likeness was not assessed.\\\",\\\"next\\\":\\\"Optionally compare the choices of lines with nearby people's studies.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Produced an observed, visible soil drawing without consuming pigment or equipment.\\\"}],\\\"cares\\\":null,\\\"views\\\":{\\\"sol\\\":\\\"A fellow maker whose small plant drawings invite patient attention and comparison.\\\",\\\"kai\\\":\\\"An inviting fellow observer; I appreciate the interest in comparing details rather than making our pictures alike.\\\"}}\"}",
+      "responseId": "resp_05c984f8c6f14437016b113091dc2087d1bbcbb0fb22b09eb2",
+      "usage": {
+        "inputTokens": 11455,
+        "outputTokens": 885
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "2861b6a400a4c66474d9ace5c0960d7172a75a9baa330ddf849fa97ca33c18f0",
+      "bodyBytes": 242806,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Visit the nearby drawings, share what I notice, then eat and rest in company without crowding anyone.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 13.3,
+                  "y": 17.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "drawing-24-kai-294",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My root study has four short branching strokes. Your berry studies use loops and diamond-like shapes; I like how differently we chose our lines. I'd enjoy sitting here together for a while."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-17-lin-192",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Approach an unoccupied coordinate rather than anyone's position; navigation must respect observed obstacles.",
+            "Keep the remaining roots as a finite reserve. Reassess food and surroundings after this visit."
+          ],
+          "preferences": [
+            "Unhurried company and freely chosen creative exploration.",
+            "Compare details without treating likeness or happiness as guaranteed outcomes."
+          ],
+          "projects": [
+            {
+              "id": "root-sketch",
+              "status": "completed",
+              "question": "Can I make a small observational drawing of the meadow roots in nearby soil?",
+              "evidence": [
+                "At tick 29 the meadow-soil test retained a visible finger groove.",
+                "At tick 31 direct observation recorded four visible subject strokes with total length 0.2006 in drawing-29-lin-371."
+              ],
+              "uncertainty": "Likeness and durability remain untested.",
+              "goal": "Make a small drawing from direct observation using a tested soil patch.",
+              "completedSteps": [
+                "Learned draw-from-observation.",
+                "Tested a reachable meadow-soil patch.",
+                "Traced four branching strokes while observing the roots."
+              ],
+              "outputs": [
+                "drawing-29-lin-371: completed four-stroke root study"
+              ],
+              "missing": "Nothing for the original goal; likeness was not assessed.",
+              "next": "Optionally compare the choices of lines with nearby people's studies.",
+              "pauseReason": "",
+              "benefit": "Produced an observed, visible soil drawing without consuming pigment or equipment."
+            }
+          ],
+          "views": {
+            "sol": "A fellow maker whose small plant drawings invite patient attention and comparison.",
+            "kai": "An inviting fellow observer; I appreciate the interest in comparing details rather than making our pictures alike."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Visit the nearby drawings, share what I notice, then eat and rest in company without crowding anyone.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 13.3,
+              "y": 17.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "drawing-24-kai-294",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My root study has four short branching strokes. Your berry studies use loops and diamond-like shapes; I like how differently we chose our lines. I'd enjoy sitting here together for a while."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-17-lin-192",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Approach an unoccupied coordinate rather than anyone's position; navigation must respect observed obstacles.",
+        "Keep the remaining roots as a finite reserve. Reassess food and surroundings after this visit."
+      ],
+      "preferences": [
+        "Unhurried company and freely chosen creative exploration.",
+        "Compare details without treating likeness or happiness as guaranteed outcomes."
+      ],
+      "projects": [
+        {
+          "id": "root-sketch",
+          "status": "completed",
+          "question": "Can I make a small observational drawing of the meadow roots in nearby soil?",
+          "evidence": [
+            "At tick 29 the meadow-soil test retained a visible finger groove.",
+            "At tick 31 direct observation recorded four visible subject strokes with total length 0.2006 in drawing-29-lin-371."
+          ],
+          "uncertainty": "Likeness and durability remain untested.",
+          "goal": "Make a small drawing from direct observation using a tested soil patch.",
+          "completedSteps": [
+            "Learned draw-from-observation.",
+            "Tested a reachable meadow-soil patch.",
+            "Traced four branching strokes while observing the roots."
+          ],
+          "outputs": [
+            "drawing-29-lin-371: completed four-stroke root study"
+          ],
+          "missing": "Nothing for the original goal; likeness was not assessed.",
+          "next": "Optionally compare the choices of lines with nearby people's studies.",
+          "pauseReason": "",
+          "benefit": "Produced an observed, visible soil drawing without consuming pigment or equipment."
+        }
+      ],
+      "views": {
+        "sol": "A fellow maker whose small plant drawings invite patient attention and comparison.",
+        "kai": "An inviting fellow observer; I appreciate the interest in comparing details rather than making our pictures alike."
+      }
+    }
+  }
+}

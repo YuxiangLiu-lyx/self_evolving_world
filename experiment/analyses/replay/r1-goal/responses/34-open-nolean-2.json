@@ -1,0 +1,270 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "34-open-nolean-2",
+  "unit": "34",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex22",
+  "call": "ordinary-117",
+  "actor": "wren",
+  "tick": 70,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 140,
+      "startedAt": "2026-12-03T09:40:45.551Z",
+      "elapsedMs": 16574,
+      "requestSha256": "a1490bc0d324b4cb08409850b74c506587bf265b348f716aeb41b5a65aa6294f",
+      "requestBytes": 44325,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish my known-safe root supply, recover from the trip, and observe the new patch while leaving the paused shelling work intact.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-wren-44\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":74}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"x\\\":17.63,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":60}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The remembered root stock is dated; gathering must use actual remaining stock.\\\",\\\"Shelling remains paused with its reserved units and paid progress; darkness currently prevents further shelling.\\\",\\\"The observed stone stock change does not by itself establish natural depletion: I gathered one stone between observations.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy while developing practical mastery through careful observation, useful experiments, and reliable self-provisioning.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_07b1330372c9233b016b11391e0f2087d2868bd9843840712e",
+      "usage": {
+        "inputTokens": 10214,
+        "outputTokens": 641
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "8f8c2dd3dab10a81bad14905d56bdc065c808e2baf97bd398ba602787e9bd4e3",
+      "bodyBytes": 173685,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish my known-safe root supply, recover from the trip, and observe the new patch while leaving the paused shelling work intact.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-4-wren-44",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 74
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "x": 17.63,
+                  "y": 16.12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 60
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The remembered root stock is dated; gathering must use actual remaining stock.",
+            "Shelling remains paused with its reserved units and paid progress; darkness currently prevents further shelling.",
+            "The observed stone stock change does not by itself establish natural depletion: I gathered one stone between observations."
+          ],
+          "preferences": [],
+          "projects": [],
+          "cares": "Staying healthy while developing practical mastery through careful observation, useful experiments, and reliable self-provisioning.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish my known-safe root supply, recover from the trip, and observe the new patch while leaving the paused shelling work intact.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-4-wren-44",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 74
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-0-0",
+              "x": 17.63,
+              "y": 16.12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-0-0",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 60
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "commons-root-0-0",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The remembered root stock is dated; gathering must use actual remaining stock.",
+        "Shelling remains paused with its reserved units and paid progress; darkness currently prevents further shelling.",
+        "The observed stone stock change does not by itself establish natural depletion: I gathered one stone between observations."
+      ],
+      "preferences": [],
+      "projects": [],
+      "cares": "Staying healthy while developing practical mastery through careful observation, useful experiments, and reliable self-provisioning.",
+      "views": {}
+    }
+  }
+}

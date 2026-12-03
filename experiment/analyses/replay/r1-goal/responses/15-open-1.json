@@ -1,0 +1,54 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "15-open-1",
+  "unit": "15",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-134",
+  "actor": "wren",
+  "tick": 50,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "1e4eb3e55048da1f26206f25956ad81fdb461ec14b7b141b809d042a7fbad300",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 110,
+      "startedAt": "2026-12-03T09:26:06.731Z",
+      "elapsedMs": 15142,
+      "requestSha256": "2b3d028225ef4910299ef534df192e8e22c41c6c4b1041d13d7726013ce2ec3e",
+      "requestBytes": 42306,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Move away from the obstructed footprint, retry the small slicing pilot on a different patch, and obtain a paid observation while maintaining food and energy.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":14,\\\"y\\\":12.1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"prepare\\\",\\\"inputStackId\\\":\\\"item-22-wren-250\\\",\\\"quantity\\\":1,\\\"controlQuantity\\\":0,\\\"toolId\\\":\\\"item-35-wren-416\\\",\\\"x\\\":14,\\\"y\\\":12.1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-13-wren-128\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous preparation failed because its footprint was obstructed; nothing was spent. The new location is a candidate, not a verified clear surface.\\\",\\\"Keep the second carried root for eating rather than assuming exposed slices are safe.\\\",\\\"This unpaired pilot can provide observations, not establish preservation efficacy, measured water loss, or food safety.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0e5fb3c29fc5f8fd016b1135af48e887d1bf010af67a65bc19",
+      "usage": {
+        "inputTokens": 9900,
+        "outputTokens": 570
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "20b33d77e27bb4783246fae553245e505eed7245c6f1c8d9085b16003c23bacc",
+      "bodyBytes": 156333,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

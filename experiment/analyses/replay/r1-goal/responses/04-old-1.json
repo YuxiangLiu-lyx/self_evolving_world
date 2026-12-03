@@ -1,0 +1,278 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "04-old-1",
+  "unit": "4",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-83",
+  "actor": "wren",
+  "tick": 24,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 81,
+      "startedAt": "2026-12-03T09:13:42.523Z",
+      "elapsedMs": 23071,
+      "requestSha256": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+      "requestBytes": 38827,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Prepare for a small, controlled casing-opening trial while keeping known-safe food available; learn the technique before attempting it.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"x\\\":14.8,\\\"y\\\":11.1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"crack-and-separate-casing\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Casing separation does not establish edibility, nutrition or safety. Do not eat the unfamiliar sample.\\\",\\\"After learning, inspect or quote a small trial using the gathered stone and nearby rock; suitability remains untested.\\\"],\\\"preferences\\\":[\\\"Preserve known-safe roots for meals.\\\",\\\"Prefer small material trials with explicit energy and wear bounds.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-foundations\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Which nearby foods can reliably support daily life, and what can safe preparation trials establish?\\\",\\\"evidence\\\":[\\\"Personal root knowledge records nutrition 14 and toxicity 0; roots have been eaten at ticks 5 and 21.\\\",\\\"At tick 24 inventory contains four roots and one hazelnut gathered at tick 23.\\\",\\\"The available casing-opening contract explicitly leaves nutrition and toxicity unknown and requires a suitable owned striker and stable support.\\\"],\\\"uncertainty\\\":\\\"Hazelnut safety and food value remain unknown. The suitability of a gathered stone for opening its casing has not been tested.\\\",\\\"goal\\\":\\\"Maintain safe provisions and develop reusable preparation skills without treating preparation as a safety test.\\\",\\\"completedSteps\\\":[\\\"Gathered one hazelnut sample.\\\",\\\"Requested a non-ingestion food assessment method; no usable assessment contract is presently available in the supplied records.\\\"],\\\"outputs\\\":[\\\"Known-safe root provisions and an untested hazelnut sample are in inventory.\\\"],\\\"missing\\\":\\\"Personal casing-opening mastery, a suitable striker, and evidence from a bounded preparation trial; a valid food-safety assessment remains unavailable.\\\",\\\"next\\\":\\\"Collect one stone and study casing opening, then evaluate a small preparation trial without ingestion.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Root meals have supplied observed nutrition; no benefit from hazelnut preparation has yet been demonstrated.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0743463bf58fdd79016b1132c79ae087d2af8484a11f75b991",
+      "usage": {
+        "inputTokens": 8817,
+        "outputTokens": 784
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "8d93db77eddb6bc757d4bc504f24b1924d915be55870400734bd60ee1967ee4c",
+      "bodyBytes": 237855,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Prepare for a small, controlled casing-opening trial while keeping known-safe food available; learn the technique before attempting it.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-stone",
+                  "x": 14.8,
+                  "y": 11.1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-stone",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "crack-and-separate-casing"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Casing separation does not establish edibility, nutrition or safety. Do not eat the unfamiliar sample.",
+            "After learning, inspect or quote a small trial using the gathered stone and nearby rock; suitability remains untested."
+          ],
+          "preferences": [
+            "Preserve known-safe roots for meals.",
+            "Prefer small material trials with explicit energy and wear bounds."
+          ],
+          "projects": [
+            {
+              "id": "food-foundations",
+              "status": "active",
+              "question": "Which nearby foods can reliably support daily life, and what can safe preparation trials establish?",
+              "evidence": [
+                "Personal root knowledge records nutrition 14 and toxicity 0; roots have been eaten at ticks 5 and 21.",
+                "At tick 24 inventory contains four roots and one hazelnut gathered at tick 23.",
+                "The available casing-opening contract explicitly leaves nutrition and toxicity unknown and requires a suitable owned striker and stable support."
+              ],
+              "uncertainty": "Hazelnut safety and food value remain unknown. The suitability of a gathered stone for opening its casing has not been tested.",
+              "goal": "Maintain safe provisions and develop reusable preparation skills without treating preparation as a safety test.",
+              "completedSteps": [
+                "Gathered one hazelnut sample.",
+                "Requested a non-ingestion food assessment method; no usable assessment contract is presently available in the supplied records."
+              ],
+              "outputs": [
+                "Known-safe root provisions and an untested hazelnut sample are in inventory."
+              ],
+              "missing": "Personal casing-opening mastery, a suitable striker, and evidence from a bounded preparation trial; a valid food-safety assessment remains unavailable.",
+              "next": "Collect one stone and study casing opening, then evaluate a small preparation trial without ingestion.",
+              "pauseReason": "",
+              "benefit": "Root meals have supplied observed nutrition; no benefit from hazelnut preparation has yet been demonstrated."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Prepare for a small, controlled casing-opening trial while keeping known-safe food available; learn the technique before attempting it.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-stone",
+              "x": 14.8,
+              "y": 11.1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-stone",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "crack-and-separate-casing"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Casing separation does not establish edibility, nutrition or safety. Do not eat the unfamiliar sample.",
+        "After learning, inspect or quote a small trial using the gathered stone and nearby rock; suitability remains untested."
+      ],
+      "preferences": [
+        "Preserve known-safe roots for meals.",
+        "Prefer small material trials with explicit energy and wear bounds."
+      ],
+      "projects": [
+        {
+          "id": "food-foundations",
+          "status": "active",
+          "question": "Which nearby foods can reliably support daily life, and what can safe preparation trials establish?",
+          "evidence": [
+            "Personal root knowledge records nutrition 14 and toxicity 0; roots have been eaten at ticks 5 and 21.",
+            "At tick 24 inventory contains four roots and one hazelnut gathered at tick 23.",
+            "The available casing-opening contract explicitly leaves nutrition and toxicity unknown and requires a suitable owned striker and stable support."
+          ],
+          "uncertainty": "Hazelnut safety and food value remain unknown. The suitability of a gathered stone for opening its casing has not been tested.",
+          "goal": "Maintain safe provisions and develop reusable preparation skills without treating preparation as a safety test.",
+          "completedSteps": [
+            "Gathered one hazelnut sample.",
+            "Requested a non-ingestion food assessment method; no usable assessment contract is presently available in the supplied records."
+          ],
+          "outputs": [
+            "Known-safe root provisions and an untested hazelnut sample are in inventory."
+          ],
+          "missing": "Personal casing-opening mastery, a suitable striker, and evidence from a bounded preparation trial; a valid food-safety assessment remains unavailable.",
+          "next": "Collect one stone and study casing opening, then evaluate a small preparation trial without ingestion.",
+          "pauseReason": "",
+          "benefit": "Root meals have supplied observed nutrition; no benefit from hazelnut preparation has yet been demonstrated."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

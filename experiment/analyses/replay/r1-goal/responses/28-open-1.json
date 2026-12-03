@@ -1,0 +1,270 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "28-open-1",
+  "unit": "28",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-257",
+  "actor": "ivo",
+  "tick": 153,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 83,
+      "startedAt": "2026-12-03T09:14:40.909Z",
+      "elapsedMs": 17212,
+      "requestSha256": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+      "requestBytes": 37478,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Move northwest away from the two nearby wolves, recover enough energy to forage, and seek familiar safe food outside the exhausted search area.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":96,\\\"y\\\":20}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":94,\\\"y\\\":17,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":24,\\\"energy\\\":30,\\\"reserve\\\":4,\\\"quantity\\\":5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":40}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Two wolves are observed about five units east; northwest movement increases separation from their current positions but does not guarantee safety.\\\",\\\"The completed western search collected no roots. Food farther northwest is unknown, not assured.\\\",\\\"Preserve energy for eating; do not repeat an exhausted search indefinitely.\\\"],\\\"preferences\\\":[\\\"Prefer separation from animals over approaching or confronting them.\\\",\\\"Use personally established safe foods: roots and berries.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy and safe, living calmly, and leaving room for curiosity and companionship.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_07bed781985dfe01016b113301656887d1840038247aca9c4f",
+      "usage": {
+        "inputTokens": 8399,
+        "outputTokens": 663
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "79992da0138a102c21d1f11bdc89ba94cab9350daa52b56ddf25c3de59256698",
+      "bodyBytes": 176181,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Move northwest away from the two nearby wolves, recover enough energy to forage, and seek familiar safe food outside the exhausted search area.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 96,
+                  "y": 20
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 94,
+                  "y": 17,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 24,
+                  "energy": 30,
+                  "reserve": 4,
+                  "quantity": 5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 36
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 40
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Two wolves are observed about five units east; northwest movement increases separation from their current positions but does not guarantee safety.",
+            "The completed western search collected no roots. Food farther northwest is unknown, not assured.",
+            "Preserve energy for eating; do not repeat an exhausted search indefinitely."
+          ],
+          "preferences": [
+            "Prefer separation from animals over approaching or confronting them.",
+            "Use personally established safe foods: roots and berries."
+          ],
+          "projects": [],
+          "cares": "Staying healthy and safe, living calmly, and leaving room for curiosity and companionship.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Move northwest away from the two nearby wolves, recover enough energy to forage, and seek familiar safe food outside the exhausted search area.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 96,
+              "y": 20
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 94,
+              "y": 17,
+              "radius": 8,
+              "path": 12,
+              "time": 24,
+              "energy": 30,
+              "reserve": 4,
+              "quantity": 5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 36
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 40
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Two wolves are observed about five units east; northwest movement increases separation from their current positions but does not guarantee safety.",
+        "The completed western search collected no roots. Food farther northwest is unknown, not assured.",
+        "Preserve energy for eating; do not repeat an exhausted search indefinitely."
+      ],
+      "preferences": [
+        "Prefer separation from animals over approaching or confronting them.",
+        "Use personally established safe foods: roots and berries."
+      ],
+      "projects": [],
+      "cares": "Staying healthy and safe, living calmly, and leaving room for curiosity and companionship.",
+      "views": {}
+    }
+  }
+}

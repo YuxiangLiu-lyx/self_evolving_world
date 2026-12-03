@@ -1,0 +1,248 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "32-old-2",
+  "unit": "32",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex24",
+  "call": "ordinary-110",
+  "actor": "kai",
+  "tick": 47,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 191,
+      "startedAt": "2026-12-03T10:01:09.129Z",
+      "elapsedMs": 27480,
+      "requestSha256": "c32aff6f16b07833c085c5ca16983c5c339eaa6ae0ba6a4602b95a5dab008ecb",
+      "requestBytes": 45002,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Maintain a modest food reserve, then collect one accessible branch for a hands-on comparison trial without claiming metric calibration or shelter progress.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-24-kai-284\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":90},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":4},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I'll handle one loose branch to explore comparisons without metres. That won't establish a calibrated ruler or prove it suitable for shelter. I'm leaving the shelter paused rather than collecting a large unverified stockpile.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-69\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":15}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"After gathering, use the actual owned branch identity for investigation; do not infer its dimensions from coordinates or stock.\\\",\\\"The branch investigation found no calibration record and said an in-place unit must first be gathered to serve as a separate comparison span.\\\",\\\"Stop after collection so the next trial can name the real specimen.\\\"],\\\"preferences\\\":[\\\"Keep food gathering modest and avoid reserving unverified shelter materials.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0dccd78f142d4ec6016b113de5a1cc87d29d3c7700e635e73d",
+      "usage": {
+        "inputTokens": 10104,
+        "outputTokens": 746
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "08b0f0e30e07dc3ef5f25e3ae291c0ad869eae4e861f1f11c758780e901de13c",
+      "bodyBytes": 176221,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Maintain a modest food reserve, then collect one accessible branch for a hands-on comparison trial without claiming metric calibration or shelter progress.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-24-kai-284",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 90
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 4
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I'll handle one loose branch to explore comparisons without metres. That won't establish a calibrated ruler or prove it suitable for shelter. I'm leaving the shelter paused rather than collecting a large unverified stockpile."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "canopy-69",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 15
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "After gathering, use the actual owned branch identity for investigation; do not infer its dimensions from coordinates or stock.",
+            "The branch investigation found no calibration record and said an in-place unit must first be gathered to serve as a separate comparison span.",
+            "Stop after collection so the next trial can name the real specimen."
+          ],
+          "preferences": [
+            "Keep food gathering modest and avoid reserving unverified shelter materials."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Maintain a modest food reserve, then collect one accessible branch for a hands-on comparison trial without claiming metric calibration or shelter progress.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-24-kai-284",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 90
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 4
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I'll handle one loose branch to explore comparisons without metres. That won't establish a calibrated ruler or prove it suitable for shelter. I'm leaving the shelter paused rather than collecting a large unverified stockpile."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "canopy-69",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 15
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "After gathering, use the actual owned branch identity for investigation; do not infer its dimensions from coordinates or stock.",
+        "The branch investigation found no calibration record and said an in-place unit must first be gathered to serve as a separate comparison span.",
+        "Stop after collection so the next trial can name the real specimen."
+      ],
+      "preferences": [
+        "Keep food gathering modest and avoid reserving unverified shelter materials."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

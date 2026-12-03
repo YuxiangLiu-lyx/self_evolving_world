@@ -1,0 +1,276 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "20-open-nolean-1",
+  "unit": "20",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-93",
+  "actor": "wren",
+  "tick": 23,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "dab4b1ebc8870fdf3073cdb98fe621e7f6755e1e564c5a8c4b73d67cd0366c65",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 48,
+      "startedAt": "2026-12-03T08:58:38.674Z",
+      "elapsedMs": 31123,
+      "requestSha256": "48c8a3853503b3c6e335a014ddae5017c6a45d1da7fff775661162487be36553",
+      "requestBytes": 37274,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover energy, approach the stone from open ground south of the blocking branches, and obtain a modest sample without attempting ignition.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":14.8,\\\"y\\\":12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"x\\\":15,\\\"y\\\":10.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":14}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":40}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous stone approach failed with goal-overlap; use an open southern waypoint rather than repeat that endpoint.\\\",\\\"The waypoint is a proposed route through observed geometry, not proof of successful passage.\\\",\\\"No heat source is established; leave combustion work paused until its material and extinguishing requirements are available.\\\"],\\\"preferences\\\":[\\\"Maintain an energy reserve for safe travel.\\\",\\\"Gather modest samples and base material conclusions on actual trials.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0c01edfe48b463a7016b112f3f56e087d2837e11b7c631090e",
+      "usage": {
+        "inputTokens": 8680,
+        "outputTokens": 854
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "34739e628c46d475b4ebedf7939b8c0efa47e6a92663867ea1ddbda9630b7470",
+      "bodyBytes": 179533,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover energy, approach the stone from open ground south of the blocking branches, and obtain a modest sample without attempting ignition.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 20,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 14.8,
+                  "y": 12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-stone",
+                  "x": 15,
+                  "y": 10.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 14
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "start-1-stone",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-stone",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 20,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 40
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous stone approach failed with goal-overlap; use an open southern waypoint rather than repeat that endpoint.",
+            "The waypoint is a proposed route through observed geometry, not proof of successful passage.",
+            "No heat source is established; leave combustion work paused until its material and extinguishing requirements are available."
+          ],
+          "preferences": [
+            "Maintain an energy reserve for safe travel.",
+            "Gather modest samples and base material conclusions on actual trials."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover energy, approach the stone from open ground south of the blocking branches, and obtain a modest sample without attempting ignition.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 20,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 14.8,
+              "y": 12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-stone",
+              "x": 15,
+              "y": 10.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 14
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "start-1-stone",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-stone",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 20,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 40
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous stone approach failed with goal-overlap; use an open southern waypoint rather than repeat that endpoint.",
+        "The waypoint is a proposed route through observed geometry, not proof of successful passage.",
+        "No heat source is established; leave combustion work paused until its material and extinguishing requirements are available."
+      ],
+      "preferences": [
+        "Maintain an energy reserve for safe travel.",
+        "Gather modest samples and base material conclusions on actual trials."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

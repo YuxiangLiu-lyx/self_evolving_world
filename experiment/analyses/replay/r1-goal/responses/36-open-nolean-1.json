@@ -1,0 +1,262 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "36-open-nolean-1",
+  "unit": "36",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-117",
+  "actor": "moss",
+  "tick": 177,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 76,
+      "startedAt": "2026-12-03T09:11:44.805Z",
+      "elapsedMs": 22067,
+      "requestSha256": "48079ac86faf36823348c4933bbf9a0eed795481a8d17a717a04188a22ac33ec",
+      "requestBytes": 42110,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Trade a small invented story with Kai, gather fresh nearby berries, and spend an unhurried interval together while staying fed and rested.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Kai, I like that. Here's an invented reply: the next traveler brought no lantern, but remembered the path and waited at the bend. 'Some lights,' they said, 'are someone staying until you arrive.' I'd enjoy more stories together.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry plant currently has four units; gather only three, with no assumption about regrowth.\\\",\\\"Use resource selection for fresh berries rather than the vanished older stack. Rest is quiet time, not a claim of improved happiness or extra recovery above the energy cap.\\\"],\\\"preferences\\\":[\\\"Welcome companionship without expecting others to respond or perform.\\\",\\\"Keep unknown-safety roots separate from the fresh berry meal routine.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"A welcoming neighbor whose invented lantern story makes room for care across time. I enjoy trading gentle stories with them.\\\"}}\"}",
+      "responseId": "resp_0e5291723d24744e016b113251789c87d18601e699698ce17b",
+      "usage": {
+        "inputTokens": 9742,
+        "outputTokens": 727
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "ed9d158bec8e315c3b0515e8f808b18786274ba46fccb4d94c9c03babc6ad8a5",
+      "bodyBytes": 186468,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Trade a small invented story with Kai, gather fresh nearby berries, and spend an unhurried interval together while staying fed and rested.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Kai, I like that. Here's an invented reply: the next traveler brought no lantern, but remembered the path and waited at the bend. 'Some lights,' they said, 'are someone staying until you arrive.' I'd enjoy more stories together."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The nearby berry plant currently has four units; gather only three, with no assumption about regrowth.",
+            "Use resource selection for fresh berries rather than the vanished older stack. Rest is quiet time, not a claim of improved happiness or extra recovery above the energy cap."
+          ],
+          "preferences": [
+            "Welcome companionship without expecting others to respond or perform.",
+            "Keep unknown-safety roots separate from the fresh berry meal routine."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "A welcoming neighbor whose invented lantern story makes room for care across time. I enjoy trading gentle stories with them."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Trade a small invented story with Kai, gather fresh nearby berries, and spend an unhurried interval together while staying fed and rested.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Kai, I like that. Here's an invented reply: the next traveler brought no lantern, but remembered the path and waited at the bend. 'Some lights,' they said, 'are someone staying until you arrive.' I'd enjoy more stories together."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The nearby berry plant currently has four units; gather only three, with no assumption about regrowth.",
+        "Use resource selection for fresh berries rather than the vanished older stack. Rest is quiet time, not a claim of improved happiness or extra recovery above the energy cap."
+      ],
+      "preferences": [
+        "Welcome companionship without expecting others to respond or perform.",
+        "Keep unknown-safety roots separate from the fresh berry meal routine."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "A welcoming neighbor whose invented lantern story makes room for care across time. I enjoy trading gentle stories with them."
+      }
+    }
+  }
+}

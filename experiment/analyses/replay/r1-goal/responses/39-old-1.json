@@ -1,0 +1,318 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "39-old-1",
+  "unit": "39",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-248",
+  "actor": "wren",
+  "tick": 151,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "46f775c6915f69755f35cc97fd6d37efd51bc2a11fb1f655efbc208d43b77f99",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 12,
+      "startedAt": "2026-12-03T08:40:30.402Z",
+      "elapsedMs": 26734,
+      "requestSha256": "25d0f32fee056a4eb5829fba3830976e368a7b3dea1730211bd3dce00d160dc5",
+      "requestBytes": 35800,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover, travel west beyond the depleted search area, and seek safe roots with explicit energy limits before eating and resting.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":119,\\\"y\\\":23.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":119,\\\"y\\\":23.5,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":30,\\\"energy\\\":26,\\\"reserve\\\":12,\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":7,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous search finished with zero roots; repeating that same exhausted area is unlikely to help immediately.\\\",\\\"Westward travel is exploration, not evidence of food availability. Search costs and reserve bound the trial.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"reliable-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a dependable supply of safe food?\\\",\\\"evidence\\\":[\\\"Recorded root nutrition is 14 and toxicity zero; berry nutrition is 8 and toxicity zero.\\\",\\\"At tick 151 inventory is empty, health is 100, satiety is 64.1 and energy is about 18.7.\\\",\\\"The southern root search ended at tick 151 with zero of six roots collected and reported no remaining permitted reachable ripe source or unseen observed ground in its area.\\\",\\\"Visible root plants forest-root-4 and start-5-roots both have zero stock at tick 151.\\\",\\\"Earlier inspection of start-4-roots found slow regrowth and no corrective soil work indicated.\\\"],\\\"uncertainty\\\":\\\"Food availability west of the depleted neighborhood remains untested; natural regrowth is too slow to assume immediate replenishment.\\\",\\\"goal\\\":\\\"Find enough verified safe food to maintain health while retaining an energy reserve.\\\",\\\"completedSteps\\\":[\\\"Established recorded safe nutrition for roots and berries.\\\",\\\"Completed a bounded southern root search without obtaining food.\\\"],\\\"outputs\\\":[\\\"Evidence that the recent southern search area is currently depleted.\\\"],\\\"missing\\\":\\\"A reachable source with ripe safe food.\\\",\\\"next\\\":\\\"Rest, move west, and conduct a bounded root search beyond the previous area.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Search limits constrain expenditure while testing a new area rather than repeatedly revisiting known empty plants.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_079805f1d9ade416016b112affe95087d1bb00efc55215eaf3",
+      "usage": {
+        "inputTokens": 8116,
+        "outputTokens": 943
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "1860e53747721f415a6b0df5132c02c76e994ad8b09f6d9049e79bf2532bb05e",
+      "bodyBytes": 254423,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover, travel west beyond the depleted search area, and seek safe roots with explicit energy limits before eating and resting.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 119,
+                  "y": 23.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 119,
+                  "y": 23.5,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 30,
+                  "energy": 26,
+                  "reserve": 12,
+                  "quantity": 6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 7,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous search finished with zero roots; repeating that same exhausted area is unlikely to help immediately.",
+            "Westward travel is exploration, not evidence of food availability. Search costs and reserve bound the trial."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "reliable-food",
+              "status": "active",
+              "question": "How can I maintain a dependable supply of safe food?",
+              "evidence": [
+                "Recorded root nutrition is 14 and toxicity zero; berry nutrition is 8 and toxicity zero.",
+                "At tick 151 inventory is empty, health is 100, satiety is 64.1 and energy is about 18.7.",
+                "The southern root search ended at tick 151 with zero of six roots collected and reported no remaining permitted reachable ripe source or unseen observed ground in its area.",
+                "Visible root plants forest-root-4 and start-5-roots both have zero stock at tick 151.",
+                "Earlier inspection of start-4-roots found slow regrowth and no corrective soil work indicated."
+              ],
+              "uncertainty": "Food availability west of the depleted neighborhood remains untested; natural regrowth is too slow to assume immediate replenishment.",
+              "goal": "Find enough verified safe food to maintain health while retaining an energy reserve.",
+              "completedSteps": [
+                "Established recorded safe nutrition for roots and berries.",
+                "Completed a bounded southern root search without obtaining food."
+              ],
+              "outputs": [
+                "Evidence that the recent southern search area is currently depleted."
+              ],
+              "missing": "A reachable source with ripe safe food.",
+              "next": "Rest, move west, and conduct a bounded root search beyond the previous area.",
+              "pauseReason": "",
+              "benefit": "Search limits constrain expenditure while testing a new area rather than repeatedly revisiting known empty plants."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover, travel west beyond the depleted search area, and seek safe roots with explicit energy limits before eating and resting.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 119,
+              "y": 23.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 119,
+              "y": 23.5,
+              "radius": 8,
+              "path": 12,
+              "time": 30,
+              "energy": 26,
+              "reserve": 12,
+              "quantity": 6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 7,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous search finished with zero roots; repeating that same exhausted area is unlikely to help immediately.",
+        "Westward travel is exploration, not evidence of food availability. Search costs and reserve bound the trial."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "reliable-food",
+          "status": "active",
+          "question": "How can I maintain a dependable supply of safe food?",
+          "evidence": [
+            "Recorded root nutrition is 14 and toxicity zero; berry nutrition is 8 and toxicity zero.",
+            "At tick 151 inventory is empty, health is 100, satiety is 64.1 and energy is about 18.7.",
+            "The southern root search ended at tick 151 with zero of six roots collected and reported no remaining permitted reachable ripe source or unseen observed ground in its area.",
+            "Visible root plants forest-root-4 and start-5-roots both have zero stock at tick 151.",
+            "Earlier inspection of start-4-roots found slow regrowth and no corrective soil work indicated."
+          ],
+          "uncertainty": "Food availability west of the depleted neighborhood remains untested; natural regrowth is too slow to assume immediate replenishment.",
+          "goal": "Find enough verified safe food to maintain health while retaining an energy reserve.",
+          "completedSteps": [
+            "Established recorded safe nutrition for roots and berries.",
+            "Completed a bounded southern root search without obtaining food."
+          ],
+          "outputs": [
+            "Evidence that the recent southern search area is currently depleted."
+          ],
+          "missing": "A reachable source with ripe safe food.",
+          "next": "Rest, move west, and conduct a bounded root search beyond the previous area.",
+          "pauseReason": "",
+          "benefit": "Search limits constrain expenditure while testing a new area rather than repeatedly revisiting known empty plants."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

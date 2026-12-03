@@ -1,0 +1,210 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "09-open-2",
+  "unit": "9",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex19",
+  "call": "ordinary-26",
+  "actor": "wren",
+  "tick": 9,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "ec8dae88561bc9f2dda31da760132fe995eb04314a510e10f7ac8b87ebaf28f4",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 134,
+      "startedAt": "2026-12-03T09:37:51.099Z",
+      "elapsedMs": 20763,
+      "requestSha256": "1c2a6ff25e548997fbbc2f9b5697c492e90af31b5626244f1d1e244da0fdf4ff",
+      "requestBytes": 26533,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover fully, then seek a learnable, physically grounded method for preserving a modest root reserve.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Preserve harvested roots\\\",\\\"function\\\":\\\"Provide a practical, learnable method to slow spoilage of personally harvested edible roots, using feasible local materials and actual work.\\\",\\\"conditions\\\":\\\"I have three harvested roots. Root nutrition 14 and toxicity 0 are known; the inventory records decay on this stack. I am outdoors in mild spring conditions. Nearby fallen branches are visible, but I have not tested preservation methods or acquired equipment.\\\",\\\"inputs\\\":\\\"Owned roots; any necessary materials or equipment must be identified and actually obtained. Suitable materials and method are currently unknown.\\\",\\\"costs\\\":\\\"Unknown; specify realistic learning time, work time, energy, materials, and any ongoing maintenance.\\\",\\\"effects\\\":\\\"If feasible and successfully performed, produce identifiable preserved food with explicit storage conditions and spoilage behavior. Do not assume improved nutrition, safety of unknown ingredients, existing equipment, or mastery.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":30}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The request is an investigation, not evidence that preservation works or that any skill has been learned.\\\",\\\"Keep the existing safe-food reserve while evaluating the returned requirements.\\\"],\\\"preferences\\\":[\\\"Prefer evidence-based, low-risk trials and reusable practical skills.\\\",\\\"Keep a food reserve before committing to extended learning or travel.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-foundation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a safe food reserve while learning useful local methods?\\\",\\\"evidence\\\":[\\\"At tick 4, direct observation recorded meadow-root stock 6.\\\",\\\"Four roots were gathered; one was eaten at tick 6, with realized nutrition 14.\\\",\\\"At tick 9, inventory contains three roots and records decay; meadow-root stock is 2.\\\",\\\"At tick 9, health is 100, satiety 85.9, and energy about 38.1.\\\"],\\\"uncertainty\\\":\\\"Source renewal and effective preservation methods remain untested.\\\",\\\"goal\\\":\\\"Maintain a modest safe-food reserve and learn a useful method for managing it.\\\",\\\"completedSteps\\\":[\\\"Observed the meadow-root source.\\\",\\\"Gathered four roots and ate one.\\\",\\\"Rested to recover energy above 38.\\\"],\\\"outputs\\\":[\\\"Three owned roots remain at tick 9.\\\",\\\"Personal observation of the source and experience eating a root.\\\"],\\\"missing\\\":\\\"A feasible preservation contract, its prerequisites, and an actual trial.\\\",\\\"next\\\":\\\"Request a learnable preservation method and evaluate its requirements before committing resources.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The current reserve provides known-safe food; no preservation benefit has yet been demonstrated.\\\"}],\\\"cares\\\":\\\"Staying healthy, understanding local materials through real observation, developing useful skills, and leaving room for others to thrive.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0f9c50f3320f8afe016b11386f8c1c87d189df0e9f891bf401",
+      "usage": {
+        "inputTokens": 6012,
+        "outputTokens": 754
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "8f83105b7fc788e410e330d26320907e62b2ec49c388adf0e2f860a71adc5d9e",
+      "bodyBytes": 243950,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover fully, then seek a learnable, physically grounded method for preserving a modest root reserve.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Preserve harvested roots",
+                  "function": "Provide a practical, learnable method to slow spoilage of personally harvested edible roots, using feasible local materials and actual work.",
+                  "conditions": "I have three harvested roots. Root nutrition 14 and toxicity 0 are known; the inventory records decay on this stack. I am outdoors in mild spring conditions. Nearby fallen branches are visible, but I have not tested preservation methods or acquired equipment.",
+                  "inputs": "Owned roots; any necessary materials or equipment must be identified and actually obtained. Suitable materials and method are currently unknown.",
+                  "costs": "Unknown; specify realistic learning time, work time, energy, materials, and any ongoing maintenance.",
+                  "effects": "If feasible and successfully performed, produce identifiable preserved food with explicit storage conditions and spoilage behavior. Do not assume improved nutrition, safety of unknown ingredients, existing equipment, or mastery."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 30
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The request is an investigation, not evidence that preservation works or that any skill has been learned.",
+            "Keep the existing safe-food reserve while evaluating the returned requirements."
+          ],
+          "preferences": [
+            "Prefer evidence-based, low-risk trials and reusable practical skills.",
+            "Keep a food reserve before committing to extended learning or travel."
+          ],
+          "projects": [
+            {
+              "id": "food-foundation",
+              "status": "active",
+              "question": "How can I maintain a safe food reserve while learning useful local methods?",
+              "evidence": [
+                "At tick 4, direct observation recorded meadow-root stock 6.",
+                "Four roots were gathered; one was eaten at tick 6, with realized nutrition 14.",
+                "At tick 9, inventory contains three roots and records decay; meadow-root stock is 2.",
+                "At tick 9, health is 100, satiety 85.9, and energy about 38.1."
+              ],
+              "uncertainty": "Source renewal and effective preservation methods remain untested.",
+              "goal": "Maintain a modest safe-food reserve and learn a useful method for managing it.",
+              "completedSteps": [
+                "Observed the meadow-root source.",
+                "Gathered four roots and ate one.",
+                "Rested to recover energy above 38."
+              ],
+              "outputs": [
+                "Three owned roots remain at tick 9.",
+                "Personal observation of the source and experience eating a root."
+              ],
+              "missing": "A feasible preservation contract, its prerequisites, and an actual trial.",
+              "next": "Request a learnable preservation method and evaluate its requirements before committing resources.",
+              "pauseReason": "",
+              "benefit": "The current reserve provides known-safe food; no preservation benefit has yet been demonstrated."
+            }
+          ],
+          "cares": "Staying healthy, understanding local materials through real observation, developing useful skills, and leaving room for others to thrive.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover fully, then seek a learnable, physically grounded method for preserving a modest root reserve.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Preserve harvested roots",
+              "function": "Provide a practical, learnable method to slow spoilage of personally harvested edible roots, using feasible local materials and actual work.",
+              "conditions": "I have three harvested roots. Root nutrition 14 and toxicity 0 are known; the inventory records decay on this stack. I am outdoors in mild spring conditions. Nearby fallen branches are visible, but I have not tested preservation methods or acquired equipment.",
+              "inputs": "Owned roots; any necessary materials or equipment must be identified and actually obtained. Suitable materials and method are currently unknown.",
+              "costs": "Unknown; specify realistic learning time, work time, energy, materials, and any ongoing maintenance.",
+              "effects": "If feasible and successfully performed, produce identifiable preserved food with explicit storage conditions and spoilage behavior. Do not assume improved nutrition, safety of unknown ingredients, existing equipment, or mastery."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 30
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The request is an investigation, not evidence that preservation works or that any skill has been learned.",
+        "Keep the existing safe-food reserve while evaluating the returned requirements."
+      ],
+      "preferences": [
+        "Prefer evidence-based, low-risk trials and reusable practical skills.",
+        "Keep a food reserve before committing to extended learning or travel."
+      ],
+      "projects": [
+        {
+          "id": "food-foundation",
+          "status": "active",
+          "question": "How can I maintain a safe food reserve while learning useful local methods?",
+          "evidence": [
+            "At tick 4, direct observation recorded meadow-root stock 6.",
+            "Four roots were gathered; one was eaten at tick 6, with realized nutrition 14.",
+            "At tick 9, inventory contains three roots and records decay; meadow-root stock is 2.",
+            "At tick 9, health is 100, satiety 85.9, and energy about 38.1."
+          ],
+          "uncertainty": "Source renewal and effective preservation methods remain untested.",
+          "goal": "Maintain a modest safe-food reserve and learn a useful method for managing it.",
+          "completedSteps": [
+            "Observed the meadow-root source.",
+            "Gathered four roots and ate one.",
+            "Rested to recover energy above 38."
+          ],
+          "outputs": [
+            "Three owned roots remain at tick 9.",
+            "Personal observation of the source and experience eating a root."
+          ],
+          "missing": "A feasible preservation contract, its prerequisites, and an actual trial.",
+          "next": "Request a learnable preservation method and evaluate its requirements before committing resources.",
+          "pauseReason": "",
+          "benefit": "The current reserve provides known-safe food; no preservation benefit has yet been demonstrated."
+        }
+      ],
+      "cares": "Staying healthy, understanding local materials through real observation, developing useful skills, and leaving room for others to thrive.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "01-old-2",
+  "unit": "1",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-55",
+  "actor": "ivo",
+  "tick": 17,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 176,
+      "startedAt": "2026-12-03T09:54:54.780Z",
+      "elapsedMs": 27348,
+      "requestSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+      "requestBytes": 33482,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover, eat known-safe berries, and obtain a small hazelnut sample before seeking an evidence-based way to assess unfamiliar food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"x\\\":15.4,\\\"y\\\":14.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Evidence-based unfamiliar food assessment\\\",\\\"function\\\":\\\"Assess an owned unfamiliar food sample using a feasible physical examination or trial, reporting only properties actually established and remaining uncertainty about safe consumption.\\\",\\\"conditions\\\":\\\"I have observed a nearby hazelnut plant but do not know hazelnut nutrition, toxicity, or necessary preparation. Observation of the plant established visible state only. Berries are known safe. Do not assume that pressing a sample establishes food safety.\\\",\\\"inputs\\\":\\\"A small owned food sample if successfully gathered; other necessary tools or materials are unknown and must be specified rather than assumed.\\\",\\\"costs\\\":\\\"Unknown; specify actual sample consumption, time, energy, prerequisites, and any risks before use.\\\",\\\"effects\\\":\\\"Produce bounded evidence about the tested sample through an actual feasible procedure, not automatic knowledge or guaranteed safety. If direct safety assessment is infeasible, explain the limitation and identify a practical preparatory or investigative capability instead.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Keep remaining berries as a small safe-food reserve.\\\",\\\"Do not eat hazelnuts on the strength of their name, appearance, or mechanical response.\\\"],\\\"preferences\\\":[\\\"Prefer informative small trials over unsupported safety assumptions.\\\",\\\"Recover energy before discretionary work and avoid exhausting shared food patches.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-assessment\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What can a feasible physical trial establish about unfamiliar food without assuming it is safe?\\\",\\\"evidence\\\":[\\\"Known berry nutrition is 8 and toxicity is 0.\\\",\\\"At tick 17, observing start-1-nuts established visible plant state, not food safety.\\\",\\\"At tick 17, four berries remain owned and the visible hazelnut plant has stock 4.\\\"],\\\"uncertainty\\\":\\\"Hazelnut nutrition, toxicity, preparation requirements, and feasible assessment methods are unknown.\\\",\\\"goal\\\":\\\"Develop a reusable, bounded food-investigation method while retaining known-safe food.\\\",\\\"completedSteps\\\":[\\\"Observed the hazelnut plant.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"A sample and an applicable assessment or preparation contract.\\\",\\\"next\\\":\\\"Gather one sample and request a feasible investigative capability.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Could support more informed food choices; no nutritional or safety benefit has yet been demonstrated.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_036c6aa0947018d7016b113c6f49d487d1aef9ae48684b970c",
+      "usage": {
+        "inputTokens": 7553,
+        "outputTokens": 903
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "8ba797a197020504f980bcdf866f4800fed5f8a68d1d3716af745b3d254137d2",
+      "bodyBytes": 265395,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover, eat known-safe berries, and obtain a small hazelnut sample before seeking an evidence-based way to assess unfamiliar food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-nuts",
+                  "x": 15.4,
+                  "y": 14.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Evidence-based unfamiliar food assessment",
+                  "function": "Assess an owned unfamiliar food sample using a feasible physical examination or trial, reporting only properties actually established and remaining uncertainty about safe consumption.",
+                  "conditions": "I have observed a nearby hazelnut plant but do not know hazelnut nutrition, toxicity, or necessary preparation. Observation of the plant established visible state only. Berries are known safe. Do not assume that pressing a sample establishes food safety.",
+                  "inputs": "A small owned food sample if successfully gathered; other necessary tools or materials are unknown and must be specified rather than assumed.",
+                  "costs": "Unknown; specify actual sample consumption, time, energy, prerequisites, and any risks before use.",
+                  "effects": "Produce bounded evidence about the tested sample through an actual feasible procedure, not automatic knowledge or guaranteed safety. If direct safety assessment is infeasible, explain the limitation and identify a practical preparatory or investigative capability instead."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Keep remaining berries as a small safe-food reserve.",
+            "Do not eat hazelnuts on the strength of their name, appearance, or mechanical response."
+          ],
+          "preferences": [
+            "Prefer informative small trials over unsupported safety assumptions.",
+            "Recover energy before discretionary work and avoid exhausting shared food patches."
+          ],
+          "projects": [
+            {
+              "id": "food-assessment",
+              "status": "active",
+              "question": "What can a feasible physical trial establish about unfamiliar food without assuming it is safe?",
+              "evidence": [
+                "Known berry nutrition is 8 and toxicity is 0.",
+                "At tick 17, observing start-1-nuts established visible plant state, not food safety.",
+                "At tick 17, four berries remain owned and the visible hazelnut plant has stock 4."
+              ],
+              "uncertainty": "Hazelnut nutrition, toxicity, preparation requirements, and feasible assessment methods are unknown.",
+              "goal": "Develop a reusable, bounded food-investigation method while retaining known-safe food.",
+              "completedSteps": [
+                "Observed the hazelnut plant."
+              ],
+              "outputs": [],
+              "missing": "A sample and an applicable assessment or preparation contract.",
+              "next": "Gather one sample and request a feasible investigative capability.",
+              "pauseReason": "",
+              "benefit": "Could support more informed food choices; no nutritional or safety benefit has yet been demonstrated."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover, eat known-safe berries, and obtain a small hazelnut sample before seeking an evidence-based way to assess unfamiliar food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-nuts",
+              "x": 15.4,
+              "y": 14.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Evidence-based unfamiliar food assessment",
+              "function": "Assess an owned unfamiliar food sample using a feasible physical examination or trial, reporting only properties actually established and remaining uncertainty about safe consumption.",
+              "conditions": "I have observed a nearby hazelnut plant but do not know hazelnut nutrition, toxicity, or necessary preparation. Observation of the plant established visible state only. Berries are known safe. Do not assume that pressing a sample establishes food safety.",
+              "inputs": "A small owned food sample if successfully gathered; other necessary tools or materials are unknown and must be specified rather than assumed.",
+              "costs": "Unknown; specify actual sample consumption, time, energy, prerequisites, and any risks before use.",
+              "effects": "Produce bounded evidence about the tested sample through an actual feasible procedure, not automatic knowledge or guaranteed safety. If direct safety assessment is infeasible, explain the limitation and identify a practical preparatory or investigative capability instead."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Keep remaining berries as a small safe-food reserve.",
+        "Do not eat hazelnuts on the strength of their name, appearance, or mechanical response."
+      ],
+      "preferences": [
+        "Prefer informative small trials over unsupported safety assumptions.",
+        "Recover energy before discretionary work and avoid exhausting shared food patches."
+      ],
+      "projects": [
+        {
+          "id": "food-assessment",
+          "status": "active",
+          "question": "What can a feasible physical trial establish about unfamiliar food without assuming it is safe?",
+          "evidence": [
+            "Known berry nutrition is 8 and toxicity is 0.",
+            "At tick 17, observing start-1-nuts established visible plant state, not food safety.",
+            "At tick 17, four berries remain owned and the visible hazelnut plant has stock 4."
+          ],
+          "uncertainty": "Hazelnut nutrition, toxicity, preparation requirements, and feasible assessment methods are unknown.",
+          "goal": "Develop a reusable, bounded food-investigation method while retaining known-safe food.",
+          "completedSteps": [
+            "Observed the hazelnut plant."
+          ],
+          "outputs": [],
+          "missing": "A sample and an applicable assessment or preparation contract.",
+          "next": "Gather one sample and request a feasible investigative capability.",
+          "pauseReason": "",
+          "benefit": "Could support more informed food choices; no nutritional or safety benefit has yet been demonstrated."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

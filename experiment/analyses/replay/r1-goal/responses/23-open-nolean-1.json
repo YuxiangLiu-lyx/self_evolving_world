@@ -1,0 +1,206 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "23-open-nolean-1",
+  "unit": "23",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-184",
+  "actor": "kai",
+  "tick": 103,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 104,
+      "startedAt": "2026-12-03T09:23:30.091Z",
+      "elapsedMs": 23428,
+      "requestSha256": "7dda6d932b73af3336a090bf97c372c0f0b63b89789e710a952e3dc30ab2e574",
+      "requestBytes": 35408,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Seek known-safe berries in the less-explored eastern forest before hunger becomes urgent, eat only collected food, and recover energy if food permits.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":136,\\\"y\\\":4,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":22,\\\"energy\\\":30,\\\"reserve\\\":9,\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":80},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":35},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":18}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are personally known to provide 8 nutrition with zero known toxicity; remembered depleted plants do not establish a current supply.\\\",\\\"The newly mastered assessment interface cannot establish unknown food safety without applicable personal evidence. Do not eat unidentified roots on its authority.\\\",\\\"This search is bounded exploration, not evidence that food exists eastward. Reassess after its actual result.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0b08712f0d08c161016b113512824887d1beea97551caceea0",
+      "usage": {
+        "inputTokens": 7871,
+        "outputTokens": 722
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b80b3b75aac8a972a0a4733950e01c73c599ad598f863855503e65fc1e2933d3",
+      "bodyBytes": 151073,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Seek known-safe berries in the less-explored eastern forest before hunger becomes urgent, eat only collected food, and recover energy if food permits.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 136,
+                  "y": 4,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 22,
+                  "energy": 30,
+                  "reserve": 9,
+                  "quantity": 6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 80
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 35
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 18
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are personally known to provide 8 nutrition with zero known toxicity; remembered depleted plants do not establish a current supply.",
+            "The newly mastered assessment interface cannot establish unknown food safety without applicable personal evidence. Do not eat unidentified roots on its authority.",
+            "This search is bounded exploration, not evidence that food exists eastward. Reassess after its actual result."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Seek known-safe berries in the less-explored eastern forest before hunger becomes urgent, eat only collected food, and recover energy if food permits.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 136,
+              "y": 4,
+              "radius": 8,
+              "path": 12,
+              "time": 22,
+              "energy": 30,
+              "reserve": 9,
+              "quantity": 6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 80
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 35
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 18
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are personally known to provide 8 nutrition with zero known toxicity; remembered depleted plants do not establish a current supply.",
+        "The newly mastered assessment interface cannot establish unknown food safety without applicable personal evidence. Do not eat unidentified roots on its authority.",
+        "This search is bounded exploration, not evidence that food exists eastward. Reassess after its actual result."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

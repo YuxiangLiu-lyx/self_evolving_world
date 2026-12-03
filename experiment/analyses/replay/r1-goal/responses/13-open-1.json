@@ -1,0 +1,236 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "13-open-1",
+  "unit": "13",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-111",
+  "actor": "sol",
+  "tick": 38,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "aaf0dd6adaec3227ba1c2c14c453fb7f5c4b795fb5861a6ba0a226faaaafa909",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 58,
+      "startedAt": "2026-12-03T09:03:24.410Z",
+      "elapsedMs": 27001,
+      "requestSha256": "0bb3cf8fe31c822f577ce449468197ca88d3f6cfa215b27be5b52ee59c8a8cf7",
+      "requestBytes": 38898,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Preserve the extracted seeds, eat the ageing berry pulp, and inspect a different open-ground planting candidate farther south before attempting any sowing.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-31-sol-328\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":92}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":17,\\\"y\\\":23}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"x\\\":17,\\\"y\\\":23}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The inspected site at 16,19 was not sowable; do not commit seeds there.\\\",\\\"The new coordinate is a candidate on visible ordinary ground, not an established suitable site. Inspection must determine suitability.\\\",\\\"Seed extraction did not establish viability, germination or food replenishment.\\\"],\\\"preferences\\\":[\\\"Use ageing food before harvesting more.\\\",\\\"Favor small, evidence-led trials that might make shared surroundings both useful and beautiful.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain reliable food access without unnecessarily exhausting nearby plants?\\\",\\\"evidence\\\":[\\\"Berry and root meals have supplied nutrition; health is currently 100.\\\",\\\"At tick 31, extracting one owned berry produced a seed lot and pulp retaining its food value.\\\",\\\"Inspection at tick 35 found ordinary moist soil at 16,19 but reported the site not sowable, with six same-food plants within five metres.\\\",\\\"At tick 38, the seed lot remains owned, viability unknown, and energy is 40.\\\"],\\\"uncertainty\\\":\\\"A suitable planting site and viable seeds are not yet established. No germination or replenishment has been demonstrated.\\\",\\\"goal\\\":\\\"Maintain safe food access and test whether propagation can support future shared supplies.\\\",\\\"completedSteps\\\":[\\\"Gathered modest food reserves and experienced berry and root meals.\\\",\\\"Learned seed propagation and extracted one berry seed lot.\\\",\\\"Inspected and rejected the first proposed planting site.\\\"],\\\"outputs\\\":[\\\"One extracted berry seed lot, with viability unknown.\\\",\\\"A recorded unsuitable-site inspection.\\\"],\\\"missing\\\":\\\"A suitable inspected site, completed sowing, and observed establishment.\\\",\\\"next\\\":\\\"Eat the ageing pulp, approach 17,23, and inspect that candidate before choosing whether to sow.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Meals supplied nutrition; inspecting the first site avoided committing seeds to a site reported unsuitable.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_008a6fc520e340e2016b11305ce5ac87d1b0bd0fcf5754330b",
+      "usage": {
+        "inputTokens": 9139,
+        "outputTokens": 858
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "5da26bda6af5f0ac822fb85a49f4e72f4813c5e28dfc4845b918374b111b1395",
+      "bodyBytes": 225671,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Preserve the extracted seeds, eat the ageing berry pulp, and inspect a different open-ground planting candidate farther south before attempting any sowing.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-31-sol-328",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 92
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 17,
+                  "y": 23
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "x": 17,
+                  "y": 23
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The inspected site at 16,19 was not sowable; do not commit seeds there.",
+            "The new coordinate is a candidate on visible ordinary ground, not an established suitable site. Inspection must determine suitability.",
+            "Seed extraction did not establish viability, germination or food replenishment."
+          ],
+          "preferences": [
+            "Use ageing food before harvesting more.",
+            "Favor small, evidence-led trials that might make shared surroundings both useful and beautiful."
+          ],
+          "projects": [
+            {
+              "id": "local-food",
+              "status": "active",
+              "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+              "evidence": [
+                "Berry and root meals have supplied nutrition; health is currently 100.",
+                "At tick 31, extracting one owned berry produced a seed lot and pulp retaining its food value.",
+                "Inspection at tick 35 found ordinary moist soil at 16,19 but reported the site not sowable, with six same-food plants within five metres.",
+                "At tick 38, the seed lot remains owned, viability unknown, and energy is 40."
+              ],
+              "uncertainty": "A suitable planting site and viable seeds are not yet established. No germination or replenishment has been demonstrated.",
+              "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+              "completedSteps": [
+                "Gathered modest food reserves and experienced berry and root meals.",
+                "Learned seed propagation and extracted one berry seed lot.",
+                "Inspected and rejected the first proposed planting site."
+              ],
+              "outputs": [
+                "One extracted berry seed lot, with viability unknown.",
+                "A recorded unsuitable-site inspection."
+              ],
+              "missing": "A suitable inspected site, completed sowing, and observed establishment.",
+              "next": "Eat the ageing pulp, approach 17,23, and inspect that candidate before choosing whether to sow.",
+              "pauseReason": "",
+              "benefit": "Meals supplied nutrition; inspecting the first site avoided committing seeds to a site reported unsuitable."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Preserve the extracted seeds, eat the ageing berry pulp, and inspect a different open-ground planting candidate farther south before attempting any sowing.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-31-sol-328",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 92
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 17,
+              "y": 23
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "x": 17,
+              "y": 23
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The inspected site at 16,19 was not sowable; do not commit seeds there.",
+        "The new coordinate is a candidate on visible ordinary ground, not an established suitable site. Inspection must determine suitability.",
+        "Seed extraction did not establish viability, germination or food replenishment."
+      ],
+      "preferences": [
+        "Use ageing food before harvesting more.",
+        "Favor small, evidence-led trials that might make shared surroundings both useful and beautiful."
+      ],
+      "projects": [
+        {
+          "id": "local-food",
+          "status": "active",
+          "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+          "evidence": [
+            "Berry and root meals have supplied nutrition; health is currently 100.",
+            "At tick 31, extracting one owned berry produced a seed lot and pulp retaining its food value.",
+            "Inspection at tick 35 found ordinary moist soil at 16,19 but reported the site not sowable, with six same-food plants within five metres.",
+            "At tick 38, the seed lot remains owned, viability unknown, and energy is 40."
+          ],
+          "uncertainty": "A suitable planting site and viable seeds are not yet established. No germination or replenishment has been demonstrated.",
+          "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+          "completedSteps": [
+            "Gathered modest food reserves and experienced berry and root meals.",
+            "Learned seed propagation and extracted one berry seed lot.",
+            "Inspected and rejected the first proposed planting site."
+          ],
+          "outputs": [
+            "One extracted berry seed lot, with viability unknown.",
+            "A recorded unsuitable-site inspection."
+          ],
+          "missing": "A suitable inspected site, completed sowing, and observed establishment.",
+          "next": "Eat the ageing pulp, approach 17,23, and inspect that candidate before choosing whether to sow.",
+          "pauseReason": "",
+          "benefit": "Meals supplied nutrition; inspecting the first site avoided committing seeds to a site reported unsuitable."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

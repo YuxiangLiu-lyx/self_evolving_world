@@ -1,0 +1,276 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "32-open-nolean-2",
+  "unit": "32",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex24",
+  "call": "ordinary-110",
+  "actor": "kai",
+  "tick": 47,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 202,
+      "startedAt": "2026-12-03T10:05:54.538Z",
+      "elapsedMs": 20248,
+      "requestSha256": "7dab39af1b13dad77f05b73e709f7deea6c70a6fc49a28bf4011f1cb94f1e7ba",
+      "requestBytes": 44852,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a quiet spell with nearby neighbors, replenish a modest berry reserve, and maintain food and energy while shelter work remains paused.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I'm setting shelter work aside until we have a real measuring reference. For now I'd enjoy some company. Is there something you're curious about, or a story you'd like to share?\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":6},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":82}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":40,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":95}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry source was observed with two units at tick 47; do not assume further stock.\\\",\\\"Berry meals have previously provided nutrition. No new food safety or construction result is claimed.\\\",\\\"Shelter remains paused; an uncalibrated branch is not a metric standard.\\\"],\\\"preferences\\\":[\\\"Use existing food before accumulating a large perishable reserve.\\\",\\\"Make room for conversation without assuming it changes wellbeing.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_06779e6bc6a2fadb016b113f036f5c87d2b3211d56430edc7f",
+      "usage": {
+        "inputTokens": 10096,
+        "outputTokens": 729
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d5e3a88066222744a430b398a83c96ef19b7c6a0a4a8602b491658b4936f3ac1",
+      "bodyBytes": 183157,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a quiet spell with nearby neighbors, replenish a modest berry reserve, and maintain food and energy while shelter work remains paused.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I'm setting shelter work aside until we have a real measuring reference. For now I'd enjoy some company. Is there something you're curious about, or a story you'd like to share?"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 6
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 82
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 40,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": {
+                "path": "self.health",
+                "comparison": "gte",
+                "value": 95
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The nearby berry source was observed with two units at tick 47; do not assume further stock.",
+            "Berry meals have previously provided nutrition. No new food safety or construction result is claimed.",
+            "Shelter remains paused; an uncalibrated branch is not a metric standard."
+          ],
+          "preferences": [
+            "Use existing food before accumulating a large perishable reserve.",
+            "Make room for conversation without assuming it changes wellbeing."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a quiet spell with nearby neighbors, replenish a modest berry reserve, and maintain food and energy while shelter work remains paused.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I'm setting shelter work aside until we have a real measuring reference. For now I'd enjoy some company. Is there something you're curious about, or a story you'd like to share?"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 6
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 82
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 40,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": {
+            "path": "self.health",
+            "comparison": "gte",
+            "value": 95
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The nearby berry source was observed with two units at tick 47; do not assume further stock.",
+        "Berry meals have previously provided nutrition. No new food safety or construction result is claimed.",
+        "Shelter remains paused; an uncalibrated branch is not a metric standard."
+      ],
+      "preferences": [
+        "Use existing food before accumulating a large perishable reserve.",
+        "Make room for conversation without assuming it changes wellbeing."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

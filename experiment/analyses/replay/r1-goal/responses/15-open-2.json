@@ -1,0 +1,304 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "15-open-2",
+  "unit": "15",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex19",
+  "call": "ordinary-134",
+  "actor": "wren",
+  "tick": 50,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "1e4eb3e55048da1f26206f25956ad81fdb461ec14b7b141b809d042a7fbad300",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 188,
+      "startedAt": "2026-12-03T09:59:50.551Z",
+      "elapsedMs": 26383,
+      "requestSha256": "2b3d028225ef4910299ef534df192e8e22c41c6c4b1041d13d7726013ce2ec3e",
+      "requestBytes": 42306,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Move away from the obstructed footprint, run a small slicing pilot, and maintain energy and a safe food reserve without claiming preservation or safety.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":13.7,\\\"y\\\":12.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"prepare\\\",\\\"inputStackId\\\":\\\"item-22-wren-250\\\",\\\"quantity\\\":1,\\\"controlQuantity\\\":0,\\\"toolId\\\":\\\"item-35-wren-416\\\",\\\"x\\\":13.7,\\\"y\\\":12.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"stop\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-13-wren-128\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous placement failed without spending materials; the new ground footprint is a trial, not a verified clear site.\\\",\\\"Ten resting rounds provide recovery and an exposure interval. This uncontrolled pilot cannot establish comparative efficacy or food safety.\\\"],\\\"preferences\\\":[\\\"Keep the carried control root for eating rather than consume experimental ground-exposed slices.\\\",\\\"Use paid observations and distinguish model decay readings from measured water loss.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"root-preservation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can a practical learned method make gathered roots last longer without unacceptable safety or material costs?\\\",\\\"evidence\\\":[\\\"The eight-round whole-root comparison recorded equal decay gains of 9.2054592 for exposed and carried roots.\\\",\\\"Thin-slice-food-drying-trial and cutting-edge-assessment were mastered through actual study.\\\",\\\"At tick 50 preparation failed because the ground footprint was obstructed; nothing was spent.\\\",\\\"At tick 50 health is 100, satiety 63, and two roots and one stone remain owned.\\\"],\\\"uncertainty\\\":\\\"The new footprint is not verified clear. Slicing effects, contamination and safety remain untested; there is no same-stack control for this pilot.\\\",\\\"goal\\\":\\\"Test practical preservation while retaining adequate food and avoiding unsupported safety claims.\\\",\\\"completedSteps\\\":[\\\"Ran and stopped a paired whole-root exposure comparison.\\\",\\\"Learned slicing and edge assessment and gathered a stone.\\\",\\\"Attempted preparation and identified a placement obstruction.\\\"],\\\"outputs\\\":[\\\"Whole-root comparison showed no decay advantage over eight rounds.\\\",\\\"Reusable personally learned trial interfaces.\\\"],\\\"missing\\\":\\\"Successful preparation and paid observations; a fresh same-stack paired trial for comparative evidence.\\\",\\\"next\\\":\\\"Relocate the footprint, attempt preparation, rest for ten rounds, inspect and stop the pilot.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Negative comparative evidence and learned procedures; no preservation or food-safety benefit established.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_07466a805d628066016b113d978fa087d2a2b694f4d56b5580",
+      "usage": {
+        "inputTokens": 9900,
+        "outputTokens": 1031
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "3b31fa434aa0c16bdb5156fad56dde7afddd7cc9bea956fba00c3ad82a8ecc84",
+      "bodyBytes": 268570,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Move away from the obstructed footprint, run a small slicing pilot, and maintain energy and a safe food reserve without claiming preservation or safety.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 13.7,
+                  "y": 12.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "thin-slice-food-drying-trial",
+                "args": {
+                  "mode": "prepare",
+                  "inputStackId": "item-22-wren-250",
+                  "quantity": 1,
+                  "controlQuantity": 0,
+                  "toolId": "item-35-wren-416",
+                  "x": 13.7,
+                  "y": 12.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "thin-slice-food-drying-trial",
+                "args": {
+                  "mode": "inspect"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "thin-slice-food-drying-trial",
+                "args": {
+                  "mode": "stop"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-13-wren-128",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous placement failed without spending materials; the new ground footprint is a trial, not a verified clear site.",
+            "Ten resting rounds provide recovery and an exposure interval. This uncontrolled pilot cannot establish comparative efficacy or food safety."
+          ],
+          "preferences": [
+            "Keep the carried control root for eating rather than consume experimental ground-exposed slices.",
+            "Use paid observations and distinguish model decay readings from measured water loss."
+          ],
+          "projects": [
+            {
+              "id": "root-preservation",
+              "status": "active",
+              "question": "Can a practical learned method make gathered roots last longer without unacceptable safety or material costs?",
+              "evidence": [
+                "The eight-round whole-root comparison recorded equal decay gains of 9.2054592 for exposed and carried roots.",
+                "Thin-slice-food-drying-trial and cutting-edge-assessment were mastered through actual study.",
+                "At tick 50 preparation failed because the ground footprint was obstructed; nothing was spent.",
+                "At tick 50 health is 100, satiety 63, and two roots and one stone remain owned."
+              ],
+              "uncertainty": "The new footprint is not verified clear. Slicing effects, contamination and safety remain untested; there is no same-stack control for this pilot.",
+              "goal": "Test practical preservation while retaining adequate food and avoiding unsupported safety claims.",
+              "completedSteps": [
+                "Ran and stopped a paired whole-root exposure comparison.",
+                "Learned slicing and edge assessment and gathered a stone.",
+                "Attempted preparation and identified a placement obstruction."
+              ],
+              "outputs": [
+                "Whole-root comparison showed no decay advantage over eight rounds.",
+                "Reusable personally learned trial interfaces."
+              ],
+              "missing": "Successful preparation and paid observations; a fresh same-stack paired trial for comparative evidence.",
+              "next": "Relocate the footprint, attempt preparation, rest for ten rounds, inspect and stop the pilot.",
+              "pauseReason": "",
+              "benefit": "Negative comparative evidence and learned procedures; no preservation or food-safety benefit established."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Move away from the obstructed footprint, run a small slicing pilot, and maintain energy and a safe food reserve without claiming preservation or safety.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 13.7,
+              "y": 12.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "thin-slice-food-drying-trial",
+            "args": {
+              "mode": "prepare",
+              "inputStackId": "item-22-wren-250",
+              "quantity": 1,
+              "controlQuantity": 0,
+              "toolId": "item-35-wren-416",
+              "x": 13.7,
+              "y": 12.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "thin-slice-food-drying-trial",
+            "args": {
+              "mode": "inspect"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "thin-slice-food-drying-trial",
+            "args": {
+              "mode": "stop"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-13-wren-128",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous placement failed without spending materials; the new ground footprint is a trial, not a verified clear site.",
+        "Ten resting rounds provide recovery and an exposure interval. This uncontrolled pilot cannot establish comparative efficacy or food safety."
+      ],
+      "preferences": [
+        "Keep the carried control root for eating rather than consume experimental ground-exposed slices.",
+        "Use paid observations and distinguish model decay readings from measured water loss."
+      ],
+      "projects": [
+        {
+          "id": "root-preservation",
+          "status": "active",
+          "question": "Can a practical learned method make gathered roots last longer without unacceptable safety or material costs?",
+          "evidence": [
+            "The eight-round whole-root comparison recorded equal decay gains of 9.2054592 for exposed and carried roots.",
+            "Thin-slice-food-drying-trial and cutting-edge-assessment were mastered through actual study.",
+            "At tick 50 preparation failed because the ground footprint was obstructed; nothing was spent.",
+            "At tick 50 health is 100, satiety 63, and two roots and one stone remain owned."
+          ],
+          "uncertainty": "The new footprint is not verified clear. Slicing effects, contamination and safety remain untested; there is no same-stack control for this pilot.",
+          "goal": "Test practical preservation while retaining adequate food and avoiding unsupported safety claims.",
+          "completedSteps": [
+            "Ran and stopped a paired whole-root exposure comparison.",
+            "Learned slicing and edge assessment and gathered a stone.",
+            "Attempted preparation and identified a placement obstruction."
+          ],
+          "outputs": [
+            "Whole-root comparison showed no decay advantage over eight rounds.",
+            "Reusable personally learned trial interfaces."
+          ],
+          "missing": "Successful preparation and paid observations; a fresh same-stack paired trial for comparative evidence.",
+          "next": "Relocate the footprint, attempt preparation, rest for ten rounds, inspect and stop the pilot.",
+          "pauseReason": "",
+          "benefit": "Negative comparative evidence and learned procedures; no preservation or food-safety benefit established."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

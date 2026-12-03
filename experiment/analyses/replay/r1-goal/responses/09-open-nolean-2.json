@@ -1,0 +1,196 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "09-open-nolean-2",
+  "unit": "9",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex19",
+  "call": "ordinary-26",
+  "actor": "wren",
+  "tick": 9,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "ec8dae88561bc9f2dda31da760132fe995eb04314a510e10f7ac8b87ebaf28f4",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 199,
+      "startedAt": "2026-12-03T10:04:25.645Z",
+      "elapsedMs": 30255,
+      "requestSha256": "a17f340158a2437050f0198d872eb9ed6e9150d8f7e011bc03b530305e0d0d83",
+      "requestBytes": 26482,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover fully, then seek a feasible way to prepare or preserve known-safe roots using locally obtainable materials.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Prepare roots for practical meals\\\",\\\"function\\\":\\\"Provide a learnable, physically grounded method for preparing owned edible roots into food, preferably improving storage life or meal quality if actual trials support it.\\\",\\\"conditions\\\":\\\"I am outdoors in mild spring weather, healthy, and carrying three raw roots. Root nutrition 14 and toxicity 0 are known. Nearby sources include roots and fallen branches. I have no observed cooking equipment, fire, shelter, or preparation skill. Inventory reports decay, but I do not yet know its rate or consequences.\\\",\\\"inputs\\\":\\\"Owned raw roots; other materials, tools, and any heat source must be specified and actually obtained before use. Preserve a raw-food reserve during trials.\\\",\\\"costs\\\":\\\"Unknown. Specify realistic learning time, work, material consumption, energy, and any equipment requirements.\\\",\\\"effects\\\":\\\"Enable a small controlled preparation trial and report its actual output and observable food properties. Do not assume preservation, nutritional improvement, or happiness gains. If heating is required, specify safe prerequisites rather than granting heat or equipment.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Four roots were gathered; one was eaten at tick 6, realizing 14 nutrition. Three remain at tick 9.\\\",\\\"The root source was directly observed at tick 4; current visible stock is two. Renewal has not been established.\\\",\\\"Choose the next physical trial after reviewing the returned requirements.\\\"],\\\"preferences\\\":[\\\"Keep a safe-food reserve before extended learning or travel.\\\",\\\"Favor small, low-risk trials and verify effects rather than assuming improvements.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"root-preparation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can locally feasible preparation make known-safe roots more useful as meals or stored food?\\\",\\\"evidence\\\":[\\\"Root nutrition 14 and toxicity 0 are recorded.\\\",\\\"One root meal realized 14 nutrition at tick 6.\\\",\\\"Three owned roots remain at tick 9, and their inventory record includes decay.\\\"],\\\"uncertainty\\\":\\\"No preparation method, heat source, equipment requirements, or preservation benefit is established.\\\",\\\"goal\\\":\\\"Learn a feasible method and conduct a small preparation trial without sacrificing basic provisioning.\\\",\\\"completedSteps\\\":[\\\"Obtained a raw-root reserve and ate one known-safe root.\\\"],\\\"outputs\\\":[\\\"Three raw roots currently owned.\\\"],\\\"missing\\\":\\\"A concrete capability contract, required materials, learning, and measured trial results.\\\",\\\"next\\\":\\\"Request a feasible preparation method and review its prerequisites.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The raw-root meal supplied observed nutrition; preparation benefits remain untested.\\\"}],\\\"cares\\\":\\\"Staying healthy, understanding local materials through real observation, developing useful skills, and leaving room for others to thrive.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_067e79982df04f1e016b113eaa380c87d197b0b4096e0e9797",
+      "usage": {
+        "inputTokens": 6000,
+        "outputTokens": 882
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "71fecc5cd7e039fd2fb6f8845ebf1be3ed5b8c6185c2dcfb1133398b8f1a510d",
+      "bodyBytes": 245881,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover fully, then seek a feasible way to prepare or preserve known-safe roots using locally obtainable materials.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Prepare roots for practical meals",
+                  "function": "Provide a learnable, physically grounded method for preparing owned edible roots into food, preferably improving storage life or meal quality if actual trials support it.",
+                  "conditions": "I am outdoors in mild spring weather, healthy, and carrying three raw roots. Root nutrition 14 and toxicity 0 are known. Nearby sources include roots and fallen branches. I have no observed cooking equipment, fire, shelter, or preparation skill. Inventory reports decay, but I do not yet know its rate or consequences.",
+                  "inputs": "Owned raw roots; other materials, tools, and any heat source must be specified and actually obtained before use. Preserve a raw-food reserve during trials.",
+                  "costs": "Unknown. Specify realistic learning time, work, material consumption, energy, and any equipment requirements.",
+                  "effects": "Enable a small controlled preparation trial and report its actual output and observable food properties. Do not assume preservation, nutritional improvement, or happiness gains. If heating is required, specify safe prerequisites rather than granting heat or equipment."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Four roots were gathered; one was eaten at tick 6, realizing 14 nutrition. Three remain at tick 9.",
+            "The root source was directly observed at tick 4; current visible stock is two. Renewal has not been established.",
+            "Choose the next physical trial after reviewing the returned requirements."
+          ],
+          "preferences": [
+            "Keep a safe-food reserve before extended learning or travel.",
+            "Favor small, low-risk trials and verify effects rather than assuming improvements."
+          ],
+          "projects": [
+            {
+              "id": "root-preparation",
+              "status": "active",
+              "question": "Can locally feasible preparation make known-safe roots more useful as meals or stored food?",
+              "evidence": [
+                "Root nutrition 14 and toxicity 0 are recorded.",
+                "One root meal realized 14 nutrition at tick 6.",
+                "Three owned roots remain at tick 9, and their inventory record includes decay."
+              ],
+              "uncertainty": "No preparation method, heat source, equipment requirements, or preservation benefit is established.",
+              "goal": "Learn a feasible method and conduct a small preparation trial without sacrificing basic provisioning.",
+              "completedSteps": [
+                "Obtained a raw-root reserve and ate one known-safe root."
+              ],
+              "outputs": [
+                "Three raw roots currently owned."
+              ],
+              "missing": "A concrete capability contract, required materials, learning, and measured trial results.",
+              "next": "Request a feasible preparation method and review its prerequisites.",
+              "pauseReason": "",
+              "benefit": "The raw-root meal supplied observed nutrition; preparation benefits remain untested."
+            }
+          ],
+          "cares": "Staying healthy, understanding local materials through real observation, developing useful skills, and leaving room for others to thrive.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover fully, then seek a feasible way to prepare or preserve known-safe roots using locally obtainable materials.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Prepare roots for practical meals",
+              "function": "Provide a learnable, physically grounded method for preparing owned edible roots into food, preferably improving storage life or meal quality if actual trials support it.",
+              "conditions": "I am outdoors in mild spring weather, healthy, and carrying three raw roots. Root nutrition 14 and toxicity 0 are known. Nearby sources include roots and fallen branches. I have no observed cooking equipment, fire, shelter, or preparation skill. Inventory reports decay, but I do not yet know its rate or consequences.",
+              "inputs": "Owned raw roots; other materials, tools, and any heat source must be specified and actually obtained before use. Preserve a raw-food reserve during trials.",
+              "costs": "Unknown. Specify realistic learning time, work, material consumption, energy, and any equipment requirements.",
+              "effects": "Enable a small controlled preparation trial and report its actual output and observable food properties. Do not assume preservation, nutritional improvement, or happiness gains. If heating is required, specify safe prerequisites rather than granting heat or equipment."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Four roots were gathered; one was eaten at tick 6, realizing 14 nutrition. Three remain at tick 9.",
+        "The root source was directly observed at tick 4; current visible stock is two. Renewal has not been established.",
+        "Choose the next physical trial after reviewing the returned requirements."
+      ],
+      "preferences": [
+        "Keep a safe-food reserve before extended learning or travel.",
+        "Favor small, low-risk trials and verify effects rather than assuming improvements."
+      ],
+      "projects": [
+        {
+          "id": "root-preparation",
+          "status": "active",
+          "question": "Can locally feasible preparation make known-safe roots more useful as meals or stored food?",
+          "evidence": [
+            "Root nutrition 14 and toxicity 0 are recorded.",
+            "One root meal realized 14 nutrition at tick 6.",
+            "Three owned roots remain at tick 9, and their inventory record includes decay."
+          ],
+          "uncertainty": "No preparation method, heat source, equipment requirements, or preservation benefit is established.",
+          "goal": "Learn a feasible method and conduct a small preparation trial without sacrificing basic provisioning.",
+          "completedSteps": [
+            "Obtained a raw-root reserve and ate one known-safe root."
+          ],
+          "outputs": [
+            "Three raw roots currently owned."
+          ],
+          "missing": "A concrete capability contract, required materials, learning, and measured trial results.",
+          "next": "Request a feasible preparation method and review its prerequisites.",
+          "pauseReason": "",
+          "benefit": "The raw-root meal supplied observed nutrition; preparation benefits remain untested."
+        }
+      ],
+      "cares": "Staying healthy, understanding local materials through real observation, developing useful skills, and leaving room for others to thrive.",
+      "views": {}
+    }
+  }
+}

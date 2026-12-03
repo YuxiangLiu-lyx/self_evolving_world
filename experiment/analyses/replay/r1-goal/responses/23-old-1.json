@@ -1,0 +1,262 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "23-old-1",
+  "unit": "23",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-184",
+  "actor": "kai",
+  "tick": 103,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 92,
+      "startedAt": "2026-12-03T09:18:00.051Z",
+      "elapsedMs": 29020,
+      "requestSha256": "9b994f8ba549868eea8f86e4fabef23695cd802cb65a2f342ebb85ed979be836",
+      "requestBytes": 35558,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Seek known-safe berries in the eastern part of the visible forest, with strict travel and energy limits; eat any actual harvest and recover. Do not treat the new assessment skill as proof that unfamiliar roots are edible.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":136,\\\"y\\\":3.5,\\\"radius\\\":7,\\\"path\\\":12,\\\"time\\\":24,\\\"energy\\\":30,\\\"reserve\\\":8,\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":80},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}} ,\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":15}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"At tick 103 health is 100, satiety 35.3, energy 40, and inventory is empty. Previous berry searches did not establish a supply.\\\",\\\"The food-assessment contract requires applicable personal evidence; inspecting an unfamiliar root alone cannot establish safety. No root consumption is planned.\\\",\\\"This bounded search tests a different eastern area. Its actual result should determine the next food strategy rather than automatically repeating empty searches.\\\"],\\\"preferences\\\":[\\\"Preserve an energy reserve and avoid consuming unidentified foods.\\\",\\\"Prefer finding an actual food supply over further speculative capability requests.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"safe-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I obtain a dependable supply of known-safe food here?\\\",\\\"evidence\\\":[\\\"Berries are personally known to provide 8 nutrition per unit with zero known toxicity.\\\",\\\"Previously observed berry plants were empty, and repeated bounded searches did not establish a supply.\\\",\\\"At tick 103 inventory is empty, health is 100, satiety is 35.3, and energy is 40.\\\",\\\"Food assessment was mastered at tick 103; its contract does not establish unfamiliar food safety without applicable evidence.\\\"],\\\"uncertainty\\\":\\\"A productive berry source and its replenishment rate remain unknown; root safety remains unresolved.\\\",\\\"goal\\\":\\\"Obtain food without assuming unfamiliar plants are safe, then establish a repeatable supply.\\\",\\\"completedSteps\\\":[\\\"Ate berries previously and retained their food facts.\\\",\\\"Learned the limits of the food-assessment interface.\\\"],\\\"outputs\\\":[\\\"Known-safe berry food facts; no dependable supply yet.\\\"],\\\"missing\\\":\\\"A currently productive accessible source or evidence supporting another food.\\\",\\\"next\\\":\\\"Boundedly search the eastern forest for berries, consume only actual harvest, and reassess from the observed result.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Past berry meals supplied nutrition; no benefit from the proposed search has yet been observed.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_000b846ca47cb155016b1133c882c087d195230ef533a2d725",
+      "usage": {
+        "inputTokens": 7879,
+        "outputTokens": 1013
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "58df5a7c1404778cfa20dff69edab292efea4204d0dc18b356f852f6d9d48a94",
+      "bodyBytes": 253246,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Seek known-safe berries in the eastern part of the visible forest, with strict travel and energy limits; eat any actual harvest and recover. Do not treat the new assessment skill as proof that unfamiliar roots are edible.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 136,
+                  "y": 3.5,
+                  "radius": 7,
+                  "path": 12,
+                  "time": 24,
+                  "energy": 30,
+                  "reserve": 8,
+                  "quantity": 6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 8
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 80
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 15
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "At tick 103 health is 100, satiety 35.3, energy 40, and inventory is empty. Previous berry searches did not establish a supply.",
+            "The food-assessment contract requires applicable personal evidence; inspecting an unfamiliar root alone cannot establish safety. No root consumption is planned.",
+            "This bounded search tests a different eastern area. Its actual result should determine the next food strategy rather than automatically repeating empty searches."
+          ],
+          "preferences": [
+            "Preserve an energy reserve and avoid consuming unidentified foods.",
+            "Prefer finding an actual food supply over further speculative capability requests."
+          ],
+          "projects": [
+            {
+              "id": "safe-food",
+              "status": "active",
+              "question": "How can I obtain a dependable supply of known-safe food here?",
+              "evidence": [
+                "Berries are personally known to provide 8 nutrition per unit with zero known toxicity.",
+                "Previously observed berry plants were empty, and repeated bounded searches did not establish a supply.",
+                "At tick 103 inventory is empty, health is 100, satiety is 35.3, and energy is 40.",
+                "Food assessment was mastered at tick 103; its contract does not establish unfamiliar food safety without applicable evidence."
+              ],
+              "uncertainty": "A productive berry source and its replenishment rate remain unknown; root safety remains unresolved.",
+              "goal": "Obtain food without assuming unfamiliar plants are safe, then establish a repeatable supply.",
+              "completedSteps": [
+                "Ate berries previously and retained their food facts.",
+                "Learned the limits of the food-assessment interface."
+              ],
+              "outputs": [
+                "Known-safe berry food facts; no dependable supply yet."
+              ],
+              "missing": "A currently productive accessible source or evidence supporting another food.",
+              "next": "Boundedly search the eastern forest for berries, consume only actual harvest, and reassess from the observed result.",
+              "pauseReason": "",
+              "benefit": "Past berry meals supplied nutrition; no benefit from the proposed search has yet been observed."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Seek known-safe berries in the eastern part of the visible forest, with strict travel and energy limits; eat any actual harvest and recover. Do not treat the new assessment skill as proof that unfamiliar roots are edible.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 136,
+              "y": 3.5,
+              "radius": 7,
+              "path": 12,
+              "time": 24,
+              "energy": 30,
+              "reserve": 8,
+              "quantity": 6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 8
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 80
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 15
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "At tick 103 health is 100, satiety 35.3, energy 40, and inventory is empty. Previous berry searches did not establish a supply.",
+        "The food-assessment contract requires applicable personal evidence; inspecting an unfamiliar root alone cannot establish safety. No root consumption is planned.",
+        "This bounded search tests a different eastern area. Its actual result should determine the next food strategy rather than automatically repeating empty searches."
+      ],
+      "preferences": [
+        "Preserve an energy reserve and avoid consuming unidentified foods.",
+        "Prefer finding an actual food supply over further speculative capability requests."
+      ],
+      "projects": [
+        {
+          "id": "safe-food",
+          "status": "active",
+          "question": "How can I obtain a dependable supply of known-safe food here?",
+          "evidence": [
+            "Berries are personally known to provide 8 nutrition per unit with zero known toxicity.",
+            "Previously observed berry plants were empty, and repeated bounded searches did not establish a supply.",
+            "At tick 103 inventory is empty, health is 100, satiety is 35.3, and energy is 40.",
+            "Food assessment was mastered at tick 103; its contract does not establish unfamiliar food safety without applicable evidence."
+          ],
+          "uncertainty": "A productive berry source and its replenishment rate remain unknown; root safety remains unresolved.",
+          "goal": "Obtain food without assuming unfamiliar plants are safe, then establish a repeatable supply.",
+          "completedSteps": [
+            "Ate berries previously and retained their food facts.",
+            "Learned the limits of the food-assessment interface."
+          ],
+          "outputs": [
+            "Known-safe berry food facts; no dependable supply yet."
+          ],
+          "missing": "A currently productive accessible source or evidence supporting another food.",
+          "next": "Boundedly search the eastern forest for berries, consume only actual harvest, and reassess from the observed result.",
+          "pauseReason": "",
+          "benefit": "Past berry meals supplied nutrition; no benefit from the proposed search has yet been observed."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

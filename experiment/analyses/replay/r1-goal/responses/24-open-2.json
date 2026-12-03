@@ -1,0 +1,360 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "24-open-2",
+  "unit": "24",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-227",
+  "actor": "moss",
+  "tick": 139,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "2f5cae60766c9e359b7e1052942784cd2031b223999ddf3b3fc092f0977924f2",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 181,
+      "startedAt": "2026-12-03T09:57:04.158Z",
+      "elapsedMs": 29255,
+      "requestSha256": "2f5cae60766c9e359b7e1052942784cd2031b223999ddf3b3fc092f0977924f2",
+      "requestBytes": 34259,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use a meal and bounded searches to recheck previously empty food sources, keeping enough energy to eat and recover.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"bounded-resource-search-recheck\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":13,\\\"y\\\":13,\\\"radius\\\":8,\\\"path\\\":16,\\\"time\\\":26,\\\"energy\\\":28,\\\"reserve\\\":10,\\\"quantity\\\":8,\\\"recheck\\\":true,\\\"minHealth\\\":85,\\\"minTemp\\\":14,\\\"maxTemp\\\":31}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":25}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":9,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":18,\\\"y\\\":18,\\\"radius\\\":8,\\\"path\\\":14,\\\"time\\\":22,\\\"energy\\\":25,\\\"reserve\\\":10,\\\"quantity\\\":8,\\\"recheck\\\":true,\\\"minHealth\\\":85,\\\"minTemp\\\":14,\\\"maxTemp\\\":31}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":25}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Previously empty patches are not evidence of present stock; inspect them before relying on replenishment.\\\",\\\"No current nearby listener is visible. Prioritize food rather than spending time repeating an unheard update.\\\"],\\\"preferences\\\":[\\\"Preserve an energy reserve for eating and recovery.\\\",\\\"Seek dependable food before extending social or exploratory commitments.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"safe-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Where can I obtain dependable safe food nearby?\\\",\\\"evidence\\\":[\\\"At tick 139 I own two roots and have satiety 38.1, energy 40, and health 100.\\\",\\\"Known roots provide 14 nutrition with toxicity 0.\\\",\\\"Several previously observed root sources were empty; their current replenishment is unknown.\\\"],\\\"uncertainty\\\":\\\"Whether old patches have replenished or additional stocked sources are reachable.\\\",\\\"goal\\\":\\\"Maintain safe nutrition and identify accessible food sources.\\\",\\\"completedSteps\\\":[\\\"Collected roots for previous meals.\\\",\\\"Learned bounded-resource-search.\\\",\\\"Explored north with bounded searches and recovered energy.\\\"],\\\"outputs\\\":[\\\"Two roots held at tick 139.\\\",\\\"Personal root food knowledge.\\\"],\\\"missing\\\":\\\"A newly observed stocked source or confirmed replenishment.\\\",\\\"next\\\":\\\"Learn the recheck search and inspect remembered food sources within firm limits.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Previously harvested roots have supplied meals; current health remains 100.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0a2bfaefae6ccdbe016b113cf0b39087d29737977e92f02aec",
+      "usage": {
+        "inputTokens": 7677,
+        "outputTokens": 1028
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "2eb3e7d4402c5006a2b50b8c98ac2899eb04ef6fa6b9daf625f07b5ffacb44ab",
+      "bodyBytes": 262813,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use a meal and bounded searches to recheck previously empty food sources, keeping enough energy to eat and recover.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "bounded-resource-search-recheck"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 13,
+                  "y": 13,
+                  "radius": 8,
+                  "path": 16,
+                  "time": 26,
+                  "energy": 28,
+                  "reserve": 10,
+                  "quantity": 8,
+                  "recheck": true,
+                  "minHealth": 85,
+                  "minTemp": 14,
+                  "maxTemp": 31
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 25
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 9,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 18,
+                  "y": 18,
+                  "radius": 8,
+                  "path": 14,
+                  "time": 22,
+                  "energy": 25,
+                  "reserve": 10,
+                  "quantity": 8,
+                  "recheck": true,
+                  "minHealth": 85,
+                  "minTemp": 14,
+                  "maxTemp": 31
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 25
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Previously empty patches are not evidence of present stock; inspect them before relying on replenishment.",
+            "No current nearby listener is visible. Prioritize food rather than spending time repeating an unheard update."
+          ],
+          "preferences": [
+            "Preserve an energy reserve for eating and recovery.",
+            "Seek dependable food before extending social or exploratory commitments."
+          ],
+          "projects": [
+            {
+              "id": "safe-food",
+              "status": "active",
+              "question": "Where can I obtain dependable safe food nearby?",
+              "evidence": [
+                "At tick 139 I own two roots and have satiety 38.1, energy 40, and health 100.",
+                "Known roots provide 14 nutrition with toxicity 0.",
+                "Several previously observed root sources were empty; their current replenishment is unknown."
+              ],
+              "uncertainty": "Whether old patches have replenished or additional stocked sources are reachable.",
+              "goal": "Maintain safe nutrition and identify accessible food sources.",
+              "completedSteps": [
+                "Collected roots for previous meals.",
+                "Learned bounded-resource-search.",
+                "Explored north with bounded searches and recovered energy."
+              ],
+              "outputs": [
+                "Two roots held at tick 139.",
+                "Personal root food knowledge."
+              ],
+              "missing": "A newly observed stocked source or confirmed replenishment.",
+              "next": "Learn the recheck search and inspect remembered food sources within firm limits.",
+              "pauseReason": "",
+              "benefit": "Previously harvested roots have supplied meals; current health remains 100."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use a meal and bounded searches to recheck previously empty food sources, keeping enough energy to eat and recover.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "bounded-resource-search-recheck"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 13,
+              "y": 13,
+              "radius": 8,
+              "path": 16,
+              "time": 26,
+              "energy": 28,
+              "reserve": 10,
+              "quantity": 8,
+              "recheck": true,
+              "minHealth": 85,
+              "minTemp": 14,
+              "maxTemp": 31
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 25
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 9,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 18,
+              "y": 18,
+              "radius": 8,
+              "path": 14,
+              "time": 22,
+              "energy": 25,
+              "reserve": 10,
+              "quantity": 8,
+              "recheck": true,
+              "minHealth": 85,
+              "minTemp": 14,
+              "maxTemp": 31
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 25
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Previously empty patches are not evidence of present stock; inspect them before relying on replenishment.",
+        "No current nearby listener is visible. Prioritize food rather than spending time repeating an unheard update."
+      ],
+      "preferences": [
+        "Preserve an energy reserve for eating and recovery.",
+        "Seek dependable food before extending social or exploratory commitments."
+      ],
+      "projects": [
+        {
+          "id": "safe-food",
+          "status": "active",
+          "question": "Where can I obtain dependable safe food nearby?",
+          "evidence": [
+            "At tick 139 I own two roots and have satiety 38.1, energy 40, and health 100.",
+            "Known roots provide 14 nutrition with toxicity 0.",
+            "Several previously observed root sources were empty; their current replenishment is unknown."
+          ],
+          "uncertainty": "Whether old patches have replenished or additional stocked sources are reachable.",
+          "goal": "Maintain safe nutrition and identify accessible food sources.",
+          "completedSteps": [
+            "Collected roots for previous meals.",
+            "Learned bounded-resource-search.",
+            "Explored north with bounded searches and recovered energy."
+          ],
+          "outputs": [
+            "Two roots held at tick 139.",
+            "Personal root food knowledge."
+          ],
+          "missing": "A newly observed stocked source or confirmed replenishment.",
+          "next": "Learn the recheck search and inspect remembered food sources within firm limits.",
+          "pauseReason": "",
+          "benefit": "Previously harvested roots have supplied meals; current health remains 100."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

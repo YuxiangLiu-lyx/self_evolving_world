@@ -1,0 +1,346 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "10-old-1",
+  "unit": "10",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-173",
+  "actor": "ivo",
+  "tick": 72,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b707841d7bf6e8b1024a15c79133f637cebf52184d86d97393274a1383f46a2b",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 23,
+      "startedAt": "2026-12-03T08:46:03.638Z",
+      "elapsedMs": 31334,
+      "requestSha256": "b707841d7bf6e8b1024a15c79133f637cebf52184d86d97393274a1383f46a2b",
+      "requestBytes": 45237,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share the verified but small digging result, check repeatability at the same low load, then recover and study seed propagation for a future food-growing trial.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My shaped branch moved 0.00002 m3 of forest soil at load 0.10, after moving none at 0.05. It is still sound with no cracks. This verifies a small digging effect, not broad usefulness; I will check repeatability at 0.10.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"shape-and-use-wooden-digging-tool\\\",\\\"args\\\":{\\\"mode\\\":\\\"use\\\",\\\"target\\\":\\\"item-45-ivo-520\\\",\\\"x\\\":14,\\\"y\\\":11,\\\"load\\\":0.1}},\\\"repeat\\\":3,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"shape-and-use-wooden-digging-tool\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"target\\\":\\\"item-45-ivo-520\\\",\\\"x\\\":14,\\\"y\\\":11}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-65-ivo-734\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"propagate-from-seed\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Keep the repeatability trial at the already successful load; do not infer performance in meadow soil or at higher loads.\\\",\\\"Learning propagation does not sow seeds or establish a plant. Choose and inspect a suitable site afterward.\\\"],\\\"preferences\\\":[\\\"Prefer small controlled material trials and known-safe meals over uncertain food experiments.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"wooden-digging-tool\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can a shaped wooden branch repeatedly move local soil at a tolerable load without damage?\\\",\\\"evidence\\\":[\\\"Seven shaping strokes removed 0.07 kg of wood.\\\",\\\"At tick 63, load 0.05 displaced no forest soil.\\\",\\\"At tick 72, load 0.10 penetrated 0.00871731 m and displaced 0.00002 m3 of forest soil.\\\",\\\"The tick 72 owned tool record reports verified status, sound condition, no cracks and two use strokes.\\\"],\\\"uncertainty\\\":\\\"Repeatability, longer-term durability and usefulness beyond this small displacement remain unknown.\\\",\\\"goal\\\":\\\"Establish a modest, evidence-backed method for moving loose surface soil.\\\",\\\"completedSteps\\\":[\\\"Shaped a branch with seven abrasion strokes.\\\",\\\"Compared one stroke each at loads 0.05 and 0.10 on forest floor.\\\",\\\"Verified actual soil displacement at load 0.10.\\\"],\\\"outputs\\\":[\\\"Owned use-verified wooden digging tool item-45-ivo-520.\\\",\\\"Observed 0.00002 m3 of soil displaced at the forest patch.\\\"],\\\"missing\\\":\\\"Repeated-stroke results and subsequent condition inspection.\\\",\\\"next\\\":\\\"Repeat three strokes at load 0.10 and inspect the tool and patch.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"One low-load stroke demonstrably moved a small quantity of local soil without observed cracking.\\\"},{\\\"id\\\":\\\"seed-propagation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can seeds from an owned berry establish a shared food plant at a suitable local site?\\\",\\\"evidence\\\":[\\\"The available propagation contract requires personal study, seed extraction and two paid sowing phases.\\\",\\\"Four owned berries were recorded at tick 72; none has yet been used for seed extraction.\\\"],\\\"uncertainty\\\":\\\"Seed viability, a qualifying uncrowded site and eventual establishment remain untested.\\\",\\\"goal\\\":\\\"Test a reusable way to establish a berry plant without compromising current food reserves.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Personal mastery, extracted seeds, site inspection and a sowing trial.\\\",\\\"next\\\":\\\"Study propagation after recovery, then select a site and extract one berry's seeds.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Potential future shared food supply; no plant or harvest has yet resulted.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0fcc0e3f9f4c0dad016b112c4c2ae487d2a89cfdf95c74f4c3",
+      "usage": {
+        "inputTokens": 10822,
+        "outputTokens": 1173
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "55b5eff09b18be02179901768bf7b7e95b150f45e6c81b690a39d2d3f253e9ca",
+      "bodyBytes": 338826,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share the verified but small digging result, check repeatability at the same low load, then recover and study seed propagation for a future food-growing trial.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My shaped branch moved 0.00002 m3 of forest soil at load 0.10, after moving none at 0.05. It is still sound with no cracks. This verifies a small digging effect, not broad usefulness; I will check repeatability at 0.10."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "shape-and-use-wooden-digging-tool",
+                "args": {
+                  "mode": "use",
+                  "target": "item-45-ivo-520",
+                  "x": 14,
+                  "y": 11,
+                  "load": 0.1
+                }
+              },
+              "repeat": 3,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "shape-and-use-wooden-digging-tool",
+                "args": {
+                  "mode": "inspect",
+                  "target": "item-45-ivo-520",
+                  "x": 14,
+                  "y": 11
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-65-ivo-734",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "propagate-from-seed"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Keep the repeatability trial at the already successful load; do not infer performance in meadow soil or at higher loads.",
+            "Learning propagation does not sow seeds or establish a plant. Choose and inspect a suitable site afterward."
+          ],
+          "preferences": [
+            "Prefer small controlled material trials and known-safe meals over uncertain food experiments."
+          ],
+          "projects": [
+            {
+              "id": "wooden-digging-tool",
+              "status": "active",
+              "question": "Can a shaped wooden branch repeatedly move local soil at a tolerable load without damage?",
+              "evidence": [
+                "Seven shaping strokes removed 0.07 kg of wood.",
+                "At tick 63, load 0.05 displaced no forest soil.",
+                "At tick 72, load 0.10 penetrated 0.00871731 m and displaced 0.00002 m3 of forest soil.",
+                "The tick 72 owned tool record reports verified status, sound condition, no cracks and two use strokes."
+              ],
+              "uncertainty": "Repeatability, longer-term durability and usefulness beyond this small displacement remain unknown.",
+              "goal": "Establish a modest, evidence-backed method for moving loose surface soil.",
+              "completedSteps": [
+                "Shaped a branch with seven abrasion strokes.",
+                "Compared one stroke each at loads 0.05 and 0.10 on forest floor.",
+                "Verified actual soil displacement at load 0.10."
+              ],
+              "outputs": [
+                "Owned use-verified wooden digging tool item-45-ivo-520.",
+                "Observed 0.00002 m3 of soil displaced at the forest patch."
+              ],
+              "missing": "Repeated-stroke results and subsequent condition inspection.",
+              "next": "Repeat three strokes at load 0.10 and inspect the tool and patch.",
+              "pauseReason": "",
+              "benefit": "One low-load stroke demonstrably moved a small quantity of local soil without observed cracking."
+            },
+            {
+              "id": "seed-propagation",
+              "status": "active",
+              "question": "Can seeds from an owned berry establish a shared food plant at a suitable local site?",
+              "evidence": [
+                "The available propagation contract requires personal study, seed extraction and two paid sowing phases.",
+                "Four owned berries were recorded at tick 72; none has yet been used for seed extraction."
+              ],
+              "uncertainty": "Seed viability, a qualifying uncrowded site and eventual establishment remain untested.",
+              "goal": "Test a reusable way to establish a berry plant without compromising current food reserves.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Personal mastery, extracted seeds, site inspection and a sowing trial.",
+              "next": "Study propagation after recovery, then select a site and extract one berry's seeds.",
+              "pauseReason": "",
+              "benefit": "Potential future shared food supply; no plant or harvest has yet resulted."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share the verified but small digging result, check repeatability at the same low load, then recover and study seed propagation for a future food-growing trial.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My shaped branch moved 0.00002 m3 of forest soil at load 0.10, after moving none at 0.05. It is still sound with no cracks. This verifies a small digging effect, not broad usefulness; I will check repeatability at 0.10."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "shape-and-use-wooden-digging-tool",
+            "args": {
+              "mode": "use",
+              "target": "item-45-ivo-520",
+              "x": 14,
+              "y": 11,
+              "load": 0.1
+            }
+          },
+          "repeat": 3,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "shape-and-use-wooden-digging-tool",
+            "args": {
+              "mode": "inspect",
+              "target": "item-45-ivo-520",
+              "x": 14,
+              "y": 11
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-65-ivo-734",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "propagate-from-seed"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Keep the repeatability trial at the already successful load; do not infer performance in meadow soil or at higher loads.",
+        "Learning propagation does not sow seeds or establish a plant. Choose and inspect a suitable site afterward."
+      ],
+      "preferences": [
+        "Prefer small controlled material trials and known-safe meals over uncertain food experiments."
+      ],
+      "projects": [
+        {
+          "id": "wooden-digging-tool",
+          "status": "active",
+          "question": "Can a shaped wooden branch repeatedly move local soil at a tolerable load without damage?",
+          "evidence": [
+            "Seven shaping strokes removed 0.07 kg of wood.",
+            "At tick 63, load 0.05 displaced no forest soil.",
+            "At tick 72, load 0.10 penetrated 0.00871731 m and displaced 0.00002 m3 of forest soil.",
+            "The tick 72 owned tool record reports verified status, sound condition, no cracks and two use strokes."
+          ],
+          "uncertainty": "Repeatability, longer-term durability and usefulness beyond this small displacement remain unknown.",
+          "goal": "Establish a modest, evidence-backed method for moving loose surface soil.",
+          "completedSteps": [
+            "Shaped a branch with seven abrasion strokes.",
+            "Compared one stroke each at loads 0.05 and 0.10 on forest floor.",
+            "Verified actual soil displacement at load 0.10."
+          ],
+          "outputs": [
+            "Owned use-verified wooden digging tool item-45-ivo-520.",
+            "Observed 0.00002 m3 of soil displaced at the forest patch."
+          ],
+          "missing": "Repeated-stroke results and subsequent condition inspection.",
+          "next": "Repeat three strokes at load 0.10 and inspect the tool and patch.",
+          "pauseReason": "",
+          "benefit": "One low-load stroke demonstrably moved a small quantity of local soil without observed cracking."
+        },
+        {
+          "id": "seed-propagation",
+          "status": "active",
+          "question": "Can seeds from an owned berry establish a shared food plant at a suitable local site?",
+          "evidence": [
+            "The available propagation contract requires personal study, seed extraction and two paid sowing phases.",
+            "Four owned berries were recorded at tick 72; none has yet been used for seed extraction."
+          ],
+          "uncertainty": "Seed viability, a qualifying uncrowded site and eventual establishment remain untested.",
+          "goal": "Test a reusable way to establish a berry plant without compromising current food reserves.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Personal mastery, extracted seeds, site inspection and a sowing trial.",
+          "next": "Study propagation after recovery, then select a site and extract one berry's seeds.",
+          "pauseReason": "",
+          "benefit": "Potential future shared food supply; no plant or harvest has yet resulted."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

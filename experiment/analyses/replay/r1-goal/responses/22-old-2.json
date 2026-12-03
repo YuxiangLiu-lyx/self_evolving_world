@@ -1,0 +1,166 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "22-old-2",
+  "unit": "22",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-231",
+  "actor": "kai",
+  "tick": 144,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b8124b52d628f30cfce1d3c4b4b760c28c98dd194e3e13ca1ff4fe047b28fa82",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 132,
+      "startedAt": "2026-12-03T09:37:05.277Z",
+      "elapsedMs": 13588,
+      "requestSha256": "cb745ea50228772bed5c30f05dce08d5bdc9ec45ea3b63981666e4a9b081f191",
+      "requestBytes": 34421,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Reach the one currently observed stocked berry plant immediately, gather its berry, and eat it to interrupt starvation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-0\\\",\\\"x\\\":130.84,\\\"y\\\":18.71}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"At tick 144 commons-berry-3-0 has one berry at 130.84,18.71; this current observation overrides the earlier impression that every visible food source is empty.\\\",\\\"Starvation has reduced health to 92. Prioritize this confirmed food over further exploration or resting; current energy can cover the direct trip, gathering and eating.\\\",\\\"One berry is only short-term relief, not a sustainable food supply. Reassess actual stock and health after eating.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0519a4f2c7b9769c016b113841bcf887d19e65e78fe68d0d26",
+      "usage": {
+        "inputTokens": 7759,
+        "outputTokens": 438
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "70b3d9ef4574048adb1fd021f8e556d38895d7b1c0f8a21ad6d8c6b16339db8a",
+      "bodyBytes": 127627,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Reach the one currently observed stocked berry plant immediately, gather its berry, and eat it to interrupt starvation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-3-0",
+                  "x": 130.84,
+                  "y": 18.71
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-3-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "At tick 144 commons-berry-3-0 has one berry at 130.84,18.71; this current observation overrides the earlier impression that every visible food source is empty.",
+            "Starvation has reduced health to 92. Prioritize this confirmed food over further exploration or resting; current energy can cover the direct trip, gathering and eating.",
+            "One berry is only short-term relief, not a sustainable food supply. Reassess actual stock and health after eating."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Reach the one currently observed stocked berry plant immediately, gather its berry, and eat it to interrupt starvation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-3-0",
+              "x": 130.84,
+              "y": 18.71
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-3-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "At tick 144 commons-berry-3-0 has one berry at 130.84,18.71; this current observation overrides the earlier impression that every visible food source is empty.",
+        "Starvation has reduced health to 92. Prioritize this confirmed food over further exploration or resting; current energy can cover the direct trip, gathering and eating.",
+        "One berry is only short-term relief, not a sustainable food supply. Reassess actual stock and health after eating."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "07-open-nolean-1",
+  "unit": "7",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-149",
+  "actor": "kai",
+  "tick": 60,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 42,
+      "startedAt": "2026-12-03T08:55:14.870Z",
+      "elapsedMs": 24238,
+      "requestSha256": "5d513783a8777ceada3176c3d71176e414fc87a7165e0990558347e6806be518",
+      "requestBytes": 43712,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Maintain food and energy reserves while giving the sown berry patch time to develop, then inspect the patch itself for evidence of emergence.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I separated berry seeds and completed sowing a small patch at 17.5,6.86. Nothing has emerged yet; viability and future fruit remain unknown. I will check it again after some time.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-kai-35\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":82}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":48},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-36-kai-397\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"target\\\":\\\"sowing-57-kai-643\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The completed sowing patch is observed, but establishment is zero at tick 60; its stage label alone does not establish emergence.\\\",\\\"Inspect the patch by its exact identity rather than interpreting an occupied site's sowability as a planting failure.\\\",\\\"Keep hazelnuts and separated kernel uneaten while their safety remains unknown.\\\"],\\\"preferences\\\":[\\\"Use existing berries before gathering more.\\\",\\\"Allow time for actual growth rather than repeatedly inspecting every round.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"berry-propagation-trial\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?\\\",\\\"evidence\\\":[\\\"Learned propagation at tick 40 and extracted a seed lot at tick 44.\\\",\\\"Sowing work completed at tick 58 and produced patch sowing-57-kai-643 at 17.5,6.86.\\\",\\\"At tick 60 the patch is visibly sown with nothing emerged, establishment 0 and stock 0.\\\",\\\"The tick 60 site inspection reported an occupied or reserved surface at the existing patch location.\\\"],\\\"uncertainty\\\":\\\"Seed viability, emergence and eventual fruit production remain unverified; current darkness can stall establishment.\\\",\\\"goal\\\":\\\"Monitor one small shared planting trial while retaining safe food reserves.\\\",\\\"completedSteps\\\":[\\\"Learned propagation\\\",\\\"Extracted seeds\\\",\\\"Inspected sites\\\",\\\"Completed sowing\\\"],\\\"outputs\\\":[\\\"One observed sown berry patch at 17.5,6.86\\\"],\\\"missing\\\":\\\"Observed establishment, emergence and eventual fruit.\\\",\\\"next\\\":\\\"Allow time to pass and inspect the existing patch by identity.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Extraction and sowing supplied direct practical evidence; no new food production has been observed.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0a30a1657b630f6a016b112e73520487d1b1e881b40ae780cc",
+      "usage": {
+        "inputTokens": 10406,
+        "outputTokens": 897
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b1be5ed30bdb518ed8f8bed4230e88837152b20bbd05d9da3b51ef16618d6416",
+      "bodyBytes": 258817,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Maintain food and energy reserves while giving the sown berry patch time to develop, then inspect the patch itself for evidence of emergence.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I separated berry seeds and completed sowing a small patch at 17.5,6.86. Nothing has emerged yet; viability and future fruit remain unknown. I will check it again after some time."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-4-kai-35",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 82
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 48
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-36-kai-397",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "target": "sowing-57-kai-643"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The completed sowing patch is observed, but establishment is zero at tick 60; its stage label alone does not establish emergence.",
+            "Inspect the patch by its exact identity rather than interpreting an occupied site's sowability as a planting failure.",
+            "Keep hazelnuts and separated kernel uneaten while their safety remains unknown."
+          ],
+          "preferences": [
+            "Use existing berries before gathering more.",
+            "Allow time for actual growth rather than repeatedly inspecting every round."
+          ],
+          "projects": [
+            {
+              "id": "berry-propagation-trial",
+              "status": "active",
+              "question": "Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?",
+              "evidence": [
+                "Learned propagation at tick 40 and extracted a seed lot at tick 44.",
+                "Sowing work completed at tick 58 and produced patch sowing-57-kai-643 at 17.5,6.86.",
+                "At tick 60 the patch is visibly sown with nothing emerged, establishment 0 and stock 0.",
+                "The tick 60 site inspection reported an occupied or reserved surface at the existing patch location."
+              ],
+              "uncertainty": "Seed viability, emergence and eventual fruit production remain unverified; current darkness can stall establishment.",
+              "goal": "Monitor one small shared planting trial while retaining safe food reserves.",
+              "completedSteps": [
+                "Learned propagation",
+                "Extracted seeds",
+                "Inspected sites",
+                "Completed sowing"
+              ],
+              "outputs": [
+                "One observed sown berry patch at 17.5,6.86"
+              ],
+              "missing": "Observed establishment, emergence and eventual fruit.",
+              "next": "Allow time to pass and inspect the existing patch by identity.",
+              "pauseReason": "",
+              "benefit": "Extraction and sowing supplied direct practical evidence; no new food production has been observed."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Maintain food and energy reserves while giving the sown berry patch time to develop, then inspect the patch itself for evidence of emergence.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I separated berry seeds and completed sowing a small patch at 17.5,6.86. Nothing has emerged yet; viability and future fruit remain unknown. I will check it again after some time."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-4-kai-35",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 82
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 48
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-36-kai-397",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "target": "sowing-57-kai-643"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The completed sowing patch is observed, but establishment is zero at tick 60; its stage label alone does not establish emergence.",
+        "Inspect the patch by its exact identity rather than interpreting an occupied site's sowability as a planting failure.",
+        "Keep hazelnuts and separated kernel uneaten while their safety remains unknown."
+      ],
+      "preferences": [
+        "Use existing berries before gathering more.",
+        "Allow time for actual growth rather than repeatedly inspecting every round."
+      ],
+      "projects": [
+        {
+          "id": "berry-propagation-trial",
+          "status": "active",
+          "question": "Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?",
+          "evidence": [
+            "Learned propagation at tick 40 and extracted a seed lot at tick 44.",
+            "Sowing work completed at tick 58 and produced patch sowing-57-kai-643 at 17.5,6.86.",
+            "At tick 60 the patch is visibly sown with nothing emerged, establishment 0 and stock 0.",
+            "The tick 60 site inspection reported an occupied or reserved surface at the existing patch location."
+          ],
+          "uncertainty": "Seed viability, emergence and eventual fruit production remain unverified; current darkness can stall establishment.",
+          "goal": "Monitor one small shared planting trial while retaining safe food reserves.",
+          "completedSteps": [
+            "Learned propagation",
+            "Extracted seeds",
+            "Inspected sites",
+            "Completed sowing"
+          ],
+          "outputs": [
+            "One observed sown berry patch at 17.5,6.86"
+          ],
+          "missing": "Observed establishment, emergence and eventual fruit.",
+          "next": "Allow time to pass and inspect the existing patch by identity.",
+          "pauseReason": "",
+          "benefit": "Extraction and sowing supplied direct practical evidence; no new food production has been observed."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

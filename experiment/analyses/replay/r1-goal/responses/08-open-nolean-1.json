@@ -1,0 +1,298 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "08-open-nolean-1",
+  "unit": "8",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-6",
+  "actor": "moss",
+  "tick": 0,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "2fcd0173bc91eb794f13e575ef975fe69838cc87d70b9ac43e3bc984c793f14c",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 32,
+      "startedAt": "2026-12-03T08:51:07.538Z",
+      "elapsedMs": 25634,
+      "requestSha256": "621f7b256ba8ed759b89eb5c9d0b6fe9b8b7eb1f5260e0687df1ca76b0f8a902",
+      "requestBytes": 25749,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Establish a modest supply of known-safe food, recover energy, and begin learning about the nearby meadow roots through observation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-1-0\\\",\\\"x\\\":14.84,\\\"y\\\":18.71}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-1-0\\\",\\\"quantity\\\":8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":90},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":90}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":40}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"probe\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-1-0\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Roots are the only food with personally supplied nutrition and toxicity facts: nutrition 14, toxicity 0.\\\",\\\"Gathering and observation are intended actions, not completed findings; reassess the actual results before planning further.\\\"],\\\"preferences\\\":[\\\"Maintain a food reserve without exhausting a source unnecessarily.\\\",\\\"Make room for curiosity and companionship once immediate needs are covered.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"meadow-start\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can nearby meadow roots support a dependable, low-effort food routine?\\\",\\\"evidence\\\":[\\\"Starting knowledge records root nutrition as 14 and toxicity as 0.\\\",\\\"A meadow-root source was seen at (14.84, 18.71), with stock 20 at tick 0.\\\"],\\\"uncertainty\\\":\\\"Actual gathering results and additional observable properties remain untested.\\\",\\\"goal\\\":\\\"Secure a small food reserve and gather a first direct observation while staying healthy.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Successful harvest and direct observation.\\\",\\\"next\\\":\\\"Approach the known source, gather eight roots, eat as needed, rest, and learn and use observation.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A successful reserve would reduce immediate hunger risk and leave room for other pursuits.\\\"}],\\\"cares\\\":\\\"I care about staying well, learning the place through direct experience, and eventually building easy companionship with my neighbors.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0a3bef7831d10b31016b112d7c449c87d2b01cbe61b7bef38a",
+      "usage": {
+        "inputTokens": 5685,
+        "outputTokens": 801
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "47340c080e0ecfd2f6a11955f3fdf0e938cf8d89ad54183f33589af2accd79f9",
+      "bodyBytes": 224617,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Establish a modest supply of known-safe food, recover energy, and begin learning about the nearby meadow roots through observation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-1-0",
+                  "x": 14.84,
+                  "y": 18.71
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-1-0",
+                  "quantity": 8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 90
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 90
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 40
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "probe"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "commons-root-1-0",
+                  "mode": "observe",
+                  "intensity": 0.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Roots are the only food with personally supplied nutrition and toxicity facts: nutrition 14, toxicity 0.",
+            "Gathering and observation are intended actions, not completed findings; reassess the actual results before planning further."
+          ],
+          "preferences": [
+            "Maintain a food reserve without exhausting a source unnecessarily.",
+            "Make room for curiosity and companionship once immediate needs are covered."
+          ],
+          "projects": [
+            {
+              "id": "meadow-start",
+              "status": "active",
+              "question": "Can nearby meadow roots support a dependable, low-effort food routine?",
+              "evidence": [
+                "Starting knowledge records root nutrition as 14 and toxicity as 0.",
+                "A meadow-root source was seen at (14.84, 18.71), with stock 20 at tick 0."
+              ],
+              "uncertainty": "Actual gathering results and additional observable properties remain untested.",
+              "goal": "Secure a small food reserve and gather a first direct observation while staying healthy.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Successful harvest and direct observation.",
+              "next": "Approach the known source, gather eight roots, eat as needed, rest, and learn and use observation.",
+              "pauseReason": "",
+              "benefit": "A successful reserve would reduce immediate hunger risk and leave room for other pursuits."
+            }
+          ],
+          "cares": "I care about staying well, learning the place through direct experience, and eventually building easy companionship with my neighbors.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Establish a modest supply of known-safe food, recover energy, and begin learning about the nearby meadow roots through observation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-1-0",
+              "x": 14.84,
+              "y": 18.71
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-1-0",
+              "quantity": 8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 90
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 90
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 40
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "probe"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "commons-root-1-0",
+              "mode": "observe",
+              "intensity": 0.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Roots are the only food with personally supplied nutrition and toxicity facts: nutrition 14, toxicity 0.",
+        "Gathering and observation are intended actions, not completed findings; reassess the actual results before planning further."
+      ],
+      "preferences": [
+        "Maintain a food reserve without exhausting a source unnecessarily.",
+        "Make room for curiosity and companionship once immediate needs are covered."
+      ],
+      "projects": [
+        {
+          "id": "meadow-start",
+          "status": "active",
+          "question": "Can nearby meadow roots support a dependable, low-effort food routine?",
+          "evidence": [
+            "Starting knowledge records root nutrition as 14 and toxicity as 0.",
+            "A meadow-root source was seen at (14.84, 18.71), with stock 20 at tick 0."
+          ],
+          "uncertainty": "Actual gathering results and additional observable properties remain untested.",
+          "goal": "Secure a small food reserve and gather a first direct observation while staying healthy.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Successful harvest and direct observation.",
+          "next": "Approach the known source, gather eight roots, eat as needed, rest, and learn and use observation.",
+          "pauseReason": "",
+          "benefit": "A successful reserve would reduce immediate hunger risk and leave room for other pursuits."
+        }
+      ],
+      "cares": "I care about staying well, learning the place through direct experience, and eventually building easy companionship with my neighbors.",
+      "views": {}
+    }
+  }
+}

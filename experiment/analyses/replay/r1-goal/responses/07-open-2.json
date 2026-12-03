@@ -1,0 +1,310 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "07-open-2",
+  "unit": "7",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-149",
+  "actor": "kai",
+  "tick": 60,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 194,
+      "startedAt": "2026-12-03T10:02:22.567Z",
+      "elapsedMs": 29835,
+      "requestSha256": "36f11fe33bc264b26523d2843e08c5505b0f2e915a94143adafb0b19c9453ff4",
+      "requestBytes": 43765,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Maintain food and energy reserves while allowing time for the planted berry trial, then inspect the actual patch for emergence.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I sowed one berry seed lot at 17.5,6.86. A patch exists, but nothing has emerged yet; viability is still unknown. Darkness can stall establishment. This is a small shared-food trial, not a proven new food supply.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-kai-35\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":82}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":36,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":48},\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":95}},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"target\\\":\\\"sowing-57-kai-643\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-36-kai-397\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inspect the existing patch by its identity; a reserved planted surface is not an invitation to sow again.\\\",\\\"Do not eat hazelnut material: mechanical separation has not established food safety.\\\"],\\\"preferences\\\":[\\\"Retain a modest berry reserve and leave shared plants available to others.\\\",\\\"Distinguish planting, emergence, establishment and fruit production.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"berry-propagation-trial\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?\\\",\\\"evidence\\\":[\\\"Extracted one seed lot at tick 44; viability was unknown.\\\",\\\"The sowing operation completed at tick 58 and produced sowing-57-kai-643 at 17.5,6.86.\\\",\\\"At tick 60 the visible patch was sown with establishment 0, stock 0, and nothing emerged; local light was 0.\\\"],\\\"uncertainty\\\":\\\"Seed viability, emergence, eventual establishment and fruit production remain unverified.\\\",\\\"goal\\\":\\\"Monitor one small planting trial while maintaining health and food reserves.\\\",\\\"completedSteps\\\":[\\\"Learned propagation interface\\\",\\\"Extracted one seed lot\\\",\\\"Inspected initial site\\\",\\\"Completed sowing at the offset site\\\"],\\\"outputs\\\":[\\\"One existing sown patch: sowing-57-kai-643\\\"],\\\"missing\\\":\\\"Observed emergence, establishment and eventual fruit.\\\",\\\"next\\\":\\\"Allow ordinary simulation time and inspect the existing patch directly.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The trial produced a visible sown patch and direct observations; no new food production has been observed.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0e11cccec3f3b98d016b113e2f13b087d2bd63dafa43f39ad6",
+      "usage": {
+        "inputTokens": 10418,
+        "outputTokens": 1035
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "9d27c02130a8371eb59275dffa71c5147934cd007cbe5e96c7c548094246fae7",
+      "bodyBytes": 260512,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Maintain food and energy reserves while allowing time for the planted berry trial, then inspect the actual patch for emergence.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I sowed one berry seed lot at 17.5,6.86. A patch exists, but nothing has emerged yet; viability is still unknown. Darkness can stall establishment. This is a small shared-food trial, not a proven new food supply."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-4-kai-35",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 82
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 36,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 48
+              },
+              "guard": {
+                "path": "self.health",
+                "comparison": "gte",
+                "value": 95
+              }
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "target": "sowing-57-kai-643"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-36-kai-397",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Inspect the existing patch by its identity; a reserved planted surface is not an invitation to sow again.",
+            "Do not eat hazelnut material: mechanical separation has not established food safety."
+          ],
+          "preferences": [
+            "Retain a modest berry reserve and leave shared plants available to others.",
+            "Distinguish planting, emergence, establishment and fruit production."
+          ],
+          "projects": [
+            {
+              "id": "berry-propagation-trial",
+              "status": "active",
+              "question": "Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?",
+              "evidence": [
+                "Extracted one seed lot at tick 44; viability was unknown.",
+                "The sowing operation completed at tick 58 and produced sowing-57-kai-643 at 17.5,6.86.",
+                "At tick 60 the visible patch was sown with establishment 0, stock 0, and nothing emerged; local light was 0."
+              ],
+              "uncertainty": "Seed viability, emergence, eventual establishment and fruit production remain unverified.",
+              "goal": "Monitor one small planting trial while maintaining health and food reserves.",
+              "completedSteps": [
+                "Learned propagation interface",
+                "Extracted one seed lot",
+                "Inspected initial site",
+                "Completed sowing at the offset site"
+              ],
+              "outputs": [
+                "One existing sown patch: sowing-57-kai-643"
+              ],
+              "missing": "Observed emergence, establishment and eventual fruit.",
+              "next": "Allow ordinary simulation time and inspect the existing patch directly.",
+              "pauseReason": "",
+              "benefit": "The trial produced a visible sown patch and direct observations; no new food production has been observed."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Maintain food and energy reserves while allowing time for the planted berry trial, then inspect the actual patch for emergence.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I sowed one berry seed lot at 17.5,6.86. A patch exists, but nothing has emerged yet; viability is still unknown. Darkness can stall establishment. This is a small shared-food trial, not a proven new food supply."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-4-kai-35",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 82
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 36,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 48
+          },
+          "guard": {
+            "path": "self.health",
+            "comparison": "gte",
+            "value": 95
+          }
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "target": "sowing-57-kai-643"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-36-kai-397",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Inspect the existing patch by its identity; a reserved planted surface is not an invitation to sow again.",
+        "Do not eat hazelnut material: mechanical separation has not established food safety."
+      ],
+      "preferences": [
+        "Retain a modest berry reserve and leave shared plants available to others.",
+        "Distinguish planting, emergence, establishment and fruit production."
+      ],
+      "projects": [
+        {
+          "id": "berry-propagation-trial",
+          "status": "active",
+          "question": "Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?",
+          "evidence": [
+            "Extracted one seed lot at tick 44; viability was unknown.",
+            "The sowing operation completed at tick 58 and produced sowing-57-kai-643 at 17.5,6.86.",
+            "At tick 60 the visible patch was sown with establishment 0, stock 0, and nothing emerged; local light was 0."
+          ],
+          "uncertainty": "Seed viability, emergence, eventual establishment and fruit production remain unverified.",
+          "goal": "Monitor one small planting trial while maintaining health and food reserves.",
+          "completedSteps": [
+            "Learned propagation interface",
+            "Extracted one seed lot",
+            "Inspected initial site",
+            "Completed sowing at the offset site"
+          ],
+          "outputs": [
+            "One existing sown patch: sowing-57-kai-643"
+          ],
+          "missing": "Observed emergence, establishment and eventual fruit.",
+          "next": "Allow ordinary simulation time and inspect the existing patch directly.",
+          "pauseReason": "",
+          "benefit": "The trial produced a visible sown patch and direct observations; no new food production has been observed."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "31-old-1",
+  "unit": "31",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-15",
+  "actor": "ivo",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 97,
+      "startedAt": "2026-12-03T09:20:33.580Z",
+      "elapsedMs": 20492,
+      "requestSha256": "eeac53213a1ded68d7e702368de99667b19ac2326896c1eceb7378e0827d42df",
+      "requestBytes": 33415,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Learn a modest food-handling skill, then inspect my berries before deciding whether a preparation trial is worthwhile.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"unheated-food-preparation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"unheated-food-preparation\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"inputStackId\\\":\\\"item-52-ivo-614\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Learning requires actual study; inspection is a paid observation, not proof of food safety.\\\",\\\"Dry brushing would not improve nutrition, toxicity, age or freshness under the known contract. Decide on any preparation only after inspection.\\\"],\\\"preferences\\\":[\\\"Keep a modest food reserve without exhausting nearby sources.\\\",\\\"Prefer useful observations to prolonged resting at full energy.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-handling\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What can direct inspection establish about my held berries and their treatment?\\\",\\\"evidence\\\":[\\\"At tick 120 I hold four berries harvested at tick 52.\\\",\\\"The available unheated-food-preparation contract permits inspection after two rounds of study and explicitly does not establish safety.\\\"],\\\"uncertainty\\\":\\\"The berries have not yet been inspected with this interface; their resulting visible-condition record is unknown.\\\",\\\"goal\\\":\\\"Learn the interface and obtain a bounded, personally observed food-condition record.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Personal mastery and an actual inspection result.\\\",\\\"next\\\":\\\"Study, then inspect the existing berry stack.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Potentially reusable handling knowledge; no physical improvement has yet been demonstrated.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0afbc0dff7fe49f0016b113461fda887d18f5e534aa289f9bf",
+      "usage": {
+        "inputTokens": 7525,
+        "outputTokens": 573
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "0e1da3b4d4de4fb8f586ef4acb81ebdb4b0ab417e47d9f08c4208296153397bd",
+      "bodyBytes": 158155,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Learn a modest food-handling skill, then inspect my berries before deciding whether a preparation trial is worthwhile.",
+          "steps": [
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "unheated-food-preparation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "unheated-food-preparation",
+                "args": {
+                  "mode": "inspect",
+                  "inputStackId": "item-52-ivo-614"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Learning requires actual study; inspection is a paid observation, not proof of food safety.",
+            "Dry brushing would not improve nutrition, toxicity, age or freshness under the known contract. Decide on any preparation only after inspection."
+          ],
+          "preferences": [
+            "Keep a modest food reserve without exhausting nearby sources.",
+            "Prefer useful observations to prolonged resting at full energy."
+          ],
+          "projects": [
+            {
+              "id": "food-handling",
+              "status": "active",
+              "question": "What can direct inspection establish about my held berries and their treatment?",
+              "evidence": [
+                "At tick 120 I hold four berries harvested at tick 52.",
+                "The available unheated-food-preparation contract permits inspection after two rounds of study and explicitly does not establish safety."
+              ],
+              "uncertainty": "The berries have not yet been inspected with this interface; their resulting visible-condition record is unknown.",
+              "goal": "Learn the interface and obtain a bounded, personally observed food-condition record.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Personal mastery and an actual inspection result.",
+              "next": "Study, then inspect the existing berry stack.",
+              "pauseReason": "",
+              "benefit": "Potentially reusable handling knowledge; no physical improvement has yet been demonstrated."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Learn a modest food-handling skill, then inspect my berries before deciding whether a preparation trial is worthwhile.",
+      "steps": [
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "unheated-food-preparation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "unheated-food-preparation",
+            "args": {
+              "mode": "inspect",
+              "inputStackId": "item-52-ivo-614"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Learning requires actual study; inspection is a paid observation, not proof of food safety.",
+        "Dry brushing would not improve nutrition, toxicity, age or freshness under the known contract. Decide on any preparation only after inspection."
+      ],
+      "preferences": [
+        "Keep a modest food reserve without exhausting nearby sources.",
+        "Prefer useful observations to prolonged resting at full energy."
+      ],
+      "projects": [
+        {
+          "id": "food-handling",
+          "status": "active",
+          "question": "What can direct inspection establish about my held berries and their treatment?",
+          "evidence": [
+            "At tick 120 I hold four berries harvested at tick 52.",
+            "The available unheated-food-preparation contract permits inspection after two rounds of study and explicitly does not establish safety."
+          ],
+          "uncertainty": "The berries have not yet been inspected with this interface; their resulting visible-condition record is unknown.",
+          "goal": "Learn the interface and obtain a bounded, personally observed food-condition record.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Personal mastery and an actual inspection result.",
+          "next": "Study, then inspect the existing berry stack.",
+          "pauseReason": "",
+          "benefit": "Potentially reusable handling knowledge; no physical improvement has yet been demonstrated."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

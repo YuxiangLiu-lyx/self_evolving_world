@@ -1,0 +1,250 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "05-open-nolean-2",
+  "unit": "5",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex21",
+  "call": "ordinary-18",
+  "actor": "ivo",
+  "tick": 0,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 179,
+      "startedAt": "2026-12-03T09:56:27.726Z",
+      "elapsedMs": 15180,
+      "requestSha256": "a4e83559e72f54f04c1e2b2bddbdea9e4ea93b9855b7e0c3a758b4e2bf6eb5b1",
+      "requestBytes": 24787,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Establish a small supply of known-safe food, recover from gathering, then inspect the nearby hazelnuts before deciding whether to use them.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-berries\\\",\\\"x\\\":16.7,\\\"y\\\":11.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-berries\\\",\\\"quantity\\\":5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"x\\\":15.4,\\\"y\\\":14.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are known to provide 8 nutrition with zero toxicity; hazelnut food properties are not yet known.\\\",\\\"Use the hazelnut observation to decide the next activity, without assuming it proves edibility.\\\"],\\\"preferences\\\":[\\\"Keep a modest reserve of known-safe food.\\\",\\\"Explore through small, concrete observations rather than risky consumption.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, learning the place through direct experience, and making room for a calm life beyond mere survival.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_07b67991b540ce50016b113ccc277887d28f55f280588a9e32",
+      "usage": {
+        "inputTokens": 5421,
+        "outputTokens": 566
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "18c2cb932ffe13885cdfafa87e0aa004f6e36c8cc0d9f708dbc2551656816600",
+      "bodyBytes": 163598,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Establish a small supply of known-safe food, recover from gathering, then inspect the nearby hazelnuts before deciding whether to use them.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-berries",
+                  "x": 16.7,
+                  "y": 11.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-berries",
+                  "quantity": 5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-nuts",
+                  "x": 15.4,
+                  "y": 14.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "start-1-nuts",
+                  "mode": "observe",
+                  "intensity": 0.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are known to provide 8 nutrition with zero toxicity; hazelnut food properties are not yet known.",
+            "Use the hazelnut observation to decide the next activity, without assuming it proves edibility."
+          ],
+          "preferences": [
+            "Keep a modest reserve of known-safe food.",
+            "Explore through small, concrete observations rather than risky consumption."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, learning the place through direct experience, and making room for a calm life beyond mere survival.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Establish a small supply of known-safe food, recover from gathering, then inspect the nearby hazelnuts before deciding whether to use them.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-berries",
+              "x": 16.7,
+              "y": 11.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-berries",
+              "quantity": 5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-nuts",
+              "x": 15.4,
+              "y": 14.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "start-1-nuts",
+              "mode": "observe",
+              "intensity": 0.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are known to provide 8 nutrition with zero toxicity; hazelnut food properties are not yet known.",
+        "Use the hazelnut observation to decide the next activity, without assuming it proves edibility."
+      ],
+      "preferences": [
+        "Keep a modest reserve of known-safe food.",
+        "Explore through small, concrete observations rather than risky consumption."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, learning the place through direct experience, and making room for a calm life beyond mere survival.",
+      "views": {}
+    }
+  }
+}

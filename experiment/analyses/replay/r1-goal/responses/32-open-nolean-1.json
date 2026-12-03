@@ -1,0 +1,292 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "32-open-nolean-1",
+  "unit": "32",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex24",
+  "call": "ordinary-110",
+  "actor": "kai",
+  "tick": 47,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 102,
+      "startedAt": "2026-12-03T09:22:35.529Z",
+      "elapsedMs": 23304,
+      "requestSha256": "7dab39af1b13dad77f05b73e709f7deea6c70a6fc49a28bf4011f1cb94f1e7ba",
+      "requestBytes": 44852,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a quiet moment with my neighbors, eat the older berries first, and maintain a modest food reserve while resting safely.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I'm setting the shelter puzzle aside for now. I'd enjoy hearing what each of you hopes to make or explore—not just what we need to survive. I like the thought of this place becoming a home rather than only a supply stop.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-24-kai-284\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":4},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":76},\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":95}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-36-kai-415\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75},\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":95}}],\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":95},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are the personally experienced food; other people's root reports are not my own safety assessment.\\\",\\\"The shelter remains paused: no calibrated length standard or verified suitable materials have been established.\\\",\\\"Rest is for physical maintenance and time with neighbors, not a claim of improved happiness.\\\"],\\\"preferences\\\":[\\\"Use older food before newer food.\\\",\\\"Avoid accumulating more berries than a small near-term reserve.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_068b1d09406b548d016b1134dbf03487d2955d4d0128c2539e",
+      "usage": {
+        "inputTokens": 10096,
+        "outputTokens": 761
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "2196bfb77b4568e48b4fcc87ab7f0106ca616816c5e0bdaab471458f1e4d2390",
+      "bodyBytes": 195413,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a quiet moment with my neighbors, eat the older berries first, and maintain a modest food reserve while resting safely.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I'm setting the shelter puzzle aside for now. I'd enjoy hearing what each of you hopes to make or explore—not just what we need to survive. I like the thought of this place becoming a home rather than only a supply stop."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-24-kai-284",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 4
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 76
+              },
+              "guard": {
+                "path": "self.health",
+                "comparison": "gte",
+                "value": 95
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-36-kai-415",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 75
+              },
+              "guard": {
+                "path": "self.health",
+                "comparison": "gte",
+                "value": 95
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": {
+            "path": "self.health",
+            "comparison": "lt",
+            "value": 95
+          },
+          "interrupts": [],
+          "notes": [
+            "Berries are the personally experienced food; other people's root reports are not my own safety assessment.",
+            "The shelter remains paused: no calibrated length standard or verified suitable materials have been established.",
+            "Rest is for physical maintenance and time with neighbors, not a claim of improved happiness."
+          ],
+          "preferences": [
+            "Use older food before newer food.",
+            "Avoid accumulating more berries than a small near-term reserve."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a quiet moment with my neighbors, eat the older berries first, and maintain a modest food reserve while resting safely.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I'm setting the shelter puzzle aside for now. I'd enjoy hearing what each of you hopes to make or explore—not just what we need to survive. I like the thought of this place becoming a home rather than only a supply stop."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-24-kai-284",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 4
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 76
+          },
+          "guard": {
+            "path": "self.health",
+            "comparison": "gte",
+            "value": 95
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-36-kai-415",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 75
+          },
+          "guard": {
+            "path": "self.health",
+            "comparison": "gte",
+            "value": 95
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": {
+        "path": "self.health",
+        "comparison": "lt",
+        "value": 95
+      },
+      "interrupts": [],
+      "notes": [
+        "Berries are the personally experienced food; other people's root reports are not my own safety assessment.",
+        "The shelter remains paused: no calibrated length standard or verified suitable materials have been established.",
+        "Rest is for physical maintenance and time with neighbors, not a claim of improved happiness."
+      ],
+      "preferences": [
+        "Use older food before newer food.",
+        "Avoid accumulating more berries than a small near-term reserve."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

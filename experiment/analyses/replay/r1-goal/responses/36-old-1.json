@@ -1,0 +1,326 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "36-old-1",
+  "unit": "36",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-117",
+  "actor": "moss",
+  "tick": 177,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 6,
+      "startedAt": "2026-12-03T08:37:56.949Z",
+      "elapsedMs": 34165,
+      "requestSha256": "21b1ebed0c46687d08bdecab43e82d0be1e6acca3f4845bb218ec1a4a1051aa0",
+      "requestBytes": 42260,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Trade an invented story with Kai and spend a little unhurried time together, maintaining a modest fresh-food routine rather than continuing to eat spoiled stores.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Kai, I like that lantern story. Here's an invented reply: a moth followed the noon lantern, not because it needed light, but because it liked the company. At dusk it brought its friends. I'd enjoy trading more stories.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"eq\\\",\\\"value\\\":177}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":1,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":33}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":40},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry plant visibly holds four units; take at most one per cycle, without assuming regeneration.\\\",\\\"Quiet intervals are time for company, not a claim of further energy recovery at the cap or an assumed wellbeing benefit.\\\",\\\"The carried roots are old; this plan does not use them or disturb anyone's planting trials.\\\"],\\\"preferences\\\":[\\\"Welcome stories without demanding a response.\\\",\\\"Treat any failed gathering or new danger as reason to reassess.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"finding-company\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What would my neighbors enjoy doing together?\\\",\\\"evidence\\\":[\\\"At tick 177 Kai told an invented lantern story and explicitly said they would enjoy trading little stories.\\\",\\\"Bram's humming was heard at tick 177.\\\",\\\"At tick 177 my energy was 40 and the nearby berry plant held four units.\\\"],\\\"uncertainty\\\":\\\"Shared stories are explicitly welcome to Kai; their longer-term effect on companionship and wellbeing remains unknown.\\\",\\\"goal\\\":\\\"Develop mutually welcome company while maintaining food and energy.\\\",\\\"completedSteps\\\":[\\\"Invited neighbors to suggest stories or activities.\\\",\\\"Heard Kai's story and expressed interest in trading stories.\\\"],\\\"outputs\\\":[\\\"Kai's invitation provides a concrete shared activity to try.\\\"],\\\"missing\\\":\\\"Further responses and experience of spending time together.\\\",\\\"next\\\":\\\"Offer a clearly invented reply, leave room for others, and maintain food intake.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"An expressed mutual interest gives our conversation a direction without requiring useful work or an unobserved emotional outcome.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_02a9735b09b83fa9016b112a65ce1087d1a28ed6becd0bd976",
+      "usage": {
+        "inputTokens": 9750,
+        "outputTokens": 1057
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "e19bd19f1db026bde60b81eae01bd3f8fb9b366c066e02935e0ffea2fbc9b4bf",
+      "bodyBytes": 261863,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Trade an invented story with Kai and spend a little unhurried time together, maintaining a modest fresh-food routine rather than continuing to eat spoiled stores.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Kai, I like that lantern story. Here's an invented reply: a moth followed the noon lantern, not because it needed light, but because it liked the company. At dusk it brought its friends. I'd enjoy trading more stories."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "tick",
+                "comparison": "eq",
+                "value": 177
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 1,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.temperature",
+                "comparison": "lt",
+                "value": 33
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 4,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 40
+          },
+          "interrupts": [],
+          "notes": [
+            "The nearby berry plant visibly holds four units; take at most one per cycle, without assuming regeneration.",
+            "Quiet intervals are time for company, not a claim of further energy recovery at the cap or an assumed wellbeing benefit.",
+            "The carried roots are old; this plan does not use them or disturb anyone's planting trials."
+          ],
+          "preferences": [
+            "Welcome stories without demanding a response.",
+            "Treat any failed gathering or new danger as reason to reassess."
+          ],
+          "projects": [
+            {
+              "id": "finding-company",
+              "status": "active",
+              "question": "What would my neighbors enjoy doing together?",
+              "evidence": [
+                "At tick 177 Kai told an invented lantern story and explicitly said they would enjoy trading little stories.",
+                "Bram's humming was heard at tick 177.",
+                "At tick 177 my energy was 40 and the nearby berry plant held four units."
+              ],
+              "uncertainty": "Shared stories are explicitly welcome to Kai; their longer-term effect on companionship and wellbeing remains unknown.",
+              "goal": "Develop mutually welcome company while maintaining food and energy.",
+              "completedSteps": [
+                "Invited neighbors to suggest stories or activities.",
+                "Heard Kai's story and expressed interest in trading stories."
+              ],
+              "outputs": [
+                "Kai's invitation provides a concrete shared activity to try."
+              ],
+              "missing": "Further responses and experience of spending time together.",
+              "next": "Offer a clearly invented reply, leave room for others, and maintain food intake.",
+              "pauseReason": "",
+              "benefit": "An expressed mutual interest gives our conversation a direction without requiring useful work or an unobserved emotional outcome."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Trade an invented story with Kai and spend a little unhurried time together, maintaining a modest fresh-food routine rather than continuing to eat spoiled stores.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Kai, I like that lantern story. Here's an invented reply: a moth followed the noon lantern, not because it needed light, but because it liked the company. At dusk it brought its friends. I'd enjoy trading more stories."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "tick",
+            "comparison": "eq",
+            "value": 177
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 1,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.temperature",
+            "comparison": "lt",
+            "value": 33
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 4,
+      "until": {
+        "path": "self.satiety",
+        "comparison": "lt",
+        "value": 40
+      },
+      "interrupts": [],
+      "notes": [
+        "The nearby berry plant visibly holds four units; take at most one per cycle, without assuming regeneration.",
+        "Quiet intervals are time for company, not a claim of further energy recovery at the cap or an assumed wellbeing benefit.",
+        "The carried roots are old; this plan does not use them or disturb anyone's planting trials."
+      ],
+      "preferences": [
+        "Welcome stories without demanding a response.",
+        "Treat any failed gathering or new danger as reason to reassess."
+      ],
+      "projects": [
+        {
+          "id": "finding-company",
+          "status": "active",
+          "question": "What would my neighbors enjoy doing together?",
+          "evidence": [
+            "At tick 177 Kai told an invented lantern story and explicitly said they would enjoy trading little stories.",
+            "Bram's humming was heard at tick 177.",
+            "At tick 177 my energy was 40 and the nearby berry plant held four units."
+          ],
+          "uncertainty": "Shared stories are explicitly welcome to Kai; their longer-term effect on companionship and wellbeing remains unknown.",
+          "goal": "Develop mutually welcome company while maintaining food and energy.",
+          "completedSteps": [
+            "Invited neighbors to suggest stories or activities.",
+            "Heard Kai's story and expressed interest in trading stories."
+          ],
+          "outputs": [
+            "Kai's invitation provides a concrete shared activity to try."
+          ],
+          "missing": "Further responses and experience of spending time together.",
+          "next": "Offer a clearly invented reply, leave room for others, and maintain food intake.",
+          "pauseReason": "",
+          "benefit": "An expressed mutual interest gives our conversation a direction without requiring useful work or an unobserved emotional outcome."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

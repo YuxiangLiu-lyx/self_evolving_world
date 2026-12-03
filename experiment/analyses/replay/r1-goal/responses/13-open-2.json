@@ -1,0 +1,232 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "13-open-2",
+  "unit": "13",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-111",
+  "actor": "sol",
+  "tick": 38,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "aaf0dd6adaec3227ba1c2c14c453fb7f5c4b795fb5861a6ba0a226faaaafa909",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 216,
+      "startedAt": "2026-12-03T10:11:45.659Z",
+      "elapsedMs": 23778,
+      "requestSha256": "0bb3cf8fe31c822f577ce449468197ca88d3f6cfa215b27be5b52ee59c8a8cf7",
+      "requestBytes": 38898,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use the ageing berry pulp as food, then inspect a different open-soil site before committing any seeds to the ground.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-31-sol-328\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":92}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":19,\\\"y\\\":16}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"x\\\":19,\\\"y\\\":16}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The inspected site at (16,19) was not sowable; its recorded count of six nearby same-food plants also exceeds the planting limit.\\\",\\\"Terrain shows ordinary soil at (19,16), but clearance and nearby plant count still require a physical inspection. Keep the seed lot unsown until a suitable site is established.\\\"],\\\"preferences\\\":[\\\"Use ageing edible material before harvesting more.\\\",\\\"Let observed site conditions determine whether to sow; do not equate sowing with successful growth.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain reliable food access without unnecessarily exhausting nearby plants?\\\",\\\"evidence\\\":[\\\"Berry and root meals have supplied nutrition; the latest root meal at tick 36 supplied 14.\\\",\\\"At tick 31, extracting one berry produced a seed lot and pulp retaining the fruit's food value.\\\",\\\"Inspection at tick 35 found ordinary soil and moisture 0.65 at (16,19), but reported the site unsowable and counted six same-food plants within five metres.\\\"],\\\"uncertainty\\\":\\\"Seed viability is unknown. No germination or replenishment has been established, and a suitable sowing site has not yet been found.\\\",\\\"goal\\\":\\\"Maintain safe food access and test whether propagation can support future shared supplies.\\\",\\\"completedSteps\\\":[\\\"Gathered modest food reserves and experienced berry and root meals.\\\",\\\"Learned seed propagation and extracted one seed lot.\\\",\\\"Inspected an unsuitable candidate site and recovered energy to 40.\\\"],\\\"outputs\\\":[\\\"One owned berry seed lot of unknown viability.\\\",\\\"A recorded site inspection that rules out the first candidate.\\\"],\\\"missing\\\":\\\"A suitable planting site, completed sowing, and later observations of establishment and growth.\\\",\\\"next\\\":\\\"Inspect the open-soil candidate at (19,16), then decide whether sowing is appropriate.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Meals supplied nutrition; extraction preserved the fruit's food value in pulp while separating seeds for a possible planting trial.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_04d20b94d962b0cc016b1140623f4887d2b3207a6eb3ce571b",
+      "usage": {
+        "inputTokens": 9139,
+        "outputTokens": 872
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "a288276f30a049184a5a25d706093c4636c4e7d7eda622301b9a0947913d9df5",
+      "bodyBytes": 229694,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use the ageing berry pulp as food, then inspect a different open-soil site before committing any seeds to the ground.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-31-sol-328",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 92
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 19,
+                  "y": 16
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "x": 19,
+                  "y": 16
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The inspected site at (16,19) was not sowable; its recorded count of six nearby same-food plants also exceeds the planting limit.",
+            "Terrain shows ordinary soil at (19,16), but clearance and nearby plant count still require a physical inspection. Keep the seed lot unsown until a suitable site is established."
+          ],
+          "preferences": [
+            "Use ageing edible material before harvesting more.",
+            "Let observed site conditions determine whether to sow; do not equate sowing with successful growth."
+          ],
+          "projects": [
+            {
+              "id": "local-food",
+              "status": "active",
+              "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+              "evidence": [
+                "Berry and root meals have supplied nutrition; the latest root meal at tick 36 supplied 14.",
+                "At tick 31, extracting one berry produced a seed lot and pulp retaining the fruit's food value.",
+                "Inspection at tick 35 found ordinary soil and moisture 0.65 at (16,19), but reported the site unsowable and counted six same-food plants within five metres."
+              ],
+              "uncertainty": "Seed viability is unknown. No germination or replenishment has been established, and a suitable sowing site has not yet been found.",
+              "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+              "completedSteps": [
+                "Gathered modest food reserves and experienced berry and root meals.",
+                "Learned seed propagation and extracted one seed lot.",
+                "Inspected an unsuitable candidate site and recovered energy to 40."
+              ],
+              "outputs": [
+                "One owned berry seed lot of unknown viability.",
+                "A recorded site inspection that rules out the first candidate."
+              ],
+              "missing": "A suitable planting site, completed sowing, and later observations of establishment and growth.",
+              "next": "Inspect the open-soil candidate at (19,16), then decide whether sowing is appropriate.",
+              "pauseReason": "",
+              "benefit": "Meals supplied nutrition; extraction preserved the fruit's food value in pulp while separating seeds for a possible planting trial."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use the ageing berry pulp as food, then inspect a different open-soil site before committing any seeds to the ground.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-31-sol-328",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 92
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 19,
+              "y": 16
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "x": 19,
+              "y": 16
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The inspected site at (16,19) was not sowable; its recorded count of six nearby same-food plants also exceeds the planting limit.",
+        "Terrain shows ordinary soil at (19,16), but clearance and nearby plant count still require a physical inspection. Keep the seed lot unsown until a suitable site is established."
+      ],
+      "preferences": [
+        "Use ageing edible material before harvesting more.",
+        "Let observed site conditions determine whether to sow; do not equate sowing with successful growth."
+      ],
+      "projects": [
+        {
+          "id": "local-food",
+          "status": "active",
+          "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+          "evidence": [
+            "Berry and root meals have supplied nutrition; the latest root meal at tick 36 supplied 14.",
+            "At tick 31, extracting one berry produced a seed lot and pulp retaining the fruit's food value.",
+            "Inspection at tick 35 found ordinary soil and moisture 0.65 at (16,19), but reported the site unsowable and counted six same-food plants within five metres."
+          ],
+          "uncertainty": "Seed viability is unknown. No germination or replenishment has been established, and a suitable sowing site has not yet been found.",
+          "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+          "completedSteps": [
+            "Gathered modest food reserves and experienced berry and root meals.",
+            "Learned seed propagation and extracted one seed lot.",
+            "Inspected an unsuitable candidate site and recovered energy to 40."
+          ],
+          "outputs": [
+            "One owned berry seed lot of unknown viability.",
+            "A recorded site inspection that rules out the first candidate."
+          ],
+          "missing": "A suitable planting site, completed sowing, and later observations of establishment and growth.",
+          "next": "Inspect the open-soil candidate at (19,16), then decide whether sowing is appropriate.",
+          "pauseReason": "",
+          "benefit": "Meals supplied nutrition; extraction preserved the fruit's food value in pulp while separating seeds for a possible planting trial."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

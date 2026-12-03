@@ -1,0 +1,212 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "23-open-nolean-2",
+  "unit": "23",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-184",
+  "actor": "kai",
+  "tick": 103,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 217,
+      "startedAt": "2026-12-03T10:12:09.694Z",
+      "elapsedMs": 26764,
+      "requestSha256": "7dda6d932b73af3336a090bf97c372c0f0b63b89789e710a952e3dc30ab2e574",
+      "requestBytes": 35408,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Seek known-safe berries in the eastern forest while keeping an energy reserve. Eat only berries already known safe; do not mistake the new assessment skill for evidence that roots are edible.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":135.5,\\\"y\\\":3.5,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":22,\\\"energy\\\":28,\\\"reserve\\\":10,\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":75},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":35},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":18}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Use a bounded search shifted east rather than revisit only depleted southern plants.\\\",\\\"Food assessment requires applicable personal evidence; learning it did not establish root safety.\\\",\\\"If this search finds nothing, reassess promptly rather than repeat an unproductive route indefinitely.\\\"],\\\"preferences\\\":[\\\"Preserve health and an energy reserve.\\\",\\\"Prefer established safe food over unidentified alternatives.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_09fb5e957b8f491c016b11407a3ad087d1bca1781f13cf646b",
+      "usage": {
+        "inputTokens": 7871,
+        "outputTokens": 750
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "f86b411d896fb95f7d70d837e9ab1abf689e37f698b1e6fa8963b875c0cf693e",
+      "bodyBytes": 153289,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Seek known-safe berries in the eastern forest while keeping an energy reserve. Eat only berries already known safe; do not mistake the new assessment skill for evidence that roots are edible.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 135.5,
+                  "y": 3.5,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 22,
+                  "energy": 28,
+                  "reserve": 10,
+                  "quantity": 6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 75
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 35
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 18
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Use a bounded search shifted east rather than revisit only depleted southern plants.",
+            "Food assessment requires applicable personal evidence; learning it did not establish root safety.",
+            "If this search finds nothing, reassess promptly rather than repeat an unproductive route indefinitely."
+          ],
+          "preferences": [
+            "Preserve health and an energy reserve.",
+            "Prefer established safe food over unidentified alternatives."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Seek known-safe berries in the eastern forest while keeping an energy reserve. Eat only berries already known safe; do not mistake the new assessment skill for evidence that roots are edible.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 135.5,
+              "y": 3.5,
+              "radius": 8,
+              "path": 12,
+              "time": 22,
+              "energy": 28,
+              "reserve": 10,
+              "quantity": 6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 75
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 35
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 18
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Use a bounded search shifted east rather than revisit only depleted southern plants.",
+        "Food assessment requires applicable personal evidence; learning it did not establish root safety.",
+        "If this search finds nothing, reassess promptly rather than repeat an unproductive route indefinitely."
+      ],
+      "preferences": [
+        "Preserve health and an energy reserve.",
+        "Prefer established safe food over unidentified alternatives."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

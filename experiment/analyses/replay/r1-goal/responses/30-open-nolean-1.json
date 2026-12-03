@@ -1,0 +1,240 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "30-open-nolean-1",
+  "unit": "30",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex20",
+  "call": "ordinary-95",
+  "actor": "ivo",
+  "tick": 44,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 46,
+      "startedAt": "2026-12-03T08:57:11.749Z",
+      "elapsedMs": 25732,
+      "requestSha256": "c82067cb552e9be3f923418be4d5c0325859204c52adb10c2e97b72670d419ed",
+      "requestBytes": 30100,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Eat from my existing berries, visit the shared drawing, and spend a little time looking and resting nearby.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":94},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":13.7,\\\"y\\\":16.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"mark-11-sol-117\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I've come to look at the shared drawing and sit nearby for a little while. I like the idea of a place where watching quietly is welcome, too.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are personally known food: nutrition 8, toxicity 0. I have six units at present.\\\",\\\"Observe the mark rather than assuming its appearance or durability from others' descriptions.\\\",\\\"The destination is a nearby ground coordinate, not another person's occupied position.\\\"],\\\"preferences\\\":[\\\"Keep a food reserve and avoid unnecessary exhaustion.\\\",\\\"Make room for curiosity and quiet company rather than resting indefinitely at full energy.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy and safe, living calmly, and finding worthwhile experiences through curiosity, quiet company, and shared places.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_03e220319acc0a73016b112ee8392c87d18ed18a9bdc0e3485",
+      "usage": {
+        "inputTokens": 6935,
+        "outputTokens": 771
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "464f3a18e2e9d3cd04b55979ea5ca4b81d0976d43c860ba4566df1b4a4cf7b55",
+      "bodyBytes": 173577,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Eat from my existing berries, visit the shared drawing, and spend a little time looking and resting nearby.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 94
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 13.7,
+                  "y": 16.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "mark-11-sol-117",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I've come to look at the shared drawing and sit nearby for a little while. I like the idea of a place where watching quietly is welcome, too."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are personally known food: nutrition 8, toxicity 0. I have six units at present.",
+            "Observe the mark rather than assuming its appearance or durability from others' descriptions.",
+            "The destination is a nearby ground coordinate, not another person's occupied position."
+          ],
+          "preferences": [
+            "Keep a food reserve and avoid unnecessary exhaustion.",
+            "Make room for curiosity and quiet company rather than resting indefinitely at full energy."
+          ],
+          "projects": [],
+          "cares": "Staying healthy and safe, living calmly, and finding worthwhile experiences through curiosity, quiet company, and shared places.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Eat from my existing berries, visit the shared drawing, and spend a little time looking and resting nearby.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 94
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 13.7,
+              "y": 16.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "mark-11-sol-117",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I've come to look at the shared drawing and sit nearby for a little while. I like the idea of a place where watching quietly is welcome, too."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are personally known food: nutrition 8, toxicity 0. I have six units at present.",
+        "Observe the mark rather than assuming its appearance or durability from others' descriptions.",
+        "The destination is a nearby ground coordinate, not another person's occupied position."
+      ],
+      "preferences": [
+        "Keep a food reserve and avoid unnecessary exhaustion.",
+        "Make room for curiosity and quiet company rather than resting indefinitely at full energy."
+      ],
+      "projects": [],
+      "cares": "Staying healthy and safe, living calmly, and finding worthwhile experiences through curiosity, quiet company, and shared places.",
+      "views": {}
+    }
+  }
+}

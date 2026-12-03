@@ -1,0 +1,50 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "14-old-1",
+  "unit": "14",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-103",
+  "actor": "kai",
+  "tick": 28,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 79,
+      "startedAt": "2026-12-03T09:12:43.392Z",
+      "elapsedMs": 38910,
+      "requestSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+      "requestBytes": 35238,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish verified food, recover energy, and investigate whether local berry plants can be propagated or tended through a practical, evidence-producing method.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"x\\\":17.3,\\\"y\\\":14.13}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item:item-8-kai-72\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":90}},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Practical berry propagation and tending trial\\\",\\\"function\\\":\\\"Assess and, when prerequisites are actually available, perform a small physical trial to propagate or tend a known berry plant, with observations over time and an untreated comparison where feasible.\\\",\\\"conditions\\\":\\\"Berries are personally known to supply 8 nutrition with toxicity 0. Several nearby berry patches have been depleted; commons-berry-0-0 was observed with stock 20 at tick 28. Local soil moisture was 0.65. Growth and replenishment mechanisms are unknown. I have no established cultivation skill or gardening equipment.\\\",\\\"inputs\\\":\\\"An accessible berry plant, owned berries if suitable, and any genuinely necessary available materials. The viable method and exact requirements are unknown.\\\",\\\"costs\\\":\\\"Unknown; require explicit time, energy, material and maintenance costs before physical work. Preserve the source plant unless a destructive trial is explicitly chosen.\\\",\\\"effects\\\":\\\"Enable a bounded cultivation feasibility assessment and feasible physical trial with recorded actions and later observed survival, growth or yield. Do not infer success, create equipment, or award food merely for assessment or registration.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Hazelnut pressing at load 0.2 held without flexibility; this is not dietary evidence. Wet probing failed because no accessible water was present.\\\",\\\"The constituent-test contract currently offers only prerequisite assessment, not measurements; learning it would not establish food safety.\\\",\\\"Use verified berries for food while investigating a more sustainable supply.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-options\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What nearby foods and cultivation practices can support a safe, sustainable routine?\\\",\\\"evidence\\\":[\\\"Personal berry knowledge records nutrition 8 and toxicity 0; two berries supplied 16 realized nutrition at tick 25.\\\",\\\"At tick 28 commons-berry-0-0 had 20 berries, while start-1-berries and forest-berry-1 had zero.\\\",\\\"A hazelnut press trial established only a load response; observation did not establish dietary properties.\\\",\\\"The targeted constituent-test contract states that necessary measurement dependencies are unavailable.\\\"],\\\"uncertainty\\\":\\\"Hazelnut dietary properties, berry replenishment rates, and viable cultivation methods remain unknown.\\\",\\\"goal\\\":\\\"Maintain a verified food reserve and test a practical route toward sustainable food availability.\\\",\\\"completedSteps\\\":[\\\"Gathered and ate verified berries.\\\",\\\"Gathered a hazelnut sample and distinguished material observations from dietary evidence.\\\"],\\\"outputs\\\":[\\\"Personal berry nutrition and toxicity knowledge.\\\",\\\"Hazelnut load-response record.\\\"],\\\"missing\\\":\\\"A feasible cultivation method and longitudinal evidence of growth or replenishment; dietary evidence for alternative foods.\\\",\\\"next\\\":\\\"Replenish berries and request a bounded practical cultivation trial.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Verified berry meals have maintained satiety; explicit evidence limits avoid treating material tests as proof of edibility.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0971ad463eeeb4f6016b11328bf16087d1bd9610668a60828a",
+      "usage": {
+        "inputTokens": 7957,
+        "outputTokens": 1143
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c3b049143ceab78fe2a143d06b512fa9051d516883407f6373d6511127972ace",
+      "bodyBytes": 305344,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

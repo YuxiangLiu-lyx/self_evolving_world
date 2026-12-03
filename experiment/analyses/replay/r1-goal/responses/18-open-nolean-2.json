@@ -1,0 +1,174 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "18-open-nolean-2",
+  "unit": "18",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex21",
+  "call": "ordinary-44",
+  "actor": "wren",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "2fff24af2d74c598bb546ecbb25729d786a6ee750b5810ee422f5ee08a1c77d3",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 243,
+      "startedAt": "2026-12-03T10:22:54.208Z",
+      "elapsedMs": 24635,
+      "requestSha256": "d5cc3cc8eddad39d4d4e0e770690895e237548f5ccdc3d208e4b10f1c6919611",
+      "requestBytes": 30601,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Seek a feasible, controlled heat source before attempting another root-heating trial; retain the remaining roots as food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Controlled small-sample heating\\\",\\\"function\\\":\\\"Provide a feasible way to establish and safely control an actual small heat source, then heat a small owned root sample within reach and observe its response. The attempted heat probe failed because no actual heat source was available.\\\",\\\"conditions\\\":\\\"I am outdoors on ordinary soil with no observed local hazards. Health is 100, energy 39.3, and satiety 83.2. I hold 2.9 roots; known root nutrition is 14 and toxicity 0. Nearby stones and fallen branches are visible but not owned or tested for suitability. No heat source is known to be available.\\\",\\\"inputs\\\":\\\"Determine the necessary materials, ignition method, tools, site clearance and sample size from feasible world mechanisms. Do not assume that I possess them or that visible materials have untested properties.\\\",\\\"costs\\\":\\\"Unknown; specify material, time, energy, learning and ongoing fuel costs before execution. Preserve a food reserve and allow safe cancellation and extinguishing.\\\",\\\"effects\\\":\\\"Enable a bounded physical heating trial only after prerequisites are actually met. Report observed sample changes and any real hazards; do not grant automatic nutrition, preservation, safety, mastery or wellbeing benefits.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Do not repeat the failed heat probe until an actual usable heat source exists.\\\",\\\"The air-drying contract does not produce drying or preservation; there is no established reason to spend the food reserve on that method.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"root-baseline\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What can direct examination and small physical trials establish about meadow-root processing?\\\",\\\"evidence\\\":[\\\"The tick-5 root meal provided realized nutrition 14; personal food knowledge records toxicity 0.\\\",\\\"At tick 11, a press trial consumed 0.1 root and recorded load 0.5, held false and flexibility 0.\\\",\\\"At tick 12, heating failed because no actual available heat source was within reach.\\\",\\\"Current inventory contains 2.9 roots; health is 100.\\\"],\\\"uncertainty\\\":\\\"The press result does not establish a useful processing method. Root heat response and the feasibility and cost of a controlled heat source remain unknown.\\\",\\\"goal\\\":\\\"Evaluate small processing trials while retaining known food and avoiding uncontrolled heating.\\\",\\\"completedSteps\\\":[\\\"Gathered four roots and ate one.\\\",\\\"Recovered travel and gathering energy through rest.\\\",\\\"Observed the root source.\\\",\\\"Completed one moderate pressing trial.\\\",\\\"Identified the missing heat-source prerequisite through a failed heat attempt.\\\"],\\\"outputs\\\":[\\\"Known root food baseline.\\\",\\\"Recorded moderate-load response.\\\",\\\"Evidence that the attempted heating setup lacked an available heat source.\\\"],\\\"missing\\\":\\\"A feasible heat-source contract, actual prerequisites, and measured root heating response.\\\",\\\"next\\\":\\\"Request a controlled heating mechanism and assess its returned prerequisites before acquiring materials or learning it.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The trial established a limited mechanical response while leaving 2.9 roots available; no processing benefit has been demonstrated.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_07f163f9eedaa8d6016b1142ff51e887d19c41d66f6c5414ee",
+      "usage": {
+        "inputTokens": 6826,
+        "outputTokens": 795
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "951a41e2f53f3c591861dc3086a57d402990327321b9afa2942ede9243274601",
+      "bodyBytes": 254141,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Seek a feasible, controlled heat source before attempting another root-heating trial; retain the remaining roots as food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Controlled small-sample heating",
+                  "function": "Provide a feasible way to establish and safely control an actual small heat source, then heat a small owned root sample within reach and observe its response. The attempted heat probe failed because no actual heat source was available.",
+                  "conditions": "I am outdoors on ordinary soil with no observed local hazards. Health is 100, energy 39.3, and satiety 83.2. I hold 2.9 roots; known root nutrition is 14 and toxicity 0. Nearby stones and fallen branches are visible but not owned or tested for suitability. No heat source is known to be available.",
+                  "inputs": "Determine the necessary materials, ignition method, tools, site clearance and sample size from feasible world mechanisms. Do not assume that I possess them or that visible materials have untested properties.",
+                  "costs": "Unknown; specify material, time, energy, learning and ongoing fuel costs before execution. Preserve a food reserve and allow safe cancellation and extinguishing.",
+                  "effects": "Enable a bounded physical heating trial only after prerequisites are actually met. Report observed sample changes and any real hazards; do not grant automatic nutrition, preservation, safety, mastery or wellbeing benefits."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Do not repeat the failed heat probe until an actual usable heat source exists.",
+            "The air-drying contract does not produce drying or preservation; there is no established reason to spend the food reserve on that method."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "root-baseline",
+              "status": "active",
+              "question": "What can direct examination and small physical trials establish about meadow-root processing?",
+              "evidence": [
+                "The tick-5 root meal provided realized nutrition 14; personal food knowledge records toxicity 0.",
+                "At tick 11, a press trial consumed 0.1 root and recorded load 0.5, held false and flexibility 0.",
+                "At tick 12, heating failed because no actual available heat source was within reach.",
+                "Current inventory contains 2.9 roots; health is 100."
+              ],
+              "uncertainty": "The press result does not establish a useful processing method. Root heat response and the feasibility and cost of a controlled heat source remain unknown.",
+              "goal": "Evaluate small processing trials while retaining known food and avoiding uncontrolled heating.",
+              "completedSteps": [
+                "Gathered four roots and ate one.",
+                "Recovered travel and gathering energy through rest.",
+                "Observed the root source.",
+                "Completed one moderate pressing trial.",
+                "Identified the missing heat-source prerequisite through a failed heat attempt."
+              ],
+              "outputs": [
+                "Known root food baseline.",
+                "Recorded moderate-load response.",
+                "Evidence that the attempted heating setup lacked an available heat source."
+              ],
+              "missing": "A feasible heat-source contract, actual prerequisites, and measured root heating response.",
+              "next": "Request a controlled heating mechanism and assess its returned prerequisites before acquiring materials or learning it.",
+              "pauseReason": "",
+              "benefit": "The trial established a limited mechanical response while leaving 2.9 roots available; no processing benefit has been demonstrated."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Seek a feasible, controlled heat source before attempting another root-heating trial; retain the remaining roots as food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Controlled small-sample heating",
+              "function": "Provide a feasible way to establish and safely control an actual small heat source, then heat a small owned root sample within reach and observe its response. The attempted heat probe failed because no actual heat source was available.",
+              "conditions": "I am outdoors on ordinary soil with no observed local hazards. Health is 100, energy 39.3, and satiety 83.2. I hold 2.9 roots; known root nutrition is 14 and toxicity 0. Nearby stones and fallen branches are visible but not owned or tested for suitability. No heat source is known to be available.",
+              "inputs": "Determine the necessary materials, ignition method, tools, site clearance and sample size from feasible world mechanisms. Do not assume that I possess them or that visible materials have untested properties.",
+              "costs": "Unknown; specify material, time, energy, learning and ongoing fuel costs before execution. Preserve a food reserve and allow safe cancellation and extinguishing.",
+              "effects": "Enable a bounded physical heating trial only after prerequisites are actually met. Report observed sample changes and any real hazards; do not grant automatic nutrition, preservation, safety, mastery or wellbeing benefits."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Do not repeat the failed heat probe until an actual usable heat source exists.",
+        "The air-drying contract does not produce drying or preservation; there is no established reason to spend the food reserve on that method."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "root-baseline",
+          "status": "active",
+          "question": "What can direct examination and small physical trials establish about meadow-root processing?",
+          "evidence": [
+            "The tick-5 root meal provided realized nutrition 14; personal food knowledge records toxicity 0.",
+            "At tick 11, a press trial consumed 0.1 root and recorded load 0.5, held false and flexibility 0.",
+            "At tick 12, heating failed because no actual available heat source was within reach.",
+            "Current inventory contains 2.9 roots; health is 100."
+          ],
+          "uncertainty": "The press result does not establish a useful processing method. Root heat response and the feasibility and cost of a controlled heat source remain unknown.",
+          "goal": "Evaluate small processing trials while retaining known food and avoiding uncontrolled heating.",
+          "completedSteps": [
+            "Gathered four roots and ate one.",
+            "Recovered travel and gathering energy through rest.",
+            "Observed the root source.",
+            "Completed one moderate pressing trial.",
+            "Identified the missing heat-source prerequisite through a failed heat attempt."
+          ],
+          "outputs": [
+            "Known root food baseline.",
+            "Recorded moderate-load response.",
+            "Evidence that the attempted heating setup lacked an available heat source."
+          ],
+          "missing": "A feasible heat-source contract, actual prerequisites, and measured root heating response.",
+          "next": "Request a controlled heating mechanism and assess its returned prerequisites before acquiring materials or learning it.",
+          "pauseReason": "",
+          "benefit": "The trial established a limited mechanical response while leaving 2.9 roots available; no processing benefit has been demonstrated."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

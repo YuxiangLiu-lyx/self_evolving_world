@@ -1,0 +1,300 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "34-open-nolean-1",
+  "unit": "34",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex22",
+  "call": "ordinary-117",
+  "actor": "wren",
+  "tick": 70,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 31,
+      "startedAt": "2026-12-03T08:50:42.637Z",
+      "elapsedMs": 24671,
+      "requestSha256": "a1490bc0d324b4cb08409850b74c506587bf265b348f716aeb41b5a65aa6294f",
+      "requestBytes": 44325,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish my known-safe root reserve while I have ample energy and satiety, then rest and observe the source before choosing the next experiment.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-wren-44\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"x\\\":17.63,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The commons root stock was last seen at tick 31; gathering depends on its actual current availability.\\\",\\\"Leave shelling paused with its reserved units intact. Darkness prevents resumption now; bare-hand pressing previously left the shell intact.\\\",\\\"The stone's stock decreased between observations; this alone does not establish its cause.\\\"],\\\"preferences\\\":[\\\"Maintain a reserve of food with known safety before further processing experiments.\\\",\\\"Use daylight and suitable equipment for shelling rather than repeat an ineffective hand press.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-fieldcraft\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a reliable food reserve and learn to process nearby shelled foods?\\\",\\\"evidence\\\":[\\\"At tick 70 health is 100, satiety 73, and energy 38.8; two owned roots remain.\\\",\\\"Known root nutrition is 14 and toxicity is 0.\\\",\\\"One bare-hand press left a hazelnut shell intact; three units remain reserved in paused work manual-27-wren-336.\\\",\\\"At tick 38 shelling paused because local light was insufficient; tick 70 local light is still zero.\\\"],\\\"uncertainty\\\":\\\"Current commons root stock, effective shelling equipment, and hazelnut food safety remain unverified.\\\",\\\"goal\\\":\\\"Maintain safe provisions and establish a workable, carefully observed shelling method.\\\",\\\"completedSteps\\\":[\\\"Inspected three hazelnuts before shelling.\\\",\\\"Tested one bare-hand press.\\\",\\\"Acquired one stone.\\\"],\\\"outputs\\\":[\\\"Recorded an intact shell after a bare-hand press.\\\"],\\\"missing\\\":\\\"Fresh provisions; sufficient light; a tested support and implement combination; evidence of kernel safety.\\\",\\\"next\\\":\\\"Attempt to gather roots at the remembered commons source, recover energy, and observe its current state.\\\",\\\"pauseReason\\\":\\\"Shelling remains paused pending sufficient light and suitable equipment.\\\",\\\"benefit\\\":\\\"Known roots have provided nutrition; the failed hand press identified an ineffective method without establishing kernel safety.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_07488b6f78dfa04f016b112d632c8087d2a1abf642990b59a4",
+      "usage": {
+        "inputTokens": 10214,
+        "outputTokens": 881
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "e22f13e85691f0bbb2829deac3cd02a98e8d4f7d604c850e1fac3f81cc41afe4",
+      "bodyBytes": 260987,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish my known-safe root reserve while I have ample energy and satiety, then rest and observe the source before choosing the next experiment.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-4-wren-44",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "x": 17.63,
+                  "y": 16.12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The commons root stock was last seen at tick 31; gathering depends on its actual current availability.",
+            "Leave shelling paused with its reserved units intact. Darkness prevents resumption now; bare-hand pressing previously left the shell intact.",
+            "The stone's stock decreased between observations; this alone does not establish its cause."
+          ],
+          "preferences": [
+            "Maintain a reserve of food with known safety before further processing experiments.",
+            "Use daylight and suitable equipment for shelling rather than repeat an ineffective hand press."
+          ],
+          "projects": [
+            {
+              "id": "food-fieldcraft",
+              "status": "active",
+              "question": "How can I maintain a reliable food reserve and learn to process nearby shelled foods?",
+              "evidence": [
+                "At tick 70 health is 100, satiety 73, and energy 38.8; two owned roots remain.",
+                "Known root nutrition is 14 and toxicity is 0.",
+                "One bare-hand press left a hazelnut shell intact; three units remain reserved in paused work manual-27-wren-336.",
+                "At tick 38 shelling paused because local light was insufficient; tick 70 local light is still zero."
+              ],
+              "uncertainty": "Current commons root stock, effective shelling equipment, and hazelnut food safety remain unverified.",
+              "goal": "Maintain safe provisions and establish a workable, carefully observed shelling method.",
+              "completedSteps": [
+                "Inspected three hazelnuts before shelling.",
+                "Tested one bare-hand press.",
+                "Acquired one stone."
+              ],
+              "outputs": [
+                "Recorded an intact shell after a bare-hand press."
+              ],
+              "missing": "Fresh provisions; sufficient light; a tested support and implement combination; evidence of kernel safety.",
+              "next": "Attempt to gather roots at the remembered commons source, recover energy, and observe its current state.",
+              "pauseReason": "Shelling remains paused pending sufficient light and suitable equipment.",
+              "benefit": "Known roots have provided nutrition; the failed hand press identified an ineffective method without establishing kernel safety."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish my known-safe root reserve while I have ample energy and satiety, then rest and observe the source before choosing the next experiment.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-4-wren-44",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-0-0",
+              "x": 17.63,
+              "y": 16.12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-0-0",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "commons-root-0-0",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The commons root stock was last seen at tick 31; gathering depends on its actual current availability.",
+        "Leave shelling paused with its reserved units intact. Darkness prevents resumption now; bare-hand pressing previously left the shell intact.",
+        "The stone's stock decreased between observations; this alone does not establish its cause."
+      ],
+      "preferences": [
+        "Maintain a reserve of food with known safety before further processing experiments.",
+        "Use daylight and suitable equipment for shelling rather than repeat an ineffective hand press."
+      ],
+      "projects": [
+        {
+          "id": "food-fieldcraft",
+          "status": "active",
+          "question": "How can I maintain a reliable food reserve and learn to process nearby shelled foods?",
+          "evidence": [
+            "At tick 70 health is 100, satiety 73, and energy 38.8; two owned roots remain.",
+            "Known root nutrition is 14 and toxicity is 0.",
+            "One bare-hand press left a hazelnut shell intact; three units remain reserved in paused work manual-27-wren-336.",
+            "At tick 38 shelling paused because local light was insufficient; tick 70 local light is still zero."
+          ],
+          "uncertainty": "Current commons root stock, effective shelling equipment, and hazelnut food safety remain unverified.",
+          "goal": "Maintain safe provisions and establish a workable, carefully observed shelling method.",
+          "completedSteps": [
+            "Inspected three hazelnuts before shelling.",
+            "Tested one bare-hand press.",
+            "Acquired one stone."
+          ],
+          "outputs": [
+            "Recorded an intact shell after a bare-hand press."
+          ],
+          "missing": "Fresh provisions; sufficient light; a tested support and implement combination; evidence of kernel safety.",
+          "next": "Attempt to gather roots at the remembered commons source, recover energy, and observe its current state.",
+          "pauseReason": "Shelling remains paused pending sufficient light and suitable equipment.",
+          "benefit": "Known roots have provided nutrition; the failed hand press identified an ineffective method without establishing kernel safety."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

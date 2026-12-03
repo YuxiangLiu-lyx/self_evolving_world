@@ -1,0 +1,268 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "11-old-2",
+  "unit": "11",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex21",
+  "call": "ordinary-53",
+  "actor": "sol",
+  "tick": 13,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d7e54fcc7a429099185e1b02517f51e4489d2e125eace356820de47f045a9d2a",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 183,
+      "startedAt": "2026-12-03T09:57:56.493Z",
+      "elapsedMs": 20182,
+      "requestSha256": "d7e54fcc7a429099185e1b02517f51e4489d2e125eace356820de47f045a9d2a",
+      "requestBytes": 34328,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Obtain one nearby stone and examine the actual gathered item before deciding whether it can support a small food-storage comparison.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"x\\\":11,\\\"y\\\":20.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:stone\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The air-drying trial is personally mastered, but no preservation trial has occurred. Its contract explicitly promises no drying of whole food or preservation benefit.\\\",\\\"A gathered stone's suitability as a clean, dry, rigid support is unknown; inspect rather than assume. Stop for a new decision if the resource reference cannot resolve the owned stone.\\\",\\\"Keep the six berries available; do not commit them to a trial before confirming an eligible support.\\\"],\\\"preferences\\\":[\\\"Use a one-unit treated sample and equal reference if an eligible support becomes available.\\\",\\\"Prefer useful negative evidence over claiming an unsupported preservation success.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a safe local food reserve without assuming replenishment?\\\",\\\"evidence\\\":[\\\"Eating two berries at tick 3 supplied 16 realized nutrition.\\\",\\\"At tick 13 six owned berries remain, with reported decay 13.56798149; health is 100 and satiety 84.3.\\\",\\\"At tick 13 forest-berry-1 has zero visible stock, while other visible berry sources have stock.\\\",\\\"Mastered air-dry-food-trial through actual study at tick 13.\\\",\\\"The trial contract requires an eligible support and states that whole food does not dry under its represented rules.\\\"],\\\"uncertainty\\\":\\\"The suitability of gathered stone as a support and actual comparative decay outcomes remain untested. No preservation benefit has been observed.\\\",\\\"goal\\\":\\\"Maintain an edible reserve and test storage claims without assuming success.\\\",\\\"completedSteps\\\":[\\\"Gathered eight berries and ate two.\\\",\\\"Observed the depleted source and berry stack.\\\",\\\"Requested and studied a small comparative food-storage trial.\\\"],\\\"outputs\\\":[\\\"Six berries remain owned at tick 13.\\\",\\\"Personally mastered the comparative trial interface.\\\"],\\\"missing\\\":\\\"An actually obtained and eligible support, followed by a measured trial if worthwhile.\\\",\\\"next\\\":\\\"Approach the known stone source, gather one stone and inspect it; recover travel energy.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The earlier meal supplied 16 nutrition. No storage improvement has been demonstrated.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_016eda8b734a5717016b113d253fc087d2aaee979cce254ea2",
+      "usage": {
+        "inputTokens": 7736,
+        "outputTokens": 796
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "6e896df5240c86acb7aa30a9800db31db4af52c489d632b89c6fe4ccf38c2cf6",
+      "bodyBytes": 250039,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Obtain one nearby stone and examine the actual gathered item before deciding whether it can support a small food-storage comparison.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-stone",
+                  "x": 11,
+                  "y": 20.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-stone",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "resource:stone",
+                  "mode": "observe",
+                  "intensity": 0.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 45
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The air-drying trial is personally mastered, but no preservation trial has occurred. Its contract explicitly promises no drying of whole food or preservation benefit.",
+            "A gathered stone's suitability as a clean, dry, rigid support is unknown; inspect rather than assume. Stop for a new decision if the resource reference cannot resolve the owned stone.",
+            "Keep the six berries available; do not commit them to a trial before confirming an eligible support."
+          ],
+          "preferences": [
+            "Use a one-unit treated sample and equal reference if an eligible support becomes available.",
+            "Prefer useful negative evidence over claiming an unsupported preservation success."
+          ],
+          "projects": [
+            {
+              "id": "local-food",
+              "status": "active",
+              "question": "How can I maintain a safe local food reserve without assuming replenishment?",
+              "evidence": [
+                "Eating two berries at tick 3 supplied 16 realized nutrition.",
+                "At tick 13 six owned berries remain, with reported decay 13.56798149; health is 100 and satiety 84.3.",
+                "At tick 13 forest-berry-1 has zero visible stock, while other visible berry sources have stock.",
+                "Mastered air-dry-food-trial through actual study at tick 13.",
+                "The trial contract requires an eligible support and states that whole food does not dry under its represented rules."
+              ],
+              "uncertainty": "The suitability of gathered stone as a support and actual comparative decay outcomes remain untested. No preservation benefit has been observed.",
+              "goal": "Maintain an edible reserve and test storage claims without assuming success.",
+              "completedSteps": [
+                "Gathered eight berries and ate two.",
+                "Observed the depleted source and berry stack.",
+                "Requested and studied a small comparative food-storage trial."
+              ],
+              "outputs": [
+                "Six berries remain owned at tick 13.",
+                "Personally mastered the comparative trial interface."
+              ],
+              "missing": "An actually obtained and eligible support, followed by a measured trial if worthwhile.",
+              "next": "Approach the known stone source, gather one stone and inspect it; recover travel energy.",
+              "pauseReason": "",
+              "benefit": "The earlier meal supplied 16 nutrition. No storage improvement has been demonstrated."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Obtain one nearby stone and examine the actual gathered item before deciding whether it can support a small food-storage comparison.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-stone",
+              "x": 11,
+              "y": 20.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-stone",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "resource:stone",
+              "mode": "observe",
+              "intensity": 0.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 45
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The air-drying trial is personally mastered, but no preservation trial has occurred. Its contract explicitly promises no drying of whole food or preservation benefit.",
+        "A gathered stone's suitability as a clean, dry, rigid support is unknown; inspect rather than assume. Stop for a new decision if the resource reference cannot resolve the owned stone.",
+        "Keep the six berries available; do not commit them to a trial before confirming an eligible support."
+      ],
+      "preferences": [
+        "Use a one-unit treated sample and equal reference if an eligible support becomes available.",
+        "Prefer useful negative evidence over claiming an unsupported preservation success."
+      ],
+      "projects": [
+        {
+          "id": "local-food",
+          "status": "active",
+          "question": "How can I maintain a safe local food reserve without assuming replenishment?",
+          "evidence": [
+            "Eating two berries at tick 3 supplied 16 realized nutrition.",
+            "At tick 13 six owned berries remain, with reported decay 13.56798149; health is 100 and satiety 84.3.",
+            "At tick 13 forest-berry-1 has zero visible stock, while other visible berry sources have stock.",
+            "Mastered air-dry-food-trial through actual study at tick 13.",
+            "The trial contract requires an eligible support and states that whole food does not dry under its represented rules."
+          ],
+          "uncertainty": "The suitability of gathered stone as a support and actual comparative decay outcomes remain untested. No preservation benefit has been observed.",
+          "goal": "Maintain an edible reserve and test storage claims without assuming success.",
+          "completedSteps": [
+            "Gathered eight berries and ate two.",
+            "Observed the depleted source and berry stack.",
+            "Requested and studied a small comparative food-storage trial."
+          ],
+          "outputs": [
+            "Six berries remain owned at tick 13.",
+            "Personally mastered the comparative trial interface."
+          ],
+          "missing": "An actually obtained and eligible support, followed by a measured trial if worthwhile.",
+          "next": "Approach the known stone source, gather one stone and inspect it; recover travel energy.",
+          "pauseReason": "",
+          "benefit": "The earlier meal supplied 16 nutrition. No storage improvement has been demonstrated."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

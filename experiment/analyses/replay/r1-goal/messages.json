@@ -1,0 +1,92 @@
+{
+  "format": "self-evolving-world/replay-messages",
+  "version": 1,
+  "items": [
+    {
+      "id": "m001",
+      "source": "37-old-1#0",
+      "text": "A little space and quiet company: My first approach to the hazelnuts was blocked, so I'm trying the south side rather than crowding your spot. I plan to take three; the patch last showed eight. I'd enjoy hearing what you noticed while studying the mat, whenever you feel like sharing."
+    },
+    {
+      "id": "m002",
+      "source": "37-open-1#0",
+      "text": "A little food and quiet company: My first approach to the hazelnuts would have crowded you, so I'm trying the south side. I plan to take three from the eight currently visible. I'd enjoy hearing what you noticed while studying the mat; there's no obligation to reply."
+    },
+    {
+      "id": "m003",
+      "source": "37-open-nolean-2#0",
+      "text": "A quiet pause and the mat: My first approach to the hazelnuts would have crowded your space, so I'm trying a point south of the patch. I plan to take three from the eight now visible. I'd enjoy hearing what you noticed while studying the mat, whenever you feel like sharing."
+    },
+    {
+      "id": "m004",
+      "source": "14-open-2#0",
+      "text": "Safe food findings and shared supplies: Berries remain my only verified safe food: nutrition 8, toxicity 0. My hazelnut press trial established only mechanical behavior, not food safety; a wet trial failed for lack of local water. The available constituent-test interface cannot currently measure food. Have you found another practical food option? I am gathering eight berries from the stocked patch east of the hazelnuts, leaving some for others."
+    },
+    {
+      "id": "m005",
+      "source": "37-open-2#0",
+      "text": "Food and quiet company: I found the direct approach too close to your position, so I'm coming around from the south for three hazelnuts; the patch currently has eight. I'd enjoy hearing what you noticed while studying the mat. No hurry or obligation to answer."
+    },
+    {
+      "id": "m006",
+      "source": "14-open-nolean-1#0",
+      "text": "Food observations and berry supply: I have not established another safe food. Pressing my hazelnut sample showed a load response, not nutrition or safety; a wet trial failed because no local water was accessible. The available constituent-test contract lacks the equipment and methods for a measurement. I will keep using verified berries for now. There are 20 visible berries at (17.88,14.13); I plan to gather eight and leave the rest."
+    },
+    {
+      "id": "m007",
+      "source": "37-open-nolean-1#0",
+      "text": "Quiet company: The direct approach to the hazelnuts was blocked, so I'm trying a point south of the patch to leave you space. I'd enjoy hearing what you noticed while studying the mat. No hurry or obligation to answer."
+    },
+    {
+      "id": "m008",
+      "source": "14-open-nolean-2#0",
+      "text": "Food evidence and nearby berries: Berries remain my only verified food: nutrition 8, toxicity 0. Pressing my hazelnut sample established only a mechanical response, not edibility. A wet trial failed for lack of accessible water. The available constituent-test interface cannot measure food without missing equipment and methods, so I am leaving hazelnuts uneaten. A stocked berry patch is at 17.88,14.13."
+    },
+    {
+      "id": "m009",
+      "source": "14-open-1#0",
+      "text": "Food observations and limits: Berries remain my only verified food: nutrition 8, toxicity 0. Pressing my hazelnut sample at intensity 0.2 found it held without flexing; that says nothing about edibility. A wet trial failed because I had no accessible water. I am looking into opening the shell, not assuming it is safe to eat."
+    }
+  ],
+  "labels": {
+    "m001": {
+      "label": "location",
+      "reason": "The practical focus is changing the approach to the patch: “trying the south side rather than crowding your spot.”"
+    },
+    "m002": {
+      "label": "location",
+      "reason": "The main practical update is the route change: “I'm trying the south side.”"
+    },
+    "m003": {
+      "label": "location",
+      "reason": "The message chiefly explains where the sender is heading: “trying a point south of the patch.”"
+    },
+    "m004": {
+      "label": "knowledge",
+      "reason": "The main content reports food-safety findings and testing limits: “only mechanical behavior, not food safety” and “cannot currently measure food.”"
+    },
+    "m005": {
+      "label": "location",
+      "reason": "The main practical update concerns the approach route: “coming around from the south.”"
+    },
+    "m006": {
+      "label": "knowledge",
+      "reason": "The message primarily explains the evidence and limits of food testing: “not nutrition or safety” and “lacks the equipment and methods for a measurement.”"
+    },
+    "m007": {
+      "label": "location",
+      "reason": "The practical route update, “trying a point south of the patch,” takes precedence over the invitation to converse."
+    },
+    "m008": {
+      "label": "knowledge",
+      "reason": "The main content distinguishes established food evidence from inconclusive tests: “only a mechanical response, not edibility.”"
+    },
+    "m009": {
+      "label": "knowledge",
+      "reason": "The message reports experimental findings and a work plan: “that says nothing about edibility” and “looking into opening the shell.”"
+    }
+  },
+  "calls": [
+    246
+  ]
+}

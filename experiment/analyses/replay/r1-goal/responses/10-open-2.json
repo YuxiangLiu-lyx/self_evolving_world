@@ -1,0 +1,318 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "10-open-2",
+  "unit": "10",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-173",
+  "actor": "ivo",
+  "tick": 72,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b707841d7bf6e8b1024a15c79133f637cebf52184d86d97393274a1383f46a2b",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 157,
+      "startedAt": "2026-12-03T09:47:13.017Z",
+      "elapsedMs": 28754,
+      "requestSha256": "d7f9f098f291823cb52b7b0d6f79a0bd177acbdf5a5365026b4c3b35d7977a68",
+      "requestBytes": 45132,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share the verified digging result, recover energy, and learn seed propagation as a possible way to renew nearby food supplies.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My shaped branch moved 0.00002 m3 of forest-floor soil at load 0.10, after none at 0.05. It remains sound and is now use-verified. This is a small local result, not evidence for meadow soil or heavier loads.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"propagate-from-seed\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-65-ivo-734\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":90}},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"extract\\\",\\\"target\\\":\\\"item-65-ivo-734\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inspect the actual extraction outputs before choosing any sowing target or site.\\\",\\\"Keep untested hazelnut materials separate from meals; retain berries for food.\\\"],\\\"preferences\\\":[\\\"Prefer modest, informative trials and calm recovery over escalating tool loads without a practical need.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"wooden-digging-tool\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"Can a shaped wooden branch move a small amount of local soil at a tolerable load?\\\",\\\"evidence\\\":[\\\"Seven shaping strokes removed 0.07 kg of wood.\\\",\\\"At tick 63, load 0.05 displaced no forest soil.\\\",\\\"At tick 72, load 0.10 displaced 0.00002 m3 with penetration 0.00871731 m.\\\",\\\"The owned tool record now reports verified status, sound condition, zero cracks and two use strokes.\\\"],\\\"uncertainty\\\":\\\"Durability over many strokes and usefulness on other soil remain untested.\\\",\\\"goal\\\":\\\"Establish whether this shaped branch can move local loose soil.\\\",\\\"completedSteps\\\":[\\\"Shaped a branch.\\\",\\\"Compared two low loads on forest floor.\\\",\\\"Verified actual soil displacement.\\\"],\\\"outputs\\\":[\\\"Owned use-verified wooden digging tool item-45-ivo-520.\\\",\\\"Recorded positive and negative local stroke results.\\\"],\\\"missing\\\":\\\"No further test is needed for this narrow question.\\\",\\\"next\\\":\\\"Retain the tool; revisit only if a practical digging task warrants it.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A small quantity of soil was actually moved without observed cracking.\\\"},{\\\"id\\\":\\\"berry-propagation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can seeds from an owned berry establish a new food plant at a suitable site?\\\",\\\"evidence\\\":[\\\"Four whole berries are currently owned.\\\",\\\"The available propagation contract describes extraction, site inspection and sowing; I have not mastered or tested it.\\\"],\\\"uncertainty\\\":\\\"Seed viability, a suitable uncrowded site and eventual establishment are unknown.\\\",\\\"goal\\\":\\\"Test renewable food production while preserving a food reserve.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Personal learning, extracted seeds, inspected site and an actual sowing trial.\\\",\\\"next\\\":\\\"Learn propagation, then extract one berry and inspect the resulting materials.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"No physical benefit observed yet.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0fad8640b04fbb55016b113aa189e887d1b32c228b292f4efc",
+      "usage": {
+        "inputTokens": 10826,
+        "outputTokens": 1047
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "f8f8b238ae9e8e42740948c4c0e43b3e1b702b387148660aed17f594052f2ec5",
+      "bodyBytes": 292564,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share the verified digging result, recover energy, and learn seed propagation as a possible way to renew nearby food supplies.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My shaped branch moved 0.00002 m3 of forest-floor soil at load 0.10, after none at 0.05. It remains sound and is now use-verified. This is a small local result, not evidence for meadow soil or heavier loads."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "propagate-from-seed"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-65-ivo-734",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 90
+              }
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "extract",
+                  "target": "item-65-ivo-734",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Inspect the actual extraction outputs before choosing any sowing target or site.",
+            "Keep untested hazelnut materials separate from meals; retain berries for food."
+          ],
+          "preferences": [
+            "Prefer modest, informative trials and calm recovery over escalating tool loads without a practical need."
+          ],
+          "projects": [
+            {
+              "id": "wooden-digging-tool",
+              "status": "completed",
+              "question": "Can a shaped wooden branch move a small amount of local soil at a tolerable load?",
+              "evidence": [
+                "Seven shaping strokes removed 0.07 kg of wood.",
+                "At tick 63, load 0.05 displaced no forest soil.",
+                "At tick 72, load 0.10 displaced 0.00002 m3 with penetration 0.00871731 m.",
+                "The owned tool record now reports verified status, sound condition, zero cracks and two use strokes."
+              ],
+              "uncertainty": "Durability over many strokes and usefulness on other soil remain untested.",
+              "goal": "Establish whether this shaped branch can move local loose soil.",
+              "completedSteps": [
+                "Shaped a branch.",
+                "Compared two low loads on forest floor.",
+                "Verified actual soil displacement."
+              ],
+              "outputs": [
+                "Owned use-verified wooden digging tool item-45-ivo-520.",
+                "Recorded positive and negative local stroke results."
+              ],
+              "missing": "No further test is needed for this narrow question.",
+              "next": "Retain the tool; revisit only if a practical digging task warrants it.",
+              "pauseReason": "",
+              "benefit": "A small quantity of soil was actually moved without observed cracking."
+            },
+            {
+              "id": "berry-propagation",
+              "status": "active",
+              "question": "Can seeds from an owned berry establish a new food plant at a suitable site?",
+              "evidence": [
+                "Four whole berries are currently owned.",
+                "The available propagation contract describes extraction, site inspection and sowing; I have not mastered or tested it."
+              ],
+              "uncertainty": "Seed viability, a suitable uncrowded site and eventual establishment are unknown.",
+              "goal": "Test renewable food production while preserving a food reserve.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Personal learning, extracted seeds, inspected site and an actual sowing trial.",
+              "next": "Learn propagation, then extract one berry and inspect the resulting materials.",
+              "pauseReason": "",
+              "benefit": "No physical benefit observed yet."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share the verified digging result, recover energy, and learn seed propagation as a possible way to renew nearby food supplies.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My shaped branch moved 0.00002 m3 of forest-floor soil at load 0.10, after none at 0.05. It remains sound and is now use-verified. This is a small local result, not evidence for meadow soil or heavier loads."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "propagate-from-seed"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-65-ivo-734",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 90
+          }
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "extract",
+              "target": "item-65-ivo-734",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Inspect the actual extraction outputs before choosing any sowing target or site.",
+        "Keep untested hazelnut materials separate from meals; retain berries for food."
+      ],
+      "preferences": [
+        "Prefer modest, informative trials and calm recovery over escalating tool loads without a practical need."
+      ],
+      "projects": [
+        {
+          "id": "wooden-digging-tool",
+          "status": "completed",
+          "question": "Can a shaped wooden branch move a small amount of local soil at a tolerable load?",
+          "evidence": [
+            "Seven shaping strokes removed 0.07 kg of wood.",
+            "At tick 63, load 0.05 displaced no forest soil.",
+            "At tick 72, load 0.10 displaced 0.00002 m3 with penetration 0.00871731 m.",
+            "The owned tool record now reports verified status, sound condition, zero cracks and two use strokes."
+          ],
+          "uncertainty": "Durability over many strokes and usefulness on other soil remain untested.",
+          "goal": "Establish whether this shaped branch can move local loose soil.",
+          "completedSteps": [
+            "Shaped a branch.",
+            "Compared two low loads on forest floor.",
+            "Verified actual soil displacement."
+          ],
+          "outputs": [
+            "Owned use-verified wooden digging tool item-45-ivo-520.",
+            "Recorded positive and negative local stroke results."
+          ],
+          "missing": "No further test is needed for this narrow question.",
+          "next": "Retain the tool; revisit only if a practical digging task warrants it.",
+          "pauseReason": "",
+          "benefit": "A small quantity of soil was actually moved without observed cracking."
+        },
+        {
+          "id": "berry-propagation",
+          "status": "active",
+          "question": "Can seeds from an owned berry establish a new food plant at a suitable site?",
+          "evidence": [
+            "Four whole berries are currently owned.",
+            "The available propagation contract describes extraction, site inspection and sowing; I have not mastered or tested it."
+          ],
+          "uncertainty": "Seed viability, a suitable uncrowded site and eventual establishment are unknown.",
+          "goal": "Test renewable food production while preserving a food reserve.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Personal learning, extracted seeds, inspected site and an actual sowing trial.",
+          "next": "Learn propagation, then extract one berry and inspect the resulting materials.",
+          "pauseReason": "",
+          "benefit": "No physical benefit observed yet."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

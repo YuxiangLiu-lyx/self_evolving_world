@@ -1,0 +1,258 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "13-old-2",
+  "unit": "13",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-111",
+  "actor": "sol",
+  "tick": 38,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "aaf0dd6adaec3227ba1c2c14c453fb7f5c4b795fb5861a6ba0a226faaaafa909",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 190,
+      "startedAt": "2026-12-03T10:00:41.495Z",
+      "elapsedMs": 27546,
+      "requestSha256": "aaf0dd6adaec3227ba1c2c14c453fb7f5c4b795fb5861a6ba0a226faaaafa909",
+      "requestBytes": 38999,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Inspect a different planting site farther from the crowded berry plants, while using the extracted pulp as food and preserving the seed lot until site suitability is known.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-31-sol-328\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":92}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":18,\\\"y\\\":19}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":17,\\\"y\\\":23}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"x\\\":17,\\\"y\\\":23}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous site at (16,19) was reported unsuitable, with six nearby same-food plants; do not sow there.\\\",\\\"Use an eastern waypoint to avoid the observed branch obstacle near (16.5,20.4). The new site's suitability remains untested.\\\",\\\"Stop after inspection because its physical result determines whether sowing is appropriate.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain reliable food access without unnecessarily exhausting nearby plants?\\\",\\\"evidence\\\":[\\\"Berry and root meals supplied observed nutrition.\\\",\\\"At tick 31, hand extraction produced one berry seed lot and pulp retaining the fruit's food value; seed viability remains unknown.\\\",\\\"Inspection at tick 35 reported (16,19) unsuitable and counted six same-food plants within five metres.\\\"],\\\"uncertainty\\\":\\\"The seed lot's viability and the suitability of another site are unknown. No new plant or harvest has been established.\\\",\\\"goal\\\":\\\"Maintain safe food access and test whether propagation can support future shared supplies.\\\",\\\"completedSteps\\\":[\\\"Gathered modest food reserves and ate berry and root meals.\\\",\\\"Learned seed propagation and extracted one seed lot.\\\",\\\"Inspected and rejected the first candidate site.\\\"],\\\"outputs\\\":[\\\"One owned berry seed lot with recorded parentage.\\\",\\\"A measured unsuitable planting site.\\\"],\\\"missing\\\":\\\"A suitable planting site, completed sowing, and observed establishment.\\\",\\\"next\\\":\\\"Inspect (17,23); decide whether to sow only after the result.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Meals supplied nutrition, and inspecting before sowing identified an unsuitable location without committing the seeds.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0072ba91afe97f52016b113dca3fa887d18a11ee2e9326a46e",
+      "usage": {
+        "inputTokens": 9135,
+        "outputTokens": 883
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "0010b6207c75417cc0ac577b74c5cef8afaf5ab531b084e430e8a6b1387d2ad3",
+      "bodyBytes": 225352,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Inspect a different planting site farther from the crowded berry plants, while using the extracted pulp as food and preserving the seed lot until site suitability is known.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-31-sol-328",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 92
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 18,
+                  "y": 19
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 17,
+                  "y": 23
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "x": 17,
+                  "y": 23
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous site at (16,19) was reported unsuitable, with six nearby same-food plants; do not sow there.",
+            "Use an eastern waypoint to avoid the observed branch obstacle near (16.5,20.4). The new site's suitability remains untested.",
+            "Stop after inspection because its physical result determines whether sowing is appropriate."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "local-food",
+              "status": "active",
+              "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+              "evidence": [
+                "Berry and root meals supplied observed nutrition.",
+                "At tick 31, hand extraction produced one berry seed lot and pulp retaining the fruit's food value; seed viability remains unknown.",
+                "Inspection at tick 35 reported (16,19) unsuitable and counted six same-food plants within five metres."
+              ],
+              "uncertainty": "The seed lot's viability and the suitability of another site are unknown. No new plant or harvest has been established.",
+              "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+              "completedSteps": [
+                "Gathered modest food reserves and ate berry and root meals.",
+                "Learned seed propagation and extracted one seed lot.",
+                "Inspected and rejected the first candidate site."
+              ],
+              "outputs": [
+                "One owned berry seed lot with recorded parentage.",
+                "A measured unsuitable planting site."
+              ],
+              "missing": "A suitable planting site, completed sowing, and observed establishment.",
+              "next": "Inspect (17,23); decide whether to sow only after the result.",
+              "pauseReason": "",
+              "benefit": "Meals supplied nutrition, and inspecting before sowing identified an unsuitable location without committing the seeds."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Inspect a different planting site farther from the crowded berry plants, while using the extracted pulp as food and preserving the seed lot until site suitability is known.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-31-sol-328",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 92
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 18,
+              "y": 19
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 17,
+              "y": 23
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "x": 17,
+              "y": 23
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous site at (16,19) was reported unsuitable, with six nearby same-food plants; do not sow there.",
+        "Use an eastern waypoint to avoid the observed branch obstacle near (16.5,20.4). The new site's suitability remains untested.",
+        "Stop after inspection because its physical result determines whether sowing is appropriate."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "local-food",
+          "status": "active",
+          "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+          "evidence": [
+            "Berry and root meals supplied observed nutrition.",
+            "At tick 31, hand extraction produced one berry seed lot and pulp retaining the fruit's food value; seed viability remains unknown.",
+            "Inspection at tick 35 reported (16,19) unsuitable and counted six same-food plants within five metres."
+          ],
+          "uncertainty": "The seed lot's viability and the suitability of another site are unknown. No new plant or harvest has been established.",
+          "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+          "completedSteps": [
+            "Gathered modest food reserves and ate berry and root meals.",
+            "Learned seed propagation and extracted one seed lot.",
+            "Inspected and rejected the first candidate site."
+          ],
+          "outputs": [
+            "One owned berry seed lot with recorded parentage.",
+            "A measured unsuitable planting site."
+          ],
+          "missing": "A suitable planting site, completed sowing, and observed establishment.",
+          "next": "Inspect (17,23); decide whether to sow only after the result.",
+          "pauseReason": "",
+          "benefit": "Meals supplied nutrition, and inspecting before sowing identified an unsuitable location without committing the seeds."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

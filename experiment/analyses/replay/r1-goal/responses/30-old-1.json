@@ -1,0 +1,242 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "30-old-1",
+  "unit": "30",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex20",
+  "call": "ordinary-95",
+  "actor": "ivo",
+  "tick": 44,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 51,
+      "startedAt": "2026-12-03T09:00:01.384Z",
+      "elapsedMs": 31834,
+      "requestSha256": "3790e89033bf3f301b56c9b4590965382e7e06ca9ba97acfe85e1cae97c3af0d",
+      "requestBytes": 30250,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Eat from my existing reserve, visit the shared drawing, and look closely at its current condition before deciding what to try next.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":92},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":13.6,\\\"y\\\":16.9}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I'd like to look at the shared drawing. The idea of adding little contributions to a place appeals to me; first I want to see what's there.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"mark-11-sol-117\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Use food already carried rather than gathering more now.\\\",\\\"The destination is a ground coordinate, not another person's occupied position.\\\",\\\"Decide on further observation or contribution after the actual observation result; durability is not established.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"shared-mark-observation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What can I observe about the shared berry drawing now?\\\",\\\"evidence\\\":[\\\"Sol reported a branching berry drawing at tick 24 and said its durability was untested.\\\",\\\"At tick 44 a berry applied-mark object is visible near (13.2,16.6).\\\"],\\\"uncertainty\\\":\\\"I have not closely examined the mark or tested its durability.\\\",\\\"goal\\\":\\\"Inspect the existing mark before choosing whether to contribute or test a material.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"A direct nearby observation.\\\",\\\"next\\\":\\\"Approach an unoccupied nearby coordinate and observe the mark.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"An opportunity for shared activity and evidence-led exploration; no new physical benefit established yet.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_089a1db3a0665b41016b112f91d86887d28721cc4503315140",
+      "usage": {
+        "inputTokens": 6943,
+        "outputTokens": 901
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "91dfe05e6109384e058e99fec56af2931629065e50bf2c06c8db2bdf17190535",
+      "bodyBytes": 199103,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Eat from my existing reserve, visit the shared drawing, and look closely at its current condition before deciding what to try next.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 92
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 13.6,
+                  "y": 16.9
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I'd like to look at the shared drawing. The idea of adding little contributions to a place appeals to me; first I want to see what's there."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "mark-11-sol-117",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Use food already carried rather than gathering more now.",
+            "The destination is a ground coordinate, not another person's occupied position.",
+            "Decide on further observation or contribution after the actual observation result; durability is not established."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "shared-mark-observation",
+              "status": "active",
+              "question": "What can I observe about the shared berry drawing now?",
+              "evidence": [
+                "Sol reported a branching berry drawing at tick 24 and said its durability was untested.",
+                "At tick 44 a berry applied-mark object is visible near (13.2,16.6)."
+              ],
+              "uncertainty": "I have not closely examined the mark or tested its durability.",
+              "goal": "Inspect the existing mark before choosing whether to contribute or test a material.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "A direct nearby observation.",
+              "next": "Approach an unoccupied nearby coordinate and observe the mark.",
+              "pauseReason": "",
+              "benefit": "An opportunity for shared activity and evidence-led exploration; no new physical benefit established yet."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Eat from my existing reserve, visit the shared drawing, and look closely at its current condition before deciding what to try next.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 92
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 13.6,
+              "y": 16.9
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I'd like to look at the shared drawing. The idea of adding little contributions to a place appeals to me; first I want to see what's there."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "mark-11-sol-117",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Use food already carried rather than gathering more now.",
+        "The destination is a ground coordinate, not another person's occupied position.",
+        "Decide on further observation or contribution after the actual observation result; durability is not established."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "shared-mark-observation",
+          "status": "active",
+          "question": "What can I observe about the shared berry drawing now?",
+          "evidence": [
+            "Sol reported a branching berry drawing at tick 24 and said its durability was untested.",
+            "At tick 44 a berry applied-mark object is visible near (13.2,16.6)."
+          ],
+          "uncertainty": "I have not closely examined the mark or tested its durability.",
+          "goal": "Inspect the existing mark before choosing whether to contribute or test a material.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "A direct nearby observation.",
+          "next": "Approach an unoccupied nearby coordinate and observe the mark.",
+          "pauseReason": "",
+          "benefit": "An opportunity for shared activity and evidence-led exploration; no new physical benefit established yet."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

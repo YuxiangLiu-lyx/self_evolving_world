@@ -1,0 +1,234 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "30-open-1",
+  "unit": "30",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex20",
+  "call": "ordinary-95",
+  "actor": "ivo",
+  "tick": 44,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 27,
+      "startedAt": "2026-12-03T08:48:12.647Z",
+      "elapsedMs": 19124,
+      "requestSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+      "requestBytes": 30145,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Eat enough, visit the shared drawing to look closely, and spend a quiet interval nearby without neglecting food or rest.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":92},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I'd like to come look at the little branching drawing and rest nearby. Quiet company sounds pleasant; there's no need to entertain me.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":13.75,\\\"y\\\":16.55}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"mark-11-sol-117\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":32,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":62},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Six berries are currently owned; berries have personally known nutrition 8 and toxicity 0.\\\",\\\"The visible berry mark is at (13.2,16.6); the chosen nearby coordinate is not occupied by a visible person.\\\",\\\"Looking and quiet company are interests, not assumed sources of happiness or physical benefit.\\\"],\\\"preferences\\\":[\\\"Prefer calm company and modest exploration alongside reliable meals.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy and safe, living calmly, and making room for quiet company and curiosity.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0ac8502805fc6235016b112ccd1eb087d187c74795098b3992",
+      "usage": {
+        "inputTokens": 6947,
+        "outputTokens": 685
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "51c6f0f4dbc6c8a3ed0686bdb50dc733362fa7980ff9d498da963193b47a64e1",
+      "bodyBytes": 167101,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Eat enough, visit the shared drawing to look closely, and spend a quiet interval nearby without neglecting food or rest.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 92
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I'd like to come look at the little branching drawing and rest nearby. Quiet company sounds pleasant; there's no need to entertain me."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 13.75,
+                  "y": 16.55
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "mark-11-sol-117",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 32,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 62
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Six berries are currently owned; berries have personally known nutrition 8 and toxicity 0.",
+            "The visible berry mark is at (13.2,16.6); the chosen nearby coordinate is not occupied by a visible person.",
+            "Looking and quiet company are interests, not assumed sources of happiness or physical benefit."
+          ],
+          "preferences": [
+            "Prefer calm company and modest exploration alongside reliable meals."
+          ],
+          "projects": [],
+          "cares": "Staying healthy and safe, living calmly, and making room for quiet company and curiosity.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Eat enough, visit the shared drawing to look closely, and spend a quiet interval nearby without neglecting food or rest.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 92
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I'd like to come look at the little branching drawing and rest nearby. Quiet company sounds pleasant; there's no need to entertain me."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 13.75,
+              "y": 16.55
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "mark-11-sol-117",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 32,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 62
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Six berries are currently owned; berries have personally known nutrition 8 and toxicity 0.",
+        "The visible berry mark is at (13.2,16.6); the chosen nearby coordinate is not occupied by a visible person.",
+        "Looking and quiet company are interests, not assumed sources of happiness or physical benefit."
+      ],
+      "preferences": [
+        "Prefer calm company and modest exploration alongside reliable meals."
+      ],
+      "projects": [],
+      "cares": "Staying healthy and safe, living calmly, and making room for quiet company and curiosity.",
+      "views": {}
+    }
+  }
+}

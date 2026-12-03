@@ -1,0 +1,308 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "16-open-1",
+  "unit": "16",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-134",
+  "actor": "sol",
+  "tick": 51,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "19a94173dfec55354241c949fefff78ccc3e2003b6e826efc6b447c9ff9168e1",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 64,
+      "startedAt": "2026-12-03T09:06:15.533Z",
+      "elapsedMs": 27882,
+      "requestSha256": "3307f3e701c1f43f380bbae4655c3aabc9c133de4207c40b3f3d09dbc31ce18e",
+      "requestBytes": 38851,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Keep nourished and rested while giving the sown berry patch real time to develop, then inspect what has actually happened.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-2-sol-11\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":92}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":15,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-2-sol-11\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":15,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"target\\\":\\\"sowing-50-sol-566\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Sowing completed at (17.6,23); the observed patch has zero establishment and no fruit. Completion is not evidence of viable seeds or a rooted plant.\\\",\\\"Eat the existing berries while allowing a bounded observation interval; do not assume elapsed time alone causes growth.\\\"],\\\"preferences\\\":[\\\"Favor small, observable cultivation trials over unsupported claims of a future harvest.\\\",\\\"Leave space for quiet attention to the living landscape.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain reliable food access without unnecessarily exhausting nearby plants?\\\",\\\"evidence\\\":[\\\"Previous berry and root meals supplied nutrition.\\\",\\\"Extracting one owned berry produced a seed lot and edible pulp at tick 31.\\\",\\\"At tick 51 sowing completed at (17.6,23), consuming the seed lot.\\\",\\\"The observed sown patch has establishment 0, stock 0, and the label 'Sown patch, nothing emerged'.\\\"],\\\"uncertainty\\\":\\\"Seed viability and eventual establishment remain unknown; darkness currently supplies no growth light.\\\",\\\"goal\\\":\\\"Maintain safe food access and test whether propagation can support future shared supplies.\\\",\\\"completedSteps\\\":[\\\"Gathered and ate berry and root meals.\\\",\\\"Learned propagation and extracted seeds.\\\",\\\"Rejected unsuitable planting attempts.\\\",\\\"Completed sowing at an offset site.\\\"],\\\"outputs\\\":[\\\"Sown berry patch sowing-50-sol-566 at (17.6,23), with nothing emerged yet.\\\"],\\\"missing\\\":\\\"Observed establishment, a rooted plant, and eventual fruit production.\\\",\\\"next\\\":\\\"Maintain nutrition during a bounded waiting interval, then inspect the patch.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Meals supplied nutrition; the sowing trial now provides an actual patch to observe, not yet a new food supply.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0f043f986dc81af7016b11310823e487d1b22bdb7e92659913",
+      "usage": {
+        "inputTokens": 8908,
+        "outputTokens": 904
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "bfee3bbe55308373095bc4fc4d1b82440bf4cb5107eef937d3a87cbd47dbc4d7",
+      "bodyBytes": 252539,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Keep nourished and rested while giving the sown berry patch real time to develop, then inspect what has actually happened.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-2-sol-11",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 92
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 15,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-2-sol-11",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 15,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "target": "sowing-50-sol-566"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Sowing completed at (17.6,23); the observed patch has zero establishment and no fruit. Completion is not evidence of viable seeds or a rooted plant.",
+            "Eat the existing berries while allowing a bounded observation interval; do not assume elapsed time alone causes growth."
+          ],
+          "preferences": [
+            "Favor small, observable cultivation trials over unsupported claims of a future harvest.",
+            "Leave space for quiet attention to the living landscape."
+          ],
+          "projects": [
+            {
+              "id": "local-food",
+              "status": "active",
+              "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+              "evidence": [
+                "Previous berry and root meals supplied nutrition.",
+                "Extracting one owned berry produced a seed lot and edible pulp at tick 31.",
+                "At tick 51 sowing completed at (17.6,23), consuming the seed lot.",
+                "The observed sown patch has establishment 0, stock 0, and the label 'Sown patch, nothing emerged'."
+              ],
+              "uncertainty": "Seed viability and eventual establishment remain unknown; darkness currently supplies no growth light.",
+              "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+              "completedSteps": [
+                "Gathered and ate berry and root meals.",
+                "Learned propagation and extracted seeds.",
+                "Rejected unsuitable planting attempts.",
+                "Completed sowing at an offset site."
+              ],
+              "outputs": [
+                "Sown berry patch sowing-50-sol-566 at (17.6,23), with nothing emerged yet."
+              ],
+              "missing": "Observed establishment, a rooted plant, and eventual fruit production.",
+              "next": "Maintain nutrition during a bounded waiting interval, then inspect the patch.",
+              "pauseReason": "",
+              "benefit": "Meals supplied nutrition; the sowing trial now provides an actual patch to observe, not yet a new food supply."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Keep nourished and rested while giving the sown berry patch real time to develop, then inspect what has actually happened.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-2-sol-11",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 92
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 15,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-2-sol-11",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 15,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "target": "sowing-50-sol-566"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Sowing completed at (17.6,23); the observed patch has zero establishment and no fruit. Completion is not evidence of viable seeds or a rooted plant.",
+        "Eat the existing berries while allowing a bounded observation interval; do not assume elapsed time alone causes growth."
+      ],
+      "preferences": [
+        "Favor small, observable cultivation trials over unsupported claims of a future harvest.",
+        "Leave space for quiet attention to the living landscape."
+      ],
+      "projects": [
+        {
+          "id": "local-food",
+          "status": "active",
+          "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+          "evidence": [
+            "Previous berry and root meals supplied nutrition.",
+            "Extracting one owned berry produced a seed lot and edible pulp at tick 31.",
+            "At tick 51 sowing completed at (17.6,23), consuming the seed lot.",
+            "The observed sown patch has establishment 0, stock 0, and the label 'Sown patch, nothing emerged'."
+          ],
+          "uncertainty": "Seed viability and eventual establishment remain unknown; darkness currently supplies no growth light.",
+          "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+          "completedSteps": [
+            "Gathered and ate berry and root meals.",
+            "Learned propagation and extracted seeds.",
+            "Rejected unsuitable planting attempts.",
+            "Completed sowing at an offset site."
+          ],
+          "outputs": [
+            "Sown berry patch sowing-50-sol-566 at (17.6,23), with nothing emerged yet."
+          ],
+          "missing": "Observed establishment, a rooted plant, and eventual fruit production.",
+          "next": "Maintain nutrition during a bounded waiting interval, then inspect the patch.",
+          "pauseReason": "",
+          "benefit": "Meals supplied nutrition; the sowing trial now provides an actual patch to observe, not yet a new food supply."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,3928 @@
+{
+  "format": "self-evolving-world/replay-ledger",
+  "version": 1,
+  "limit": 650,
+  "calls": [
+    {
+      "n": 1,
+      "experiment": "r1",
+      "key": "04-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "961174b25637f521aa3287ee16c58d0b40f8a286bb75b4ce6907aed9a3a28754",
+      "startedAt": "2026-12-03T08:35:24.015Z",
+      "finishedAt": "2026-12-03T08:35:46.279Z",
+      "status": "completed",
+      "responseId": "resp_05a08b8a32d394ca016b1129cc8afc87d2a2e9396ed978cf3d",
+      "usage": {
+        "inputTokens": 8821,
+        "outputTokens": 756
+      },
+      "error": null
+    },
+    {
+      "n": 2,
+      "experiment": "r1",
+      "key": "25-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+      "startedAt": "2026-12-03T08:35:52.344Z",
+      "finishedAt": "2026-12-03T08:36:10.538Z",
+      "status": "completed",
+      "responseId": "resp_07ec1de68f9a57da016b1129e8cd5c87d1895c49f488aee332",
+      "usage": {
+        "inputTokens": 7920,
+        "outputTokens": 526
+      },
+      "error": null
+    },
+    {
+      "n": 3,
+      "experiment": "r1",
+      "key": "37-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "f7d29933a4861e7c2dee68fe3ea8718eb09b2bb164fb4b9447bc97ff37bbbfa8",
+      "startedAt": "2026-12-03T08:36:26.328Z",
+      "finishedAt": "2026-12-03T08:36:43.347Z",
+      "status": "completed",
+      "responseId": "resp_0b75039d6ae91949016b112a0abac887d19750a5afd46f469f",
+      "usage": {
+        "inputTokens": 7778,
+        "outputTokens": 667
+      },
+      "error": null
+    },
+    {
+      "n": 4,
+      "experiment": "r1",
+      "key": "10-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e9c5925f4be2a328ab56f436f094df5b42ceda303349fd661d345e46543e8cd4",
+      "startedAt": "2026-12-03T08:36:47.933Z",
+      "finishedAt": "2026-12-03T08:37:17.309Z",
+      "status": "completed",
+      "responseId": "resp_0cc16b5abe8552a8016b112a20d26087d1850d558d46977f87",
+      "usage": {
+        "inputTokens": 10814,
+        "outputTokens": 1055
+      },
+      "error": null
+    },
+    {
+      "n": 5,
+      "experiment": "r1",
+      "key": "21-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "74a95bad3017da02cc741ea110a0b2dcf749d9bd6035be687c3eadf6b34e993c",
+      "startedAt": "2026-12-03T08:37:23.343Z",
+      "finishedAt": "2026-12-03T08:37:49.333Z",
+      "status": "completed",
+      "responseId": "resp_0804f0799cd7ae84016b112a43fc0087d19e86698d809070f6",
+      "usage": {
+        "inputTokens": 8073,
+        "outputTokens": 637
+      },
+      "error": null
+    },
+    {
+      "n": 6,
+      "experiment": "r1",
+      "key": "36-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "21b1ebed0c46687d08bdecab43e82d0be1e6acca3f4845bb218ec1a4a1051aa0",
+      "startedAt": "2026-12-03T08:37:56.949Z",
+      "finishedAt": "2026-12-03T08:38:31.114Z",
+      "status": "completed",
+      "responseId": "resp_02a9735b09b83fa9016b112a65ce1087d1a28ed6becd0bd976",
+      "usage": {
+        "inputTokens": 9750,
+        "outputTokens": 1057
+      },
+      "error": null
+    },
+    {
+      "n": 7,
+      "experiment": "r1",
+      "key": "18-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b9df74917ddedba8429a53064bb2f53ba84124abc697ea5f52acbfb094f5d868",
+      "startedAt": "2026-12-03T08:38:33.166Z",
+      "finishedAt": "2026-12-03T08:38:54.593Z",
+      "status": "completed",
+      "responseId": "resp_0779c6917bf86e2b016b112a899f0087d196e9003c8ac00922",
+      "usage": {
+        "inputTokens": 6838,
+        "outputTokens": 770
+      },
+      "error": null
+    },
+    {
+      "n": 8,
+      "experiment": "r1",
+      "key": "22-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "cb745ea50228772bed5c30f05dce08d5bdc9ec45ea3b63981666e4a9b081f191",
+      "startedAt": "2026-12-03T08:38:54.881Z",
+      "finishedAt": "2026-12-03T08:39:09.674Z",
+      "status": "completed",
+      "responseId": "resp_0e569ad7e4f67c29016b112a9f81f087d1b0f968eadeaf047a",
+      "usage": {
+        "inputTokens": 7759,
+        "outputTokens": 422
+      },
+      "error": null
+    },
+    {
+      "n": 9,
+      "experiment": "r1",
+      "key": "40-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "42d2c3da44418af11ab5798f683f743691d23897d7f09d7df77f26c4d797a1df",
+      "startedAt": "2026-12-03T08:39:15.844Z",
+      "finishedAt": "2026-12-03T08:39:36.143Z",
+      "status": "completed",
+      "responseId": "resp_08af4a293e0baf5d016b112ab483a487d1be3396abcfcc53a1",
+      "usage": {
+        "inputTokens": 7892,
+        "outputTokens": 636
+      },
+      "error": null
+    },
+    {
+      "n": 10,
+      "experiment": "r1",
+      "key": "25-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d15eaf65146719406c1635c8e5116af9c9055a33a5514dbb4d27a1e9d9822327",
+      "startedAt": "2026-12-03T08:39:36.441Z",
+      "finishedAt": "2026-12-03T08:39:57.582Z",
+      "status": "completed",
+      "responseId": "resp_0dd7f1c7ab49404a016b112ac8f34087d1a773fc39351c8577",
+      "usage": {
+        "inputTokens": 7908,
+        "outputTokens": 648
+      },
+      "error": null
+    },
+    {
+      "n": 11,
+      "experiment": "r1",
+      "key": "19-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "399e9f17b29fd4c6db0399642a0d49d96abd640dd7e8c1a891f18ff7f447e439",
+      "startedAt": "2026-12-03T08:39:57.675Z",
+      "finishedAt": "2026-12-03T08:40:30.158Z",
+      "status": "completed",
+      "responseId": "resp_02f1ab29c0d4cc5d016b112ade303487d1b7079b220413416c",
+      "usage": {
+        "inputTokens": 9520,
+        "outputTokens": 995
+      },
+      "error": null
+    },
+    {
+      "n": 12,
+      "experiment": "r1",
+      "key": "39-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "25d0f32fee056a4eb5829fba3830976e368a7b3dea1730211bd3dce00d160dc5",
+      "startedAt": "2026-12-03T08:40:30.402Z",
+      "finishedAt": "2026-12-03T08:40:57.135Z",
+      "status": "completed",
+      "responseId": "resp_079805f1d9ade416016b112affe95087d1bb00efc55215eaf3",
+      "usage": {
+        "inputTokens": 8116,
+        "outputTokens": 943
+      },
+      "error": null
+    },
+    {
+      "n": 13,
+      "experiment": "r1",
+      "key": "33-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "fdcdc88d38858fa990ceffad540e1a1e03710a110e58e4ebfac284e0f60021aa",
+      "startedAt": "2026-12-03T08:40:57.412Z",
+      "finishedAt": "2026-12-03T08:40:58.198Z",
+      "status": "failed",
+      "responseId": null,
+      "usage": null,
+      "error": "Responses ended with error; no decision was accepted."
+    },
+    {
+      "n": 14,
+      "experiment": "r1",
+      "key": "33-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "fdcdc88d38858fa990ceffad540e1a1e03710a110e58e4ebfac284e0f60021aa",
+      "startedAt": "2026-12-03T08:41:58.201Z",
+      "finishedAt": "2026-12-03T08:42:32.283Z",
+      "status": "completed",
+      "responseId": "resp_00d5dc1e65eea3df016b112b56a86487d2b25c332115130976",
+      "usage": {
+        "inputTokens": 9216,
+        "outputTokens": 998
+      },
+      "error": null
+    },
+    {
+      "n": 15,
+      "experiment": "r1",
+      "key": "13-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "aaf0dd6adaec3227ba1c2c14c453fb7f5c4b795fb5861a6ba0a226faaaafa909",
+      "startedAt": "2026-12-03T08:42:32.372Z",
+      "finishedAt": "2026-12-03T08:42:57.450Z",
+      "status": "completed",
+      "responseId": "resp_0a1e17afddc05c82016b112b78db7487d1844309c3d60956b2",
+      "usage": {
+        "inputTokens": 9135,
+        "outputTokens": 1043
+      },
+      "error": null
+    },
+    {
+      "n": 16,
+      "experiment": "r1",
+      "key": "09-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "1c2a6ff25e548997fbbc2f9b5697c492e90af31b5626244f1d1e244da0fdf4ff",
+      "startedAt": "2026-12-03T08:43:01.840Z",
+      "finishedAt": "2026-12-03T08:43:32.609Z",
+      "status": "completed",
+      "responseId": "resp_06123b6d9e53579a016b112b963f1887d1a48335fbf93de519",
+      "usage": {
+        "inputTokens": 6012,
+        "outputTokens": 1029
+      },
+      "error": null
+    },
+    {
+      "n": 17,
+      "experiment": "r1",
+      "key": "23-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+      "startedAt": "2026-12-03T08:43:32.859Z",
+      "finishedAt": "2026-12-03T08:43:49.202Z",
+      "status": "completed",
+      "responseId": "resp_08d36fae19d15ad7016b112bb5586487d2915d7aa82eda5d59",
+      "usage": {
+        "inputTokens": 7883,
+        "outputTokens": 556
+      },
+      "error": null
+    },
+    {
+      "n": 18,
+      "experiment": "r1",
+      "key": "26-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5afb1b4da7e36705e30536e023b77c6de7f243ee9e1b984038eb4da856401a7e",
+      "startedAt": "2026-12-03T08:43:49.456Z",
+      "finishedAt": "2026-12-03T08:44:15.437Z",
+      "status": "completed",
+      "responseId": "resp_0c32ad268677d76c016b112bc607a087d19c170f6fd95904d7",
+      "usage": {
+        "inputTokens": 9076,
+        "outputTokens": 800
+      },
+      "error": null
+    },
+    {
+      "n": 19,
+      "experiment": "r1",
+      "key": "09-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "ec8dae88561bc9f2dda31da760132fe995eb04314a510e10f7ac8b87ebaf28f4",
+      "startedAt": "2026-12-03T08:44:15.507Z",
+      "finishedAt": "2026-12-03T08:44:43.552Z",
+      "status": "completed",
+      "responseId": "resp_0275d15600cc274a016b112be037a087d19f9d1efcc32f6fbc",
+      "usage": {
+        "inputTokens": 6008,
+        "outputTokens": 923
+      },
+      "error": null
+    },
+    {
+      "n": 20,
+      "experiment": "r1",
+      "key": "20-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e28df936bf2dafa3318d6d04755d883ca1a80afc3ae463898741e1735af37600",
+      "startedAt": "2026-12-03T08:44:43.880Z",
+      "finishedAt": "2026-12-03T08:45:09.023Z",
+      "status": "completed",
+      "responseId": "resp_08c4a1a1732422a3016b112bfc5d0c87d19018d01c0ce09426",
+      "usage": {
+        "inputTokens": 8692,
+        "outputTokens": 785
+      },
+      "error": null
+    },
+    {
+      "n": 21,
+      "experiment": "r1",
+      "key": "40-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "48900bfd46273b3fdaa200200fef752a1999581d294529c64517c2f8b4b478ac",
+      "startedAt": "2026-12-03T08:45:09.105Z",
+      "finishedAt": "2026-12-03T08:45:32.909Z",
+      "status": "completed",
+      "responseId": "resp_02d45c31f4533dfd016b112c1595f087d29b8516e8d3e54f39",
+      "usage": {
+        "inputTokens": 7896,
+        "outputTokens": 697
+      },
+      "error": null
+    },
+    {
+      "n": 22,
+      "experiment": "r1",
+      "key": "06-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5914bf78898a0cb0d7864288a08812e5c4070d93ac308731e184f1d6e2767859",
+      "startedAt": "2026-12-03T08:45:33.222Z",
+      "finishedAt": "2026-12-03T08:46:03.534Z",
+      "status": "completed",
+      "responseId": "resp_0aac7e2be4bfddde016b112c2dcc5887d1bb59fdc25658b9fa",
+      "usage": {
+        "inputTokens": 12101,
+        "outputTokens": 1212
+      },
+      "error": null
+    },
+    {
+      "n": 23,
+      "experiment": "r1",
+      "key": "10-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b707841d7bf6e8b1024a15c79133f637cebf52184d86d97393274a1383f46a2b",
+      "startedAt": "2026-12-03T08:46:03.638Z",
+      "finishedAt": "2026-12-03T08:46:34.972Z",
+      "status": "completed",
+      "responseId": "resp_0fcc0e3f9f4c0dad016b112c4c2ae487d2a89cfdf95c74f4c3",
+      "usage": {
+        "inputTokens": 10822,
+        "outputTokens": 1173
+      },
+      "error": null
+    },
+    {
+      "n": 24,
+      "experiment": "r1",
+      "key": "04-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "0fe54ac0310ee1090b59a05ed065163c7aac87c6321e43d4a034961c76d11560",
+      "startedAt": "2026-12-03T08:46:35.061Z",
+      "finishedAt": "2026-12-03T08:46:50.533Z",
+      "status": "completed",
+      "responseId": "resp_0263d4f0d63f8843016b112c6b82c487d290eaa7dc42c95ab0",
+      "usage": {
+        "inputTokens": 8809,
+        "outputTokens": 570
+      },
+      "error": null
+    },
+    {
+      "n": 25,
+      "experiment": "r1",
+      "key": "19-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e5fe4442f57f0b29c4ebbb29d6011fdee9c945b116641f48c354414da827be3d",
+      "startedAt": "2026-12-03T08:46:50.621Z",
+      "finishedAt": "2026-12-03T08:47:21.778Z",
+      "status": "completed",
+      "responseId": "resp_02fcc3eaa3ce9ede016b112c7baba487d29c1e728abeb94537",
+      "usage": {
+        "inputTokens": 9508,
+        "outputTokens": 1035
+      },
+      "error": null
+    },
+    {
+      "n": 26,
+      "experiment": "r1",
+      "key": "32-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "c32aff6f16b07833c085c5ca16983c5c339eaa6ae0ba6a4602b95a5dab008ecb",
+      "startedAt": "2026-12-03T08:47:24.973Z",
+      "finishedAt": "2026-12-03T08:48:09.667Z",
+      "status": "completed",
+      "responseId": "resp_0af31b34c7fbe1da016b112c9dfa5887d18ddbfd478ce29b3c",
+      "usage": {
+        "inputTokens": 10104,
+        "outputTokens": 1170
+      },
+      "error": null
+    },
+    {
+      "n": 27,
+      "experiment": "r1",
+      "key": "30-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+      "startedAt": "2026-12-03T08:48:12.647Z",
+      "finishedAt": "2026-12-03T08:48:31.771Z",
+      "status": "completed",
+      "responseId": "resp_0ac8502805fc6235016b112ccd1eb087d187c74795098b3992",
+      "usage": {
+        "inputTokens": 6947,
+        "outputTokens": 685
+      },
+      "error": null
+    },
+    {
+      "n": 28,
+      "experiment": "r1",
+      "key": "12-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e31389f089c58237eb194f7559678e0ec88403db7bb0b23382a541057ce884ee",
+      "startedAt": "2026-12-03T08:48:32.025Z",
+      "finishedAt": "2026-12-03T08:49:06.444Z",
+      "status": "completed",
+      "responseId": "resp_0f2b67ca40d30cd4016b112ce0905887d1801eec19ca05f51d",
+      "usage": {
+        "inputTokens": 10787,
+        "outputTokens": 1098
+      },
+      "error": null
+    },
+    {
+      "n": 29,
+      "experiment": "r1",
+      "key": "15-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "0340dfef35ed0d9be69bf7381d2c6827d1461dc6ee709b10aea498e1d398212a",
+      "startedAt": "2026-12-03T08:49:06.528Z",
+      "finishedAt": "2026-12-03T08:49:32.253Z",
+      "status": "completed",
+      "responseId": "resp_0766492656f5aae8016b112d031cac87d29082ae2771c678ec",
+      "usage": {
+        "inputTokens": 9888,
+        "outputTokens": 881
+      },
+      "error": null
+    },
+    {
+      "n": 30,
+      "experiment": "r1",
+      "key": "34-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "a1490bc0d324b4cb08409850b74c506587bf265b348f716aeb41b5a65aa6294f",
+      "startedAt": "2026-12-03T08:49:37.123Z",
+      "finishedAt": "2026-12-03T08:49:42.632Z",
+      "status": "failed",
+      "responseId": null,
+      "usage": null,
+      "error": "Remote request failed: HTTP 503; request ID unavailable. No retry was attempted."
+    },
+    {
+      "n": 31,
+      "experiment": "r1",
+      "key": "34-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "a1490bc0d324b4cb08409850b74c506587bf265b348f716aeb41b5a65aa6294f",
+      "startedAt": "2026-12-03T08:50:42.637Z",
+      "finishedAt": "2026-12-03T08:51:07.308Z",
+      "status": "completed",
+      "responseId": "resp_07488b6f78dfa04f016b112d632c8087d2a1abf642990b59a4",
+      "usage": {
+        "inputTokens": 10214,
+        "outputTokens": 881
+      },
+      "error": null
+    },
+    {
+      "n": 32,
+      "experiment": "r1",
+      "key": "08-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "621f7b256ba8ed759b89eb5c9d0b6fe9b8b7eb1f5260e0687df1ca76b0f8a902",
+      "startedAt": "2026-12-03T08:51:07.538Z",
+      "finishedAt": "2026-12-03T08:51:33.170Z",
+      "status": "completed",
+      "responseId": "resp_0a3bef7831d10b31016b112d7c449c87d2b01cbe61b7bef38a",
+      "usage": {
+        "inputTokens": 5685,
+        "outputTokens": 801
+      },
+      "error": null
+    },
+    {
+      "n": 33,
+      "experiment": "r1",
+      "key": "02-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "580cb00f6ccf7bddb4c79e0f44ca63f474f7e2fff393f07141ec23e312ff4507",
+      "startedAt": "2026-12-03T08:51:33.228Z",
+      "finishedAt": "2026-12-03T08:51:56.655Z",
+      "status": "completed",
+      "responseId": "resp_08008c99ab1144b2016b112d95d45487d18bfc7744c5a3304b",
+      "usage": {
+        "inputTokens": 5509,
+        "outputTokens": 769
+      },
+      "error": null
+    },
+    {
+      "n": 34,
+      "experiment": "r1",
+      "key": "22-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b8124b52d628f30cfce1d3c4b4b760c28c98dd194e3e13ca1ff4fe047b28fa82",
+      "startedAt": "2026-12-03T08:51:56.726Z",
+      "finishedAt": "2026-12-03T08:52:11.419Z",
+      "status": "completed",
+      "responseId": "resp_0e2c80c1321834ec016b112dad2c9087d2a8a36d7dbc63c1a6",
+      "usage": {
+        "inputTokens": 7763,
+        "outputTokens": 445
+      },
+      "error": null
+    },
+    {
+      "n": 35,
+      "experiment": "r1",
+      "key": "24-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "32950200b6ad382f3c5ff1092611883aa2325b3045e597dfe8805795e417ba05",
+      "startedAt": "2026-12-03T08:52:11.496Z",
+      "finishedAt": "2026-12-03T08:52:33.789Z",
+      "status": "completed",
+      "responseId": "resp_02c252842946e9b0016b112dbc0b2087d1971c81fe642a9c46",
+      "usage": {
+        "inputTokens": 7672,
+        "outputTokens": 858
+      },
+      "error": null
+    },
+    {
+      "n": 36,
+      "experiment": "r1",
+      "key": "09-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "a17f340158a2437050f0198d872eb9ed6e9150d8f7e011bc03b530305e0d0d83",
+      "startedAt": "2026-12-03T08:52:33.974Z",
+      "finishedAt": "2026-12-03T08:53:04.714Z",
+      "status": "completed",
+      "responseId": "resp_0b99ebe147e6be51016b112dd2680487d2b7a03a0c59e2ce61",
+      "usage": {
+        "inputTokens": 6000,
+        "outputTokens": 966
+      },
+      "error": null
+    },
+    {
+      "n": 37,
+      "experiment": "r1",
+      "key": "01-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+      "startedAt": "2026-12-03T08:53:04.960Z",
+      "finishedAt": "2026-12-03T08:53:36.886Z",
+      "status": "completed",
+      "responseId": "resp_0777a194640fafe0016b112df1694887d1bfe55008a0cf9df8",
+      "usage": {
+        "inputTokens": 7553,
+        "outputTokens": 915
+      },
+      "error": null
+    },
+    {
+      "n": 38,
+      "experiment": "r1",
+      "key": "03-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+      "startedAt": "2026-12-03T08:53:37.127Z",
+      "finishedAt": "2026-12-03T08:53:55.722Z",
+      "status": "completed",
+      "responseId": "resp_0f0d5f7de93ed2e2016b112e1195cc87d28de9d9d8ff391b42",
+      "usage": {
+        "inputTokens": 10333,
+        "outputTokens": 664
+      },
+      "error": null
+    },
+    {
+      "n": 39,
+      "experiment": "r1",
+      "key": "02-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "1754456621d24ef4b6b6f7dc74f223f5772c47ec3b90bc64a2af8e126b385eb4",
+      "startedAt": "2026-12-03T08:53:55.776Z",
+      "finishedAt": "2026-12-03T08:54:15.361Z",
+      "status": "completed",
+      "responseId": "resp_0cb1c6f0ad2a620d016b112e243da087d2a82cb036e19430ee",
+      "usage": {
+        "inputTokens": 5501,
+        "outputTokens": 794
+      },
+      "error": null
+    },
+    {
+      "n": 40,
+      "experiment": "r1",
+      "key": "12-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "6bc35962866595415bbcad1e20a6a6569c8f986a6bb37b3cf0502cb1c9bff89c",
+      "startedAt": "2026-12-03T08:54:15.449Z",
+      "finishedAt": "2026-12-03T08:54:53.568Z",
+      "status": "completed",
+      "responseId": "resp_03cf5d9c61224d11016b112e37de6087d2871342671f13337a",
+      "usage": {
+        "inputTokens": 10779,
+        "outputTokens": 1314
+      },
+      "error": null
+    },
+    {
+      "n": 41,
+      "experiment": "r1",
+      "key": "18-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d5cc3cc8eddad39d4d4e0e770690895e237548f5ccdc3d208e4b10f1c6919611",
+      "startedAt": "2026-12-03T08:54:53.792Z",
+      "finishedAt": "2026-12-03T08:55:14.641Z",
+      "status": "completed",
+      "responseId": "resp_09ec6a8262244e9f016b112e5e4aac87d290a2a890baf9be0f",
+      "usage": {
+        "inputTokens": 6826,
+        "outputTokens": 749
+      },
+      "error": null
+    },
+    {
+      "n": 42,
+      "experiment": "r1",
+      "key": "07-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5d513783a8777ceada3176c3d71176e414fc87a7165e0990558347e6806be518",
+      "startedAt": "2026-12-03T08:55:14.870Z",
+      "finishedAt": "2026-12-03T08:55:39.108Z",
+      "status": "completed",
+      "responseId": "resp_0a30a1657b630f6a016b112e73520487d1b1e881b40ae780cc",
+      "usage": {
+        "inputTokens": 10406,
+        "outputTokens": 897
+      },
+      "error": null
+    },
+    {
+      "n": 43,
+      "experiment": "r1",
+      "key": "26-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+      "startedAt": "2026-12-03T08:55:39.182Z",
+      "finishedAt": "2026-12-03T08:56:07.301Z",
+      "status": "completed",
+      "responseId": "resp_09d0b05d2c005b61016b112e8ba9cc87d19616ddc44b3afbbb",
+      "usage": {
+        "inputTokens": 9088,
+        "outputTokens": 804
+      },
+      "error": null
+    },
+    {
+      "n": 44,
+      "experiment": "r1",
+      "key": "17-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "35d6b8aefa1e29f16cce0eb2c71ecdd930fa910277f806ae48cd85090dc5f5d9",
+      "startedAt": "2026-12-03T08:56:07.399Z",
+      "finishedAt": "2026-12-03T08:56:41.963Z",
+      "status": "completed",
+      "responseId": "resp_0a2c74be162a9a5b016b112ea7d63087d19d344e4a9eb3581d",
+      "usage": {
+        "inputTokens": 11028,
+        "outputTokens": 1108
+      },
+      "error": null
+    },
+    {
+      "n": 45,
+      "experiment": "r1",
+      "key": "06-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9739b6066b9c69d8ee35af45571097e56d4a834537af52f64403ee42003e99bc",
+      "startedAt": "2026-12-03T08:56:42.224Z",
+      "finishedAt": "2026-12-03T08:57:11.688Z",
+      "status": "completed",
+      "responseId": "resp_08c12c9f7f3c385e016b112ecab95487d18f43a29d367d30c6",
+      "usage": {
+        "inputTokens": 12109,
+        "outputTokens": 1112
+      },
+      "error": null
+    },
+    {
+      "n": 46,
+      "experiment": "r1",
+      "key": "30-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "c82067cb552e9be3f923418be4d5c0325859204c52adb10c2e97b72670d419ed",
+      "startedAt": "2026-12-03T08:57:11.749Z",
+      "finishedAt": "2026-12-03T08:57:37.480Z",
+      "status": "completed",
+      "responseId": "resp_03e220319acc0a73016b112ee8392c87d18ed18a9bdc0e3485",
+      "usage": {
+        "inputTokens": 6935,
+        "outputTokens": 771
+      },
+      "error": null
+    },
+    {
+      "n": 47,
+      "experiment": "r1",
+      "key": "20-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "48c8a3853503b3c6e335a014ddae5017c6a45d1da7fff775661162487be36553",
+      "startedAt": "2026-12-03T08:57:37.713Z",
+      "finishedAt": "2026-12-03T08:57:38.671Z",
+      "status": "failed",
+      "responseId": null,
+      "usage": null,
+      "error": "Responses ended with error; no decision was accepted."
+    },
+    {
+      "n": 48,
+      "experiment": "r1",
+      "key": "20-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "48c8a3853503b3c6e335a014ddae5017c6a45d1da7fff775661162487be36553",
+      "startedAt": "2026-12-03T08:58:38.674Z",
+      "finishedAt": "2026-12-03T08:59:09.798Z",
+      "status": "completed",
+      "responseId": "resp_0c01edfe48b463a7016b112f3f56e087d2837e11b7c631090e",
+      "usage": {
+        "inputTokens": 8680,
+        "outputTokens": 854
+      },
+      "error": null
+    },
+    {
+      "n": 49,
+      "experiment": "r1",
+      "key": "29-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "a937fad284a74ee12bd9dcb65d8bb91bc698f1403b9a7cd7fbf386408a133aaf",
+      "startedAt": "2026-12-03T08:59:10.074Z",
+      "finishedAt": "2026-12-03T08:59:39.271Z",
+      "status": "completed",
+      "responseId": "resp_0b2eabf354ae36e1016b112f5e7dcc87d2b2c848f5507642f6",
+      "usage": {
+        "inputTokens": 11443,
+        "outputTokens": 948
+      },
+      "error": null
+    },
+    {
+      "n": 50,
+      "experiment": "r1",
+      "key": "03-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "18b8a48f2f83b2a1d6b32f8c82ea8d5d06c864bb9c9b65746b5e079b26f1997a",
+      "startedAt": "2026-12-03T08:59:39.482Z",
+      "finishedAt": "2026-12-03T09:00:01.321Z",
+      "status": "completed",
+      "responseId": "resp_0da771f44a2a874b016b112f7bfdfc87d2a7efa1e425ada91b",
+      "usage": {
+        "inputTokens": 10338,
+        "outputTokens": 809
+      },
+      "error": null
+    },
+    {
+      "n": 51,
+      "experiment": "r1",
+      "key": "30-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "3790e89033bf3f301b56c9b4590965382e7e06ca9ba97acfe85e1cae97c3af0d",
+      "startedAt": "2026-12-03T09:00:01.384Z",
+      "finishedAt": "2026-12-03T09:00:33.216Z",
+      "status": "completed",
+      "responseId": "resp_089a1db3a0665b41016b112f91d86887d28721cc4503315140",
+      "usage": {
+        "inputTokens": 6943,
+        "outputTokens": 901
+      },
+      "error": null
+    },
+    {
+      "n": 52,
+      "experiment": "r1",
+      "key": "27-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7d71b93a824c4a42c980ca49e1da0abbdd1639c4a26c64f6aee664367aaf5fd8",
+      "startedAt": "2026-12-03T09:00:33.292Z",
+      "finishedAt": "2026-12-03T09:00:51.589Z",
+      "status": "completed",
+      "responseId": "resp_0ec8c8d0ec7bde62016b112fb1ce1087d192b80e001d2002f3",
+      "usage": {
+        "inputTokens": 8994,
+        "outputTokens": 803
+      },
+      "error": null
+    },
+    {
+      "n": 53,
+      "experiment": "r1",
+      "key": "05-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+      "startedAt": "2026-12-03T09:00:51.768Z",
+      "finishedAt": "2026-12-03T09:01:23.080Z",
+      "status": "completed",
+      "responseId": "resp_06c8f456ca793a49016b112fc4380087d29aded61e62a6a7e1",
+      "usage": {
+        "inputTokens": 5429,
+        "outputTokens": 902
+      },
+      "error": null
+    },
+    {
+      "n": 54,
+      "experiment": "r1",
+      "key": "36-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+      "startedAt": "2026-12-03T09:01:23.349Z",
+      "finishedAt": "2026-12-03T09:01:48.113Z",
+      "status": "completed",
+      "responseId": "resp_033c82815d18f403016b112fe3e0b487d28186bd9f163e7859",
+      "usage": {
+        "inputTokens": 9755,
+        "outputTokens": 705
+      },
+      "error": null
+    },
+    {
+      "n": 55,
+      "experiment": "r1",
+      "key": "12-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d283fd5736b2f05651e8941bae4c54d6863a597bac731607ba3102263f9ee20c",
+      "startedAt": "2026-12-03T09:01:48.207Z",
+      "finishedAt": "2026-12-03T09:02:22.546Z",
+      "status": "completed",
+      "responseId": "resp_041d7d62442c2f8e016b112ffcb8cc87d1833b84b2efd764c5",
+      "usage": {
+        "inputTokens": 10791,
+        "outputTokens": 1163
+      },
+      "error": null
+    },
+    {
+      "n": 56,
+      "experiment": "r1",
+      "key": "13-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b894a8215634c88c20e4ee96fcf0ea753bf6b6a5be03d16061c218338d4669de",
+      "startedAt": "2026-12-03T09:02:22.626Z",
+      "finishedAt": "2026-12-03T09:02:59.776Z",
+      "status": "completed",
+      "responseId": "resp_04721202a6dd35fe016b11301f1b6087d1887facb754081433",
+      "usage": {
+        "inputTokens": 9127,
+        "outputTokens": 1182
+      },
+      "error": null
+    },
+    {
+      "n": 57,
+      "experiment": "r1",
+      "key": "01-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "4417d7812c3d3c336c34dd1ff203617fb6b5453764688e442407c427a8881620",
+      "startedAt": "2026-12-03T09:03:00.010Z",
+      "finishedAt": "2026-12-03T09:03:24.196Z",
+      "status": "completed",
+      "responseId": "resp_0657549561ba269b016b1130446fbc87d29f66f2c490fdd91d",
+      "usage": {
+        "inputTokens": 7545,
+        "outputTokens": 723
+      },
+      "error": null
+    },
+    {
+      "n": 58,
+      "experiment": "r1",
+      "key": "13-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "0bb3cf8fe31c822f577ce449468197ca88d3f6cfa215b27be5b52ee59c8a8cf7",
+      "startedAt": "2026-12-03T09:03:24.410Z",
+      "finishedAt": "2026-12-03T09:03:51.410Z",
+      "status": "completed",
+      "responseId": "resp_008a6fc520e340e2016b11305ce5ac87d1b0bd0fcf5754330b",
+      "usage": {
+        "inputTokens": 9139,
+        "outputTokens": 858
+      },
+      "error": null
+    },
+    {
+      "n": 59,
+      "experiment": "r1",
+      "key": "35-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7821b0254cdcedd4e91213e2b355be6d19d48b78b00fd909032be60eefaf9998",
+      "startedAt": "2026-12-03T09:03:51.496Z",
+      "finishedAt": "2026-12-03T09:04:17.284Z",
+      "status": "completed",
+      "responseId": "resp_03cc1ffe86591f75016b1130784d3c87d2b6c9b3067fe98906",
+      "usage": {
+        "inputTokens": 10914,
+        "outputTokens": 808
+      },
+      "error": null
+    },
+    {
+      "n": 60,
+      "experiment": "r1",
+      "key": "29-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+      "startedAt": "2026-12-03T09:04:17.392Z",
+      "finishedAt": "2026-12-03T09:04:45.098Z",
+      "status": "completed",
+      "responseId": "resp_05c984f8c6f14437016b113091dc2087d1bbcbb0fb22b09eb2",
+      "usage": {
+        "inputTokens": 11455,
+        "outputTokens": 885
+      },
+      "error": null
+    },
+    {
+      "n": 61,
+      "experiment": "r1",
+      "key": "24-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "2f5cae60766c9e359b7e1052942784cd2031b223999ddf3b3fc092f0977924f2",
+      "startedAt": "2026-12-03T09:04:45.168Z",
+      "finishedAt": "2026-12-03T09:05:14.665Z",
+      "status": "completed",
+      "responseId": "resp_098b18a7be5ef992016b1130ae3dc487d1a89110a79b3335ce",
+      "usage": {
+        "inputTokens": 7677,
+        "outputTokens": 908
+      },
+      "error": null
+    },
+    {
+      "n": 62,
+      "experiment": "r1",
+      "key": "17-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "92f72a3e9571016785fc1bd477360c2802ee7d114b8b8841e2a16570686227c2",
+      "startedAt": "2026-12-03T09:05:14.764Z",
+      "finishedAt": "2026-12-03T09:05:48.789Z",
+      "status": "completed",
+      "responseId": "resp_0aaa8de11c4213c1016b1130cb4a1087d1909e8bff60e3f548",
+      "usage": {
+        "inputTokens": 11015,
+        "outputTokens": 1097
+      },
+      "error": null
+    },
+    {
+      "n": 63,
+      "experiment": "r1",
+      "key": "07-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+      "startedAt": "2026-12-03T09:05:48.884Z",
+      "finishedAt": "2026-12-03T09:06:15.455Z",
+      "status": "completed",
+      "responseId": "resp_0beb16cd89164b1e016b1130ed90dc87d28209be0a9cf5695a",
+      "usage": {
+        "inputTokens": 10414,
+        "outputTokens": 898
+      },
+      "error": null
+    },
+    {
+      "n": 64,
+      "experiment": "r1",
+      "key": "16-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "3307f3e701c1f43f380bbae4655c3aabc9c133de4207c40b3f3d09dbc31ce18e",
+      "startedAt": "2026-12-03T09:06:15.533Z",
+      "finishedAt": "2026-12-03T09:06:43.414Z",
+      "status": "completed",
+      "responseId": "resp_0f043f986dc81af7016b11310823e487d1b22bdb7e92659913",
+      "usage": {
+        "inputTokens": 8908,
+        "outputTokens": 904
+      },
+      "error": null
+    },
+    {
+      "n": 65,
+      "experiment": "r1",
+      "key": "03-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d01cf92b19eff219c470fb85abd8cdea46ab6d7a589f8bceda895ac485c4ccb0",
+      "startedAt": "2026-12-03T09:06:43.500Z",
+      "finishedAt": "2026-12-03T09:07:10.366Z",
+      "status": "completed",
+      "responseId": "resp_082f5105b38f8ba2016b113124274887d19b72b453a3c53cac",
+      "usage": {
+        "inputTokens": 10325,
+        "outputTokens": 849
+      },
+      "error": null
+    },
+    {
+      "n": 66,
+      "experiment": "r1",
+      "key": "06-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e081cd54540efea47af6f63341e9de61e23d6ba8022e8d11ab068c13c94b7193",
+      "startedAt": "2026-12-03T09:07:10.597Z",
+      "finishedAt": "2026-12-03T09:07:41.490Z",
+      "status": "completed",
+      "responseId": "resp_018e642cfbb8af85016b11313f12b487d18b2a5381473a10e6",
+      "usage": {
+        "inputTokens": 12113,
+        "outputTokens": 1147
+      },
+      "error": null
+    },
+    {
+      "n": 67,
+      "experiment": "r1",
+      "key": "38-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "ebbf0fc34f5d62b880ac573bcbe32b637d85a2612bd4ec297ec5e32f5285f2d7",
+      "startedAt": "2026-12-03T09:07:41.566Z",
+      "finishedAt": "2026-12-03T09:08:01.942Z",
+      "status": "completed",
+      "responseId": "resp_06dfa3a0c2be1a63016b11315e350887d283aa6d749221ee96",
+      "usage": {
+        "inputTokens": 8761,
+        "outputTokens": 638
+      },
+      "error": null
+    },
+    {
+      "n": 68,
+      "experiment": "r1",
+      "key": "29-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "f5b1eaee0219bd575ceb3cea2bf543aee79ad4a64b5c5185c3126e23f6829c9d",
+      "startedAt": "2026-12-03T09:08:02.042Z",
+      "finishedAt": "2026-12-03T09:08:34.294Z",
+      "status": "completed",
+      "responseId": "resp_0963c308039dc2c0016b1131729e0487d2aa3b72e30a186a89",
+      "usage": {
+        "inputTokens": 11451,
+        "outputTokens": 1004
+      },
+      "error": null
+    },
+    {
+      "n": 69,
+      "experiment": "r1",
+      "key": "28-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7ed02288bd67f016ac848f7fc3ae8a058be74f4bee2070ae5dc5236ca0c417fa",
+      "startedAt": "2026-12-03T09:08:34.364Z",
+      "finishedAt": "2026-12-03T09:08:49.561Z",
+      "status": "completed",
+      "responseId": "resp_0688bda3fa05aac9016b113192f85c87d281ac9132d661770c",
+      "usage": {
+        "inputTokens": 8395,
+        "outputTokens": 616
+      },
+      "error": null
+    },
+    {
+      "n": 70,
+      "experiment": "r1",
+      "key": "38-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5ef5e7b68d8d1789d42456b771b911781da6c6b16f8fa90c459b9fd3a7584ced",
+      "startedAt": "2026-12-03T09:08:49.637Z",
+      "finishedAt": "2026-12-03T09:09:16.113Z",
+      "status": "completed",
+      "responseId": "resp_0ecdb1ac93dd97ae016b1131a21a7887d2b3acfb688f1a43e7",
+      "usage": {
+        "inputTokens": 8773,
+        "outputTokens": 774
+      },
+      "error": null
+    },
+    {
+      "n": 71,
+      "experiment": "r1",
+      "key": "16-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "278e5014a466b08e1a6bc6e0212b4b4c0fcd0b009c06b18f6de9e9ba4509205f",
+      "startedAt": "2026-12-03T09:09:16.192Z",
+      "finishedAt": "2026-12-03T09:09:51.781Z",
+      "status": "completed",
+      "responseId": "resp_0453248dd50f9a44016b1131bc9ce887d19ddf959b360497db",
+      "usage": {
+        "inputTokens": 8896,
+        "outputTokens": 1099
+      },
+      "error": null
+    },
+    {
+      "n": 72,
+      "experiment": "r1",
+      "key": "34-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d986372c53d9f5a86316b558422008eff6ae36f60a1fa617c72e5545515f1a2f",
+      "startedAt": "2026-12-03T09:09:52.048Z",
+      "finishedAt": "2026-12-03T09:10:23.122Z",
+      "status": "completed",
+      "responseId": "resp_07f4ee994a05361a016b1131e08e4087d2971ed08b1118a938",
+      "usage": {
+        "inputTokens": 10222,
+        "outputTokens": 1049
+      },
+      "error": null
+    },
+    {
+      "n": 73,
+      "experiment": "r1",
+      "key": "27-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "53f6f425085b9da5950f6d1d81c1042cd34e68a46a4f08f43ec24df15fa87797",
+      "startedAt": "2026-12-03T09:10:23.210Z",
+      "finishedAt": "2026-12-03T09:10:36.815Z",
+      "status": "completed",
+      "responseId": "resp_03bfd9109b54d210016b1131ffb1e087d2b54c5f25b929e099",
+      "usage": {
+        "inputTokens": 9002,
+        "outputTokens": 483
+      },
+      "error": null
+    },
+    {
+      "n": 74,
+      "experiment": "r1",
+      "key": "33-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7b665e348ba0ebdcf0cf298a4a95a414232698f258ff90c178656e94c915e5bb",
+      "startedAt": "2026-12-03T09:10:37.083Z",
+      "finishedAt": "2026-12-03T09:11:10.307Z",
+      "status": "completed",
+      "responseId": "resp_0e2299f32f73b599016b11320d9a5887d2af9b8c27058e4ab7",
+      "usage": {
+        "inputTokens": 9224,
+        "outputTokens": 1072
+      },
+      "error": null
+    },
+    {
+      "n": 75,
+      "experiment": "r1",
+      "key": "33-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+      "startedAt": "2026-12-03T09:11:10.391Z",
+      "finishedAt": "2026-12-03T09:11:44.540Z",
+      "status": "completed",
+      "responseId": "resp_0571fb762b40a5f9016b11322ee38087d2a70cebe659a7341a",
+      "usage": {
+        "inputTokens": 9228,
+        "outputTokens": 1176
+      },
+      "error": null
+    },
+    {
+      "n": 76,
+      "experiment": "r1",
+      "key": "36-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "48079ac86faf36823348c4933bbf9a0eed795481a8d17a717a04188a22ac33ec",
+      "startedAt": "2026-12-03T09:11:44.805Z",
+      "finishedAt": "2026-12-03T09:12:06.871Z",
+      "status": "completed",
+      "responseId": "resp_0e5291723d24744e016b113251789c87d18601e699698ce17b",
+      "usage": {
+        "inputTokens": 9742,
+        "outputTokens": 727
+      },
+      "error": null
+    },
+    {
+      "n": 77,
+      "experiment": "r1",
+      "key": "38-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "c37bcde7330cfb420af77957cd2642876e4a88ebeb4067448556d478a612933d",
+      "startedAt": "2026-12-03T09:12:06.960Z",
+      "finishedAt": "2026-12-03T09:12:23.972Z",
+      "status": "completed",
+      "responseId": "resp_06cc1c70f2505a21016b11326790ec87d19ab0613b2664f549",
+      "usage": {
+        "inputTokens": 8769,
+        "outputTokens": 621
+      },
+      "error": null
+    },
+    {
+      "n": 78,
+      "experiment": "r1",
+      "key": "08-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "2fcd0173bc91eb794f13e575ef975fe69838cc87d70b9ac43e3bc984c793f14c",
+      "startedAt": "2026-12-03T09:12:24.035Z",
+      "finishedAt": "2026-12-03T09:12:43.152Z",
+      "status": "completed",
+      "responseId": "resp_03061175bdccc932016b11327878f487d294b7b3d597bbbfdd",
+      "usage": {
+        "inputTokens": 5693,
+        "outputTokens": 720
+      },
+      "error": null
+    },
+    {
+      "n": 79,
+      "experiment": "r1",
+      "key": "14-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+      "startedAt": "2026-12-03T09:12:43.392Z",
+      "finishedAt": "2026-12-03T09:13:22.302Z",
+      "status": "completed",
+      "responseId": "resp_0971ad463eeeb4f6016b11328bf16087d1bd9610668a60828a",
+      "usage": {
+        "inputTokens": 7957,
+        "outputTokens": 1143
+      },
+      "error": null
+    },
+    {
+      "n": 80,
+      "experiment": "r1",
+      "key": "27-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "24073fb8a08c96f7cb796d05935e66841129078855aae3f1e816a1a70248c183",
+      "startedAt": "2026-12-03T09:13:22.371Z",
+      "finishedAt": "2026-12-03T09:13:42.446Z",
+      "status": "completed",
+      "responseId": "resp_068b8fcf495d31b6016b1132b2d85087d1af50e125a41fe15e",
+      "usage": {
+        "inputTokens": 9006,
+        "outputTokens": 817
+      },
+      "error": null
+    },
+    {
+      "n": 81,
+      "experiment": "r1",
+      "key": "04-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+      "startedAt": "2026-12-03T09:13:42.523Z",
+      "finishedAt": "2026-12-03T09:14:05.593Z",
+      "status": "completed",
+      "responseId": "resp_0743463bf58fdd79016b1132c79ae087d2af8484a11f75b991",
+      "usage": {
+        "inputTokens": 8817,
+        "outputTokens": 784
+      },
+      "error": null
+    },
+    {
+      "n": 82,
+      "experiment": "r1",
+      "key": "08-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "efd2004cf17ce23df155a13bbdf5aaf3cf6d0e8d8296b9c34eb62607b6fa1c17",
+      "startedAt": "2026-12-03T09:14:05.819Z",
+      "finishedAt": "2026-12-03T09:14:40.836Z",
+      "status": "completed",
+      "responseId": "resp_0963b420821d0e86016b1132de38a087d2bfab7f719105c0c2",
+      "usage": {
+        "inputTokens": 5698,
+        "outputTokens": 1002
+      },
+      "error": null
+    },
+    {
+      "n": 83,
+      "experiment": "r1",
+      "key": "28-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+      "startedAt": "2026-12-03T09:14:40.909Z",
+      "finishedAt": "2026-12-03T09:14:58.120Z",
+      "status": "completed",
+      "responseId": "resp_07bed781985dfe01016b113301656887d1840038247aca9c4f",
+      "usage": {
+        "inputTokens": 8399,
+        "outputTokens": 663
+      },
+      "error": null
+    },
+    {
+      "n": 84,
+      "experiment": "r1",
+      "key": "02-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "895586155c4b783edede2a86133fcb66d2c3bfd432ce1a5bb1fe04f32aa74b2e",
+      "startedAt": "2026-12-03T09:14:58.178Z",
+      "finishedAt": "2026-12-03T09:15:18.984Z",
+      "status": "completed",
+      "responseId": "resp_00d5753a493aaf32016b113312bfc887d28aa1b9bd12e8aa36",
+      "usage": {
+        "inputTokens": 5513,
+        "outputTokens": 743
+      },
+      "error": null
+    },
+    {
+      "n": 85,
+      "experiment": "r1",
+      "key": "25-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "62018be3d365daf7a9dcec3d247997572dbdd94e536ee9038a589fec86784738",
+      "startedAt": "2026-12-03T09:15:19.220Z",
+      "finishedAt": "2026-12-03T09:15:35.511Z",
+      "status": "completed",
+      "responseId": "resp_00c5ba75dc2e1c93016b113327a9dc87d193dd733a42bb0968",
+      "usage": {
+        "inputTokens": 7916,
+        "outputTokens": 576
+      },
+      "error": null
+    },
+    {
+      "n": 86,
+      "experiment": "r1",
+      "key": "22-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5149d144b15f3fc1fbf87a96fd5164175e4a6c8761fa37f690887cb927eb39e6",
+      "startedAt": "2026-12-03T09:15:35.779Z",
+      "finishedAt": "2026-12-03T09:15:48.912Z",
+      "status": "completed",
+      "responseId": "resp_0939f23fa4025c09016b11333834f887d29b5bc54f420fb300",
+      "usage": {
+        "inputTokens": 7751,
+        "outputTokens": 477
+      },
+      "error": null
+    },
+    {
+      "n": 87,
+      "experiment": "r1",
+      "key": "37-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "99f4655f5c2f29bb84b0631efb5a1c89f6a965600ce331a601d5064c96bd3fcd",
+      "startedAt": "2026-12-03T09:15:49.126Z",
+      "finishedAt": "2026-12-03T09:16:11.125Z",
+      "status": "completed",
+      "responseId": "resp_05766368bff1872c016b113345a44087d19230c9653eb4fd32",
+      "usage": {
+        "inputTokens": 7786,
+        "outputTokens": 699
+      },
+      "error": null
+    },
+    {
+      "n": 88,
+      "experiment": "r1",
+      "key": "24-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "039f0e378993c0310b826ddd79c2b2e669aba1603ef23ede04492b6665b708dc",
+      "startedAt": "2026-12-03T09:16:11.193Z",
+      "finishedAt": "2026-12-03T09:16:33.574Z",
+      "status": "completed",
+      "responseId": "resp_0b6ade35b8460ee0016b11335bb39887d1b2ee1ceca10ffcd7",
+      "usage": {
+        "inputTokens": 7664,
+        "outputTokens": 891
+      },
+      "error": null
+    },
+    {
+      "n": 89,
+      "experiment": "r1",
+      "key": "34-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+      "startedAt": "2026-12-03T09:16:33.672Z",
+      "finishedAt": "2026-12-03T09:16:58.805Z",
+      "status": "completed",
+      "responseId": "resp_0b5968f8118cb534016b113372175887d1a5cdf386fc05b25c",
+      "usage": {
+        "inputTokens": 10226,
+        "outputTokens": 702
+      },
+      "error": null
+    },
+    {
+      "n": 90,
+      "experiment": "r1",
+      "key": "35-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+      "startedAt": "2026-12-03T09:16:59.039Z",
+      "finishedAt": "2026-12-03T09:17:24.410Z",
+      "status": "completed",
+      "responseId": "resp_0d8fde36d5aead19016b11338ba3a087d28ab90728358e6299",
+      "usage": {
+        "inputTokens": 10918,
+        "outputTokens": 708
+      },
+      "error": null
+    },
+    {
+      "n": 91,
+      "experiment": "r1",
+      "key": "14-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "c0468da4ea6076f9f743fec1672e0db67e978e3f2ca7cabe3d4d355036ff7734",
+      "startedAt": "2026-12-03T09:17:24.619Z",
+      "finishedAt": "2026-12-03T09:17:59.799Z",
+      "status": "completed",
+      "responseId": "resp_05b4284053e98345016b1133a516b887d2936e992a4c5002c4",
+      "usage": {
+        "inputTokens": 7961,
+        "outputTokens": 1225
+      },
+      "error": null
+    },
+    {
+      "n": 92,
+      "experiment": "r1",
+      "key": "23-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9b994f8ba549868eea8f86e4fabef23695cd802cb65a2f342ebb85ed979be836",
+      "startedAt": "2026-12-03T09:18:00.051Z",
+      "finishedAt": "2026-12-03T09:18:29.070Z",
+      "status": "completed",
+      "responseId": "resp_000b846ca47cb155016b1133c882c087d195230ef533a2d725",
+      "usage": {
+        "inputTokens": 7879,
+        "outputTokens": 1013
+      },
+      "error": null
+    },
+    {
+      "n": 93,
+      "experiment": "r1",
+      "key": "16-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "19a94173dfec55354241c949fefff78ccc3e2003b6e826efc6b447c9ff9168e1",
+      "startedAt": "2026-12-03T09:18:29.148Z",
+      "finishedAt": "2026-12-03T09:19:11.426Z",
+      "status": "completed",
+      "responseId": "resp_0d7e9b07b38df51e016b1133e5a3d887d2a6f8a26dd477ef9a",
+      "usage": {
+        "inputTokens": 8904,
+        "outputTokens": 1114
+      },
+      "error": null
+    },
+    {
+      "n": 94,
+      "experiment": "r1",
+      "key": "05-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "da8437807b13a578ef341c2a436d845a4e8aeedce4b51485bc71c11b84c47fe9",
+      "startedAt": "2026-12-03T09:19:11.606Z",
+      "finishedAt": "2026-12-03T09:19:35.279Z",
+      "status": "completed",
+      "responseId": "resp_0cb6c798c49d2f02016b11341019f087d282972c31cf9133f6",
+      "usage": {
+        "inputTokens": 5433,
+        "outputTokens": 738
+      },
+      "error": null
+    },
+    {
+      "n": 95,
+      "experiment": "r1",
+      "key": "31-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "59057a86df405468c0eade90c59a92fa24bce7e25ac9fe36bfe37c15c54a940e",
+      "startedAt": "2026-12-03T09:19:35.528Z",
+      "finishedAt": "2026-12-03T09:19:55.757Z",
+      "status": "completed",
+      "responseId": "resp_08232274b1872e20016b113428032887d291d6b142c2ca1f17",
+      "usage": {
+        "inputTokens": 7517,
+        "outputTokens": 642
+      },
+      "error": null
+    },
+    {
+      "n": 96,
+      "experiment": "r1",
+      "key": "10-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d7f9f098f291823cb52b7b0d6f79a0bd177acbdf5a5365026b4c3b35d7977a68",
+      "startedAt": "2026-12-03T09:19:55.853Z",
+      "finishedAt": "2026-12-03T09:20:33.513Z",
+      "status": "completed",
+      "responseId": "resp_0f5a5abd41c42375016b11343c68cc87d2b6ece33a6228558c",
+      "usage": {
+        "inputTokens": 10826,
+        "outputTokens": 1230
+      },
+      "error": null
+    },
+    {
+      "n": 97,
+      "experiment": "r1",
+      "key": "31-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "eeac53213a1ded68d7e702368de99667b19ac2326896c1eceb7378e0827d42df",
+      "startedAt": "2026-12-03T09:20:33.580Z",
+      "finishedAt": "2026-12-03T09:20:54.071Z",
+      "status": "completed",
+      "responseId": "resp_0afbc0dff7fe49f0016b113461fda887d18f5e534aa289f9bf",
+      "usage": {
+        "inputTokens": 7525,
+        "outputTokens": 573
+      },
+      "error": null
+    },
+    {
+      "n": 98,
+      "experiment": "r1",
+      "key": "15-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "1e4eb3e55048da1f26206f25956ad81fdb461ec14b7b141b809d042a7fbad300",
+      "startedAt": "2026-12-03T09:20:54.272Z",
+      "finishedAt": "2026-12-03T09:21:14.175Z",
+      "status": "completed",
+      "responseId": "resp_0e8d811f09ff7139016b113476d87487d18003258ec609ce09",
+      "usage": {
+        "inputTokens": 9896,
+        "outputTokens": 875
+      },
+      "error": null
+    },
+    {
+      "n": 99,
+      "experiment": "r1",
+      "key": "35-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b7f0a928b66eb915acc784cd7cb3a1eb3ab052509cdf8f277d090674504be5fe",
+      "startedAt": "2026-12-03T09:21:14.257Z",
+      "finishedAt": "2026-12-03T09:21:44.256Z",
+      "status": "completed",
+      "responseId": "resp_01420a2b8a2073c7016b11348aae6487d291c1fedcd970da51",
+      "usage": {
+        "inputTokens": 10906,
+        "outputTokens": 944
+      },
+      "error": null
+    },
+    {
+      "n": 100,
+      "experiment": "r1",
+      "key": "21-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "f1eccbd111b2b556512c311cc5494eda43b9db034d301ce40c290ea7b466e74e",
+      "startedAt": "2026-12-03T09:21:44.315Z",
+      "finishedAt": "2026-12-03T09:22:00.743Z",
+      "status": "completed",
+      "responseId": "resp_0e89cc3ea660b57c016b1134a8ddd087d188a2bb61d8c7ab6b",
+      "usage": {
+        "inputTokens": 8081,
+        "outputTokens": 548
+      },
+      "error": null
+    },
+    {
+      "n": 101,
+      "experiment": "r1",
+      "key": "19-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "01fa9256ef95a2e9c5166a24380bec9167025408286b33db37a69487fc022b3f",
+      "startedAt": "2026-12-03T09:22:00.825Z",
+      "finishedAt": "2026-12-03T09:22:35.437Z",
+      "status": "completed",
+      "responseId": "resp_0518935e04600459016b1134b9542087d1a6102925486b262c",
+      "usage": {
+        "inputTokens": 9516,
+        "outputTokens": 1139
+      },
+      "error": null
+    },
+    {
+      "n": 102,
+      "experiment": "r1",
+      "key": "32-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7dab39af1b13dad77f05b73e709f7deea6c70a6fc49a28bf4011f1cb94f1e7ba",
+      "startedAt": "2026-12-03T09:22:35.529Z",
+      "finishedAt": "2026-12-03T09:22:58.832Z",
+      "status": "completed",
+      "responseId": "resp_068b1d09406b548d016b1134dbf03487d2955d4d0128c2539e",
+      "usage": {
+        "inputTokens": 10096,
+        "outputTokens": 761
+      },
+      "error": null
+    },
+    {
+      "n": 103,
+      "experiment": "r1",
+      "key": "32-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+      "startedAt": "2026-12-03T09:22:58.918Z",
+      "finishedAt": "2026-12-03T09:23:30.024Z",
+      "status": "completed",
+      "responseId": "resp_04c1988a073e8927016b1134f3a69487d29be13c561ec6e9cd",
+      "usage": {
+        "inputTokens": 10108,
+        "outputTokens": 798
+      },
+      "error": null
+    },
+    {
+      "n": 104,
+      "experiment": "r1",
+      "key": "23-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7dda6d932b73af3336a090bf97c372c0f0b63b89789e710a952e3dc30ab2e574",
+      "startedAt": "2026-12-03T09:23:30.091Z",
+      "finishedAt": "2026-12-03T09:23:53.518Z",
+      "status": "completed",
+      "responseId": "resp_0b08712f0d08c161016b113512824887d1beea97551caceea0",
+      "usage": {
+        "inputTokens": 7871,
+        "outputTokens": 722
+      },
+      "error": null
+    },
+    {
+      "n": 105,
+      "experiment": "r1",
+      "key": "28-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "41479043ead9b1590279997d5daf20b809359725757d068e8373accc78f6a7f0",
+      "startedAt": "2026-12-03T09:23:53.737Z",
+      "finishedAt": "2026-12-03T09:24:12.738Z",
+      "status": "completed",
+      "responseId": "resp_0eff5587c52cb360016b11352a304887d2a821ad6e5380e866",
+      "usage": {
+        "inputTokens": 8387,
+        "outputTokens": 695
+      },
+      "error": null
+    },
+    {
+      "n": 106,
+      "experiment": "r1",
+      "key": "01-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "85b321f986215280e8373994ed594c59ca60f43492820ded82c20d10da7b708d",
+      "startedAt": "2026-12-03T09:24:12.944Z",
+      "finishedAt": "2026-12-03T09:24:42.364Z",
+      "status": "completed",
+      "responseId": "resp_05e9750ce5fe816f016b11353d74c887d1a0b87d53d14acd53",
+      "usage": {
+        "inputTokens": 7557,
+        "outputTokens": 824
+      },
+      "error": null
+    },
+    {
+      "n": 107,
+      "experiment": "r1",
+      "key": "39-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "46f775c6915f69755f35cc97fd6d37efd51bc2a11fb1f655efbc208d43b77f99",
+      "startedAt": "2026-12-03T09:24:42.434Z",
+      "finishedAt": "2026-12-03T09:25:05.211Z",
+      "status": "completed",
+      "responseId": "resp_0856d1af3fbe0091016b11355ae88087d19836a7b4fb654373",
+      "usage": {
+        "inputTokens": 8120,
+        "outputTokens": 661
+      },
+      "error": null
+    },
+    {
+      "n": 108,
+      "experiment": "r1",
+      "key": "11-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "47135464d940bbedf585180c9c4a6c55d3f55fd8266a1eb3b0d86c3d0c0daeb2",
+      "startedAt": "2026-12-03T09:25:05.414Z",
+      "finishedAt": "2026-12-03T09:25:41.249Z",
+      "status": "completed",
+      "responseId": "resp_005d81415fcbfd95016b113571e6b087d1aa3fdfb61e6d05aa",
+      "usage": {
+        "inputTokens": 7728,
+        "outputTokens": 1078
+      },
+      "error": null
+    },
+    {
+      "n": 109,
+      "experiment": "r1",
+      "key": "31-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+      "startedAt": "2026-12-03T09:25:41.317Z",
+      "finishedAt": "2026-12-03T09:26:06.642Z",
+      "status": "completed",
+      "responseId": "resp_046ea65bfc443777016b113595d62087d2901c23c3318e5e62",
+      "usage": {
+        "inputTokens": 7529,
+        "outputTokens": 775
+      },
+      "error": null
+    },
+    {
+      "n": 110,
+      "experiment": "r1",
+      "key": "15-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "2b3d028225ef4910299ef534df192e8e22c41c6c4b1041d13d7726013ce2ec3e",
+      "startedAt": "2026-12-03T09:26:06.731Z",
+      "finishedAt": "2026-12-03T09:26:21.872Z",
+      "status": "completed",
+      "responseId": "resp_0e5fb3c29fc5f8fd016b1135af48e887d1bf010af67a65bc19",
+      "usage": {
+        "inputTokens": 9900,
+        "outputTokens": 570
+      },
+      "error": null
+    },
+    {
+      "n": 111,
+      "experiment": "r1",
+      "key": "11-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d7e54fcc7a429099185e1b02517f51e4489d2e125eace356820de47f045a9d2a",
+      "startedAt": "2026-12-03T09:26:21.941Z",
+      "finishedAt": "2026-12-03T09:26:53.371Z",
+      "status": "completed",
+      "responseId": "resp_0ccd331060518123016b1135be62f087d1955d5907020f6667",
+      "usage": {
+        "inputTokens": 7736,
+        "outputTokens": 925
+      },
+      "error": null
+    },
+    {
+      "n": 112,
+      "experiment": "r1",
+      "key": "07-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "36f11fe33bc264b26523d2843e08c5505b0f2e915a94143adafb0b19c9453ff4",
+      "startedAt": "2026-12-03T09:26:53.623Z",
+      "finishedAt": "2026-12-03T09:27:21.860Z",
+      "status": "completed",
+      "responseId": "resp_0eb0a17fb726923a016b1135de126c87d2b4f10196270bc745",
+      "usage": {
+        "inputTokens": 10418,
+        "outputTokens": 1008
+      },
+      "error": null
+    },
+    {
+      "n": 113,
+      "experiment": "r1",
+      "key": "17-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "eda61e2839c812fb9d2e91ce6dea767ab21c3ed87a3464fd4051f3e79f923f2d",
+      "startedAt": "2026-12-03T09:27:21.957Z",
+      "finishedAt": "2026-12-03T09:27:22.710Z",
+      "status": "failed",
+      "responseId": null,
+      "usage": null,
+      "error": "Responses ended with error; no decision was accepted."
+    },
+    {
+      "n": 114,
+      "experiment": "r1",
+      "key": "17-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "eda61e2839c812fb9d2e91ce6dea767ab21c3ed87a3464fd4051f3e79f923f2d",
+      "startedAt": "2026-12-03T09:28:22.715Z",
+      "finishedAt": "2026-12-03T09:28:56.407Z",
+      "status": "completed",
+      "responseId": "resp_09750c7c88186b52016b113637496087d2b230a72efa6fadfc",
+      "usage": {
+        "inputTokens": 11023,
+        "outputTokens": 1200
+      },
+      "error": null
+    },
+    {
+      "n": 115,
+      "experiment": "r1",
+      "key": "11-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "125a4677de5d7ef685532813e21202300355f60b68722129332e25b797b6d0e9",
+      "startedAt": "2026-12-03T09:28:56.483Z",
+      "finishedAt": "2026-12-03T09:29:31.364Z",
+      "status": "completed",
+      "responseId": "resp_03c0fc9b1093857f016b113658f9c887d1ac6b82ca0a734ad4",
+      "usage": {
+        "inputTokens": 7740,
+        "outputTokens": 990
+      },
+      "error": null
+    },
+    {
+      "n": 116,
+      "experiment": "r1",
+      "key": "40-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "1fbc20e79e216c4df8171be999b7962d1a2fbbeabca16119ee46a39de54d7eb9",
+      "startedAt": "2026-12-03T09:29:31.443Z",
+      "finishedAt": "2026-12-03T09:29:51.076Z",
+      "status": "completed",
+      "responseId": "resp_07e44687775d67e2016b11367be08887d184232c75578608b9",
+      "usage": {
+        "inputTokens": 7884,
+        "outputTokens": 626
+      },
+      "error": null
+    },
+    {
+      "n": 117,
+      "experiment": "r1",
+      "key": "39-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "dd5e1739496ae17e06be9d96f951b994e4c92f573a1264ef632fed25430d2031",
+      "startedAt": "2026-12-03T09:29:51.157Z",
+      "finishedAt": "2026-12-03T09:30:12.947Z",
+      "status": "completed",
+      "responseId": "resp_0064ef4d41d155e4016b11368fa67087d2b50a4710d692c71e",
+      "usage": {
+        "inputTokens": 8108,
+        "outputTokens": 698
+      },
+      "error": null
+    },
+    {
+      "n": 118,
+      "experiment": "r1",
+      "key": "37-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b63e39dca7275e03c0e5833fbac4b926e502153e7a16dfb87d491a545a95efd8",
+      "startedAt": "2026-12-03T09:30:13.168Z",
+      "finishedAt": "2026-12-03T09:30:34.592Z",
+      "status": "completed",
+      "responseId": "resp_0178d817c0205889016b1136a5f0fc87d19c5594a9956aa493",
+      "usage": {
+        "inputTokens": 7790,
+        "outputTokens": 797
+      },
+      "error": null
+    },
+    {
+      "n": 119,
+      "experiment": "r1",
+      "key": "21-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9afe7e2e3941e3bb35e8f803f67e77c48cef8aafd4c374df89dc2a0367465c65",
+      "startedAt": "2026-12-03T09:30:34.853Z",
+      "finishedAt": "2026-12-03T09:30:53.321Z",
+      "status": "completed",
+      "responseId": "resp_0b5493dc26ea8fea016b1136bb685887d2bc91fbf4af21dfeb",
+      "usage": {
+        "inputTokens": 8085,
+        "outputTokens": 538
+      },
+      "error": null
+    },
+    {
+      "n": 120,
+      "experiment": "r1",
+      "key": "18-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "2fff24af2d74c598bb546ecbb25729d786a6ee750b5810ee422f5ee08a1c77d3",
+      "startedAt": "2026-12-03T09:30:53.561Z",
+      "finishedAt": "2026-12-03T09:31:19.304Z",
+      "status": "completed",
+      "responseId": "resp_0524b984330631b4016b1136ce1d9c87d2b0ae827aa2938abc",
+      "usage": {
+        "inputTokens": 6834,
+        "outputTokens": 771
+      },
+      "error": null
+    },
+    {
+      "n": 121,
+      "experiment": "r1",
+      "key": "05-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "a4e83559e72f54f04c1e2b2bddbdea9e4ea93b9855b7e0c3a758b4e2bf6eb5b1",
+      "startedAt": "2026-12-03T09:31:19.490Z",
+      "finishedAt": "2026-12-03T09:31:43.379Z",
+      "status": "completed",
+      "responseId": "resp_07450862901b851a016b1136e8082887d1b13ef9f9ec10bb22",
+      "usage": {
+        "inputTokens": 5421,
+        "outputTokens": 742
+      },
+      "error": null
+    },
+    {
+      "n": 122,
+      "experiment": "r1",
+      "key": "14-open-nolean-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "aa27a36103c668050f690c152babd60d1e8dcc26438275f287692ef329925498",
+      "startedAt": "2026-12-03T09:31:43.620Z",
+      "finishedAt": "2026-12-03T09:32:20.652Z",
+      "status": "completed",
+      "responseId": "resp_0851407fb4235835016b11370033ac87d288850b9f698b5e63",
+      "usage": {
+        "inputTokens": 7949,
+        "outputTokens": 1215
+      },
+      "error": null
+    },
+    {
+      "n": 123,
+      "experiment": "r1",
+      "key": "26-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b0014305c86321601b78caad48ddaa74eacf7e86ddccb853e8e9c61b1ae9ae88",
+      "startedAt": "2026-12-03T09:32:20.902Z",
+      "finishedAt": "2026-12-03T09:32:53.162Z",
+      "status": "completed",
+      "responseId": "resp_015b9ad124534404016b11372560a487d2885e046c993e949f",
+      "usage": {
+        "inputTokens": 9084,
+        "outputTokens": 1051
+      },
+      "error": null
+    },
+    {
+      "n": 124,
+      "experiment": "r1",
+      "key": "20-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "dab4b1ebc8870fdf3073cdb98fe621e7f6755e1e564c5a8c4b73d67cd0366c65",
+      "startedAt": "2026-12-03T09:32:53.239Z",
+      "finishedAt": "2026-12-03T09:33:26.665Z",
+      "status": "completed",
+      "responseId": "resp_03ffc9a6a18d3aa8016b113745d0fc87d2937236602f04c311",
+      "usage": {
+        "inputTokens": 8688,
+        "outputTokens": 1082
+      },
+      "error": null
+    },
+    {
+      "n": 125,
+      "experiment": "r1",
+      "key": "30-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "c82067cb552e9be3f923418be4d5c0325859204c52adb10c2e97b72670d419ed",
+      "startedAt": "2026-12-03T09:33:26.728Z",
+      "finishedAt": "2026-12-03T09:33:55.638Z",
+      "status": "completed",
+      "responseId": "resp_0d7a73863316bce8016b113767471887d1a97f08efabf45ba8",
+      "usage": {
+        "inputTokens": 6935,
+        "outputTokens": 826
+      },
+      "error": null
+    },
+    {
+      "n": 126,
+      "experiment": "r1",
+      "key": "36-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "48079ac86faf36823348c4933bbf9a0eed795481a8d17a717a04188a22ac33ec",
+      "startedAt": "2026-12-03T09:33:55.900Z",
+      "finishedAt": "2026-12-03T09:33:56.026Z",
+      "status": "failed",
+      "responseId": null,
+      "usage": null,
+      "error": "fetch failed"
+    },
+    {
+      "n": 127,
+      "experiment": "r1",
+      "key": "36-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "48079ac86faf36823348c4933bbf9a0eed795481a8d17a717a04188a22ac33ec",
+      "startedAt": "2026-12-03T09:34:56.029Z",
+      "finishedAt": "2026-12-03T09:35:35.691Z",
+      "status": "completed",
+      "responseId": "resp_07d40c927718c39c016b1137c15f0887d28dcc9bf311f8890e",
+      "usage": {
+        "inputTokens": 9742,
+        "outputTokens": 1006
+      },
+      "error": null
+    },
+    {
+      "n": 128,
+      "experiment": "r1",
+      "key": "26-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5afb1b4da7e36705e30536e023b77c6de7f243ee9e1b984038eb4da856401a7e",
+      "startedAt": "2026-12-03T09:35:35.767Z",
+      "finishedAt": "2026-12-03T09:36:01.843Z",
+      "status": "completed",
+      "responseId": "resp_03f1af9b6f3ca4c8016b1137e84edc87d1b2c70667e410df61",
+      "usage": {
+        "inputTokens": 9076,
+        "outputTokens": 800
+      },
+      "error": null
+    },
+    {
+      "n": 129,
+      "experiment": "r1",
+      "key": "03-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+      "startedAt": "2026-12-03T09:36:01.938Z",
+      "finishedAt": "2026-12-03T09:36:18.059Z",
+      "status": "completed",
+      "responseId": "resp_0c2b80acea94b8f1016b113802952887d1ae5b0d64d2e1bd70",
+      "usage": {
+        "inputTokens": 10333,
+        "outputTokens": 683
+      },
+      "error": null
+    },
+    {
+      "n": 130,
+      "experiment": "r1",
+      "key": "13-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b894a8215634c88c20e4ee96fcf0ea753bf6b6a5be03d16061c218338d4669de",
+      "startedAt": "2026-12-03T09:36:18.147Z",
+      "finishedAt": "2026-12-03T09:36:38.991Z",
+      "status": "completed",
+      "responseId": "resp_0ea2a75784556801016b113812ab4087d28fc686c4d130bb93",
+      "usage": {
+        "inputTokens": 9127,
+        "outputTokens": 740
+      },
+      "error": null
+    },
+    {
+      "n": 131,
+      "experiment": "r1",
+      "key": "18-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "2fff24af2d74c598bb546ecbb25729d786a6ee750b5810ee422f5ee08a1c77d3",
+      "startedAt": "2026-12-03T09:36:39.199Z",
+      "finishedAt": "2026-12-03T09:37:05.209Z",
+      "status": "completed",
+      "responseId": "resp_00ee5c95cbeff308016b113827ccd487d2a8e3f817fe115d19",
+      "usage": {
+        "inputTokens": 6834,
+        "outputTokens": 805
+      },
+      "error": null
+    },
+    {
+      "n": 132,
+      "experiment": "r1",
+      "key": "22-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "cb745ea50228772bed5c30f05dce08d5bdc9ec45ea3b63981666e4a9b081f191",
+      "startedAt": "2026-12-03T09:37:05.277Z",
+      "finishedAt": "2026-12-03T09:37:18.863Z",
+      "status": "completed",
+      "responseId": "resp_0519a4f2c7b9769c016b113841bcf887d19e65e78fe68d0d26",
+      "usage": {
+        "inputTokens": 7759,
+        "outputTokens": 438
+      },
+      "error": null
+    },
+    {
+      "n": 133,
+      "experiment": "r1",
+      "key": "02-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "580cb00f6ccf7bddb4c79e0f44ca63f474f7e2fff393f07141ec23e312ff4507",
+      "startedAt": "2026-12-03T09:37:19.044Z",
+      "finishedAt": "2026-12-03T09:37:50.878Z",
+      "status": "completed",
+      "responseId": "resp_00dd59e96d57c3cd016b11384f9d3087d1a1e7a4f35b167372",
+      "usage": {
+        "inputTokens": 5509,
+        "outputTokens": 1062
+      },
+      "error": null
+    },
+    {
+      "n": 134,
+      "experiment": "r1",
+      "key": "09-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "1c2a6ff25e548997fbbc2f9b5697c492e90af31b5626244f1d1e244da0fdf4ff",
+      "startedAt": "2026-12-03T09:37:51.099Z",
+      "finishedAt": "2026-12-03T09:38:11.861Z",
+      "status": "completed",
+      "responseId": "resp_0f9c50f3320f8afe016b11386f8c1c87d189df0e9f891bf401",
+      "usage": {
+        "inputTokens": 6012,
+        "outputTokens": 754
+      },
+      "error": null
+    },
+    {
+      "n": 135,
+      "experiment": "r1",
+      "key": "38-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "ebbf0fc34f5d62b880ac573bcbe32b637d85a2612bd4ec297ec5e32f5285f2d7",
+      "startedAt": "2026-12-03T09:38:11.938Z",
+      "finishedAt": "2026-12-03T09:38:32.245Z",
+      "status": "completed",
+      "responseId": "resp_0792880c8909d8c8016b1138845a0087d2b8788177a9790db6",
+      "usage": {
+        "inputTokens": 8761,
+        "outputTokens": 667
+      },
+      "error": null
+    },
+    {
+      "n": 136,
+      "experiment": "r1",
+      "key": "33-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+      "startedAt": "2026-12-03T09:38:32.464Z",
+      "finishedAt": "2026-12-03T09:39:06.380Z",
+      "status": "completed",
+      "responseId": "resp_008cc1a17a0b09f6016b1138990aa887d1b8eb56e0f8fbc70a",
+      "usage": {
+        "inputTokens": 9228,
+        "outputTokens": 1044
+      },
+      "error": null
+    },
+    {
+      "n": 137,
+      "experiment": "r1",
+      "key": "14-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "c0468da4ea6076f9f743fec1672e0db67e978e3f2ca7cabe3d4d355036ff7734",
+      "startedAt": "2026-12-03T09:39:06.617Z",
+      "finishedAt": "2026-12-03T09:39:48.503Z",
+      "status": "completed",
+      "responseId": "resp_0e34286e8902cf31016b1138bb15b887d1b690cb9bbcfb3b68",
+      "usage": {
+        "inputTokens": 7961,
+        "outputTokens": 1250
+      },
+      "error": null
+    },
+    {
+      "n": 138,
+      "experiment": "r1",
+      "key": "31-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "eeac53213a1ded68d7e702368de99667b19ac2326896c1eceb7378e0827d42df",
+      "startedAt": "2026-12-03T09:39:48.572Z",
+      "finishedAt": "2026-12-03T09:40:15.141Z",
+      "status": "completed",
+      "responseId": "resp_02112e961bdeecf3016b1138e5636087d2917c35c5643ba105",
+      "usage": {
+        "inputTokens": 7525,
+        "outputTokens": 717
+      },
+      "error": null
+    },
+    {
+      "n": 139,
+      "experiment": "r1",
+      "key": "16-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "278e5014a466b08e1a6bc6e0212b4b4c0fcd0b009c06b18f6de9e9ba4509205f",
+      "startedAt": "2026-12-03T09:40:15.221Z",
+      "finishedAt": "2026-12-03T09:40:45.451Z",
+      "status": "completed",
+      "responseId": "resp_06d60d48ae6abef7016b1138ffc47487d29dbfd35a1d06b7ce",
+      "usage": {
+        "inputTokens": 8896,
+        "outputTokens": 969
+      },
+      "error": null
+    },
+    {
+      "n": 140,
+      "experiment": "r1",
+      "key": "34-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "a1490bc0d324b4cb08409850b74c506587bf265b348f716aeb41b5a65aa6294f",
+      "startedAt": "2026-12-03T09:40:45.551Z",
+      "finishedAt": "2026-12-03T09:41:02.125Z",
+      "status": "completed",
+      "responseId": "resp_07b1330372c9233b016b11391e0f2087d2868bd9843840712e",
+      "usage": {
+        "inputTokens": 10214,
+        "outputTokens": 641
+      },
+      "error": null
+    },
+    {
+      "n": 141,
+      "experiment": "r1",
+      "key": "27-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "24073fb8a08c96f7cb796d05935e66841129078855aae3f1e816a1a70248c183",
+      "startedAt": "2026-12-03T09:41:02.201Z",
+      "finishedAt": "2026-12-03T09:41:13.899Z",
+      "status": "completed",
+      "responseId": "resp_0877e90b105521ec016b11392ec61c87d1af86f9c159cd2eaa",
+      "usage": {
+        "inputTokens": 9006,
+        "outputTokens": 380
+      },
+      "error": null
+    },
+    {
+      "n": 142,
+      "experiment": "r1",
+      "key": "32-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+      "startedAt": "2026-12-03T09:41:13.986Z",
+      "finishedAt": "2026-12-03T09:41:48.367Z",
+      "status": "completed",
+      "responseId": "resp_045a611d06dfee0a016b11393a8db487d295aa2f835bfedc1e",
+      "usage": {
+        "inputTokens": 10108,
+        "outputTokens": 882
+      },
+      "error": null
+    },
+    {
+      "n": 143,
+      "experiment": "r1",
+      "key": "20-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "48c8a3853503b3c6e335a014ddae5017c6a45d1da7fff775661162487be36553",
+      "startedAt": "2026-12-03T09:41:48.441Z",
+      "finishedAt": "2026-12-03T09:42:09.511Z",
+      "status": "completed",
+      "responseId": "resp_00edcc12549b9dd0016b11395ce29487d292fbfcd2dbf9d7f0",
+      "usage": {
+        "inputTokens": 8680,
+        "outputTokens": 864
+      },
+      "error": null
+    },
+    {
+      "n": 144,
+      "experiment": "r1",
+      "key": "25-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d15eaf65146719406c1635c8e5116af9c9055a33a5514dbb4d27a1e9d9822327",
+      "startedAt": "2026-12-03T09:42:09.766Z",
+      "finishedAt": "2026-12-03T09:42:23.555Z",
+      "status": "completed",
+      "responseId": "resp_04f6b11cc54372d4016b11397238a087d2a921c6ef3d038d0a",
+      "usage": {
+        "inputTokens": 7908,
+        "outputTokens": 485
+      },
+      "error": null
+    },
+    {
+      "n": 145,
+      "experiment": "r1",
+      "key": "04-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "0fe54ac0310ee1090b59a05ed065163c7aac87c6321e43d4a034961c76d11560",
+      "startedAt": "2026-12-03T09:42:23.632Z",
+      "finishedAt": "2026-12-03T09:42:52.161Z",
+      "status": "completed",
+      "responseId": "resp_01997da71f2477da016b1139802c9487d1b73f92073cc10b1d",
+      "usage": {
+        "inputTokens": 8809,
+        "outputTokens": 884
+      },
+      "error": null
+    },
+    {
+      "n": 146,
+      "experiment": "r1",
+      "key": "36-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+      "startedAt": "2026-12-03T09:42:52.415Z",
+      "finishedAt": "2026-12-03T09:43:12.694Z",
+      "status": "completed",
+      "responseId": "resp_0777c46708d86f2b016b11399d6fb087d1a6f652dcc55077b5",
+      "usage": {
+        "inputTokens": 9755,
+        "outputTokens": 725
+      },
+      "error": null
+    },
+    {
+      "n": 147,
+      "experiment": "r1",
+      "key": "29-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+      "startedAt": "2026-12-03T09:43:12.962Z",
+      "finishedAt": "2026-12-03T09:43:40.453Z",
+      "status": "completed",
+      "responseId": "resp_0506f46acca1797a016b1139b192d887d2acb224d93282b743",
+      "usage": {
+        "inputTokens": 11455,
+        "outputTokens": 947
+      },
+      "error": null
+    },
+    {
+      "n": 148,
+      "experiment": "r1",
+      "key": "14-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+      "startedAt": "2026-12-03T09:43:40.524Z",
+      "finishedAt": "2026-12-03T09:44:12.414Z",
+      "status": "completed",
+      "responseId": "resp_06bbf00e6cd92f94016b1139cd03c487d1873e09a5a1c49ce8",
+      "usage": {
+        "inputTokens": 7957,
+        "outputTokens": 1160
+      },
+      "error": null
+    },
+    {
+      "n": 149,
+      "experiment": "r1",
+      "key": "09-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "ec8dae88561bc9f2dda31da760132fe995eb04314a510e10f7ac8b87ebaf28f4",
+      "startedAt": "2026-12-03T09:44:12.475Z",
+      "finishedAt": "2026-12-03T09:44:38.646Z",
+      "status": "completed",
+      "responseId": "resp_0ed1a0e9263e4929016b1139ecf75087d293942dfcceb34df1",
+      "usage": {
+        "inputTokens": 6008,
+        "outputTokens": 791
+      },
+      "error": null
+    },
+    {
+      "n": 150,
+      "experiment": "r1",
+      "key": "23-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+      "startedAt": "2026-12-03T09:44:38.859Z",
+      "finishedAt": "2026-12-03T09:44:58.735Z",
+      "status": "completed",
+      "responseId": "resp_060876e6d88e023a016b113a0745e087d29d841905e40ea144",
+      "usage": {
+        "inputTokens": 7883,
+        "outputTokens": 606
+      },
+      "error": null
+    },
+    {
+      "n": 151,
+      "experiment": "r1",
+      "key": "21-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "74a95bad3017da02cc741ea110a0b2dcf749d9bd6035be687c3eadf6b34e993c",
+      "startedAt": "2026-12-03T09:44:58.818Z",
+      "finishedAt": "2026-12-03T09:45:17.689Z",
+      "status": "completed",
+      "responseId": "resp_0b2cd5d137faab9c016b113a1b53dc87d2b189969c080444d5",
+      "usage": {
+        "inputTokens": 8073,
+        "outputTokens": 560
+      },
+      "error": null
+    },
+    {
+      "n": 152,
+      "experiment": "r1",
+      "key": "01-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "4417d7812c3d3c336c34dd1ff203617fb6b5453764688e442407c427a8881620",
+      "startedAt": "2026-12-03T09:45:17.927Z",
+      "finishedAt": "2026-12-03T09:45:41.795Z",
+      "status": "completed",
+      "responseId": "resp_0d8832fcf28c52df016b113a2e7f9087d18926ca6f2fb4520f",
+      "usage": {
+        "inputTokens": 7545,
+        "outputTokens": 762
+      },
+      "error": null
+    },
+    {
+      "n": 153,
+      "experiment": "r1",
+      "key": "29-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "a937fad284a74ee12bd9dcb65d8bb91bc698f1403b9a7cd7fbf386408a133aaf",
+      "startedAt": "2026-12-03T09:45:41.903Z",
+      "finishedAt": "2026-12-03T09:46:00.734Z",
+      "status": "completed",
+      "responseId": "resp_0c1a611387842b02016b113a466cf887d2ab29691e346856dd",
+      "usage": {
+        "inputTokens": 11443,
+        "outputTokens": 881
+      },
+      "error": null
+    },
+    {
+      "n": 154,
+      "experiment": "r1",
+      "key": "04-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "961174b25637f521aa3287ee16c58d0b40f8a286bb75b4ce6907aed9a3a28754",
+      "startedAt": "2026-12-03T09:46:00.991Z",
+      "finishedAt": "2026-12-03T09:46:25.155Z",
+      "status": "completed",
+      "responseId": "resp_0879f94052a5fa00016b113a598fb887d19afaae12c324ee2c",
+      "usage": {
+        "inputTokens": 8821,
+        "outputTokens": 839
+      },
+      "error": null
+    },
+    {
+      "n": 155,
+      "experiment": "r1",
+      "key": "10-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e9c5925f4be2a328ab56f436f094df5b42ceda303349fd661d345e46543e8cd4",
+      "startedAt": "2026-12-03T09:46:25.251Z",
+      "finishedAt": "2026-12-03T09:46:47.161Z",
+      "status": "completed",
+      "responseId": "resp_0acf13f5d2b0b7f6016b113a71b92087d284b6e8b67af3e2f7",
+      "usage": {
+        "inputTokens": 10814,
+        "outputTokens": 858
+      },
+      "error": null
+    },
+    {
+      "n": 156,
+      "experiment": "r1",
+      "key": "10-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b707841d7bf6e8b1024a15c79133f637cebf52184d86d97393274a1383f46a2b",
+      "startedAt": "2026-12-03T09:46:47.254Z",
+      "finishedAt": "2026-12-03T09:47:12.921Z",
+      "status": "completed",
+      "responseId": "resp_0b0945204099176d016b113a87cf6887d2a099b69d7c73cbf1",
+      "usage": {
+        "inputTokens": 10822,
+        "outputTokens": 1029
+      },
+      "error": null
+    },
+    {
+      "n": 157,
+      "experiment": "r1",
+      "key": "10-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d7f9f098f291823cb52b7b0d6f79a0bd177acbdf5a5365026b4c3b35d7977a68",
+      "startedAt": "2026-12-03T09:47:13.017Z",
+      "finishedAt": "2026-12-03T09:47:41.770Z",
+      "status": "completed",
+      "responseId": "resp_0fad8640b04fbb55016b113aa189e887d1b32c228b292f4efc",
+      "usage": {
+        "inputTokens": 10826,
+        "outputTokens": 1047
+      },
+      "error": null
+    },
+    {
+      "n": 158,
+      "experiment": "r1",
+      "key": "05-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+      "startedAt": "2026-12-03T09:47:41.960Z",
+      "finishedAt": "2026-12-03T09:47:59.981Z",
+      "status": "completed",
+      "responseId": "resp_0d6249830e88016b016b113abe665887d2b73ee2cc05a7597b",
+      "usage": {
+        "inputTokens": 5429,
+        "outputTokens": 752
+      },
+      "error": null
+    },
+    {
+      "n": 159,
+      "experiment": "r1",
+      "key": "16-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "19a94173dfec55354241c949fefff78ccc3e2003b6e826efc6b447c9ff9168e1",
+      "startedAt": "2026-12-03T09:48:00.060Z",
+      "finishedAt": "2026-12-03T09:48:28.005Z",
+      "status": "completed",
+      "responseId": "resp_04f2244afe1a6307016b113ad08de487d19b192dd7c7cca823",
+      "usage": {
+        "inputTokens": 8904,
+        "outputTokens": 953
+      },
+      "error": null
+    },
+    {
+      "n": 160,
+      "experiment": "r1",
+      "key": "21-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9afe7e2e3941e3bb35e8f803f67e77c48cef8aafd4c374df89dc2a0367465c65",
+      "startedAt": "2026-12-03T09:48:28.076Z",
+      "finishedAt": "2026-12-03T09:48:49.266Z",
+      "status": "completed",
+      "responseId": "resp_0dc3c6d2577ee391016b113aec83e887d2831e9c21b8e94905",
+      "usage": {
+        "inputTokens": 8085,
+        "outputTokens": 613
+      },
+      "error": null
+    },
+    {
+      "n": 161,
+      "experiment": "r1",
+      "key": "31-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+      "startedAt": "2026-12-03T09:48:49.485Z",
+      "finishedAt": "2026-12-03T09:49:07.728Z",
+      "status": "completed",
+      "responseId": "resp_0a76ead206e1ffbe016b113b02006487d1bc2d93c9154b1056",
+      "usage": {
+        "inputTokens": 7529,
+        "outputTokens": 644
+      },
+      "error": null
+    },
+    {
+      "n": 162,
+      "experiment": "r1",
+      "key": "02-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "1754456621d24ef4b6b6f7dc74f223f5772c47ec3b90bc64a2af8e126b385eb4",
+      "startedAt": "2026-12-03T09:49:07.781Z",
+      "finishedAt": "2026-12-03T09:49:27.813Z",
+      "status": "completed",
+      "responseId": "resp_03721f337eb2adfc016b113b14474c87d18ac8fe5338b88641",
+      "usage": {
+        "inputTokens": 5501,
+        "outputTokens": 813
+      },
+      "error": null
+    },
+    {
+      "n": 163,
+      "experiment": "r1",
+      "key": "40-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "48900bfd46273b3fdaa200200fef752a1999581d294529c64517c2f8b4b478ac",
+      "startedAt": "2026-12-03T09:49:28.039Z",
+      "finishedAt": "2026-12-03T09:49:45.420Z",
+      "status": "completed",
+      "responseId": "resp_02b094811b216ec9016b113b287c6887d2bcb737bad190d6c0",
+      "usage": {
+        "inputTokens": 7896,
+        "outputTokens": 666
+      },
+      "error": null
+    },
+    {
+      "n": 164,
+      "experiment": "r1",
+      "key": "06-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9739b6066b9c69d8ee35af45571097e56d4a834537af52f64403ee42003e99bc",
+      "startedAt": "2026-12-03T09:49:45.679Z",
+      "finishedAt": "2026-12-03T09:50:13.593Z",
+      "status": "completed",
+      "responseId": "resp_0678a9e17b8b7fe4016b113b3a301087d28459410227e4bf99",
+      "usage": {
+        "inputTokens": 12109,
+        "outputTokens": 1036
+      },
+      "error": null
+    },
+    {
+      "n": 165,
+      "experiment": "r1",
+      "key": "39-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "25d0f32fee056a4eb5829fba3830976e368a7b3dea1730211bd3dce00d160dc5",
+      "startedAt": "2026-12-03T09:50:13.813Z",
+      "finishedAt": "2026-12-03T09:50:39.961Z",
+      "status": "completed",
+      "responseId": "resp_07e2066a019e5901016b113b56515887d2b2a8f6f1fea4d425",
+      "usage": {
+        "inputTokens": 8116,
+        "outputTokens": 873
+      },
+      "error": null
+    },
+    {
+      "n": 166,
+      "experiment": "r1",
+      "key": "38-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5ef5e7b68d8d1789d42456b771b911781da6c6b16f8fa90c459b9fd3a7584ced",
+      "startedAt": "2026-12-03T09:50:40.223Z",
+      "finishedAt": "2026-12-03T09:51:00.380Z",
+      "status": "completed",
+      "responseId": "resp_0b02699c8dc82c9e016b113b70be1087d1bc4ca2f965a4a7a2",
+      "usage": {
+        "inputTokens": 8773,
+        "outputTokens": 689
+      },
+      "error": null
+    },
+    {
+      "n": 167,
+      "experiment": "r1",
+      "key": "29-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "f5b1eaee0219bd575ceb3cea2bf543aee79ad4a64b5c5185c3126e23f6829c9d",
+      "startedAt": "2026-12-03T09:51:00.485Z",
+      "finishedAt": "2026-12-03T09:51:28.805Z",
+      "status": "completed",
+      "responseId": "resp_003863858a943880016b113b85060887d1b4ce574820f35aea",
+      "usage": {
+        "inputTokens": 11451,
+        "outputTokens": 1023
+      },
+      "error": null
+    },
+    {
+      "n": 168,
+      "experiment": "r1",
+      "key": "25-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "62018be3d365daf7a9dcec3d247997572dbdd94e536ee9038a589fec86784738",
+      "startedAt": "2026-12-03T09:51:29.057Z",
+      "finishedAt": "2026-12-03T09:51:39.853Z",
+      "status": "completed",
+      "responseId": "resp_0a2a6e00f80b1501016b113ba1befc87d19945704854f54c4c",
+      "usage": {
+        "inputTokens": 7916,
+        "outputTokens": 401
+      },
+      "error": null
+    },
+    {
+      "n": 169,
+      "experiment": "r1",
+      "key": "36-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "21b1ebed0c46687d08bdecab43e82d0be1e6acca3f4845bb218ec1a4a1051aa0",
+      "startedAt": "2026-12-03T09:51:39.941Z",
+      "finishedAt": "2026-12-03T09:52:01.679Z",
+      "status": "completed",
+      "responseId": "resp_07d9d629afa632c4016b113bac672087d1894639daad954028",
+      "usage": {
+        "inputTokens": 9750,
+        "outputTokens": 650
+      },
+      "error": null
+    },
+    {
+      "n": 170,
+      "experiment": "r1",
+      "key": "17-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "35d6b8aefa1e29f16cce0eb2c71ecdd930fa910277f806ae48cd85090dc5f5d9",
+      "startedAt": "2026-12-03T09:52:01.926Z",
+      "finishedAt": "2026-12-03T09:52:30.665Z",
+      "status": "completed",
+      "responseId": "resp_02604fd12cd7e26a016b113bc2750487d29cffd397be3ad77d",
+      "usage": {
+        "inputTokens": 11028,
+        "outputTokens": 1158
+      },
+      "error": null
+    },
+    {
+      "n": 171,
+      "experiment": "r1",
+      "key": "08-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "2fcd0173bc91eb794f13e575ef975fe69838cc87d70b9ac43e3bc984c793f14c",
+      "startedAt": "2026-12-03T09:52:30.711Z",
+      "finishedAt": "2026-12-03T09:52:50.749Z",
+      "status": "completed",
+      "responseId": "resp_029bcb1c7a8b1943016b113bdf58dc87d2884081785c08bba1",
+      "usage": {
+        "inputTokens": 5693,
+        "outputTokens": 749
+      },
+      "error": null
+    },
+    {
+      "n": 172,
+      "experiment": "r1",
+      "key": "07-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+      "startedAt": "2026-12-03T09:52:50.839Z",
+      "finishedAt": "2026-12-03T09:53:25.684Z",
+      "status": "completed",
+      "responseId": "resp_0cfba3ca3ab8fa9e016b113bf3bce487d1a12ca93c9974e4cd",
+      "usage": {
+        "inputTokens": 10414,
+        "outputTokens": 1035
+      },
+      "error": null
+    },
+    {
+      "n": 173,
+      "experiment": "r1",
+      "key": "07-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5d513783a8777ceada3176c3d71176e414fc87a7165e0990558347e6806be518",
+      "startedAt": "2026-12-03T09:53:25.775Z",
+      "finishedAt": "2026-12-03T09:53:59.565Z",
+      "status": "completed",
+      "responseId": "resp_05209778d9f14796016b113c16787c87d1abf805cbff93fc3b",
+      "usage": {
+        "inputTokens": 10406,
+        "outputTokens": 1205
+      },
+      "error": null
+    },
+    {
+      "n": 174,
+      "experiment": "r1",
+      "key": "34-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+      "startedAt": "2026-12-03T09:53:59.811Z",
+      "finishedAt": "2026-12-03T09:54:25.163Z",
+      "status": "completed",
+      "responseId": "resp_097fe74d7948a1d2016b113c38525c87d2a43bb70ee7def108",
+      "usage": {
+        "inputTokens": 10226,
+        "outputTokens": 842
+      },
+      "error": null
+    },
+    {
+      "n": 175,
+      "experiment": "r1",
+      "key": "15-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "0340dfef35ed0d9be69bf7381d2c6827d1461dc6ee709b10aea498e1d398212a",
+      "startedAt": "2026-12-03T09:54:25.247Z",
+      "finishedAt": "2026-12-03T09:54:54.577Z",
+      "status": "completed",
+      "responseId": "resp_0e6837c353ccb53c016b113c51cda087d29fbf725aedfb35fb",
+      "usage": {
+        "inputTokens": 9888,
+        "outputTokens": 1088
+      },
+      "error": null
+    },
+    {
+      "n": 176,
+      "experiment": "r1",
+      "key": "01-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+      "startedAt": "2026-12-03T09:54:54.780Z",
+      "finishedAt": "2026-12-03T09:55:22.127Z",
+      "status": "completed",
+      "responseId": "resp_036c6aa0947018d7016b113c6f49d487d1aef9ae48684b970c",
+      "usage": {
+        "inputTokens": 7553,
+        "outputTokens": 903
+      },
+      "error": null
+    },
+    {
+      "n": 177,
+      "experiment": "r1",
+      "key": "19-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "01fa9256ef95a2e9c5166a24380bec9167025408286b33db37a69487fc022b3f",
+      "startedAt": "2026-12-03T09:55:22.373Z",
+      "finishedAt": "2026-12-03T09:56:05.819Z",
+      "status": "completed",
+      "responseId": "resp_0c18b18e44eda7ed016b113c8aee7087d1b65cc4a6975bd1f6",
+      "usage": {
+        "inputTokens": 9516,
+        "outputTokens": 1290
+      },
+      "error": null
+    },
+    {
+      "n": 178,
+      "experiment": "r1",
+      "key": "23-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "9b994f8ba549868eea8f86e4fabef23695cd802cb65a2f342ebb85ed979be836",
+      "startedAt": "2026-12-03T09:56:06.035Z",
+      "finishedAt": "2026-12-03T09:56:27.673Z",
+      "status": "completed",
+      "responseId": "resp_0838f7c24a485b6b016b113cb6946887d1a2a62be078748fdd",
+      "usage": {
+        "inputTokens": 7879,
+        "outputTokens": 792
+      },
+      "error": null
+    },
+    {
+      "n": 179,
+      "experiment": "r1",
+      "key": "05-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "a4e83559e72f54f04c1e2b2bddbdea9e4ea93b9855b7e0c3a758b4e2bf6eb5b1",
+      "startedAt": "2026-12-03T09:56:27.726Z",
+      "finishedAt": "2026-12-03T09:56:42.904Z",
+      "status": "completed",
+      "responseId": "resp_07b67991b540ce50016b113ccc277887d28f55f280588a9e32",
+      "usage": {
+        "inputTokens": 5421,
+        "outputTokens": 566
+      },
+      "error": null
+    },
+    {
+      "n": 180,
+      "experiment": "r1",
+      "key": "18-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b9df74917ddedba8429a53064bb2f53ba84124abc697ea5f52acbfb094f5d868",
+      "startedAt": "2026-12-03T09:56:43.128Z",
+      "finishedAt": "2026-12-03T09:57:03.916Z",
+      "status": "completed",
+      "responseId": "resp_07a4338d98866bb9016b113cdbe38487d193f77e77660f6714",
+      "usage": {
+        "inputTokens": 6838,
+        "outputTokens": 743
+      },
+      "error": null
+    },
+    {
+      "n": 181,
+      "experiment": "r1",
+      "key": "24-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "2f5cae60766c9e359b7e1052942784cd2031b223999ddf3b3fc092f0977924f2",
+      "startedAt": "2026-12-03T09:57:04.158Z",
+      "finishedAt": "2026-12-03T09:57:33.412Z",
+      "status": "completed",
+      "responseId": "resp_0a2bfaefae6ccdbe016b113cf0b39087d29737977e92f02aec",
+      "usage": {
+        "inputTokens": 7677,
+        "outputTokens": 1028
+      },
+      "error": null
+    },
+    {
+      "n": 182,
+      "experiment": "r1",
+      "key": "03-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d01cf92b19eff219c470fb85abd8cdea46ab6d7a589f8bceda895ac485c4ccb0",
+      "startedAt": "2026-12-03T09:57:33.498Z",
+      "finishedAt": "2026-12-03T09:57:56.265Z",
+      "status": "completed",
+      "responseId": "resp_085d0f45bc24e0bc016b113d0e075c87d2b9c0ff1cf70aa47b",
+      "usage": {
+        "inputTokens": 10325,
+        "outputTokens": 841
+      },
+      "error": null
+    },
+    {
+      "n": 183,
+      "experiment": "r1",
+      "key": "11-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d7e54fcc7a429099185e1b02517f51e4489d2e125eace356820de47f045a9d2a",
+      "startedAt": "2026-12-03T09:57:56.493Z",
+      "finishedAt": "2026-12-03T09:58:16.673Z",
+      "status": "completed",
+      "responseId": "resp_016eda8b734a5717016b113d253fc087d2aaee979cce254ea2",
+      "usage": {
+        "inputTokens": 7736,
+        "outputTokens": 796
+      },
+      "error": null
+    },
+    {
+      "n": 184,
+      "experiment": "r1",
+      "key": "08-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "621f7b256ba8ed759b89eb5c9d0b6fe9b8b7eb1f5260e0687df1ca76b0f8a902",
+      "startedAt": "2026-12-03T09:58:16.858Z",
+      "finishedAt": "2026-12-03T09:58:36.764Z",
+      "status": "completed",
+      "responseId": "resp_0f1b4232f04b63ab016b113d3951a887d29babcea09594311c",
+      "usage": {
+        "inputTokens": 5685,
+        "outputTokens": 795
+      },
+      "error": null
+    },
+    {
+      "n": 185,
+      "experiment": "r1",
+      "key": "27-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7d71b93a824c4a42c980ca49e1da0abbdd1639c4a26c64f6aee664367aaf5fd8",
+      "startedAt": "2026-12-03T09:58:36.838Z",
+      "finishedAt": "2026-12-03T09:58:57.488Z",
+      "status": "completed",
+      "responseId": "resp_0904b42394676f72016b113d4d482c87d2aced37bc7560f04c",
+      "usage": {
+        "inputTokens": 8994,
+        "outputTokens": 748
+      },
+      "error": null
+    },
+    {
+      "n": 186,
+      "experiment": "r1",
+      "key": "26-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b0014305c86321601b78caad48ddaa74eacf7e86ddccb853e8e9c61b1ae9ae88",
+      "startedAt": "2026-12-03T09:58:57.564Z",
+      "finishedAt": "2026-12-03T09:59:22.615Z",
+      "status": "completed",
+      "responseId": "resp_070752bf20a57088016b113d623b3487d28ab009be6b1fd9e2",
+      "usage": {
+        "inputTokens": 9084,
+        "outputTokens": 844
+      },
+      "error": null
+    },
+    {
+      "n": 187,
+      "experiment": "r1",
+      "key": "04-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+      "startedAt": "2026-12-03T09:59:22.690Z",
+      "finishedAt": "2026-12-03T09:59:50.470Z",
+      "status": "completed",
+      "responseId": "resp_08dc020b3373903e016b113d7b268487d185b16c3f1bd7e24f",
+      "usage": {
+        "inputTokens": 8817,
+        "outputTokens": 1008
+      },
+      "error": null
+    },
+    {
+      "n": 188,
+      "experiment": "r1",
+      "key": "15-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "2b3d028225ef4910299ef534df192e8e22c41c6c4b1041d13d7726013ce2ec3e",
+      "startedAt": "2026-12-03T09:59:50.551Z",
+      "finishedAt": "2026-12-03T10:00:16.934Z",
+      "status": "completed",
+      "responseId": "resp_07466a805d628066016b113d978fa087d2a2b694f4d56b5580",
+      "usage": {
+        "inputTokens": 9900,
+        "outputTokens": 1031
+      },
+      "error": null
+    },
+    {
+      "n": 189,
+      "experiment": "r1",
+      "key": "28-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+      "startedAt": "2026-12-03T10:00:16.999Z",
+      "finishedAt": "2026-12-03T10:00:41.415Z",
+      "status": "completed",
+      "responseId": "resp_0eaef8ad080addcd016b113db1ada087d19fda1987bf08671f",
+      "usage": {
+        "inputTokens": 8399,
+        "outputTokens": 798
+      },
+      "error": null
+    },
+    {
+      "n": 190,
+      "experiment": "r1",
+      "key": "13-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "aaf0dd6adaec3227ba1c2c14c453fb7f5c4b795fb5861a6ba0a226faaaafa909",
+      "startedAt": "2026-12-03T10:00:41.495Z",
+      "finishedAt": "2026-12-03T10:01:09.039Z",
+      "status": "completed",
+      "responseId": "resp_0072ba91afe97f52016b113dca3fa887d18a11ee2e9326a46e",
+      "usage": {
+        "inputTokens": 9135,
+        "outputTokens": 883
+      },
+      "error": null
+    },
+    {
+      "n": 191,
+      "experiment": "r1",
+      "key": "32-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "c32aff6f16b07833c085c5ca16983c5c339eaa6ae0ba6a4602b95a5dab008ecb",
+      "startedAt": "2026-12-03T10:01:09.129Z",
+      "finishedAt": "2026-12-03T10:01:36.608Z",
+      "status": "completed",
+      "responseId": "resp_0dccd78f142d4ec6016b113de5a1cc87d29d3c7700e635e73d",
+      "usage": {
+        "inputTokens": 10104,
+        "outputTokens": 746
+      },
+      "error": null
+    },
+    {
+      "n": 192,
+      "experiment": "r1",
+      "key": "37-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "99f4655f5c2f29bb84b0631efb5a1c89f6a965600ce331a601d5064c96bd3fcd",
+      "startedAt": "2026-12-03T10:01:36.843Z",
+      "finishedAt": "2026-12-03T10:01:59.892Z",
+      "status": "completed",
+      "responseId": "resp_03e7c918bd152d1b016b113e0162e487d2a8e32a55512ad4da",
+      "usage": {
+        "inputTokens": 7786,
+        "outputTokens": 777
+      },
+      "error": null
+    },
+    {
+      "n": 193,
+      "experiment": "r1",
+      "key": "37-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "f7d29933a4861e7c2dee68fe3ea8718eb09b2bb164fb4b9447bc97ff37bbbfa8",
+      "startedAt": "2026-12-03T10:01:59.974Z",
+      "finishedAt": "2026-12-03T10:02:22.472Z",
+      "status": "completed",
+      "responseId": "resp_0a207f6d319df6d7016b113e1875c087d18cee062c9b8b66c8",
+      "usage": {
+        "inputTokens": 7778,
+        "outputTokens": 725
+      },
+      "error": null
+    },
+    {
+      "n": 194,
+      "experiment": "r1",
+      "key": "07-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "36f11fe33bc264b26523d2843e08c5505b0f2e915a94143adafb0b19c9453ff4",
+      "startedAt": "2026-12-03T10:02:22.567Z",
+      "finishedAt": "2026-12-03T10:02:52.401Z",
+      "status": "completed",
+      "responseId": "resp_0e11cccec3f3b98d016b113e2f13b087d2bd63dafa43f39ad6",
+      "usage": {
+        "inputTokens": 10418,
+        "outputTokens": 1035
+      },
+      "error": null
+    },
+    {
+      "n": 195,
+      "experiment": "r1",
+      "key": "22-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b8124b52d628f30cfce1d3c4b4b760c28c98dd194e3e13ca1ff4fe047b28fa82",
+      "startedAt": "2026-12-03T10:02:52.467Z",
+      "finishedAt": "2026-12-03T10:03:04.921Z",
+      "status": "completed",
+      "responseId": "resp_0b76b5620dc24832016b113e4cea0887d28f05f0be5d02e569",
+      "usage": {
+        "inputTokens": 7763,
+        "outputTokens": 404
+      },
+      "error": null
+    },
+    {
+      "n": 196,
+      "experiment": "r1",
+      "key": "20-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "dab4b1ebc8870fdf3073cdb98fe621e7f6755e1e564c5a8c4b73d67cd0366c65",
+      "startedAt": "2026-12-03T10:03:05.129Z",
+      "finishedAt": "2026-12-03T10:03:25.241Z",
+      "status": "completed",
+      "responseId": "resp_0b2f6e3e56d1baae016b113e59b39487d2972f4aad1b77984c",
+      "usage": {
+        "inputTokens": 8688,
+        "outputTokens": 655
+      },
+      "error": null
+    },
+    {
+      "n": 197,
+      "experiment": "r1",
+      "key": "11-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "47135464d940bbedf585180c9c4a6c55d3f55fd8266a1eb3b0d86c3d0c0daeb2",
+      "startedAt": "2026-12-03T10:03:25.475Z",
+      "finishedAt": "2026-12-03T10:04:01.593Z",
+      "status": "completed",
+      "responseId": "resp_066833b262758d93016b113e6e00ac87d1a671b88d71a934ea",
+      "usage": {
+        "inputTokens": 7728,
+        "outputTokens": 1045
+      },
+      "error": null
+    },
+    {
+      "n": 198,
+      "experiment": "r1",
+      "key": "39-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "dd5e1739496ae17e06be9d96f951b994e4c92f573a1264ef632fed25430d2031",
+      "startedAt": "2026-12-03T10:04:01.661Z",
+      "finishedAt": "2026-12-03T10:04:25.460Z",
+      "status": "completed",
+      "responseId": "resp_009edab2f086fd31016b113e924bc887d2b859175dfedf1c28",
+      "usage": {
+        "inputTokens": 8108,
+        "outputTokens": 770
+      },
+      "error": null
+    },
+    {
+      "n": 199,
+      "experiment": "r1",
+      "key": "09-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "a17f340158a2437050f0198d872eb9ed6e9150d8f7e011bc03b530305e0d0d83",
+      "startedAt": "2026-12-03T10:04:25.645Z",
+      "finishedAt": "2026-12-03T10:04:55.901Z",
+      "status": "completed",
+      "responseId": "resp_067e79982df04f1e016b113eaa380c87d197b0b4096e0e9797",
+      "usage": {
+        "inputTokens": 6000,
+        "outputTokens": 882
+      },
+      "error": null
+    },
+    {
+      "n": 200,
+      "experiment": "r1",
+      "key": "12-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d283fd5736b2f05651e8941bae4c54d6863a597bac731607ba3102263f9ee20c",
+      "startedAt": "2026-12-03T10:04:56.149Z",
+      "finishedAt": "2026-12-03T10:05:23.468Z",
+      "status": "completed",
+      "responseId": "resp_0324c17a1733c4b8016b113ec8a41487d28dc8acbd16262885",
+      "usage": {
+        "inputTokens": 10791,
+        "outputTokens": 1115
+      },
+      "error": null
+    },
+    {
+      "n": 201,
+      "experiment": "r1",
+      "key": "34-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d986372c53d9f5a86316b558422008eff6ae36f60a1fa617c72e5545515f1a2f",
+      "startedAt": "2026-12-03T10:05:23.570Z",
+      "finishedAt": "2026-12-03T10:05:54.452Z",
+      "status": "completed",
+      "responseId": "resp_0bc6b9374601f7d0016b113ee4301887d2ba4af2a622b72f10",
+      "usage": {
+        "inputTokens": 10222,
+        "outputTokens": 1031
+      },
+      "error": null
+    },
+    {
+      "n": 202,
+      "experiment": "r1",
+      "key": "32-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7dab39af1b13dad77f05b73e709f7deea6c70a6fc49a28bf4011f1cb94f1e7ba",
+      "startedAt": "2026-12-03T10:05:54.538Z",
+      "finishedAt": "2026-12-03T10:06:14.786Z",
+      "status": "completed",
+      "responseId": "resp_06779e6bc6a2fadb016b113f036f5c87d2b3211d56430edc7f",
+      "usage": {
+        "inputTokens": 10096,
+        "outputTokens": 729
+      },
+      "error": null
+    },
+    {
+      "n": 203,
+      "experiment": "r1",
+      "key": "38-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "c37bcde7330cfb420af77957cd2642876e4a88ebeb4067448556d478a612933d",
+      "startedAt": "2026-12-03T10:06:14.861Z",
+      "finishedAt": "2026-12-03T10:06:33.995Z",
+      "status": "completed",
+      "responseId": "resp_03fd135770b429aa016b113f1773c087d2833d81b2331ae39f",
+      "usage": {
+        "inputTokens": 8769,
+        "outputTokens": 627
+      },
+      "error": null
+    },
+    {
+      "n": 204,
+      "experiment": "r1",
+      "key": "28-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7ed02288bd67f016ac848f7fc3ae8a058be74f4bee2070ae5dc5236ca0c417fa",
+      "startedAt": "2026-12-03T10:06:34.065Z",
+      "finishedAt": "2026-12-03T10:06:55.597Z",
+      "status": "completed",
+      "responseId": "resp_0cf147deddd67a68016b113f2aa38887d1ad54c813c0d8a167",
+      "usage": {
+        "inputTokens": 8395,
+        "outputTokens": 762
+      },
+      "error": null
+    },
+    {
+      "n": 205,
+      "experiment": "r1",
+      "key": "33-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "fdcdc88d38858fa990ceffad540e1a1e03710a110e58e4ebfac284e0f60021aa",
+      "startedAt": "2026-12-03T10:06:55.829Z",
+      "finishedAt": "2026-12-03T10:07:36.944Z",
+      "status": "completed",
+      "responseId": "resp_0acf6fbf78ee26c0016b113f40502487d2aa6f85af3bfd8632",
+      "usage": {
+        "inputTokens": 9216,
+        "outputTokens": 1226
+      },
+      "error": null
+    },
+    {
+      "n": 206,
+      "experiment": "r1",
+      "key": "40-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "42d2c3da44418af11ab5798f683f743691d23897d7f09d7df77f26c4d797a1df",
+      "startedAt": "2026-12-03T10:07:37.176Z",
+      "finishedAt": "2026-12-03T10:07:51.401Z",
+      "status": "completed",
+      "responseId": "resp_0050f7c96834471a016b113f69c0d087d1b0010a1c30b080e3",
+      "usage": {
+        "inputTokens": 7892,
+        "outputTokens": 574
+      },
+      "error": null
+    },
+    {
+      "n": 207,
+      "experiment": "r1",
+      "key": "39-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "46f775c6915f69755f35cc97fd6d37efd51bc2a11fb1f655efbc208d43b77f99",
+      "startedAt": "2026-12-03T10:07:51.475Z",
+      "finishedAt": "2026-12-03T10:08:15.753Z",
+      "status": "completed",
+      "responseId": "resp_0d3164c8bea6df96016b113f77fa5887d2b64a057f4f85a8ae",
+      "usage": {
+        "inputTokens": 8120,
+        "outputTokens": 764
+      },
+      "error": null
+    },
+    {
+      "n": 208,
+      "experiment": "r1",
+      "key": "12-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e31389f089c58237eb194f7559678e0ec88403db7bb0b23382a541057ce884ee",
+      "startedAt": "2026-12-03T10:08:15.838Z",
+      "finishedAt": "2026-12-03T10:08:45.440Z",
+      "status": "completed",
+      "responseId": "resp_03ec1f422be2271b016b113f9066b487d29d37175c8439f375",
+      "usage": {
+        "inputTokens": 10787,
+        "outputTokens": 1102
+      },
+      "error": null
+    },
+    {
+      "n": 209,
+      "experiment": "r1",
+      "key": "06-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e081cd54540efea47af6f63341e9de61e23d6ba8022e8d11ab068c13c94b7193",
+      "startedAt": "2026-12-03T10:08:45.705Z",
+      "finishedAt": "2026-12-03T10:09:20.916Z",
+      "status": "completed",
+      "responseId": "resp_0724c669eba2a94e016b113fae42b087d29c0488c595f1d128",
+      "usage": {
+        "inputTokens": 12113,
+        "outputTokens": 1237
+      },
+      "error": null
+    },
+    {
+      "n": 210,
+      "experiment": "r1",
+      "key": "12-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "6bc35962866595415bbcad1e20a6a6569c8f986a6bb37b3cf0502cb1c9bff89c",
+      "startedAt": "2026-12-03T10:09:21.163Z",
+      "finishedAt": "2026-12-03T10:09:47.233Z",
+      "status": "completed",
+      "responseId": "resp_0dd59a40b90392d3016b113fd1ab0c87d1a70521b9797c9a92",
+      "usage": {
+        "inputTokens": 10779,
+        "outputTokens": 1039
+      },
+      "error": null
+    },
+    {
+      "n": 211,
+      "experiment": "r1",
+      "key": "31-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "59057a86df405468c0eade90c59a92fa24bce7e25ac9fe36bfe37c15c54a940e",
+      "startedAt": "2026-12-03T10:09:47.301Z",
+      "finishedAt": "2026-12-03T10:10:04.604Z",
+      "status": "completed",
+      "responseId": "resp_0b12b1632a6ffd81016b113febd71887d194c8d9d1f9622462",
+      "usage": {
+        "inputTokens": 7517,
+        "outputTokens": 513
+      },
+      "error": null
+    },
+    {
+      "n": 212,
+      "experiment": "r1",
+      "key": "11-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "125a4677de5d7ef685532813e21202300355f60b68722129332e25b797b6d0e9",
+      "startedAt": "2026-12-03T10:10:04.672Z",
+      "finishedAt": "2026-12-03T10:10:32.900Z",
+      "status": "completed",
+      "responseId": "resp_05d6b94e057daadc016b113ffd673487d29e6e446ef12825f9",
+      "usage": {
+        "inputTokens": 7740,
+        "outputTokens": 1019
+      },
+      "error": null
+    },
+    {
+      "n": 213,
+      "experiment": "r1",
+      "key": "15-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "1e4eb3e55048da1f26206f25956ad81fdb461ec14b7b141b809d042a7fbad300",
+      "startedAt": "2026-12-03T10:10:32.982Z",
+      "finishedAt": "2026-12-03T10:10:56.643Z",
+      "status": "completed",
+      "responseId": "resp_0ec4c08f20c68016016b1140198a1c87d29d5a6c1c54198cf9",
+      "usage": {
+        "inputTokens": 9896,
+        "outputTokens": 946
+      },
+      "error": null
+    },
+    {
+      "n": 214,
+      "experiment": "r1",
+      "key": "19-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "399e9f17b29fd4c6db0399642a0d49d96abd640dd7e8c1a891f18ff7f447e439",
+      "startedAt": "2026-12-03T10:10:56.724Z",
+      "finishedAt": "2026-12-03T10:11:32.334Z",
+      "status": "completed",
+      "responseId": "resp_0c5da6fac9185011016b11403147f887d2befa95ffbd48b7f9",
+      "usage": {
+        "inputTokens": 9520,
+        "outputTokens": 1220
+      },
+      "error": null
+    },
+    {
+      "n": 215,
+      "experiment": "r1",
+      "key": "25-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+      "startedAt": "2026-12-03T10:11:32.588Z",
+      "finishedAt": "2026-12-03T10:11:45.563Z",
+      "status": "completed",
+      "responseId": "resp_0ee9c3d1e95d8bbb016b1140551f9087d1ac90a16673a3b158",
+      "usage": {
+        "inputTokens": 7920,
+        "outputTokens": 485
+      },
+      "error": null
+    },
+    {
+      "n": 216,
+      "experiment": "r1",
+      "key": "13-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "0bb3cf8fe31c822f577ce449468197ca88d3f6cfa215b27be5b52ee59c8a8cf7",
+      "startedAt": "2026-12-03T10:11:45.659Z",
+      "finishedAt": "2026-12-03T10:12:09.436Z",
+      "status": "completed",
+      "responseId": "resp_04d20b94d962b0cc016b1140623f4887d2b3207a6eb3ce571b",
+      "usage": {
+        "inputTokens": 9139,
+        "outputTokens": 872
+      },
+      "error": null
+    },
+    {
+      "n": 217,
+      "experiment": "r1",
+      "key": "23-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7dda6d932b73af3336a090bf97c372c0f0b63b89789e710a952e3dc30ab2e574",
+      "startedAt": "2026-12-03T10:12:09.694Z",
+      "finishedAt": "2026-12-03T10:12:36.456Z",
+      "status": "completed",
+      "responseId": "resp_09fb5e957b8f491c016b11407a3ad087d1bca1781f13cf646b",
+      "usage": {
+        "inputTokens": 7871,
+        "outputTokens": 750
+      },
+      "error": null
+    },
+    {
+      "n": 218,
+      "experiment": "r1",
+      "key": "35-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+      "startedAt": "2026-12-03T10:12:36.555Z",
+      "finishedAt": "2026-12-03T10:12:56.224Z",
+      "status": "completed",
+      "responseId": "resp_0fb2a45fa45886f8016b1140951f5c87d1b76a5f7ad6074ca0",
+      "usage": {
+        "inputTokens": 10918,
+        "outputTokens": 722
+      },
+      "error": null
+    },
+    {
+      "n": 219,
+      "experiment": "r1",
+      "key": "14-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "aa27a36103c668050f690c152babd60d1e8dcc26438275f287692ef329925498",
+      "startedAt": "2026-12-03T10:12:56.468Z",
+      "finishedAt": "2026-12-03T10:13:27.516Z",
+      "status": "completed",
+      "responseId": "resp_0b2b7ad636df6bc9016b1140a90aec87d2a4467ebd09c2f57b",
+      "usage": {
+        "inputTokens": 7949,
+        "outputTokens": 1084
+      },
+      "error": null
+    },
+    {
+      "n": 220,
+      "experiment": "r1",
+      "key": "26-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+      "startedAt": "2026-12-03T10:13:27.772Z",
+      "finishedAt": "2026-12-03T10:14:01.867Z",
+      "status": "completed",
+      "responseId": "resp_0a71b0bf19a4c537016b1140c8632087d1a66101c054007c07",
+      "usage": {
+        "inputTokens": 9088,
+        "outputTokens": 1020
+      },
+      "error": null
+    },
+    {
+      "n": 221,
+      "experiment": "r1",
+      "key": "08-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "efd2004cf17ce23df155a13bbdf5aaf3cf6d0e8d8296b9c34eb62607b6fa1c17",
+      "startedAt": "2026-12-03T10:14:02.071Z",
+      "finishedAt": "2026-12-03T10:14:25.422Z",
+      "status": "completed",
+      "responseId": "resp_0c108492ac3a9188016b1140eaafc887d18eca8d3ed4a07e73",
+      "usage": {
+        "inputTokens": 5698,
+        "outputTokens": 829
+      },
+      "error": null
+    },
+    {
+      "n": 222,
+      "experiment": "r1",
+      "key": "27-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "53f6f425085b9da5950f6d1d81c1042cd34e68a46a4f08f43ec24df15fa87797",
+      "startedAt": "2026-12-03T10:14:25.501Z",
+      "finishedAt": "2026-12-03T10:14:50.663Z",
+      "status": "completed",
+      "responseId": "resp_04aade68aaf8b3a3016b114102012c87d194f1bd610db898e1",
+      "usage": {
+        "inputTokens": 9002,
+        "outputTokens": 813
+      },
+      "error": null
+    },
+    {
+      "n": 223,
+      "experiment": "r1",
+      "key": "22-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5149d144b15f3fc1fbf87a96fd5164175e4a6c8761fa37f690887cb927eb39e6",
+      "startedAt": "2026-12-03T10:14:50.731Z",
+      "finishedAt": "2026-12-03T10:15:04.087Z",
+      "status": "completed",
+      "responseId": "resp_0115b37c45d4ced8016b11411b28e487d189985aa2a2654822",
+      "usage": {
+        "inputTokens": 7751,
+        "outputTokens": 427
+      },
+      "error": null
+    },
+    {
+      "n": 224,
+      "experiment": "r1",
+      "key": "03-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "18b8a48f2f83b2a1d6b32f8c82ea8d5d06c864bb9c9b65746b5e079b26f1997a",
+      "startedAt": "2026-12-03T10:15:04.174Z",
+      "finishedAt": "2026-12-03T10:15:26.370Z",
+      "status": "completed",
+      "responseId": "resp_07b4a6af3af80c95016b114128ad9887d2bbe55730ec2a9d43",
+      "usage": {
+        "inputTokens": 10338,
+        "outputTokens": 888
+      },
+      "error": null
+    },
+    {
+      "n": 225,
+      "experiment": "r1",
+      "key": "28-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "41479043ead9b1590279997d5daf20b809359725757d068e8373accc78f6a7f0",
+      "startedAt": "2026-12-03T10:15:26.440Z",
+      "finishedAt": "2026-12-03T10:15:50.039Z",
+      "status": "completed",
+      "responseId": "resp_08505c3918b1b553016b11413efbf887d29ad4015239477d90",
+      "usage": {
+        "inputTokens": 8387,
+        "outputTokens": 659
+      },
+      "error": null
+    },
+    {
+      "n": 226,
+      "experiment": "r1",
+      "key": "19-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e5fe4442f57f0b29c4ebbb29d6011fdee9c945b116641f48c354414da827be3d",
+      "startedAt": "2026-12-03T10:15:50.118Z",
+      "finishedAt": "2026-12-03T10:16:18.595Z",
+      "status": "completed",
+      "responseId": "resp_0f21e51db3e61256016b114156b63487d2a8736708e313cdfd",
+      "usage": {
+        "inputTokens": 9508,
+        "outputTokens": 1012
+      },
+      "error": null
+    },
+    {
+      "n": 227,
+      "experiment": "r1",
+      "key": "33-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7b665e348ba0ebdcf0cf298a4a95a414232698f258ff90c178656e94c915e5bb",
+      "startedAt": "2026-12-03T10:16:18.674Z",
+      "finishedAt": "2026-12-03T10:16:53.385Z",
+      "status": "completed",
+      "responseId": "resp_00658aa681332901016b1141732fe487d1bd6e42fecc518bc3",
+      "usage": {
+        "inputTokens": 9224,
+        "outputTokens": 1113
+      },
+      "error": null
+    },
+    {
+      "n": 228,
+      "experiment": "r1",
+      "key": "17-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "92f72a3e9571016785fc1bd477360c2802ee7d114b8b8841e2a16570686227c2",
+      "startedAt": "2026-12-03T10:16:53.482Z",
+      "finishedAt": "2026-12-03T10:17:26.442Z",
+      "status": "completed",
+      "responseId": "resp_08a919ff9f8113b8016b114195ee5487d2826f204eac06a5bf",
+      "usage": {
+        "inputTokens": 11015,
+        "outputTokens": 1137
+      },
+      "error": null
+    },
+    {
+      "n": 229,
+      "experiment": "r1",
+      "key": "24-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "32950200b6ad382f3c5ff1092611883aa2325b3045e597dfe8805795e417ba05",
+      "startedAt": "2026-12-03T10:17:26.511Z",
+      "finishedAt": "2026-12-03T10:17:48.545Z",
+      "status": "completed",
+      "responseId": "resp_04125025df83f16b016b1141b71a5887d1a0aa0266709ffc7d",
+      "usage": {
+        "inputTokens": 7672,
+        "outputTokens": 890
+      },
+      "error": null
+    },
+    {
+      "n": 230,
+      "experiment": "r1",
+      "key": "35-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "7821b0254cdcedd4e91213e2b355be6d19d48b78b00fd909032be60eefaf9998",
+      "startedAt": "2026-12-03T10:17:48.628Z",
+      "finishedAt": "2026-12-03T10:18:13.195Z",
+      "status": "completed",
+      "responseId": "resp_0d53df0e629e4115016b1141cd195487d1b9a616522887a55b",
+      "usage": {
+        "inputTokens": 10914,
+        "outputTokens": 781
+      },
+      "error": null
+    },
+    {
+      "n": 231,
+      "experiment": "r1",
+      "key": "20-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e28df936bf2dafa3318d6d04755d883ca1a80afc3ae463898741e1735af37600",
+      "startedAt": "2026-12-03T10:18:13.412Z",
+      "finishedAt": "2026-12-03T10:18:34.639Z",
+      "status": "completed",
+      "responseId": "resp_06e26d4227a61a48016b1141e6212887d19771f7ef0b9b2f41",
+      "usage": {
+        "inputTokens": 8692,
+        "outputTokens": 755
+      },
+      "error": null
+    },
+    {
+      "n": 232,
+      "experiment": "r1",
+      "key": "16-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "3307f3e701c1f43f380bbae4655c3aabc9c133de4207c40b3f3d09dbc31ce18e",
+      "startedAt": "2026-12-03T10:18:34.719Z",
+      "finishedAt": "2026-12-03T10:19:01.744Z",
+      "status": "completed",
+      "responseId": "resp_0627006686420536016b1141fb3a2487d28afac9714da8848e",
+      "usage": {
+        "inputTokens": 8908,
+        "outputTokens": 1020
+      },
+      "error": null
+    },
+    {
+      "n": 233,
+      "experiment": "r1",
+      "key": "17-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "eda61e2839c812fb9d2e91ce6dea767ab21c3ed87a3464fd4051f3e79f923f2d",
+      "startedAt": "2026-12-03T10:19:01.841Z",
+      "finishedAt": "2026-12-03T10:19:38.558Z",
+      "status": "completed",
+      "responseId": "resp_05f408db167f0975016b1142165c9487d18653f2d04e184e4e",
+      "usage": {
+        "inputTokens": 11023,
+        "outputTokens": 1175
+      },
+      "error": null
+    },
+    {
+      "n": 234,
+      "experiment": "r1",
+      "key": "24-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "039f0e378993c0310b826ddd79c2b2e669aba1603ef23ede04492b6665b708dc",
+      "startedAt": "2026-12-03T10:19:38.626Z",
+      "finishedAt": "2026-12-03T10:20:04.567Z",
+      "status": "completed",
+      "responseId": "resp_06cb01491addeb27016b11423db93887d2ad8e13685943a870",
+      "usage": {
+        "inputTokens": 7664,
+        "outputTokens": 893
+      },
+      "error": null
+    },
+    {
+      "n": 235,
+      "experiment": "r1",
+      "key": "37-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b63e39dca7275e03c0e5833fbac4b926e502153e7a16dfb87d491a545a95efd8",
+      "startedAt": "2026-12-03T10:20:04.771Z",
+      "finishedAt": "2026-12-03T10:20:22.936Z",
+      "status": "completed",
+      "responseId": "resp_0fc5823a1272a815016b114255483087d1a0ef113e52019a38",
+      "usage": {
+        "inputTokens": 7790,
+        "outputTokens": 712
+      },
+      "error": null
+    },
+    {
+      "n": 236,
+      "experiment": "r1",
+      "key": "05-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "da8437807b13a578ef341c2a436d845a4e8aeedce4b51485bc71c11b84c47fe9",
+      "startedAt": "2026-12-03T10:20:23.161Z",
+      "finishedAt": "2026-12-03T10:20:39.818Z",
+      "status": "completed",
+      "responseId": "resp_0f83df876ada1a18016b114267a1d087d2a381d762476bf1cd",
+      "usage": {
+        "inputTokens": 5433,
+        "outputTokens": 620
+      },
+      "error": null
+    },
+    {
+      "n": 237,
+      "experiment": "r1",
+      "key": "40-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "1fbc20e79e216c4df8171be999b7962d1a2fbbeabca16119ee46a39de54d7eb9",
+      "startedAt": "2026-12-03T10:20:40.017Z",
+      "finishedAt": "2026-12-03T10:20:55.745Z",
+      "status": "completed",
+      "responseId": "resp_0909a61e87807dfa016b114278acd887d28683bf8103a0c7a7",
+      "usage": {
+        "inputTokens": 7884,
+        "outputTokens": 558
+      },
+      "error": null
+    },
+    {
+      "n": 238,
+      "experiment": "r1",
+      "key": "06-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "5914bf78898a0cb0d7864288a08812e5c4070d93ac308731e184f1d6e2767859",
+      "startedAt": "2026-12-03T10:20:55.973Z",
+      "finishedAt": "2026-12-03T10:21:24.341Z",
+      "status": "completed",
+      "responseId": "resp_0591c1e33ee6e995016b114288a8e087d18a92dc5061bb9313",
+      "usage": {
+        "inputTokens": 12101,
+        "outputTokens": 1149
+      },
+      "error": null
+    },
+    {
+      "n": 239,
+      "experiment": "r1",
+      "key": "35-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "b7f0a928b66eb915acc784cd7cb3a1eb3ab052509cdf8f277d090674504be5fe",
+      "startedAt": "2026-12-03T10:21:24.426Z",
+      "finishedAt": "2026-12-03T10:21:43.190Z",
+      "status": "completed",
+      "responseId": "resp_0e28970c669332e9016b1142a4fca487d2a09e18e2ddaef531",
+      "usage": {
+        "inputTokens": 10906,
+        "outputTokens": 774
+      },
+      "error": null
+    },
+    {
+      "n": 240,
+      "experiment": "r1",
+      "key": "30-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "3790e89033bf3f301b56c9b4590965382e7e06ca9ba97acfe85e1cae97c3af0d",
+      "startedAt": "2026-12-03T10:21:43.251Z",
+      "finishedAt": "2026-12-03T10:22:12.007Z",
+      "status": "completed",
+      "responseId": "resp_0bf4d289483bf566016b1142b7d19487d1af619dede37ef2c9",
+      "usage": {
+        "inputTokens": 6943,
+        "outputTokens": 906
+      },
+      "error": null
+    },
+    {
+      "n": 241,
+      "experiment": "r1",
+      "key": "21-old-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "f1eccbd111b2b556512c311cc5494eda43b9db034d301ce40c290ea7b466e74e",
+      "startedAt": "2026-12-03T10:22:12.276Z",
+      "finishedAt": "2026-12-03T10:22:26.761Z",
+      "status": "completed",
+      "responseId": "resp_057835db6ca08ada016b1142d4dcdc87d18454831ed4cf9c51",
+      "usage": {
+        "inputTokens": 8081,
+        "outputTokens": 538
+      },
+      "error": null
+    },
+    {
+      "n": 242,
+      "experiment": "r1",
+      "key": "01-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "85b321f986215280e8373994ed594c59ca60f43492820ded82c20d10da7b708d",
+      "startedAt": "2026-12-03T10:22:26.967Z",
+      "finishedAt": "2026-12-03T10:22:53.981Z",
+      "status": "completed",
+      "responseId": "resp_0bc28a2358be2768016b1142e3804c87d1bf92ecd2ba7e1a2a",
+      "usage": {
+        "inputTokens": 7557,
+        "outputTokens": 843
+      },
+      "error": null
+    },
+    {
+      "n": 243,
+      "experiment": "r1",
+      "key": "18-open-nolean-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d5cc3cc8eddad39d4d4e0e770690895e237548f5ccdc3d208e4b10f1c6919611",
+      "startedAt": "2026-12-03T10:22:54.208Z",
+      "finishedAt": "2026-12-03T10:23:18.843Z",
+      "status": "completed",
+      "responseId": "resp_07f163f9eedaa8d6016b1142ff51e887d19c41d66f6c5414ee",
+      "usage": {
+        "inputTokens": 6826,
+        "outputTokens": 795
+      },
+      "error": null
+    },
+    {
+      "n": 244,
+      "experiment": "r1",
+      "key": "02-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "895586155c4b783edede2a86133fcb66d2c3bfd432ce1a5bb1fe04f32aa74b2e",
+      "startedAt": "2026-12-03T10:23:19.064Z",
+      "finishedAt": "2026-12-03T10:23:51.457Z",
+      "status": "completed",
+      "responseId": "resp_0ee67672c664f92e016b114317a9b487d28f97307b0e2056ab",
+      "usage": {
+        "inputTokens": 5513,
+        "outputTokens": 978
+      },
+      "error": null
+    },
+    {
+      "n": 245,
+      "experiment": "r1",
+      "key": "30-open-2",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+      "startedAt": "2026-12-03T10:23:51.519Z",
+      "finishedAt": "2026-12-03T10:24:15.664Z",
+      "status": "completed",
+      "responseId": "resp_02b70652ce3a95e7016b11433814cc87d2b68ca297c1272f5a",
+      "usage": {
+        "inputTokens": 6947,
+        "outputTokens": 824
+      },
+      "error": null
+    },
+    {
+      "n": 246,
+      "experiment": "annotation",
+      "key": "m001+m002+m003+m004+m005+m006+m007+m008+m009",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "edcd2268a6c0e8bf61636131ef6d72e1cbcf00e66621e9660315a41aa2be7f8e",
+      "startedAt": "2026-12-03T10:25:27.794Z",
+      "finishedAt": "2026-12-03T10:25:39.146Z",
+      "status": "completed",
+      "responseId": "resp_033f6ade54d04580016b11439826a087d285470f3ce5ce9ebb",
+      "usage": {
+        "inputTokens": 976,
+        "outputTokens": 430
+      },
+      "error": null
+    }
+  ]
+}

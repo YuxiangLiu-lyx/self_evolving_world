@@ -1,0 +1,246 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "30-old-2",
+  "unit": "30",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex20",
+  "call": "ordinary-95",
+  "actor": "ivo",
+  "tick": 44,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 240,
+      "startedAt": "2026-12-03T10:21:43.251Z",
+      "elapsedMs": 28757,
+      "requestSha256": "3790e89033bf3f301b56c9b4590965382e7e06ca9ba97acfe85e1cae97c3af0d",
+      "requestBytes": 30250,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Eat a modest meal, visit the shared drawing, and try observing it before deciding whether to contribute anything.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":94},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"mark-11-sol-117\\\",\\\"x\\\":13.2,\\\"y\\\":16.6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I'd like to look at the shared drawing and sit nearby. I enjoy the idea of a place where watching is welcome too. I haven't tested any marking materials myself yet.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"mark-11-sol-117\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Current light is zero; this observation may establish a visibility limit rather than reveal the drawing. Let the actual result determine the next activity.\\\",\\\"Eating uses the personally known berry nutrition of 8 and toxicity of 0. Keep the remaining berries rather than assuming another harvest.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"shared-drawing-visit\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What can I personally observe of the shared drawing, and would I enjoy contributing?\\\",\\\"evidence\\\":[\\\"Sol reported a three-stroke berry branch at tick 24, with durability untested.\\\",\\\"Moss reported pale root marks and a sprout drawing.\\\",\\\"A completed applied berry mark owned by Sol is currently visible in the object list at (13.2,16.6).\\\",\\\"Current environmental light is zero.\\\"],\\\"uncertainty\\\":\\\"The appearance and durability have not been personally tested; darkness may prevent close observation.\\\",\\\"goal\\\":\\\"Visit without disturbing the existing marks and obtain a first-hand observation before choosing a contribution.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"A close observation under usable conditions and a personally chosen contribution, if any.\\\",\\\"next\\\":\\\"Approach the known mark and attempt one observation.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A chance to share a place with others and ground future material experiments in personal evidence; no benefit measured yet.\\\"}],\\\"cares\\\":\\\"Staying healthy and safe, living calmly, learning through small real trials, and finding enjoyable ways to share places with others.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0bf4d289483bf566016b1142b7d19487d1af619dede37ef2c9",
+      "usage": {
+        "inputTokens": 6943,
+        "outputTokens": 906
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "f47b0cef0a65168acb6be5aa03f1fcc3e0ab56685f582bee8d50888ea6a3253b",
+      "bodyBytes": 224169,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Eat a modest meal, visit the shared drawing, and try observing it before deciding whether to contribute anything.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 94
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "mark-11-sol-117",
+                  "x": 13.2,
+                  "y": 16.6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I'd like to look at the shared drawing and sit nearby. I enjoy the idea of a place where watching is welcome too. I haven't tested any marking materials myself yet."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "mark-11-sol-117",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Current light is zero; this observation may establish a visibility limit rather than reveal the drawing. Let the actual result determine the next activity.",
+            "Eating uses the personally known berry nutrition of 8 and toxicity of 0. Keep the remaining berries rather than assuming another harvest."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "shared-drawing-visit",
+              "status": "active",
+              "question": "What can I personally observe of the shared drawing, and would I enjoy contributing?",
+              "evidence": [
+                "Sol reported a three-stroke berry branch at tick 24, with durability untested.",
+                "Moss reported pale root marks and a sprout drawing.",
+                "A completed applied berry mark owned by Sol is currently visible in the object list at (13.2,16.6).",
+                "Current environmental light is zero."
+              ],
+              "uncertainty": "The appearance and durability have not been personally tested; darkness may prevent close observation.",
+              "goal": "Visit without disturbing the existing marks and obtain a first-hand observation before choosing a contribution.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "A close observation under usable conditions and a personally chosen contribution, if any.",
+              "next": "Approach the known mark and attempt one observation.",
+              "pauseReason": "",
+              "benefit": "A chance to share a place with others and ground future material experiments in personal evidence; no benefit measured yet."
+            }
+          ],
+          "cares": "Staying healthy and safe, living calmly, learning through small real trials, and finding enjoyable ways to share places with others.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Eat a modest meal, visit the shared drawing, and try observing it before deciding whether to contribute anything.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 94
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "mark-11-sol-117",
+              "x": 13.2,
+              "y": 16.6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I'd like to look at the shared drawing and sit nearby. I enjoy the idea of a place where watching is welcome too. I haven't tested any marking materials myself yet."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "mark-11-sol-117",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Current light is zero; this observation may establish a visibility limit rather than reveal the drawing. Let the actual result determine the next activity.",
+        "Eating uses the personally known berry nutrition of 8 and toxicity of 0. Keep the remaining berries rather than assuming another harvest."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "shared-drawing-visit",
+          "status": "active",
+          "question": "What can I personally observe of the shared drawing, and would I enjoy contributing?",
+          "evidence": [
+            "Sol reported a three-stroke berry branch at tick 24, with durability untested.",
+            "Moss reported pale root marks and a sprout drawing.",
+            "A completed applied berry mark owned by Sol is currently visible in the object list at (13.2,16.6).",
+            "Current environmental light is zero."
+          ],
+          "uncertainty": "The appearance and durability have not been personally tested; darkness may prevent close observation.",
+          "goal": "Visit without disturbing the existing marks and obtain a first-hand observation before choosing a contribution.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "A close observation under usable conditions and a personally chosen contribution, if any.",
+          "next": "Approach the known mark and attempt one observation.",
+          "pauseReason": "",
+          "benefit": "A chance to share a place with others and ground future material experiments in personal evidence; no benefit measured yet."
+        }
+      ],
+      "cares": "Staying healthy and safe, living calmly, learning through small real trials, and finding enjoyable ways to share places with others.",
+      "views": {}
+    }
+  }
+}

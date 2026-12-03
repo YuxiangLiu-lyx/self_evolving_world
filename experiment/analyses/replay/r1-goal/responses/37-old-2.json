@@ -1,0 +1,54 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "37-old-2",
+  "unit": "37",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex16",
+  "call": "ordinary-359",
+  "actor": "kai",
+  "tick": 265,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b63e39dca7275e03c0e5833fbac4b926e502153e7a16dfb87d491a545a95efd8",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 192,
+      "startedAt": "2026-12-03T10:01:36.843Z",
+      "elapsedMs": 23050,
+      "requestSha256": "99f4655f5c2f29bb84b0631efb5a1c89f6a965600ce331a601d5064c96bd3fcd",
+      "requestBytes": 35001,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Approach the hazelnuts from the south without crowding Sol, collect a modest reserve, then rest and eat when hungry.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":9.2,\\\"y\\\":16.4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":9.2,\\\"y\\\":15.95}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-hazelnut-1\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"message\\\",\\\"args\\\":{\\\"recipient\\\":\\\"sol\\\",\\\"text\\\":\\\"I'm approaching the hazelnuts from the south to leave you space, and plan to take three from the eight I can currently see. I'd enjoy hearing how your mat studies went. Quiet company is welcome too, without any need to reply.\\\",\\\"urgency\\\":\\\"ordinary\\\",\\\"subject\\\":\\\"Food and quiet company\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":70},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous approach failed with goal-overlap near Sol; use two explicit southern waypoints rather than retrying that resolved goal.\\\",\\\"The hazelnut source visibly holds eight units at tick 265. Collection and route clearance remain subject to execution.\\\",\\\"One personally tested hazelnut supplied 18 nutrition with zero observed toxicity; retain the remaining nuts for later meals.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_03e7c918bd152d1b016b113e0162e487d2a8e32a55512ad4da",
+      "usage": {
+        "inputTokens": 7786,
+        "outputTokens": 777
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "2b0ceb756d25f3456f575a12fd305448c6dcc64f096046c50f1b32accbf750f3",
+      "bodyBytes": 186849,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

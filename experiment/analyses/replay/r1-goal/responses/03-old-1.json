@@ -1,0 +1,182 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "03-old-1",
+  "unit": "3",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-87",
+  "actor": "moss",
+  "tick": 31,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 38,
+      "startedAt": "2026-12-03T08:53:37.127Z",
+      "elapsedMs": 18596,
+      "requestSha256": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+      "requestBytes": 45561,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Assess the nearby weathered stone source before choosing a cutting piece for a controlled root-slicing trial.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"x\\\":11,\\\"y\\\":20.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"cutting-edge-assessment\\\",\\\"args\\\":{\\\"mode\\\":\\\"select\\\",\\\"sourceId\\\":\\\"start-2-stone\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Use the source interaction area rather than its occupied centre.\\\",\\\"Selection is a paid assessment, not gathering or shaping. Decide how to proceed from its actual report; do not infer food safety.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"thin-slice-feasibility\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?\\\",\\\"evidence\\\":[\\\"Personally mastered cutting-edge-assessment at tick 31.\\\",\\\"The assessment contract supports a reachable-source selection report but neither gathers nor shapes material.\\\",\\\"The thin-slice trial requires four study rounds and an owned stone or flint piece passing its contact checks.\\\",\\\"Weathered stone at (11,20.5) visibly has seven units; no personal assessment of its cutting suitability has yet been performed.\\\"],\\\"uncertainty\\\":\\\"Source suitability remains untested. Later shrinkage or decay readings would not establish measured water loss, preservation or safety.\\\",\\\"goal\\\":\\\"Establish tool feasibility and run a small controlled trial at tolerable risk.\\\",\\\"completedSteps\\\":[\\\"Requested a feasible cutting-edge assessment method.\\\",\\\"Completed personal study of cutting-edge-assessment.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"Paid source assessment, an appropriate owned piece, personal mastery of the slicing trial and clear placement.\\\",\\\"next\\\":\\\"Travel into source interaction range and perform selection assessment; use the result to decide whether to gather.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Could enable a prepared-versus-whole root comparison; no preservation benefit has yet been demonstrated.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0f0d5f7de93ed2e2016b112e1195cc87d28de9d9d8ff391b42",
+      "usage": {
+        "inputTokens": 10333,
+        "outputTokens": 664
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d3a7f2fb9982af4d66c34d64d4d192734a3bd4f5d1f10f23b7a85b230122dc4b",
+      "bodyBytes": 186529,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Assess the nearby weathered stone source before choosing a cutting piece for a controlled root-slicing trial.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-stone",
+                  "x": 11,
+                  "y": 20.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "cutting-edge-assessment",
+                "args": {
+                  "mode": "select",
+                  "sourceId": "start-2-stone"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Use the source interaction area rather than its occupied centre.",
+            "Selection is a paid assessment, not gathering or shaping. Decide how to proceed from its actual report; do not infer food safety."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "thin-slice-feasibility",
+              "status": "active",
+              "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+              "evidence": [
+                "Personally mastered cutting-edge-assessment at tick 31.",
+                "The assessment contract supports a reachable-source selection report but neither gathers nor shapes material.",
+                "The thin-slice trial requires four study rounds and an owned stone or flint piece passing its contact checks.",
+                "Weathered stone at (11,20.5) visibly has seven units; no personal assessment of its cutting suitability has yet been performed."
+              ],
+              "uncertainty": "Source suitability remains untested. Later shrinkage or decay readings would not establish measured water loss, preservation or safety.",
+              "goal": "Establish tool feasibility and run a small controlled trial at tolerable risk.",
+              "completedSteps": [
+                "Requested a feasible cutting-edge assessment method.",
+                "Completed personal study of cutting-edge-assessment."
+              ],
+              "outputs": [],
+              "missing": "Paid source assessment, an appropriate owned piece, personal mastery of the slicing trial and clear placement.",
+              "next": "Travel into source interaction range and perform selection assessment; use the result to decide whether to gather.",
+              "pauseReason": "",
+              "benefit": "Could enable a prepared-versus-whole root comparison; no preservation benefit has yet been demonstrated."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Assess the nearby weathered stone source before choosing a cutting piece for a controlled root-slicing trial.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-stone",
+              "x": 11,
+              "y": 20.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "cutting-edge-assessment",
+            "args": {
+              "mode": "select",
+              "sourceId": "start-2-stone"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Use the source interaction area rather than its occupied centre.",
+        "Selection is a paid assessment, not gathering or shaping. Decide how to proceed from its actual report; do not infer food safety."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "thin-slice-feasibility",
+          "status": "active",
+          "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+          "evidence": [
+            "Personally mastered cutting-edge-assessment at tick 31.",
+            "The assessment contract supports a reachable-source selection report but neither gathers nor shapes material.",
+            "The thin-slice trial requires four study rounds and an owned stone or flint piece passing its contact checks.",
+            "Weathered stone at (11,20.5) visibly has seven units; no personal assessment of its cutting suitability has yet been performed."
+          ],
+          "uncertainty": "Source suitability remains untested. Later shrinkage or decay readings would not establish measured water loss, preservation or safety.",
+          "goal": "Establish tool feasibility and run a small controlled trial at tolerable risk.",
+          "completedSteps": [
+            "Requested a feasible cutting-edge assessment method.",
+            "Completed personal study of cutting-edge-assessment."
+          ],
+          "outputs": [],
+          "missing": "Paid source assessment, an appropriate owned piece, personal mastery of the slicing trial and clear placement.",
+          "next": "Travel into source interaction range and perform selection assessment; use the result to decide whether to gather.",
+          "pauseReason": "",
+          "benefit": "Could enable a prepared-versus-whole root comparison; no preservation benefit has yet been demonstrated."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

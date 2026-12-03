@@ -1,0 +1,308 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "19-open-nolean-2",
+  "unit": "19",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-141",
+  "actor": "lin",
+  "tick": 55,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "01fa9256ef95a2e9c5166a24380bec9167025408286b33db37a69487fc022b3f",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 226,
+      "startedAt": "2026-12-03T10:15:50.118Z",
+      "elapsedMs": 28478,
+      "requestSha256": "e5fe4442f57f0b29c4ebbb29d6011fdee9c945b116641f48c354414da827be3d",
+      "requestBytes": 41441,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Maintain food and energy reserves near a known berry source while the already-sown cultivation trial awaits further light and observation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-1\\\",\\\"x\\\":19.34,\\\"y\\\":15.81}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":16,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":16,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null}],\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":130},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The offset site already contains the completed sowing patch; its overlap refusal is not evidence that sowing failed.\\\",\\\"At tick 55 the patch had no emergence and establishment 0 after 17 elapsed rounds; current light was 0. Viability remains unknown.\\\",\\\"Use existing berries for a modest reserve; do not sow again on the occupied patch. Return for a later direct inspection after this bounded maintenance routine.\\\"],\\\"preferences\\\":[\\\"Keep adequate food and energy before expanding experiments.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"local-food-stewardship\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can berry stewardship support a dependable local food supply?\\\",\\\"evidence\\\":[\\\"Berries provide 8 nutrition with zero known toxicity.\\\",\\\"Seed extraction produced a seed lot and pulp at tick 27.\\\",\\\"The sowing work completed, producing sowing-37-lin-417 at (21.64,14.5).\\\",\\\"At tick 55 the visible patch was sown with nothing emerged, establishment 0 and soil moisture 0.65.\\\"],\\\"uncertainty\\\":\\\"Seed viability and establishment timing remain unknown; darkness can stall establishment under the known contract.\\\",\\\"goal\\\":\\\"Maintain a modest food reserve and test a reusable cultivation practice.\\\",\\\"completedSteps\\\":[\\\"Learned watering and seed propagation.\\\",\\\"Extracted seeds.\\\",\\\"Completed sowing at the offset site.\\\",\\\"Observed the sown patch without emergence at tick 55.\\\"],\\\"outputs\\\":[\\\"One observed sown berry patch, not yet an established food plant.\\\"],\\\"missing\\\":\\\"Observed emergence, subsequent survival and eventual fruit production.\\\",\\\"next\\\":\\\"Maintain reserves, then return within reach to inspect the existing patch after more simulation time and light.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The trial now has a real sown patch to monitor; no new food production has yet been observed.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0f21e51db3e61256016b114156b63487d2a8736708e313cdfd",
+      "usage": {
+        "inputTokens": 9508,
+        "outputTokens": 1012
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "ec91678c328734baa0d2ce903615d3f7a86f7c861c87b6061def0fa688d31c23",
+      "bodyBytes": 259188,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Maintain food and energy reserves near a known berry source while the already-sown cultivation trial awaits further light and observation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-0-1",
+                  "x": 19.34,
+                  "y": 15.81
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-0-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 8
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 16,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 16,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 3,
+          "until": {
+            "path": "tick",
+            "comparison": "gte",
+            "value": 130
+          },
+          "interrupts": [],
+          "notes": [
+            "The offset site already contains the completed sowing patch; its overlap refusal is not evidence that sowing failed.",
+            "At tick 55 the patch had no emergence and establishment 0 after 17 elapsed rounds; current light was 0. Viability remains unknown.",
+            "Use existing berries for a modest reserve; do not sow again on the occupied patch. Return for a later direct inspection after this bounded maintenance routine."
+          ],
+          "preferences": [
+            "Keep adequate food and energy before expanding experiments."
+          ],
+          "projects": [
+            {
+              "id": "local-food-stewardship",
+              "status": "active",
+              "question": "Can berry stewardship support a dependable local food supply?",
+              "evidence": [
+                "Berries provide 8 nutrition with zero known toxicity.",
+                "Seed extraction produced a seed lot and pulp at tick 27.",
+                "The sowing work completed, producing sowing-37-lin-417 at (21.64,14.5).",
+                "At tick 55 the visible patch was sown with nothing emerged, establishment 0 and soil moisture 0.65."
+              ],
+              "uncertainty": "Seed viability and establishment timing remain unknown; darkness can stall establishment under the known contract.",
+              "goal": "Maintain a modest food reserve and test a reusable cultivation practice.",
+              "completedSteps": [
+                "Learned watering and seed propagation.",
+                "Extracted seeds.",
+                "Completed sowing at the offset site.",
+                "Observed the sown patch without emergence at tick 55."
+              ],
+              "outputs": [
+                "One observed sown berry patch, not yet an established food plant."
+              ],
+              "missing": "Observed emergence, subsequent survival and eventual fruit production.",
+              "next": "Maintain reserves, then return within reach to inspect the existing patch after more simulation time and light.",
+              "pauseReason": "",
+              "benefit": "The trial now has a real sown patch to monitor; no new food production has yet been observed."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Maintain food and energy reserves near a known berry source while the already-sown cultivation trial awaits further light and observation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-0-1",
+              "x": 19.34,
+              "y": 15.81
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-0-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 8
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 16,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 16,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 3,
+      "until": {
+        "path": "tick",
+        "comparison": "gte",
+        "value": 130
+      },
+      "interrupts": [],
+      "notes": [
+        "The offset site already contains the completed sowing patch; its overlap refusal is not evidence that sowing failed.",
+        "At tick 55 the patch had no emergence and establishment 0 after 17 elapsed rounds; current light was 0. Viability remains unknown.",
+        "Use existing berries for a modest reserve; do not sow again on the occupied patch. Return for a later direct inspection after this bounded maintenance routine."
+      ],
+      "preferences": [
+        "Keep adequate food and energy before expanding experiments."
+      ],
+      "projects": [
+        {
+          "id": "local-food-stewardship",
+          "status": "active",
+          "question": "Can berry stewardship support a dependable local food supply?",
+          "evidence": [
+            "Berries provide 8 nutrition with zero known toxicity.",
+            "Seed extraction produced a seed lot and pulp at tick 27.",
+            "The sowing work completed, producing sowing-37-lin-417 at (21.64,14.5).",
+            "At tick 55 the visible patch was sown with nothing emerged, establishment 0 and soil moisture 0.65."
+          ],
+          "uncertainty": "Seed viability and establishment timing remain unknown; darkness can stall establishment under the known contract.",
+          "goal": "Maintain a modest food reserve and test a reusable cultivation practice.",
+          "completedSteps": [
+            "Learned watering and seed propagation.",
+            "Extracted seeds.",
+            "Completed sowing at the offset site.",
+            "Observed the sown patch without emergence at tick 55."
+          ],
+          "outputs": [
+            "One observed sown berry patch, not yet an established food plant."
+          ],
+          "missing": "Observed emergence, subsequent survival and eventual fruit production.",
+          "next": "Maintain reserves, then return within reach to inspect the existing patch after more simulation time and light.",
+          "pauseReason": "",
+          "benefit": "The trial now has a real sown patch to monitor; no new food production has yet been observed."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

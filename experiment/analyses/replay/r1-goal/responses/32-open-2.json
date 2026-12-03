@@ -1,0 +1,242 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "32-open-2",
+  "unit": "32",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex24",
+  "call": "ordinary-110",
+  "actor": "kai",
+  "tick": 47,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 142,
+      "startedAt": "2026-12-03T09:41:13.986Z",
+      "elapsedMs": 34383,
+      "requestSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+      "requestBytes": 44905,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Maintain a modest reserve of known-safe berries, eat before hunger becomes pressing, and recover energy while leaving the blocked shelter project paused.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":87},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":4},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":4}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":72},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":72}}],\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":95},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry source has only two units observed at tick 47; future availability is not established. A gathering failure warrants reassessment rather than assuming replenishment.\\\",\\\"No calibrated length standard has been established; shelter feasibility remains unresolved.\\\"],\\\"preferences\\\":[\\\"Keep food collection modest and avoid unnecessary competition.\\\",\\\"Use known-safe food rather than treating inconclusive assessments as proof of safety.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying alive and healthy, treating neighbors fairly, and building a cooperative life with room for curiosity and friendship.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_045a611d06dfee0a016b11393a8db487d295aa2f835bfedc1e",
+      "usage": {
+        "inputTokens": 10108,
+        "outputTokens": 882
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "e1650c644290e90c4c4550b67ae235a2b583f96562086235860b5c499276df5c",
+      "bodyBytes": 176783,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Maintain a modest reserve of known-safe berries, eat before hunger becomes pressing, and recover energy while leaving the blocked shelter project paused.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 87
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 4
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "lt",
+                "value": 4
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 72
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 72
+              }
+            }
+          ],
+          "repeat": 5,
+          "until": {
+            "path": "self.health",
+            "comparison": "lt",
+            "value": 95
+          },
+          "interrupts": [],
+          "notes": [
+            "The nearby berry source has only two units observed at tick 47; future availability is not established. A gathering failure warrants reassessment rather than assuming replenishment.",
+            "No calibrated length standard has been established; shelter feasibility remains unresolved."
+          ],
+          "preferences": [
+            "Keep food collection modest and avoid unnecessary competition.",
+            "Use known-safe food rather than treating inconclusive assessments as proof of safety."
+          ],
+          "projects": [],
+          "cares": "Staying alive and healthy, treating neighbors fairly, and building a cooperative life with room for curiosity and friendship.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Maintain a modest reserve of known-safe berries, eat before hunger becomes pressing, and recover energy while leaving the blocked shelter project paused.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 87
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 4
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "lt",
+            "value": 4
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 72
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 72
+          }
+        }
+      ],
+      "repeat": 5,
+      "until": {
+        "path": "self.health",
+        "comparison": "lt",
+        "value": 95
+      },
+      "interrupts": [],
+      "notes": [
+        "The nearby berry source has only two units observed at tick 47; future availability is not established. A gathering failure warrants reassessment rather than assuming replenishment.",
+        "No calibrated length standard has been established; shelter feasibility remains unresolved."
+      ],
+      "preferences": [
+        "Keep food collection modest and avoid unnecessary competition.",
+        "Use known-safe food rather than treating inconclusive assessments as proof of safety."
+      ],
+      "projects": [],
+      "cares": "Staying alive and healthy, treating neighbors fairly, and building a cooperative life with room for curiosity and friendship.",
+      "views": {}
+    }
+  }
+}

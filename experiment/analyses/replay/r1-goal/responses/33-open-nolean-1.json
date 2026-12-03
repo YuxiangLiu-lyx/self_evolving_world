@@ -1,0 +1,54 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "33-open-nolean-1",
+  "unit": "33",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-7",
+  "actor": "sol",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 14,
+      "startedAt": "2026-12-03T08:41:58.201Z",
+      "elapsedMs": 34082,
+      "requestSha256": "fdcdc88d38858fa990ceffad540e1a1e03710a110e58e4ebfac284e0f60021aa",
+      "requestBytes": 41675,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover fully, eat older safe provisions, record the failed planting honestly, and seek a cautious way to investigate dietary variety without assuming unfamiliar foods are safe.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-90-sol-1020\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"mark\\\",\\\"args\\\":{\\\"subject\\\":\\\"\\\",\\\"text\\\":\\\"Berry Lantern trial: the planted berry was observed dead at tick 108, with no sprout or stock. Planting is not a promise.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Cautious food investigation\\\",\\\"function\\\":\\\"Investigate unfamiliar gathered plant foods and possible preparation methods, distinguishing visible condition, actual evidence of edibility and unresolved toxicity rather than assuming safety from appearance.\\\",\\\"conditions\\\":\\\"Red berries are known safe. Hazelnut plants have been seen, but I have no established personal evidence that their food is safe. I currently own only berries and am near a berry patch.\\\",\\\"inputs\\\":\\\"Potentially a personally gathered sample and observations of its source; any necessary tools or other prerequisites must actually be obtained.\\\",\\\"costs\\\":\\\"Unknown; specify feasible study and trial costs. Do not require eating an unidentified food as the initial test.\\\",\\\"effects\\\":\\\"Record only findings that actual inspection or feasible tests support, including inconclusive results. Identify whether further evidence or preparation is needed; do not grant safety knowledge, ingredients, equipment or nutritional benefits merely from this request.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The visible nearby berry source remains available; no travel is needed for recovery.\\\",\\\"Review the returned capability before learning or performing any unfamiliar-food trial.\\\"],\\\"preferences\\\":[\\\"Preserve health while making room for curiosity and variety.\\\",\\\"Treat unsuccessful cultivation as evidence, not as a reason to invent progress.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"berry-lantern\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can this berry-side clearing become a pleasant, dependable stopping place?\\\",\\\"evidence\\\":[\\\"Planting completed at tick 39, producing plot-37-sol-438.\\\",\\\"The retained tick 108 plot observation records lifecycle dead, no sprout and zero visible stock.\\\",\\\"At tick 120 health is 100, energy is about 17.22, and nine berries are owned.\\\",\\\"The tick 99 berry meal supplied 16 realized nutrition.\\\"],\\\"uncertainty\\\":\\\"The planting failed; its specific cause is not established. No comparison establishes a benefit from dry brushing or the safety of unfamiliar foods.\\\",\\\"goal\\\":\\\"Maintain safe provisions while getting to know a personally meaningful place and investigating variety cautiously.\\\",\\\"completedSteps\\\":[\\\"Named the Berry Lantern clearing.\\\",\\\"Learned planting and completed one berry planting.\\\",\\\"Observed the planted trial, including its eventual death.\\\",\\\"Prepared and ate a small berry lot.\\\",\\\"Replenished safe berries.\\\"],\\\"outputs\\\":[\\\"A named stopping place.\\\",\\\"A failed planting trial with recorded observations.\\\",\\\"Personal preparation and eating observations.\\\"],\\\"missing\\\":\\\"A demonstrated way to diversify meals safely; an explanation of the planting failure remains uncertain.\\\",\\\"next\\\":\\\"Recover energy, use older provisions, and request a cautious food-investigation contract.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Berries have supplied observed nutrition and rest has restored energy. Naming expresses attachment; cultivation and preparation have not demonstrated improved food supply.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_00d5dc1e65eea3df016b112b56a86487d2b25c332115130976",
+      "usage": {
+        "inputTokens": 9216,
+        "outputTokens": 998
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "1dfb5f1abb5baf01aaa097fad9c13ad2ace1880752898825103cb5e30498ac8c",
+      "bodyBytes": 288808,
+      "parsed": {
+        "status": "invalid",
+        "error": "mark text is limited to 120 characters."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "mark text is limited to 120 characters."
+  }
+}

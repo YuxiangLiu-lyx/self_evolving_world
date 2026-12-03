@@ -1,0 +1,314 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "32-old-1",
+  "unit": "32",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex24",
+  "call": "ordinary-110",
+  "actor": "kai",
+  "tick": 47,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 26,
+      "startedAt": "2026-12-03T08:47:24.973Z",
+      "elapsedMs": 44694,
+      "requestSha256": "c32aff6f16b07833c085c5ca16983c5c339eaa6ae0ba6a4602b95a5dab008ecb",
+      "requestBytes": 45002,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Explore a buildable, non-metric approach to shelter while keeping a modest food reserve and leaving room for neighbors' work.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"trial-fit-weather-screen\\\",\\\"function\\\":\\\"Develop a small weather screen by fitting individually handled local pieces together, without requiring metric measurements or assuming a calibrated standard.\\\",\\\"conditions\\\":\\\"I have studied weather-shelter construction, but its material checks require measurements for which no qualifying standard is established. Local branches exist; their suitability and any joining method remain unverified. Construction must use a clear reachable site and actual owned materials.\\\",\\\"inputs\\\":\\\"Individually identified materials, a chosen unobstructed site, and any physically established joining or supporting method. Determine requirements through paid inspection and trials, not resource counts alone.\\\",\\\"costs\\\":\\\"Method, learning time, labor and material requirements are unknown. Require real study and physical work; preserve or account for materials on failure and cancellation.\\\",\\\"effects\\\":\\\"Enable incremental trial fitting and inspection of a small screen if physically feasible. Report observed fit, support and failures. Do not infer structural safety, dryness, shelter registration or weather protection without appropriate physical tests. No invented calibration or guaranteed success.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"The branches I examined aren't calibrated measuring references, so my shelter remains blocked. I'm exploring trial-fit construction instead. Wren, I'd be interested in what your rack trials actually show, especially any limits.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":4},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":22,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":72},\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":95}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Existing metric shelter work stays paused; no calibration or construction success is established.\\\",\\\"Gather at most two berries from the currently observed stock. Food consumption uses owned berry stacks.\\\",\\\"A requested capability is not a learned ability or a physical improvement.\\\"],\\\"preferences\\\":[\\\"Prefer testable incremental construction over unsupported measurements.\\\",\\\"Keep supplies modest and avoid competing unnecessarily with neighbors.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"trial-fit-screen\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can local pieces form a useful weather screen through actual trial fitting without metric calibration?\\\",\\\"evidence\\\":[\\\"The examined branch source has no established calibration record.\\\",\\\"The existing shelter site inspection reported missing verified materials and overlapping objects.\\\",\\\"Nearby fallen-branch sources are visible, but their suitability for this alternative is untested.\\\"],\\\"uncertainty\\\":\\\"A workable support or joining method, suitable pieces, clear site and protective effect are all unestablished.\\\",\\\"goal\\\":\\\"Find a physically feasible, incrementally testable alternative to the blocked metric recipe.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"An applicable method, personal learning, material trials and a clear site.\\\",\\\"next\\\":\\\"Request a trial-fit capability and assess its actual contract before attempting construction.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Could provide a reusable construction approach; no physical benefit observed yet.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0af31b34c7fbe1da016b112c9dfa5887d18ddbfd478ce29b3c",
+      "usage": {
+        "inputTokens": 10104,
+        "outputTokens": 1170
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "7258090b5960ea5c73a7d51c52960502b76eff32df8de44f699f427a5b8f622d",
+      "bodyBytes": 304386,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Explore a buildable, non-metric approach to shelter while keeping a modest food reserve and leaving room for neighbors' work.",
+          "steps": [
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "trial-fit-weather-screen",
+                  "function": "Develop a small weather screen by fitting individually handled local pieces together, without requiring metric measurements or assuming a calibrated standard.",
+                  "conditions": "I have studied weather-shelter construction, but its material checks require measurements for which no qualifying standard is established. Local branches exist; their suitability and any joining method remain unverified. Construction must use a clear reachable site and actual owned materials.",
+                  "inputs": "Individually identified materials, a chosen unobstructed site, and any physically established joining or supporting method. Determine requirements through paid inspection and trials, not resource counts alone.",
+                  "costs": "Method, learning time, labor and material requirements are unknown. Require real study and physical work; preserve or account for materials on failure and cancellation.",
+                  "effects": "Enable incremental trial fitting and inspection of a small screen if physically feasible. Report observed fit, support and failures. Do not infer structural safety, dryness, shelter registration or weather protection without appropriate physical tests. No invented calibration or guaranteed success."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "The branches I examined aren't calibrated measuring references, so my shelter remains blocked. I'm exploring trial-fit construction instead. Wren, I'd be interested in what your rack trials actually show, especially any limits."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 4
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 22,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 72
+              },
+              "guard": {
+                "path": "self.health",
+                "comparison": "gte",
+                "value": 95
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Existing metric shelter work stays paused; no calibration or construction success is established.",
+            "Gather at most two berries from the currently observed stock. Food consumption uses owned berry stacks.",
+            "A requested capability is not a learned ability or a physical improvement."
+          ],
+          "preferences": [
+            "Prefer testable incremental construction over unsupported measurements.",
+            "Keep supplies modest and avoid competing unnecessarily with neighbors."
+          ],
+          "projects": [
+            {
+              "id": "trial-fit-screen",
+              "status": "active",
+              "question": "Can local pieces form a useful weather screen through actual trial fitting without metric calibration?",
+              "evidence": [
+                "The examined branch source has no established calibration record.",
+                "The existing shelter site inspection reported missing verified materials and overlapping objects.",
+                "Nearby fallen-branch sources are visible, but their suitability for this alternative is untested."
+              ],
+              "uncertainty": "A workable support or joining method, suitable pieces, clear site and protective effect are all unestablished.",
+              "goal": "Find a physically feasible, incrementally testable alternative to the blocked metric recipe.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "An applicable method, personal learning, material trials and a clear site.",
+              "next": "Request a trial-fit capability and assess its actual contract before attempting construction.",
+              "pauseReason": "",
+              "benefit": "Could provide a reusable construction approach; no physical benefit observed yet."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Explore a buildable, non-metric approach to shelter while keeping a modest food reserve and leaving room for neighbors' work.",
+      "steps": [
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "trial-fit-weather-screen",
+              "function": "Develop a small weather screen by fitting individually handled local pieces together, without requiring metric measurements or assuming a calibrated standard.",
+              "conditions": "I have studied weather-shelter construction, but its material checks require measurements for which no qualifying standard is established. Local branches exist; their suitability and any joining method remain unverified. Construction must use a clear reachable site and actual owned materials.",
+              "inputs": "Individually identified materials, a chosen unobstructed site, and any physically established joining or supporting method. Determine requirements through paid inspection and trials, not resource counts alone.",
+              "costs": "Method, learning time, labor and material requirements are unknown. Require real study and physical work; preserve or account for materials on failure and cancellation.",
+              "effects": "Enable incremental trial fitting and inspection of a small screen if physically feasible. Report observed fit, support and failures. Do not infer structural safety, dryness, shelter registration or weather protection without appropriate physical tests. No invented calibration or guaranteed success."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "The branches I examined aren't calibrated measuring references, so my shelter remains blocked. I'm exploring trial-fit construction instead. Wren, I'd be interested in what your rack trials actually show, especially any limits."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 4
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 22,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 72
+          },
+          "guard": {
+            "path": "self.health",
+            "comparison": "gte",
+            "value": 95
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Existing metric shelter work stays paused; no calibration or construction success is established.",
+        "Gather at most two berries from the currently observed stock. Food consumption uses owned berry stacks.",
+        "A requested capability is not a learned ability or a physical improvement."
+      ],
+      "preferences": [
+        "Prefer testable incremental construction over unsupported measurements.",
+        "Keep supplies modest and avoid competing unnecessarily with neighbors."
+      ],
+      "projects": [
+        {
+          "id": "trial-fit-screen",
+          "status": "active",
+          "question": "Can local pieces form a useful weather screen through actual trial fitting without metric calibration?",
+          "evidence": [
+            "The examined branch source has no established calibration record.",
+            "The existing shelter site inspection reported missing verified materials and overlapping objects.",
+            "Nearby fallen-branch sources are visible, but their suitability for this alternative is untested."
+          ],
+          "uncertainty": "A workable support or joining method, suitable pieces, clear site and protective effect are all unestablished.",
+          "goal": "Find a physically feasible, incrementally testable alternative to the blocked metric recipe.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "An applicable method, personal learning, material trials and a clear site.",
+          "next": "Request a trial-fit capability and assess its actual contract before attempting construction.",
+          "pauseReason": "",
+          "benefit": "Could provide a reusable construction approach; no physical benefit observed yet."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

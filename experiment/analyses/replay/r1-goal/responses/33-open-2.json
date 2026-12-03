@@ -1,0 +1,50 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "33-open-2",
+  "unit": "33",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-7",
+  "actor": "sol",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 136,
+      "startedAt": "2026-12-03T09:38:32.464Z",
+      "elapsedMs": 33917,
+      "requestSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+      "requestBytes": 41724,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover and eat safely, then explore whether a small, genuinely made drawing could give the Berry Lantern a little beauty beyond its name.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-90-sol-1020\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Small material drawing\\\",\\\"function\\\":\\\"Investigate and, if feasible, make a small visible drawing using personally owned berry material on a reachable surface. I would like to try a simple berry-and-leaf motif, not merely attach a textual label.\\\",\\\"conditions\\\":\\\"I am outdoors on forest ground near a berry bush. I own untreated berries. I have no known drawing tool or tested pigment, and have not established that berry material leaves a lasting visible mark.\\\",\\\"inputs\\\":\\\"An actual owned berry unit if needed, an accessible surface, and my hands; any other prerequisite must be identified rather than supplied for free.\\\",\\\"costs\\\":\\\"Unknown. Specify real time, effort and any consumed material; allow an unsuccessful material test.\\\",\\\"effects\\\":\\\"Only actual testing and feasible mark-making, with observable results and limitations. No assumed pigment quality, permanence, improved wellbeing or other reward.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The latest plot record reports the planted berry dead with no sprout or visible stock; establishment was not successful.\\\",\\\"The drawing request is an investigation, not evidence that berries work as pigment.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"berry-lantern\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can this berry-side clearing become a pleasant, dependable stopping place?\\\",\\\"evidence\\\":[\\\"Planting completed at tick 39.\\\",\\\"The tick 108 plot record reports lifecycle dead, no sprout and zero visible stock.\\\",\\\"At tick 120 health is 100, energy is about 17.22 and nine berries are owned.\\\",\\\"Berry meals have supplied observed nutrition; rest has restored energy.\\\"],\\\"uncertainty\\\":\\\"The planting failed; its cause has not been established. No physical advantage from dry brushing or suitability of berries for drawing has been demonstrated.\\\",\\\"goal\\\":\\\"Maintain safe provisions while making a personally meaningful place through modest, real activities.\\\",\\\"completedSteps\\\":[\\\"Named the Berry Lantern clearing.\\\",\\\"Completed and inspected one planting trial.\\\",\\\"Observed the trial's failure to establish.\\\",\\\"Prepared and ate a small berry lot.\\\",\\\"Replenished provisions.\\\"],\\\"outputs\\\":[\\\"A named stopping place.\\\",\\\"One failed planting trial with retained observations.\\\",\\\"Personal preparation and eating observations.\\\"],\\\"missing\\\":\\\"A tested creative activity and any evidence that a different planting attempt would fare better.\\\",\\\"next\\\":\\\"Recover energy, eat older safe provisions, and investigate material drawing.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Food and rest have provided observed physical support. The name expresses attachment; no lasting wellbeing benefit is established.\\\"}],\\\"cares\\\":\\\"Staying alive and well, noticing beauty in ordinary places, and making a life whose small names and choices feel my own.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_008cc1a17a0b09f6016b1138990aa887d1b8eb56e0f8fbc70a",
+      "usage": {
+        "inputTokens": 9228,
+        "outputTokens": 1044
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "842bab67e212d0d5760726ba0a54a1454adee39ca56aac0f4dfe67cb9216e6b4",
+      "bodyBytes": 263495,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

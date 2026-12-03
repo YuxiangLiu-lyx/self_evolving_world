@@ -1,0 +1,286 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "14-open-2",
+  "unit": "14",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex21",
+  "call": "ordinary-103",
+  "actor": "kai",
+  "tick": 28,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 137,
+      "startedAt": "2026-12-03T09:39:06.617Z",
+      "elapsedMs": 41888,
+      "requestSha256": "c0468da4ea6076f9f743fec1672e0db67e978e3f2ca7cabe3d4d355036ff7734",
+      "requestBytes": 35141,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish verified safe food, recover energy, and exchange honest findings with Lin before attempting further food experiments.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"x\\\":17.4,\\\"y\\\":14.13}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"quantity\\\":8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item:item-8-kai-72\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"message\\\",\\\"args\\\":{\\\"recipient\\\":\\\"lin\\\",\\\"text\\\":\\\"Berries remain my only verified safe food: nutrition 8, toxicity 0. My hazelnut press trial established only mechanical behavior, not food safety; a wet trial failed for lack of local water. The available constituent-test interface cannot currently measure food. Have you found another practical food option? I am gathering eight berries from the stocked patch east of the hazelnuts, leaving some for others.\\\",\\\"urgency\\\":\\\"ordinary\\\",\\\"subject\\\":\\\"Safe food findings and shared supplies\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Do not repeat the wet trial without accessible water; the failed attempt established no wet-response property.\\\",\\\"Hazelnuts remain unverified as food. Constituent-test assessment explicitly cannot measure nutrition or establish safety with the available dependencies.\\\",\\\"The berry patch had 20 units at tick 28; gathering eight is intended, not yet completed.\\\"],\\\"preferences\\\":[\\\"Use verified berries for nourishment while investigating other options.\\\",\\\"Keep harvests moderate and communicate useful limitations rather than unsupported safety claims.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-options\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What nearby foods can support a safe, varied routine?\\\",\\\"evidence\\\":[\\\"Personal berry knowledge records nutrition 8 and toxicity 0; two berries eaten at tick 25 supplied 16 realized nutrition.\\\",\\\"At tick 28, two berries and 1.9 hazelnuts are owned.\\\",\\\"The hazelnut press trial at tick 27 consumed 0.1 material and recorded mechanical response only.\\\",\\\"The wet trial failed at tick 28 because no local water was accessible.\\\",\\\"The constituent-test contract states that required measurement dependencies are absent and that assessment yields no dietary measurement.\\\",\\\"commons-berry-0-0 visibly held 20 berries at tick 28.\\\"],\\\"uncertainty\\\":\\\"Hazelnut nutrition, toxicity, processing requirements and plant replenishment rates remain unknown.\\\",\\\"goal\\\":\\\"Maintain a safe food reserve and identify a genuinely evidenced additional food option.\\\",\\\"completedSteps\\\":[\\\"Obtained berries and personally experienced substantial berry meals.\\\",\\\"Gathered hazelnuts and distinguished mechanical trial findings from dietary evidence.\\\",\\\"Reviewed the limitations of the available constituent-test interface.\\\"],\\\"outputs\\\":[\\\"Verified berry nutrition and toxicity knowledge.\\\",\\\"A mechanical hazelnut load-response record, not a food-safety result.\\\"],\\\"missing\\\":\\\"Evidence supporting an alternative food; a replenished berry reserve after the planned harvest.\\\",\\\"next\\\":\\\"Harvest a modest berry reserve, recover energy, and exchange food findings with Lin.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Verified berries currently support nourishment; recognizing test limitations avoids treating unrelated observations as proof of safety.\\\"}],\\\"cares\\\":\\\"Stay alive, learn through real observations, and leave room for neighbors to meet their needs.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0e34286e8902cf31016b1138bb15b887d1b690cb9bbcfb3b68",
+      "usage": {
+        "inputTokens": 7961,
+        "outputTokens": 1250
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "72d65f8fe5f9edf3d0e9098277578980eeff569ff53ac7436b4ce1440f94388c",
+      "bodyBytes": 302538,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish verified safe food, recover energy, and exchange honest findings with Lin before attempting further food experiments.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-0-0",
+                  "x": 17.4,
+                  "y": 14.13
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-0-0",
+                  "quantity": 8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item:item-8-kai-72",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "message",
+                "args": {
+                  "recipient": "lin",
+                  "text": "Berries remain my only verified safe food: nutrition 8, toxicity 0. My hazelnut press trial established only mechanical behavior, not food safety; a wet trial failed for lack of local water. The available constituent-test interface cannot currently measure food. Have you found another practical food option? I am gathering eight berries from the stocked patch east of the hazelnuts, leaving some for others.",
+                  "urgency": "ordinary",
+                  "subject": "Safe food findings and shared supplies"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Do not repeat the wet trial without accessible water; the failed attempt established no wet-response property.",
+            "Hazelnuts remain unverified as food. Constituent-test assessment explicitly cannot measure nutrition or establish safety with the available dependencies.",
+            "The berry patch had 20 units at tick 28; gathering eight is intended, not yet completed."
+          ],
+          "preferences": [
+            "Use verified berries for nourishment while investigating other options.",
+            "Keep harvests moderate and communicate useful limitations rather than unsupported safety claims."
+          ],
+          "projects": [
+            {
+              "id": "food-options",
+              "status": "active",
+              "question": "What nearby foods can support a safe, varied routine?",
+              "evidence": [
+                "Personal berry knowledge records nutrition 8 and toxicity 0; two berries eaten at tick 25 supplied 16 realized nutrition.",
+                "At tick 28, two berries and 1.9 hazelnuts are owned.",
+                "The hazelnut press trial at tick 27 consumed 0.1 material and recorded mechanical response only.",
+                "The wet trial failed at tick 28 because no local water was accessible.",
+                "The constituent-test contract states that required measurement dependencies are absent and that assessment yields no dietary measurement.",
+                "commons-berry-0-0 visibly held 20 berries at tick 28."
+              ],
+              "uncertainty": "Hazelnut nutrition, toxicity, processing requirements and plant replenishment rates remain unknown.",
+              "goal": "Maintain a safe food reserve and identify a genuinely evidenced additional food option.",
+              "completedSteps": [
+                "Obtained berries and personally experienced substantial berry meals.",
+                "Gathered hazelnuts and distinguished mechanical trial findings from dietary evidence.",
+                "Reviewed the limitations of the available constituent-test interface."
+              ],
+              "outputs": [
+                "Verified berry nutrition and toxicity knowledge.",
+                "A mechanical hazelnut load-response record, not a food-safety result."
+              ],
+              "missing": "Evidence supporting an alternative food; a replenished berry reserve after the planned harvest.",
+              "next": "Harvest a modest berry reserve, recover energy, and exchange food findings with Lin.",
+              "pauseReason": "",
+              "benefit": "Verified berries currently support nourishment; recognizing test limitations avoids treating unrelated observations as proof of safety."
+            }
+          ],
+          "cares": "Stay alive, learn through real observations, and leave room for neighbors to meet their needs.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish verified safe food, recover energy, and exchange honest findings with Lin before attempting further food experiments.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-0-0",
+              "x": 17.4,
+              "y": 14.13
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-0-0",
+              "quantity": 8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item:item-8-kai-72",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "message",
+            "args": {
+              "recipient": "lin",
+              "text": "Berries remain my only verified safe food: nutrition 8, toxicity 0. My hazelnut press trial established only mechanical behavior, not food safety; a wet trial failed for lack of local water. The available constituent-test interface cannot currently measure food. Have you found another practical food option? I am gathering eight berries from the stocked patch east of the hazelnuts, leaving some for others.",
+              "urgency": "ordinary",
+              "subject": "Safe food findings and shared supplies"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Do not repeat the wet trial without accessible water; the failed attempt established no wet-response property.",
+        "Hazelnuts remain unverified as food. Constituent-test assessment explicitly cannot measure nutrition or establish safety with the available dependencies.",
+        "The berry patch had 20 units at tick 28; gathering eight is intended, not yet completed."
+      ],
+      "preferences": [
+        "Use verified berries for nourishment while investigating other options.",
+        "Keep harvests moderate and communicate useful limitations rather than unsupported safety claims."
+      ],
+      "projects": [
+        {
+          "id": "food-options",
+          "status": "active",
+          "question": "What nearby foods can support a safe, varied routine?",
+          "evidence": [
+            "Personal berry knowledge records nutrition 8 and toxicity 0; two berries eaten at tick 25 supplied 16 realized nutrition.",
+            "At tick 28, two berries and 1.9 hazelnuts are owned.",
+            "The hazelnut press trial at tick 27 consumed 0.1 material and recorded mechanical response only.",
+            "The wet trial failed at tick 28 because no local water was accessible.",
+            "The constituent-test contract states that required measurement dependencies are absent and that assessment yields no dietary measurement.",
+            "commons-berry-0-0 visibly held 20 berries at tick 28."
+          ],
+          "uncertainty": "Hazelnut nutrition, toxicity, processing requirements and plant replenishment rates remain unknown.",
+          "goal": "Maintain a safe food reserve and identify a genuinely evidenced additional food option.",
+          "completedSteps": [
+            "Obtained berries and personally experienced substantial berry meals.",
+            "Gathered hazelnuts and distinguished mechanical trial findings from dietary evidence.",
+            "Reviewed the limitations of the available constituent-test interface."
+          ],
+          "outputs": [
+            "Verified berry nutrition and toxicity knowledge.",
+            "A mechanical hazelnut load-response record, not a food-safety result."
+          ],
+          "missing": "Evidence supporting an alternative food; a replenished berry reserve after the planned harvest.",
+          "next": "Harvest a modest berry reserve, recover energy, and exchange food findings with Lin.",
+          "pauseReason": "",
+          "benefit": "Verified berries currently support nourishment; recognizing test limitations avoids treating unrelated observations as proof of safety."
+        }
+      ],
+      "cares": "Stay alive, learn through real observations, and leave room for neighbors to meet their needs.",
+      "views": {}
+    }
+  }
+}
