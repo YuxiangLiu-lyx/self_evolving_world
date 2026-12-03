@@ -458,6 +458,25 @@ async function invoke(
   if ('collective' in input)
     collectiveAttention(state).lastSlot[input.collective.group] =
       state.world.tick;
+  // A resumed run rebuilds the same requests in the same order. A response that is already
+  // recorded for this attempt is applied as recorded, never requested again.
+  const recorded = await sink.findCall(attempt.id);
+  if (recorded) {
+    if (
+      recorded.attempt.role !== role ||
+      recorded.attempt.actor !== actor ||
+      recorded.attempt.tick !== state.world.tick ||
+      v7Signature(recorded.input) !== v7Signature(input)
+    )
+      throw new Error(
+        `The recorded ${attempt.id} does not match the rebuilt request; the resumed run diverged.`,
+      );
+    state.attempts.push(v7Clone({ ...recorded.attempt, status: 'started' }));
+    state.pendingCall = { id: attempt.id, input };
+    acceptCall(state, recorded);
+    await sink.save(state);
+    return;
+  }
   state.attempts.push(v7Clone(attempt));
   state.pendingCall = { id: attempt.id, input };
   await sink.save(state);

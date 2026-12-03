@@ -388,6 +388,40 @@ export interface V7SatisfactionRule {
 }
 /** Separately switchable parts of the opt-in culture scenario, so each can be ablated.
  * Absent in ex13, long-fixes and every earlier archive. */
+/** Opt-in rules of the showcase run (`longDevelopment.showcase`); see long-showcase.ts. */
+export interface V7ShowcaseCold {
+  id: string;
+  x: number;
+  y: number;
+  /** Full strength within this distance. */
+  radius: number;
+  /** Linear fade to zero over this further distance. */
+  fade: number;
+  /** Degrees subtracted from the ambient temperature at full strength. */
+  cold: number;
+}
+export interface V7ShowcaseArrival {
+  tick: number;
+  /** Desired start; the nearest clear point is used. */
+  at: V7Point;
+  actor: V7Actor;
+}
+export interface V7ShowcaseReactions {
+  /** A plan younger than this many rounds is not cut short by a reaction. */
+  minPlanAge: number;
+  /** A person seen again after at least this many rounds out of sight counts as new. */
+  sightGap: number;
+  /** Satiety at or below which a falling satiety asks for a decision. */
+  satiety: number;
+  /** Event types addressed to the person that ask for a decision (`heard`, `message`). */
+  heard: string[];
+}
+export interface V7ShowcasePolicy {
+  version: 1;
+  cold: V7ShowcaseCold[];
+  arrivals: V7ShowcaseArrival[];
+  reactions: V7ShowcaseReactions;
+}
 export interface V7CultureOptions {
   version: 1;
   /** Ordinary prompt variant: own views and stories are free, and private memory fields exist. */
@@ -438,7 +472,8 @@ export interface V7Configuration {
       | 'culture-v3'
       | 'culture-v3-incentives'
       | 'culture-v2-import'
-      | 'culture-v2-villages';
+      | 'culture-v2-villages'
+      | 'culture-v2-showcase';
     /** Opt-in culture scenario switches. Absent in ex13, long-fixes and earlier archives. */
     culture?: V7CultureOptions;
     /** Opt-in additional hard ceilings on the shared token ledger. Each applies to every
@@ -471,6 +506,9 @@ export interface V7Configuration {
      * value because World Agent inputs show the experience configuration. Absent in every
      * earlier run, whose first window is `experience.targetRounds`. */
     firstWindow?: number;
+    /** Opt-in (showcase run): local cold, arrivals during the run and reaction triggers.
+     * Absent in every earlier run. */
+    showcase?: V7ShowcasePolicy;
     checkpoints: number[];
     cycle: number;
     pressureStart: number;

@@ -187,6 +187,9 @@ export const round2 = (value: number) => Math.round(value * 100) / 100;
 /** Where people start and what food grows near them. The default is the single clearing of
  * every culture genesis; the culture v2 villages genesis supplies its own. */
 export interface CultureLayout {
+  /** People in order when the layout has its own (the showcase run); otherwise the culture
+   * people. */
+  people?: readonly { id: string; name: string }[];
   /** Desired start of person `index` of `count`; the nearest collision-free point is used.
    * People are placed in order, so a start may depend on earlier people. */
   start(world: V7World, index: number, count: number): V7Point;
@@ -222,18 +225,20 @@ function ringStart(_world: V7World, i: number, count: number): V7Point {
 function populate(world: V7World, count: number, layout: CultureLayout): void {
   const template = world.actors[0];
   if (!template) throw new Error('Missing baseline identity.');
-  const people = CULTURE_PEOPLE.slice(0, count).map((person) => {
-    const old = world.actors.find((a) => a.id === person.id);
-    const actor = v7Clone(old ?? template);
-    actor.id = person.id;
-    actor.name = person.name;
-    if (!old) {
-      actor.extensionState = {};
-      actor.relationships = {};
-      actor.experience = forestInitialExperience();
-    }
-    return actor;
-  });
+  const people = (layout.people ?? CULTURE_PEOPLE)
+    .slice(0, count)
+    .map((person) => {
+      const old = world.actors.find((a) => a.id === person.id);
+      const actor = v7Clone(old ?? template);
+      actor.id = person.id;
+      actor.name = person.name;
+      if (!old) {
+        actor.extensionState = {};
+        actor.relationships = {};
+        actor.experience = forestInitialExperience();
+      }
+      return actor;
+    });
   world.actors = [];
   people.forEach((actor, i) => {
     const position = clearSpot(

@@ -181,6 +181,7 @@ export * from './forest-foundation.js';
 export * from './forest-lives.js';
 export * from './forest-wildlife.js';
 export * from './forest-perception.js';
+export * from './long-showcase.js';
 
 export * from './forest-food-accounting.js';
 export * from './forest-food-assessment.js';
