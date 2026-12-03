@@ -1,0 +1,282 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "27-old-2",
+  "unit": "27",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-251",
+  "actor": "lin",
+  "tick": 152,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "24073fb8a08c96f7cb796d05935e66841129078855aae3f1e816a1a70248c183",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 222,
+      "startedAt": "2026-12-03T10:14:25.501Z",
+      "elapsedMs": 25163,
+      "requestSha256": "53f6f425085b9da5950f6d1d81c1042cd34e68a46a4f08f43ec24df15fa87797",
+      "requestBytes": 39071,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Stop the unproductive exploratory search and return to a known berry source, conserving enough energy to inspect it and eat any berries actually obtained.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"cancel\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"x\\\":14.2,\\\"y\\\":16.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":9,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":14,\\\"y\\\":18,\\\"radius\\\":6,\\\"path\\\":12,\\\"time\\\":30,\\\"energy\\\":32,\\\"reserve\\\":2,\\\"quantity\\\":10,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"minHealth\\\":60,\\\"minTemp\\\":12,\\\"maxTemp\\\":32,\\\"avoidAreas\\\":[],\\\"avoidDirections\\\":[]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":70},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Satiety is 7.2 with no food owned at tick 152; further travel carries genuine hunger risk.\\\",\\\"The current search has collected nothing after eight rounds. Several berry sources are known near the destination, but their current stocks and replenishment are unknown.\\\",\\\"Cancel the active search explicitly; its spent time and energy are not recovered. Eat only food actually acquired.\\\"],\\\"preferences\\\":[\\\"Prioritize reaching known food sources over further exploration of ground with no known berries.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_04aade68aaf8b3a3016b114102012c87d194f1bd610db898e1",
+      "usage": {
+        "inputTokens": 9002,
+        "outputTokens": 813
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "295046645dc5153c3bacde444b2b737098cba4d2ca6fd67bba9e01889a4d9b4d",
+      "bodyBytes": 191745,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Stop the unproductive exploratory search and return to a known berry source, conserving enough energy to inspect it and eat any berries actually obtained.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "cancel"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "forest-berry-1",
+                  "x": 14.2,
+                  "y": 16.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 9,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 36
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 14,
+                  "y": 18,
+                  "radius": 6,
+                  "path": 12,
+                  "time": 30,
+                  "energy": 32,
+                  "reserve": 2,
+                  "quantity": 10,
+                  "recheck": true,
+                  "emergency": true,
+                  "minHealth": 60,
+                  "minTemp": 12,
+                  "maxTemp": 32,
+                  "avoidAreas": [],
+                  "avoidDirections": []
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 70
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Satiety is 7.2 with no food owned at tick 152; further travel carries genuine hunger risk.",
+            "The current search has collected nothing after eight rounds. Several berry sources are known near the destination, but their current stocks and replenishment are unknown.",
+            "Cancel the active search explicitly; its spent time and energy are not recovered. Eat only food actually acquired."
+          ],
+          "preferences": [
+            "Prioritize reaching known food sources over further exploration of ground with no known berries."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Stop the unproductive exploratory search and return to a known berry source, conserving enough energy to inspect it and eat any berries actually obtained.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "cancel"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "forest-berry-1",
+              "x": 14.2,
+              "y": 16.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 9,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 36
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 14,
+              "y": 18,
+              "radius": 6,
+              "path": 12,
+              "time": 30,
+              "energy": 32,
+              "reserve": 2,
+              "quantity": 10,
+              "recheck": true,
+              "emergency": true,
+              "minHealth": 60,
+              "minTemp": 12,
+              "maxTemp": 32,
+              "avoidAreas": [],
+              "avoidDirections": []
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 70
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Satiety is 7.2 with no food owned at tick 152; further travel carries genuine hunger risk.",
+        "The current search has collected nothing after eight rounds. Several berry sources are known near the destination, but their current stocks and replenishment are unknown.",
+        "Cancel the active search explicitly; its spent time and energy are not recovered. Eat only food actually acquired."
+      ],
+      "preferences": [
+        "Prioritize reaching known food sources over further exploration of ground with no known berries."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

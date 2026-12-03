@@ -1,0 +1,240 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "16-open-nolean-2",
+  "unit": "16",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-134",
+  "actor": "sol",
+  "tick": 51,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "19a94173dfec55354241c949fefff78ccc3e2003b6e826efc6b447c9ff9168e1",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 139,
+      "startedAt": "2026-12-03T09:40:15.221Z",
+      "elapsedMs": 30231,
+      "requestSha256": "278e5014a466b08e1a6bc6e0212b4b4c0fcd0b009c06b18f6de9e9ba4509205f",
+      "requestBytes": 38802,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Let the newly sown berry patch develop under actual conditions while recovering and using the ageing berries for food; then learn a practical soil-working skill and check the patch again.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":72},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-2-sol-11\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"shape-and-use-wooden-digging-tool\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"target\\\":\\\"sowing-50-sol-566\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Sowing at (17.6,23) completed at tick 51. The observed patch has establishment 0, no emergence and no fruit; successful sowing does not establish viability.\\\",\\\"Darkness can stall establishment. Inspect before deciding whether any intervention is warranted.\\\",\\\"Learning the digging-tool skill does not create a tool or establish that one is needed for this patch.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain reliable food access without unnecessarily exhausting nearby plants?\\\",\\\"evidence\\\":[\\\"Berry and root meals previously supplied nutrition.\\\",\\\"One owned berry yielded seeds and edible pulp in the extraction trial.\\\",\\\"At tick 51, sowing completed at (17.6,23); the seeds left inventory.\\\",\\\"The visible sown patch has establishment 0, stock 0 and no emergence.\\\"],\\\"uncertainty\\\":\\\"Seed viability and future establishment remain unknown. No new food supply has been produced.\\\",\\\"goal\\\":\\\"Maintain safe food access and test whether propagation can support future shared supplies.\\\",\\\"completedSteps\\\":[\\\"Gathered and ate berry and root meals.\\\",\\\"Learned propagation and extracted one berry seed lot.\\\",\\\"Rejected unsuitable sites and completed sowing at an offset site.\\\"],\\\"outputs\\\":[\\\"Sown patch sowing-50-sol-566 at (17.6,23).\\\"],\\\"missing\\\":\\\"Observed emergence, establishment and eventual fruit production.\\\",\\\"next\\\":\\\"Recover, eat existing berries and inspect the patch after time has passed.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Previous meals supplied nutrition; the sowing trial established that this offset site accepted the actual planting operation, not that the seeds will grow.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_06d60d48ae6abef7016b1138ffc47487d29dbfd35a1d06b7ce",
+      "usage": {
+        "inputTokens": 8896,
+        "outputTokens": 969
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c27fbd90497a2fde6738eeaeec6b190d3e578e299f29e33cdd196f8ba157d1a2",
+      "bodyBytes": 228897,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Let the newly sown berry patch develop under actual conditions while recovering and using the ageing berries for food; then learn a practical soil-working skill and check the patch again.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 20,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 72
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-2-sol-11",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "shape-and-use-wooden-digging-tool"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "target": "sowing-50-sol-566"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Sowing at (17.6,23) completed at tick 51. The observed patch has establishment 0, no emergence and no fruit; successful sowing does not establish viability.",
+            "Darkness can stall establishment. Inspect before deciding whether any intervention is warranted.",
+            "Learning the digging-tool skill does not create a tool or establish that one is needed for this patch."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "local-food",
+              "status": "active",
+              "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+              "evidence": [
+                "Berry and root meals previously supplied nutrition.",
+                "One owned berry yielded seeds and edible pulp in the extraction trial.",
+                "At tick 51, sowing completed at (17.6,23); the seeds left inventory.",
+                "The visible sown patch has establishment 0, stock 0 and no emergence."
+              ],
+              "uncertainty": "Seed viability and future establishment remain unknown. No new food supply has been produced.",
+              "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+              "completedSteps": [
+                "Gathered and ate berry and root meals.",
+                "Learned propagation and extracted one berry seed lot.",
+                "Rejected unsuitable sites and completed sowing at an offset site."
+              ],
+              "outputs": [
+                "Sown patch sowing-50-sol-566 at (17.6,23)."
+              ],
+              "missing": "Observed emergence, establishment and eventual fruit production.",
+              "next": "Recover, eat existing berries and inspect the patch after time has passed.",
+              "pauseReason": "",
+              "benefit": "Previous meals supplied nutrition; the sowing trial established that this offset site accepted the actual planting operation, not that the seeds will grow."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Let the newly sown berry patch develop under actual conditions while recovering and using the ageing berries for food; then learn a practical soil-working skill and check the patch again.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 20,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 72
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-2-sol-11",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "shape-and-use-wooden-digging-tool"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "target": "sowing-50-sol-566"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Sowing at (17.6,23) completed at tick 51. The observed patch has establishment 0, no emergence and no fruit; successful sowing does not establish viability.",
+        "Darkness can stall establishment. Inspect before deciding whether any intervention is warranted.",
+        "Learning the digging-tool skill does not create a tool or establish that one is needed for this patch."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "local-food",
+          "status": "active",
+          "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+          "evidence": [
+            "Berry and root meals previously supplied nutrition.",
+            "One owned berry yielded seeds and edible pulp in the extraction trial.",
+            "At tick 51, sowing completed at (17.6,23); the seeds left inventory.",
+            "The visible sown patch has establishment 0, stock 0 and no emergence."
+          ],
+          "uncertainty": "Seed viability and future establishment remain unknown. No new food supply has been produced.",
+          "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+          "completedSteps": [
+            "Gathered and ate berry and root meals.",
+            "Learned propagation and extracted one berry seed lot.",
+            "Rejected unsuitable sites and completed sowing at an offset site."
+          ],
+          "outputs": [
+            "Sown patch sowing-50-sol-566 at (17.6,23)."
+          ],
+          "missing": "Observed emergence, establishment and eventual fruit production.",
+          "next": "Recover, eat existing berries and inspect the patch after time has passed.",
+          "pauseReason": "",
+          "benefit": "Previous meals supplied nutrition; the sowing trial established that this offset site accepted the actual planting operation, not that the seeds will grow."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

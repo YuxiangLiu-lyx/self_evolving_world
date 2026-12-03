@@ -1,0 +1,254 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "36-old-2",
+  "unit": "36",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-117",
+  "actor": "moss",
+  "tick": 177,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 169,
+      "startedAt": "2026-12-03T09:51:39.941Z",
+      "elapsedMs": 21740,
+      "requestSha256": "21b1ebed0c46687d08bdecab43e82d0be1e6acca3f4845bb218ec1a4a1051aa0",
+      "requestBytes": 42260,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Trade a small invented story with Kai, gather a modest fresh berry reserve, and maintain food and energy while leaving space for company.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Kai, I like that lantern. Here's an invented sequel: a moth offered to guide the traveler. 'But you follow light,' they said. 'Yes,' said the moth, 'and you keep carrying it toward people.' I'd enjoy more stories together.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":14,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":14,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous berry stack is no longer in inventory; use freshly gathered berries rather than its old item id.\\\",\\\"Rest at energy 40 recovered nothing; resting here is a quiet interval, not evidence of further recovery.\\\",\\\"Stories are invented; neither telling nor listening establishes a wellbeing benefit.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_07d9d629afa632c4016b113bac672087d1894639daad954028",
+      "usage": {
+        "inputTokens": 9750,
+        "outputTokens": 650
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "ac1e9f368a9878d473b30352028ec817627476e14af0e3f80a546b8e45cc7978",
+      "bodyBytes": 171744,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Trade a small invented story with Kai, gather a modest fresh berry reserve, and maintain food and energy while leaving space for company.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Kai, I like that lantern. Here's an invented sequel: a moth offered to guide the traveler. 'But you follow light,' they said. 'Yes,' said the moth, 'and you keep carrying it toward people.' I'd enjoy more stories together."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 14,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 14,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous berry stack is no longer in inventory; use freshly gathered berries rather than its old item id.",
+            "Rest at energy 40 recovered nothing; resting here is a quiet interval, not evidence of further recovery.",
+            "Stories are invented; neither telling nor listening establishes a wellbeing benefit."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Trade a small invented story with Kai, gather a modest fresh berry reserve, and maintain food and energy while leaving space for company.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Kai, I like that lantern. Here's an invented sequel: a moth offered to guide the traveler. 'But you follow light,' they said. 'Yes,' said the moth, 'and you keep carrying it toward people.' I'd enjoy more stories together."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 14,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 14,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous berry stack is no longer in inventory; use freshly gathered berries rather than its old item id.",
+        "Rest at energy 40 recovered nothing; resting here is a quiet interval, not evidence of further recovery.",
+        "Stories are invented; neither telling nor listening establishes a wellbeing benefit."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

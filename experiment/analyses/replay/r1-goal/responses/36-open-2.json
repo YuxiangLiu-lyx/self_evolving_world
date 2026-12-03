@@ -1,0 +1,288 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "36-open-2",
+  "unit": "36",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-117",
+  "actor": "moss",
+  "tick": 177,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 146,
+      "startedAt": "2026-12-03T09:42:52.415Z",
+      "elapsedMs": 20280,
+      "requestSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+      "requestBytes": 42165,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Answer Kai's story with one of my own, gather a small nearby berry reserve, and spend an unhurried interval with the neighbors while remaining fed and rested.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Kai, I like that. Here's an invented reply: someone hung a second lantern beside the first. 'Now you can come home too,' they said. I'd enjoy more stories, with no need for anyone to earn their place here.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":2,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":33}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":45},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry source currently has four units; gather only three.\\\",\\\"Use the resource selector rather than the berry stack that is no longer in inventory.\\\",\\\"Rest is quiet time, not evidence of improved belonging or mental state.\\\"],\\\"preferences\\\":[\\\"Welcome stories without demanding a response.\\\",\\\"Leave neighbors' cultivation plots and their reserved food undisturbed.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"A welcoming neighbor who enjoys trading little invented stories. I like the generosity in their image of a lantern carried for someone else.\\\"}}\"}",
+      "responseId": "resp_0777c46708d86f2b016b11399d6fb087d1a6f652dcc55077b5",
+      "usage": {
+        "inputTokens": 9755,
+        "outputTokens": 725
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "0997a18f5017787be141212ba69cb1e3755ea01e551c9ba910a3c877c0464c6a",
+      "bodyBytes": 192643,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Answer Kai's story with one of my own, gather a small nearby berry reserve, and spend an unhurried interval with the neighbors while remaining fed and rested.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Kai, I like that. Here's an invented reply: someone hung a second lantern beside the first. 'Now you can come home too,' they said. I'd enjoy more stories, with no need for anyone to earn their place here."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 2,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.temperature",
+                "comparison": "lt",
+                "value": 33
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 45
+          },
+          "interrupts": [],
+          "notes": [
+            "The nearby berry source currently has four units; gather only three.",
+            "Use the resource selector rather than the berry stack that is no longer in inventory.",
+            "Rest is quiet time, not evidence of improved belonging or mental state."
+          ],
+          "preferences": [
+            "Welcome stories without demanding a response.",
+            "Leave neighbors' cultivation plots and their reserved food undisturbed."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "A welcoming neighbor who enjoys trading little invented stories. I like the generosity in their image of a lantern carried for someone else."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Answer Kai's story with one of my own, gather a small nearby berry reserve, and spend an unhurried interval with the neighbors while remaining fed and rested.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Kai, I like that. Here's an invented reply: someone hung a second lantern beside the first. 'Now you can come home too,' they said. I'd enjoy more stories, with no need for anyone to earn their place here."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 2,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.temperature",
+            "comparison": "lt",
+            "value": 33
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": {
+        "path": "self.satiety",
+        "comparison": "lte",
+        "value": 45
+      },
+      "interrupts": [],
+      "notes": [
+        "The nearby berry source currently has four units; gather only three.",
+        "Use the resource selector rather than the berry stack that is no longer in inventory.",
+        "Rest is quiet time, not evidence of improved belonging or mental state."
+      ],
+      "preferences": [
+        "Welcome stories without demanding a response.",
+        "Leave neighbors' cultivation plots and their reserved food undisturbed."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "A welcoming neighbor who enjoys trading little invented stories. I like the generosity in their image of a lantern carried for someone else."
+      }
+    }
+  }
+}

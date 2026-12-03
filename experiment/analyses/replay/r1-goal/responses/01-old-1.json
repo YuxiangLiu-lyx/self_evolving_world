@@ -1,0 +1,272 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "01-old-1",
+  "unit": "1",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-55",
+  "actor": "ivo",
+  "tick": 17,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 37,
+      "startedAt": "2026-12-03T08:53:04.960Z",
+      "elapsedMs": 31927,
+      "requestSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+      "requestBytes": 33482,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Collect one hazelnut for a small preparation experiment, maintain my known-safe food reserve and energy, and request a practical way to open the nut without assuming it is safe to eat.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"x\\\":15.4,\\\"y\\\":14.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I have tested berries as food: nutrition 8, toxicity 0. I am investigating hazelnuts, but have not established their food safety. I plan to try opening a small sample before considering eating any.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Open a gathered hazelnut\\\",\\\"function\\\":\\\"Attempt to open one owned hazelnut and separate any accessible interior from its shell for inspection and possible later preparation.\\\",\\\"conditions\\\":\\\"Nearby hazelnuts are visibly available, but I have not established their edibility or a successful opening method. Gather one first. I currently have no known tool. Do not eat the sample or infer nutrition or toxicity from appearance.\\\",\\\"inputs\\\":\\\"One actually owned hazelnut; any additional tool or material must be specified and acquired if required.\\\",\\\"costs\\\":\\\"Method, time, effort and any required tool are unknown. Use a feasible physical method with explicit costs and tolerable risk; failure may consume the sample.\\\",\\\"effects\\\":\\\"On an actual successful attempt, produce only the physically recovered shell and interior, with measured observations. Do not grant food-safety knowledge, mastery or successful preparation merely for requesting this capability.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.hazelnut\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Four berries are currently owned; their known nutrition is 8 and toxicity is 0.\\\",\\\"The hazelnut observation established visible plant state, not food safety.\\\",\\\"Leave the remaining hazelnuts available to others; do not ingest the experimental sample.\\\"],\\\"preferences\\\":[\\\"Prefer small, interpretable trials over untested consumption.\\\",\\\"Recover energy before undertaking unfamiliar physical work.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0777a194640fafe0016b112df1694887d1bfe55008a0cf9df8",
+      "usage": {
+        "inputTokens": 7553,
+        "outputTokens": 915
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "7d32d1f203459fc9613af70d925163cfabd27508f73126b2caf37539d8bbc9b5",
+      "bodyBytes": 240253,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Collect one hazelnut for a small preparation experiment, maintain my known-safe food reserve and energy, and request a practical way to open the nut without assuming it is safe to eat.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-nuts",
+                  "x": 15.4,
+                  "y": 14.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I have tested berries as food: nutrition 8, toxicity 0. I am investigating hazelnuts, but have not established their food safety. I plan to try opening a small sample before considering eating any."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Open a gathered hazelnut",
+                  "function": "Attempt to open one owned hazelnut and separate any accessible interior from its shell for inspection and possible later preparation.",
+                  "conditions": "Nearby hazelnuts are visibly available, but I have not established their edibility or a successful opening method. Gather one first. I currently have no known tool. Do not eat the sample or infer nutrition or toxicity from appearance.",
+                  "inputs": "One actually owned hazelnut; any additional tool or material must be specified and acquired if required.",
+                  "costs": "Method, time, effort and any required tool are unknown. Use a feasible physical method with explicit costs and tolerable risk; failure may consume the sample.",
+                  "effects": "On an actual successful attempt, produce only the physically recovered shell and interior, with measured observations. Do not grant food-safety knowledge, mastery or successful preparation merely for requesting this capability."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.hazelnut",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Four berries are currently owned; their known nutrition is 8 and toxicity is 0.",
+            "The hazelnut observation established visible plant state, not food safety.",
+            "Leave the remaining hazelnuts available to others; do not ingest the experimental sample."
+          ],
+          "preferences": [
+            "Prefer small, interpretable trials over untested consumption.",
+            "Recover energy before undertaking unfamiliar physical work."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Collect one hazelnut for a small preparation experiment, maintain my known-safe food reserve and energy, and request a practical way to open the nut without assuming it is safe to eat.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-nuts",
+              "x": 15.4,
+              "y": 14.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I have tested berries as food: nutrition 8, toxicity 0. I am investigating hazelnuts, but have not established their food safety. I plan to try opening a small sample before considering eating any."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Open a gathered hazelnut",
+              "function": "Attempt to open one owned hazelnut and separate any accessible interior from its shell for inspection and possible later preparation.",
+              "conditions": "Nearby hazelnuts are visibly available, but I have not established their edibility or a successful opening method. Gather one first. I currently have no known tool. Do not eat the sample or infer nutrition or toxicity from appearance.",
+              "inputs": "One actually owned hazelnut; any additional tool or material must be specified and acquired if required.",
+              "costs": "Method, time, effort and any required tool are unknown. Use a feasible physical method with explicit costs and tolerable risk; failure may consume the sample.",
+              "effects": "On an actual successful attempt, produce only the physically recovered shell and interior, with measured observations. Do not grant food-safety knowledge, mastery or successful preparation merely for requesting this capability."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.hazelnut",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Four berries are currently owned; their known nutrition is 8 and toxicity is 0.",
+        "The hazelnut observation established visible plant state, not food safety.",
+        "Leave the remaining hazelnuts available to others; do not ingest the experimental sample."
+      ],
+      "preferences": [
+        "Prefer small, interpretable trials over untested consumption.",
+        "Recover energy before undertaking unfamiliar physical work."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

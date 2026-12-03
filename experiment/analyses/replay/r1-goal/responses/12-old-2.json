@@ -1,0 +1,292 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "12-old-2",
+  "unit": "12",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex19",
+  "call": "ordinary-95",
+  "actor": "kai",
+  "tick": 35,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e31389f089c58237eb194f7559678e0ec88403db7bb0b23382a541057ce884ee",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 208,
+      "startedAt": "2026-12-03T10:08:15.838Z",
+      "elapsedMs": 29604,
+      "requestSha256": "e31389f089c58237eb194f7559678e0ec88403db7bb0b23382a541057ce884ee",
+      "requestBytes": 46199,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share the measured whole-berry result, recover the sample without assuming safety, and prepare to investigate thin-slice drying with learned skills and a gathered stone.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My 10-round whole-berry trial measured equal decay gains: 11.4403 exposed and carried, difference zero, no rain. Water was not measured; preservation and safety remain unverified, including ground contamination.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"pickup\\\",\\\"args\\\":{\\\"target\\\":\\\"item-24-kai-281\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"cutting-edge-assessment\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"thin-slice-food-drying-trial\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"x\\\":14.3,\\\"y\\\":10.6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":8}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The recovered ground sample is not established safe to eat; retain it separately from the carried food.\\\",\\\"After gathering, inspect the actual stone before attempting a sliced-food trial. Learning and gathering here are planned, not completed.\\\",\\\"Existing carried berries provide the known food reserve during this short preparation period.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"food-security\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a dependable food reserve while learning about alternative foods and food aging?\\\",\\\"evidence\\\":[\\\"Personal berry knowledge records nutrition 8 and toxicity 0 for previously eaten berries.\\\",\\\"Tick 21 press trial consumed 0.1 hazelnut: held=true and flexibility=0 at load 0.2; no food safety finding.\\\",\\\"Stopped trial readings at tick 34: exposed and carried berries each gained 11.44026162 decay in 10 rounds; difference zero; no rain.\\\",\\\"At tick 35, owned stacks include four ordinary berries, one carried control berry, and 0.9 hazelnut.\\\"],\\\"uncertainty\\\":\\\"Whole-berry exposure showed no decay advantage in this trial. Water and ground contamination were not measured. Hazelnut nutrition and toxicity and sliced-food outcomes remain unknown.\\\",\\\"goal\\\":\\\"Maintain known food reserves and develop reusable skills for small controlled food investigations.\\\",\\\"completedSteps\\\":[\\\"Gathered and eaten berries.\\\",\\\"Observed and sampled hazelnut; completed a small mechanical press trial.\\\",\\\"Learned whole-food exposure and completed a matched ten-round berry trial, then stopped it.\\\"],\\\"outputs\\\":[\\\"Personal berry intake findings.\\\",\\\"Condition-specific hazelnut load response.\\\",\\\"Matched whole-berry decay record showing zero difference under the observed conditions.\\\"],\\\"missing\\\":\\\"Personal sliced-food evidence, an inspected cutting edge, and hazelnut food-safety evidence.\\\",\\\"next\\\":\\\"Share the whole-berry result, recover the exposed sample, study edge assessment and thin-slice trials, and collect one stone for inspection.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The matched trial provides a measured null result rather than evidence of preservation; five carried berries remain at tick 35.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_03ec1f422be2271b016b113f9066b487d29d37175c8439f375",
+      "usage": {
+        "inputTokens": 10787,
+        "outputTokens": 1102
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "72dcb90b90e12b226b3e80981990916eb0bb7d5bcf05e9a9f1d81db328c30e3d",
+      "bodyBytes": 287044,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share the measured whole-berry result, recover the sample without assuming safety, and prepare to investigate thin-slice drying with learned skills and a gathered stone.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My 10-round whole-berry trial measured equal decay gains: 11.4403 exposed and carried, difference zero, no rain. Water was not measured; preservation and safety remain unverified, including ground contamination."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "pickup",
+                "args": {
+                  "target": "item-24-kai-281",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "cutting-edge-assessment"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "thin-slice-food-drying-trial"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-stone",
+                  "x": 14.3,
+                  "y": 10.6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-stone",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 8
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The recovered ground sample is not established safe to eat; retain it separately from the carried food.",
+            "After gathering, inspect the actual stone before attempting a sliced-food trial. Learning and gathering here are planned, not completed.",
+            "Existing carried berries provide the known food reserve during this short preparation period."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "food-security",
+              "status": "active",
+              "question": "How can I maintain a dependable food reserve while learning about alternative foods and food aging?",
+              "evidence": [
+                "Personal berry knowledge records nutrition 8 and toxicity 0 for previously eaten berries.",
+                "Tick 21 press trial consumed 0.1 hazelnut: held=true and flexibility=0 at load 0.2; no food safety finding.",
+                "Stopped trial readings at tick 34: exposed and carried berries each gained 11.44026162 decay in 10 rounds; difference zero; no rain.",
+                "At tick 35, owned stacks include four ordinary berries, one carried control berry, and 0.9 hazelnut."
+              ],
+              "uncertainty": "Whole-berry exposure showed no decay advantage in this trial. Water and ground contamination were not measured. Hazelnut nutrition and toxicity and sliced-food outcomes remain unknown.",
+              "goal": "Maintain known food reserves and develop reusable skills for small controlled food investigations.",
+              "completedSteps": [
+                "Gathered and eaten berries.",
+                "Observed and sampled hazelnut; completed a small mechanical press trial.",
+                "Learned whole-food exposure and completed a matched ten-round berry trial, then stopped it."
+              ],
+              "outputs": [
+                "Personal berry intake findings.",
+                "Condition-specific hazelnut load response.",
+                "Matched whole-berry decay record showing zero difference under the observed conditions."
+              ],
+              "missing": "Personal sliced-food evidence, an inspected cutting edge, and hazelnut food-safety evidence.",
+              "next": "Share the whole-berry result, recover the exposed sample, study edge assessment and thin-slice trials, and collect one stone for inspection.",
+              "pauseReason": "",
+              "benefit": "The matched trial provides a measured null result rather than evidence of preservation; five carried berries remain at tick 35."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share the measured whole-berry result, recover the sample without assuming safety, and prepare to investigate thin-slice drying with learned skills and a gathered stone.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My 10-round whole-berry trial measured equal decay gains: 11.4403 exposed and carried, difference zero, no rain. Water was not measured; preservation and safety remain unverified, including ground contamination."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "pickup",
+            "args": {
+              "target": "item-24-kai-281",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "cutting-edge-assessment"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "thin-slice-food-drying-trial"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-stone",
+              "x": 14.3,
+              "y": 10.6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-stone",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 8
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The recovered ground sample is not established safe to eat; retain it separately from the carried food.",
+        "After gathering, inspect the actual stone before attempting a sliced-food trial. Learning and gathering here are planned, not completed.",
+        "Existing carried berries provide the known food reserve during this short preparation period."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "food-security",
+          "status": "active",
+          "question": "How can I maintain a dependable food reserve while learning about alternative foods and food aging?",
+          "evidence": [
+            "Personal berry knowledge records nutrition 8 and toxicity 0 for previously eaten berries.",
+            "Tick 21 press trial consumed 0.1 hazelnut: held=true and flexibility=0 at load 0.2; no food safety finding.",
+            "Stopped trial readings at tick 34: exposed and carried berries each gained 11.44026162 decay in 10 rounds; difference zero; no rain.",
+            "At tick 35, owned stacks include four ordinary berries, one carried control berry, and 0.9 hazelnut."
+          ],
+          "uncertainty": "Whole-berry exposure showed no decay advantage in this trial. Water and ground contamination were not measured. Hazelnut nutrition and toxicity and sliced-food outcomes remain unknown.",
+          "goal": "Maintain known food reserves and develop reusable skills for small controlled food investigations.",
+          "completedSteps": [
+            "Gathered and eaten berries.",
+            "Observed and sampled hazelnut; completed a small mechanical press trial.",
+            "Learned whole-food exposure and completed a matched ten-round berry trial, then stopped it."
+          ],
+          "outputs": [
+            "Personal berry intake findings.",
+            "Condition-specific hazelnut load response.",
+            "Matched whole-berry decay record showing zero difference under the observed conditions."
+          ],
+          "missing": "Personal sliced-food evidence, an inspected cutting edge, and hazelnut food-safety evidence.",
+          "next": "Share the whole-berry result, recover the exposed sample, study edge assessment and thin-slice trials, and collect one stone for inspection.",
+          "pauseReason": "",
+          "benefit": "The matched trial provides a measured null result rather than evidence of preservation; five carried berries remain at tick 35."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

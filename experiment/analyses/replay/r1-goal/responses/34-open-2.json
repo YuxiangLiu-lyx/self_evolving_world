@@ -1,0 +1,280 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "34-open-2",
+  "unit": "34",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex22",
+  "call": "ordinary-117",
+  "actor": "wren",
+  "tick": 70,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 174,
+      "startedAt": "2026-12-03T09:53:59.811Z",
+      "elapsedMs": 25352,
+      "requestSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+      "requestBytes": 44376,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish my verified food supply, recover the energy spent travelling, and observe the root patch directly while shelling remains paused in darkness.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"x\\\":17.63,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"quantity\\\":5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-wren-44\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":84},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":62},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":62}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The root patch had eight units when seen at tick 31; its present stock is not yet established.\\\",\\\"Use the older owned roots first. Root nutrition of 14 and zero toxicity are known.\\\",\\\"Leave shelling work manual-27-wren-336 paused: its paid progress and reserved nuts persist. Darkness previously prevented further work.\\\",\\\"The stone stock observation changed from seven to six across an interval in which I gathered one stone; this does not establish natural depletion or regrowth.\\\"],\\\"preferences\\\":[\\\"Keep a reserve of verified food before further processing experiments.\\\",\\\"Resume shelling only with adequate light and valid equipment and support.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_097fe74d7948a1d2016b113c38525c87d2a43bb70ee7def108",
+      "usage": {
+        "inputTokens": 10226,
+        "outputTokens": 842
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "cb2230a5b29c60264ecf859b17a71489b6c4094ad8a3b7cc7f3ff7e73a63a331",
+      "bodyBytes": 199488,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish my verified food supply, recover the energy spent travelling, and observe the root patch directly while shelling remains paused in darkness.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "x": 17.63,
+                  "y": 16.12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "quantity": 5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-4-wren-44",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 84
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 20,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 62
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 62
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The root patch had eight units when seen at tick 31; its present stock is not yet established.",
+            "Use the older owned roots first. Root nutrition of 14 and zero toxicity are known.",
+            "Leave shelling work manual-27-wren-336 paused: its paid progress and reserved nuts persist. Darkness previously prevented further work.",
+            "The stone stock observation changed from seven to six across an interval in which I gathered one stone; this does not establish natural depletion or regrowth."
+          ],
+          "preferences": [
+            "Keep a reserve of verified food before further processing experiments.",
+            "Resume shelling only with adequate light and valid equipment and support."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish my verified food supply, recover the energy spent travelling, and observe the root patch directly while shelling remains paused in darkness.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-0-0",
+              "x": 17.63,
+              "y": 16.12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-0-0",
+              "quantity": 5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-4-wren-44",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 84
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 20,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 62
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 62
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "commons-root-0-0",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The root patch had eight units when seen at tick 31; its present stock is not yet established.",
+        "Use the older owned roots first. Root nutrition of 14 and zero toxicity are known.",
+        "Leave shelling work manual-27-wren-336 paused: its paid progress and reserved nuts persist. Darkness previously prevented further work.",
+        "The stone stock observation changed from seven to six across an interval in which I gathered one stone; this does not establish natural depletion or regrowth."
+      ],
+      "preferences": [
+        "Keep a reserve of verified food before further processing experiments.",
+        "Resume shelling only with adequate light and valid equipment and support."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

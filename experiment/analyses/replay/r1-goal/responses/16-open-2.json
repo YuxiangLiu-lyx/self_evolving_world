@@ -1,0 +1,308 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "16-open-2",
+  "unit": "16",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-134",
+  "actor": "sol",
+  "tick": 51,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "19a94173dfec55354241c949fefff78ccc3e2003b6e826efc6b447c9ff9168e1",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 232,
+      "startedAt": "2026-12-03T10:18:34.719Z",
+      "elapsedMs": 27027,
+      "requestSha256": "3307f3e701c1f43f380bbae4655c3aabc9c133de4207c40b3f3d09dbc31ce18e",
+      "requestBytes": 38851,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Let the newly sown patch experience ordinary conditions while I recover, eat my ageing berries, and replenish food from nearby roots; then assess what actually emerged.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":16,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-2-sol-11\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"target\\\":\\\"sowing-50-sol-566\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-roots\\\",\\\"x\\\":16.6,\\\"y\\\":24}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-roots\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Sowing completed at (17.6,23); the observed patch has zero establishment and no fruit. Completion is not evidence of seed viability or future food.\\\",\\\"The offset sowing succeeded after the earlier overlapping-site rejection; this does not isolate every cause of that rejection.\\\",\\\"Allow a bounded interval before inspecting again. Darkness can stall establishment; do not interpret lack of emergence alone as seed death.\\\"],\\\"preferences\\\":[\\\"Protect health while allowing small, patient cultivation trials.\\\",\\\"Keep some food in reserve rather than relying on an unestablished planting.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain reliable food access without unnecessarily exhausting nearby plants?\\\",\\\"evidence\\\":[\\\"Berry and root meals have supplied nutrition.\\\",\\\"Extracting one owned berry produced seeds and pulp retaining food value.\\\",\\\"At tick 51, sowing at (17.6,23) completed and the seeds left inventory.\\\",\\\"The observed patch at tick 51 has establishment 0, soil 0.65 and stock 0; nothing has emerged.\\\"],\\\"uncertainty\\\":\\\"Seed viability, establishment time and eventual fruit production remain unknown. Current darkness may stall establishment.\\\",\\\"goal\\\":\\\"Maintain safe food access and test whether propagation can support future shared supplies.\\\",\\\"completedSteps\\\":[\\\"Gathered and ate berry and root meals.\\\",\\\"Learned propagation and extracted one seed lot.\\\",\\\"Inspected candidate sites and completed sowing at an offset site.\\\"],\\\"outputs\\\":[\\\"One observed sown patch at (17.6,23), with no emergence or food yet.\\\"],\\\"missing\\\":\\\"Observed establishment, survival and fruit production.\\\",\\\"next\\\":\\\"Recover, eat stored berries, inspect the patch after an interval, and gather a modest root reserve.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Previous meals supplied nutrition. Sowing provides a real cultivation trial, not yet a new food supply.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0627006686420536016b1141fb3a2487d28afac9714da8848e",
+      "usage": {
+        "inputTokens": 8908,
+        "outputTokens": 1020
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "83039e75a244a9f8287539338f68a09f35dda042969928bafca9447b1be4f20c",
+      "bodyBytes": 264924,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Let the newly sown patch experience ordinary conditions while I recover, eat my ageing berries, and replenish food from nearby roots; then assess what actually emerged.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 16,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-2-sol-11",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "target": "sowing-50-sol-566"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-roots",
+                  "x": 16.6,
+                  "y": 24
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-roots",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Sowing completed at (17.6,23); the observed patch has zero establishment and no fruit. Completion is not evidence of seed viability or future food.",
+            "The offset sowing succeeded after the earlier overlapping-site rejection; this does not isolate every cause of that rejection.",
+            "Allow a bounded interval before inspecting again. Darkness can stall establishment; do not interpret lack of emergence alone as seed death."
+          ],
+          "preferences": [
+            "Protect health while allowing small, patient cultivation trials.",
+            "Keep some food in reserve rather than relying on an unestablished planting."
+          ],
+          "projects": [
+            {
+              "id": "local-food",
+              "status": "active",
+              "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+              "evidence": [
+                "Berry and root meals have supplied nutrition.",
+                "Extracting one owned berry produced seeds and pulp retaining food value.",
+                "At tick 51, sowing at (17.6,23) completed and the seeds left inventory.",
+                "The observed patch at tick 51 has establishment 0, soil 0.65 and stock 0; nothing has emerged."
+              ],
+              "uncertainty": "Seed viability, establishment time and eventual fruit production remain unknown. Current darkness may stall establishment.",
+              "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+              "completedSteps": [
+                "Gathered and ate berry and root meals.",
+                "Learned propagation and extracted one seed lot.",
+                "Inspected candidate sites and completed sowing at an offset site."
+              ],
+              "outputs": [
+                "One observed sown patch at (17.6,23), with no emergence or food yet."
+              ],
+              "missing": "Observed establishment, survival and fruit production.",
+              "next": "Recover, eat stored berries, inspect the patch after an interval, and gather a modest root reserve.",
+              "pauseReason": "",
+              "benefit": "Previous meals supplied nutrition. Sowing provides a real cultivation trial, not yet a new food supply."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Let the newly sown patch experience ordinary conditions while I recover, eat my ageing berries, and replenish food from nearby roots; then assess what actually emerged.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 16,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-2-sol-11",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "target": "sowing-50-sol-566"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-roots",
+              "x": 16.6,
+              "y": 24
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-roots",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Sowing completed at (17.6,23); the observed patch has zero establishment and no fruit. Completion is not evidence of seed viability or future food.",
+        "The offset sowing succeeded after the earlier overlapping-site rejection; this does not isolate every cause of that rejection.",
+        "Allow a bounded interval before inspecting again. Darkness can stall establishment; do not interpret lack of emergence alone as seed death."
+      ],
+      "preferences": [
+        "Protect health while allowing small, patient cultivation trials.",
+        "Keep some food in reserve rather than relying on an unestablished planting."
+      ],
+      "projects": [
+        {
+          "id": "local-food",
+          "status": "active",
+          "question": "How can I maintain reliable food access without unnecessarily exhausting nearby plants?",
+          "evidence": [
+            "Berry and root meals have supplied nutrition.",
+            "Extracting one owned berry produced seeds and pulp retaining food value.",
+            "At tick 51, sowing at (17.6,23) completed and the seeds left inventory.",
+            "The observed patch at tick 51 has establishment 0, soil 0.65 and stock 0; nothing has emerged."
+          ],
+          "uncertainty": "Seed viability, establishment time and eventual fruit production remain unknown. Current darkness may stall establishment.",
+          "goal": "Maintain safe food access and test whether propagation can support future shared supplies.",
+          "completedSteps": [
+            "Gathered and ate berry and root meals.",
+            "Learned propagation and extracted one seed lot.",
+            "Inspected candidate sites and completed sowing at an offset site."
+          ],
+          "outputs": [
+            "One observed sown patch at (17.6,23), with no emergence or food yet."
+          ],
+          "missing": "Observed establishment, survival and fruit production.",
+          "next": "Recover, eat stored berries, inspect the patch after an interval, and gather a modest root reserve.",
+          "pauseReason": "",
+          "benefit": "Previous meals supplied nutrition. Sowing provides a real cultivation trial, not yet a new food supply."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

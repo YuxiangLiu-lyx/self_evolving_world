@@ -1,0 +1,302 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "07-old-1",
+  "unit": "7",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-149",
+  "actor": "kai",
+  "tick": 60,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 63,
+      "startedAt": "2026-12-03T09:05:48.884Z",
+      "elapsedMs": 26572,
+      "requestSha256": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+      "requestBytes": 43862,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Monitor the completed berry sowing over time while maintaining food and energy reserves, then inspect the patch itself for evidence of establishment.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I sowed berry seeds at 17.5, 6.86. A patch is present, but nothing has emerged yet; viability and future food production remain unverified. Please leave this small trial patch undisturbed.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-kai-35\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":82}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":48},\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":95}},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"target\\\":\\\"sowing-57-kai-643\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-36-kai-397\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inspect the actual sowing-patch target, not merely its coordinate: the last coordinate inspection reported site occupancy rather than patch establishment.\\\",\\\"Waiting is an observation interval, not evidence that growth will occur; darkness can stall establishment.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"berry-propagation-trial\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?\\\",\\\"evidence\\\":[\\\"Learned propagate-from-seed at tick 40 and extracted a seed lot at tick 44.\\\",\\\"The sowing work completed at tick 58, producing patch sowing-57-kai-643 at 17.5,6.86.\\\",\\\"At tick 60 the visible patch was sown, with establishment 0, stock 0, and the label 'nothing emerged'.\\\",\\\"The tick-60 coordinate inspection reported an occupied site; it did not establish seed viability.\\\"],\\\"uncertainty\\\":\\\"Seed viability, emergence, establishment rate and eventual fruit production remain unknown.\\\",\\\"goal\\\":\\\"Monitor one small planting trial while retaining safe food reserves.\\\",\\\"completedSteps\\\":[\\\"Learned propagation interface\\\",\\\"Extracted one seed lot\\\",\\\"Inspected initial site\\\",\\\"Completed two-phase sowing\\\"],\\\"outputs\\\":[\\\"Sowing patch sowing-57-kai-643\\\"],\\\"missing\\\":\\\"Observed emergence, rooted establishment and fruit production.\\\",\\\"next\\\":\\\"Allow a bounded observation interval, then inspect the patch by its exact identity.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A completed planting trial now exists for observation; no additional food production has been observed.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0beb16cd89164b1e016b1130ed90dc87d28209be0a9cf5695a",
+      "usage": {
+        "inputTokens": 10414,
+        "outputTokens": 898
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "7dc2b9ada69990c8faaf7b121534dcaa71a1b5b47e8b3f34de25a73334a7497f",
+      "bodyBytes": 254691,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Monitor the completed berry sowing over time while maintaining food and energy reserves, then inspect the patch itself for evidence of establishment.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I sowed berry seeds at 17.5, 6.86. A patch is present, but nothing has emerged yet; viability and future food production remain unverified. Please leave this small trial patch undisturbed."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-4-kai-35",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 82
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 48
+              },
+              "guard": {
+                "path": "self.health",
+                "comparison": "gte",
+                "value": 95
+              }
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "target": "sowing-57-kai-643"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-36-kai-397",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 75
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Inspect the actual sowing-patch target, not merely its coordinate: the last coordinate inspection reported site occupancy rather than patch establishment.",
+            "Waiting is an observation interval, not evidence that growth will occur; darkness can stall establishment."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "berry-propagation-trial",
+              "status": "active",
+              "question": "Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?",
+              "evidence": [
+                "Learned propagate-from-seed at tick 40 and extracted a seed lot at tick 44.",
+                "The sowing work completed at tick 58, producing patch sowing-57-kai-643 at 17.5,6.86.",
+                "At tick 60 the visible patch was sown, with establishment 0, stock 0, and the label 'nothing emerged'.",
+                "The tick-60 coordinate inspection reported an occupied site; it did not establish seed viability."
+              ],
+              "uncertainty": "Seed viability, emergence, establishment rate and eventual fruit production remain unknown.",
+              "goal": "Monitor one small planting trial while retaining safe food reserves.",
+              "completedSteps": [
+                "Learned propagation interface",
+                "Extracted one seed lot",
+                "Inspected initial site",
+                "Completed two-phase sowing"
+              ],
+              "outputs": [
+                "Sowing patch sowing-57-kai-643"
+              ],
+              "missing": "Observed emergence, rooted establishment and fruit production.",
+              "next": "Allow a bounded observation interval, then inspect the patch by its exact identity.",
+              "pauseReason": "",
+              "benefit": "A completed planting trial now exists for observation; no additional food production has been observed."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Monitor the completed berry sowing over time while maintaining food and energy reserves, then inspect the patch itself for evidence of establishment.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I sowed berry seeds at 17.5, 6.86. A patch is present, but nothing has emerged yet; viability and future food production remain unverified. Please leave this small trial patch undisturbed."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-4-kai-35",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 82
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 48
+          },
+          "guard": {
+            "path": "self.health",
+            "comparison": "gte",
+            "value": 95
+          }
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "target": "sowing-57-kai-643"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-36-kai-397",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 75
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Inspect the actual sowing-patch target, not merely its coordinate: the last coordinate inspection reported site occupancy rather than patch establishment.",
+        "Waiting is an observation interval, not evidence that growth will occur; darkness can stall establishment."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "berry-propagation-trial",
+          "status": "active",
+          "question": "Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?",
+          "evidence": [
+            "Learned propagate-from-seed at tick 40 and extracted a seed lot at tick 44.",
+            "The sowing work completed at tick 58, producing patch sowing-57-kai-643 at 17.5,6.86.",
+            "At tick 60 the visible patch was sown, with establishment 0, stock 0, and the label 'nothing emerged'.",
+            "The tick-60 coordinate inspection reported an occupied site; it did not establish seed viability."
+          ],
+          "uncertainty": "Seed viability, emergence, establishment rate and eventual fruit production remain unknown.",
+          "goal": "Monitor one small planting trial while retaining safe food reserves.",
+          "completedSteps": [
+            "Learned propagation interface",
+            "Extracted one seed lot",
+            "Inspected initial site",
+            "Completed two-phase sowing"
+          ],
+          "outputs": [
+            "Sowing patch sowing-57-kai-643"
+          ],
+          "missing": "Observed emergence, rooted establishment and fruit production.",
+          "next": "Allow a bounded observation interval, then inspect the patch by its exact identity.",
+          "pauseReason": "",
+          "benefit": "A completed planting trial now exists for observation; no additional food production has been observed."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "35-old-2",
+  "unit": "35",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex16",
+  "call": "ordinary-257",
+  "actor": "sol",
+  "tick": 181,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 230,
+      "startedAt": "2026-12-03T10:17:48.628Z",
+      "elapsedMs": 24568,
+      "requestSha256": "7821b0254cdcedd4e91213e2b355be6d19d48b78b00fd909032be60eefaf9998",
+      "requestBytes": 46665,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Approach the shared resting area at a free coordinate rather than the occupied screen approach, recover, and examine the older stored nuts before considering eating them.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":14.5,\\\"y\\\":18.6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-171-sol-1912\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":75}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"item-101-sol-1182\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous screen approach failed with goal-overlap; Kai was near its resolved endpoint. Try a different coordinate without assuming the screen itself is unreachable.\\\",\\\"The older hazelnut stack has accumulated more recorded decay than the fresh reserve; observation may clarify its condition, but does not establish safety by itself.\\\",\\\"Quiet companionship and the woven pattern appeal to me; no shelter or wellbeing improvement is assumed.\\\"],\\\"preferences\\\":[\\\"Keep personal space around companions.\\\",\\\"Use explicit owned food identities and avoid consuming older food without examining its condition.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0d53df0e629e4115016b1141cd195487d1b9a616522887a55b",
+      "usage": {
+        "inputTokens": 10914,
+        "outputTokens": 781
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b279d85ad8f9f4c4ead311352ad79d7f451a1d80e524192da727474793257dcb",
+      "bodyBytes": 177055,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Approach the shared resting area at a free coordinate rather than the occupied screen approach, recover, and examine the older stored nuts before considering eating them.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 14.5,
+                  "y": 18.6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 20,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 45
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-171-sol-1912",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 75
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "item-101-sol-1182",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 20,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 45
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous screen approach failed with goal-overlap; Kai was near its resolved endpoint. Try a different coordinate without assuming the screen itself is unreachable.",
+            "The older hazelnut stack has accumulated more recorded decay than the fresh reserve; observation may clarify its condition, but does not establish safety by itself.",
+            "Quiet companionship and the woven pattern appeal to me; no shelter or wellbeing improvement is assumed."
+          ],
+          "preferences": [
+            "Keep personal space around companions.",
+            "Use explicit owned food identities and avoid consuming older food without examining its condition."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Approach the shared resting area at a free coordinate rather than the occupied screen approach, recover, and examine the older stored nuts before considering eating them.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 14.5,
+              "y": 18.6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 20,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 45
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-171-sol-1912",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 75
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "item-101-sol-1182",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 20,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 45
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous screen approach failed with goal-overlap; Kai was near its resolved endpoint. Try a different coordinate without assuming the screen itself is unreachable.",
+        "The older hazelnut stack has accumulated more recorded decay than the fresh reserve; observation may clarify its condition, but does not establish safety by itself.",
+        "Quiet companionship and the woven pattern appeal to me; no shelter or wellbeing improvement is assumed."
+      ],
+      "preferences": [
+        "Keep personal space around companions.",
+        "Use explicit owned food identities and avoid consuming older food without examining its condition."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

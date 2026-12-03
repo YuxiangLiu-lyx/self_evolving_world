@@ -1,0 +1,50 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "23-open-2",
+  "unit": "23",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-184",
+  "actor": "kai",
+  "tick": 103,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 150,
+      "startedAt": "2026-12-03T09:44:38.859Z",
+      "elapsedMs": 19878,
+      "requestSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+      "requestBytes": 35461,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Search previously unvisited forest to the east for known-safe berries, eat any collected food, and recover only if adequately fed. The new assessment skill cannot establish the safety of unfamiliar roots without applicable evidence.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":137,\\\"y\\\":4,\\\"radius\\\":8,\\\"path\\\":13,\\\"time\\\":22,\\\"energy\\\":30,\\\"reserve\\\":8,\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":75},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":28}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are the only personally established safe food; no unfamiliar food is authorized for consumption.\\\",\\\"Empty searches and the assessment request have produced no food. Search limits preserve an energy reserve and leave time to reconsider if unsuccessful.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_060876e6d88e023a016b113a0745e087d29d841905e40ea144",
+      "usage": {
+        "inputTokens": 7883,
+        "outputTokens": 606
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b58c7071ca20fabb0b5252d27bde87e7814e4c85d9467255d62e16612d4505d8",
+      "bodyBytes": 140841,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

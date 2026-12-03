@@ -1,0 +1,172 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "18-old-1",
+  "unit": "18",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-44",
+  "actor": "wren",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "2fff24af2d74c598bb546ecbb25729d786a6ee750b5810ee422f5ee08a1c77d3",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 120,
+      "startedAt": "2026-12-03T09:30:53.561Z",
+      "elapsedMs": 25745,
+      "requestSha256": "2fff24af2d74c598bb546ecbb25729d786a6ee750b5810ee422f5ee08a1c77d3",
+      "requestBytes": 30751,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Seek a physically grounded way to supply controlled heat before attempting another root-heating trial.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Controlled small heat source\\\",\\\"function\\\":\\\"Establish, tend and extinguish a small actual heat source suitable for a modest root-sample heating trial, only when feasible materials and safe site conditions are met.\\\",\\\"conditions\\\":\\\"At tick 12 a root heat probe failed because no actual available heat source was within reach. I am outdoors on ordinary soil with no observed local hazards, carrying 2.9 roots. Fallen branches are visible nearby but have not been gathered or tested for fuel suitability. No ignition equipment or heat-making skill is known to me.\\\",\\\"inputs\\\":\\\"Determine necessary fuel, ignition means and safe support from physically available materials. Nearby fallen branches are potential inputs, not established suitable fuel. Retain food separately from fuel.\\\",\\\"costs\\\":\\\"Method, material requirements, learning time and energy costs are unknown; specify feasible costs and prerequisites without granting materials or mastery.\\\",\\\"effects\\\":\\\"If feasible and learned, create a localized actual heat source with explicit fuel consumption, duration, reach, tending and extinguishing behavior and relevant burn or spread risks. Do not grant food-processing benefits or assume that heating improves roots. If unavailable, report the missing prerequisites.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Do not repeat the heat probe until a real heat source is available.\\\",\\\"The public air-drying trial is not personally mastered; its contract does not promise drying or preservation.\\\"],\\\"preferences\\\":[\\\"Prefer small controlled experiments and retain known-safe food.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"root-baseline\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What can direct examination and small physical trials establish about meadow-root processing?\\\",\\\"evidence\\\":[\\\"The tick-5 root meal provided realized nutrition 14; personal food knowledge records toxicity 0.\\\",\\\"At tick 11 a press trial consumed 0.1 root and recorded load 0.5, held false and flexibility 0.\\\",\\\"At tick 12 the heat probe failed because no actual available heat source was within reach.\\\",\\\"At tick 12 health is 100 and the owned root stack contains 2.9 units.\\\"],\\\"uncertainty\\\":\\\"The press result establishes only the recorded response under that trial condition. Root heating effects and feasible heat-source prerequisites remain unknown.\\\",\\\"goal\\\":\\\"Evaluate small processing trials while retaining a known-food reserve.\\\",\\\"completedSteps\\\":[\\\"Gathered roots and ate one.\\\",\\\"Observed the meadow-root source.\\\",\\\"Performed one moderate pressing trial.\\\",\\\"Attempted heating and identified the absent heat source.\\\"],\\\"outputs\\\":[\\\"A recorded root meal and source observation.\\\",\\\"A verified root load-response record.\\\",\\\"An observed heat-source prerequisite failure.\\\"],\\\"missing\\\":\\\"A feasible controlled heat source and evidence of root response to actual heating.\\\",\\\"next\\\":\\\"Review the requested heat-source capability and its prerequisites before collecting inputs or learning it.\\\",\\\"pauseReason\\\":\\\"Heating trials await a real heat source.\\\",\\\"benefit\\\":\\\"2.9 roots remain available; the failed probe identifies a prerequisite rather than a processing effect.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0524b984330631b4016b1136ce1d9c87d2b0ae827aa2938abc",
+      "usage": {
+        "inputTokens": 6834,
+        "outputTokens": 771
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "e570e80d4dbbb39b6def4fbf8fa8fe7caca16266c63c527d090e14a2e50ecab5",
+      "bodyBytes": 248859,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Seek a physically grounded way to supply controlled heat before attempting another root-heating trial.",
+          "steps": [
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Controlled small heat source",
+                  "function": "Establish, tend and extinguish a small actual heat source suitable for a modest root-sample heating trial, only when feasible materials and safe site conditions are met.",
+                  "conditions": "At tick 12 a root heat probe failed because no actual available heat source was within reach. I am outdoors on ordinary soil with no observed local hazards, carrying 2.9 roots. Fallen branches are visible nearby but have not been gathered or tested for fuel suitability. No ignition equipment or heat-making skill is known to me.",
+                  "inputs": "Determine necessary fuel, ignition means and safe support from physically available materials. Nearby fallen branches are potential inputs, not established suitable fuel. Retain food separately from fuel.",
+                  "costs": "Method, material requirements, learning time and energy costs are unknown; specify feasible costs and prerequisites without granting materials or mastery.",
+                  "effects": "If feasible and learned, create a localized actual heat source with explicit fuel consumption, duration, reach, tending and extinguishing behavior and relevant burn or spread risks. Do not grant food-processing benefits or assume that heating improves roots. If unavailable, report the missing prerequisites."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Do not repeat the heat probe until a real heat source is available.",
+            "The public air-drying trial is not personally mastered; its contract does not promise drying or preservation."
+          ],
+          "preferences": [
+            "Prefer small controlled experiments and retain known-safe food."
+          ],
+          "projects": [
+            {
+              "id": "root-baseline",
+              "status": "active",
+              "question": "What can direct examination and small physical trials establish about meadow-root processing?",
+              "evidence": [
+                "The tick-5 root meal provided realized nutrition 14; personal food knowledge records toxicity 0.",
+                "At tick 11 a press trial consumed 0.1 root and recorded load 0.5, held false and flexibility 0.",
+                "At tick 12 the heat probe failed because no actual available heat source was within reach.",
+                "At tick 12 health is 100 and the owned root stack contains 2.9 units."
+              ],
+              "uncertainty": "The press result establishes only the recorded response under that trial condition. Root heating effects and feasible heat-source prerequisites remain unknown.",
+              "goal": "Evaluate small processing trials while retaining a known-food reserve.",
+              "completedSteps": [
+                "Gathered roots and ate one.",
+                "Observed the meadow-root source.",
+                "Performed one moderate pressing trial.",
+                "Attempted heating and identified the absent heat source."
+              ],
+              "outputs": [
+                "A recorded root meal and source observation.",
+                "A verified root load-response record.",
+                "An observed heat-source prerequisite failure."
+              ],
+              "missing": "A feasible controlled heat source and evidence of root response to actual heating.",
+              "next": "Review the requested heat-source capability and its prerequisites before collecting inputs or learning it.",
+              "pauseReason": "Heating trials await a real heat source.",
+              "benefit": "2.9 roots remain available; the failed probe identifies a prerequisite rather than a processing effect."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Seek a physically grounded way to supply controlled heat before attempting another root-heating trial.",
+      "steps": [
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Controlled small heat source",
+              "function": "Establish, tend and extinguish a small actual heat source suitable for a modest root-sample heating trial, only when feasible materials and safe site conditions are met.",
+              "conditions": "At tick 12 a root heat probe failed because no actual available heat source was within reach. I am outdoors on ordinary soil with no observed local hazards, carrying 2.9 roots. Fallen branches are visible nearby but have not been gathered or tested for fuel suitability. No ignition equipment or heat-making skill is known to me.",
+              "inputs": "Determine necessary fuel, ignition means and safe support from physically available materials. Nearby fallen branches are potential inputs, not established suitable fuel. Retain food separately from fuel.",
+              "costs": "Method, material requirements, learning time and energy costs are unknown; specify feasible costs and prerequisites without granting materials or mastery.",
+              "effects": "If feasible and learned, create a localized actual heat source with explicit fuel consumption, duration, reach, tending and extinguishing behavior and relevant burn or spread risks. Do not grant food-processing benefits or assume that heating improves roots. If unavailable, report the missing prerequisites."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Do not repeat the heat probe until a real heat source is available.",
+        "The public air-drying trial is not personally mastered; its contract does not promise drying or preservation."
+      ],
+      "preferences": [
+        "Prefer small controlled experiments and retain known-safe food."
+      ],
+      "projects": [
+        {
+          "id": "root-baseline",
+          "status": "active",
+          "question": "What can direct examination and small physical trials establish about meadow-root processing?",
+          "evidence": [
+            "The tick-5 root meal provided realized nutrition 14; personal food knowledge records toxicity 0.",
+            "At tick 11 a press trial consumed 0.1 root and recorded load 0.5, held false and flexibility 0.",
+            "At tick 12 the heat probe failed because no actual available heat source was within reach.",
+            "At tick 12 health is 100 and the owned root stack contains 2.9 units."
+          ],
+          "uncertainty": "The press result establishes only the recorded response under that trial condition. Root heating effects and feasible heat-source prerequisites remain unknown.",
+          "goal": "Evaluate small processing trials while retaining a known-food reserve.",
+          "completedSteps": [
+            "Gathered roots and ate one.",
+            "Observed the meadow-root source.",
+            "Performed one moderate pressing trial.",
+            "Attempted heating and identified the absent heat source."
+          ],
+          "outputs": [
+            "A recorded root meal and source observation.",
+            "A verified root load-response record.",
+            "An observed heat-source prerequisite failure."
+          ],
+          "missing": "A feasible controlled heat source and evidence of root response to actual heating.",
+          "next": "Review the requested heat-source capability and its prerequisites before collecting inputs or learning it.",
+          "pauseReason": "Heating trials await a real heat source.",
+          "benefit": "2.9 roots remain available; the failed probe identifies a prerequisite rather than a processing effect."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

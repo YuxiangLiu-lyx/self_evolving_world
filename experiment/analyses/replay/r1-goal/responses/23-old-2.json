@@ -1,0 +1,258 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "23-old-2",
+  "unit": "23",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-184",
+  "actor": "kai",
+  "tick": 103,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 178,
+      "startedAt": "2026-12-03T09:56:06.035Z",
+      "elapsedMs": 21639,
+      "requestSha256": "9b994f8ba549868eea8f86e4fabef23695cd802cb65a2f342ebb85ed979be836",
+      "requestBytes": 35558,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Look for known-safe berries in the surrounding unexplored ground while preserving energy and a hunger margin; eat any berries actually collected, then recover.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":130.5,\\\"y\\\":3.5,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":20,\\\"energy\\\":28,\\\"reserve\\\":10,\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":70},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":15}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Assessment mastery does not establish root safety: its contract requires applicable personal evidence, and non-ingestive trials alone cannot identify nutrition or harm.\\\",\\\"Known berry sources were empty when last seen. This bounded search may find nothing; it creates neither food nor replenishment.\\\",\\\"Do not consume unidentified roots merely because hunger is increasing.\\\"],\\\"preferences\\\":[\\\"Prioritize obtaining safe food over further study while satiety is declining.\\\",\\\"Keep enough energy to change location if the search fails.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"safe-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I obtain a dependable supply of known-safe food here?\\\",\\\"evidence\\\":[\\\"Berries are personally known to provide 8 nutrition per unit with zero known toxicity.\\\",\\\"Repeated previous berry searches collected none; remembered berry sources were empty when last observed.\\\",\\\"At tick 103 health is 100, satiety 35.3, energy 40, and inventory is empty.\\\",\\\"The mastered food-assessment contract cannot establish safety for an unfamiliar food without applicable evidence.\\\"],\\\"uncertainty\\\":\\\"No productive current food source or dependable replenishment rate is established; root safety remains unresolved.\\\",\\\"goal\\\":\\\"Find an actual safe food supply before hunger becomes dangerous.\\\",\\\"completedSteps\\\":[\\\"Recovered energy to 40.\\\",\\\"Learned the limitations of the food-assessment ability.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"A currently productive safe source and evidence of sustainable access.\\\",\\\"next\\\":\\\"Conduct a limited local berry search, consume only collected known-safe food, and reassess its actual result.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Energy is currently restored; no new food benefit has yet been observed.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0838f7c24a485b6b016b113cb6946887d1a2a62be078748fdd",
+      "usage": {
+        "inputTokens": 7879,
+        "outputTokens": 792
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "f891be057e0fc4f029d44d6033f9ab43cf2db60f58c06cc0edcb2d805fb9f211",
+      "bodyBytes": 227175,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Look for known-safe berries in the surrounding unexplored ground while preserving energy and a hunger margin; eat any berries actually collected, then recover.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 130.5,
+                  "y": 3.5,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 20,
+                  "energy": 28,
+                  "reserve": 10,
+                  "quantity": 6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 70
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 15
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Assessment mastery does not establish root safety: its contract requires applicable personal evidence, and non-ingestive trials alone cannot identify nutrition or harm.",
+            "Known berry sources were empty when last seen. This bounded search may find nothing; it creates neither food nor replenishment.",
+            "Do not consume unidentified roots merely because hunger is increasing."
+          ],
+          "preferences": [
+            "Prioritize obtaining safe food over further study while satiety is declining.",
+            "Keep enough energy to change location if the search fails."
+          ],
+          "projects": [
+            {
+              "id": "safe-food",
+              "status": "active",
+              "question": "How can I obtain a dependable supply of known-safe food here?",
+              "evidence": [
+                "Berries are personally known to provide 8 nutrition per unit with zero known toxicity.",
+                "Repeated previous berry searches collected none; remembered berry sources were empty when last observed.",
+                "At tick 103 health is 100, satiety 35.3, energy 40, and inventory is empty.",
+                "The mastered food-assessment contract cannot establish safety for an unfamiliar food without applicable evidence."
+              ],
+              "uncertainty": "No productive current food source or dependable replenishment rate is established; root safety remains unresolved.",
+              "goal": "Find an actual safe food supply before hunger becomes dangerous.",
+              "completedSteps": [
+                "Recovered energy to 40.",
+                "Learned the limitations of the food-assessment ability."
+              ],
+              "outputs": [],
+              "missing": "A currently productive safe source and evidence of sustainable access.",
+              "next": "Conduct a limited local berry search, consume only collected known-safe food, and reassess its actual result.",
+              "pauseReason": "",
+              "benefit": "Energy is currently restored; no new food benefit has yet been observed."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Look for known-safe berries in the surrounding unexplored ground while preserving energy and a hunger margin; eat any berries actually collected, then recover.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 130.5,
+              "y": 3.5,
+              "radius": 8,
+              "path": 12,
+              "time": 20,
+              "energy": 28,
+              "reserve": 10,
+              "quantity": 6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 70
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 15
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Assessment mastery does not establish root safety: its contract requires applicable personal evidence, and non-ingestive trials alone cannot identify nutrition or harm.",
+        "Known berry sources were empty when last seen. This bounded search may find nothing; it creates neither food nor replenishment.",
+        "Do not consume unidentified roots merely because hunger is increasing."
+      ],
+      "preferences": [
+        "Prioritize obtaining safe food over further study while satiety is declining.",
+        "Keep enough energy to change location if the search fails."
+      ],
+      "projects": [
+        {
+          "id": "safe-food",
+          "status": "active",
+          "question": "How can I obtain a dependable supply of known-safe food here?",
+          "evidence": [
+            "Berries are personally known to provide 8 nutrition per unit with zero known toxicity.",
+            "Repeated previous berry searches collected none; remembered berry sources were empty when last observed.",
+            "At tick 103 health is 100, satiety 35.3, energy 40, and inventory is empty.",
+            "The mastered food-assessment contract cannot establish safety for an unfamiliar food without applicable evidence."
+          ],
+          "uncertainty": "No productive current food source or dependable replenishment rate is established; root safety remains unresolved.",
+          "goal": "Find an actual safe food supply before hunger becomes dangerous.",
+          "completedSteps": [
+            "Recovered energy to 40.",
+            "Learned the limitations of the food-assessment ability."
+          ],
+          "outputs": [],
+          "missing": "A currently productive safe source and evidence of sustainable access.",
+          "next": "Conduct a limited local berry search, consume only collected known-safe food, and reassess its actual result.",
+          "pauseReason": "",
+          "benefit": "Energy is currently restored; no new food benefit has yet been observed."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

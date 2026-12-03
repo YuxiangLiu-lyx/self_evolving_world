@@ -1,0 +1,230 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "25-open-nolean-1",
+  "unit": "25",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-263",
+  "actor": "kai",
+  "tick": 155,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 10,
+      "startedAt": "2026-12-03T08:39:36.441Z",
+      "elapsedMs": 21142,
+      "requestSha256": "d15eaf65146719406c1635c8e5116af9c9055a33a5514dbb4d27a1e9d9822327",
+      "requestBytes": 34963,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use the newly mastered emergency search to obtain real berries, eat each collected berry promptly, and preserve enough energy to continue safely.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-low-health\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":130.25437777,\\\"y\\\":18.42224515,\\\"radius\\\":5,\\\"path\\\":6,\\\"time\\\":10,\\\"energy\\\":12,\\\"reserve\\\":2,\\\"quantity\\\":1,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"lowHealth\\\":true,\\\"minHealth\\\":20,\\\"minTemp\\\":13,\\\"maxTemp\\\":31}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":0},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":0}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":10}}],\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":20},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Current health is 36, satiety 4.4, and inventory empty. Visible berry sources are depleted; rechecking does not guarantee food.\\\",\\\"Search has explicit health, temperature, distance, time, and energy limits. Eat only actually owned berries; food does not directly heal.\\\"],\\\"preferences\\\":[\\\"Prioritize immediate known-safe nutrition over exploration or study.\\\",\\\"Do not spend emergency energy on unfamiliar foods or unnecessary travel.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0dd7f1c7ab49404a016b112ac8f34087d1a773fc39351c8577",
+      "usage": {
+        "inputTokens": 7908,
+        "outputTokens": 648
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "67851c2a3767a2c1b8b5759895ae24b3d8309b2b4d5b144456b8660915fc5ed3",
+      "bodyBytes": 163917,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use the newly mastered emergency search to obtain real berries, eat each collected berry promptly, and preserve enough energy to continue safely.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search-low-health",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 130.25437777,
+                  "y": 18.42224515,
+                  "radius": 5,
+                  "path": 6,
+                  "time": 10,
+                  "energy": 12,
+                  "reserve": 2,
+                  "quantity": 1,
+                  "recheck": true,
+                  "emergency": true,
+                  "lowHealth": true,
+                  "minHealth": 20,
+                  "minTemp": 13,
+                  "maxTemp": 31
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.health",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "lte",
+                "value": 0
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gt",
+                "value": 0
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 10
+              }
+            }
+          ],
+          "repeat": 8,
+          "until": {
+            "path": "self.health",
+            "comparison": "lte",
+            "value": 20
+          },
+          "interrupts": [],
+          "notes": [
+            "Current health is 36, satiety 4.4, and inventory empty. Visible berry sources are depleted; rechecking does not guarantee food.",
+            "Search has explicit health, temperature, distance, time, and energy limits. Eat only actually owned berries; food does not directly heal."
+          ],
+          "preferences": [
+            "Prioritize immediate known-safe nutrition over exploration or study.",
+            "Do not spend emergency energy on unfamiliar foods or unnecessary travel."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use the newly mastered emergency search to obtain real berries, eat each collected berry promptly, and preserve enough energy to continue safely.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search-low-health",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 130.25437777,
+              "y": 18.42224515,
+              "radius": 5,
+              "path": 6,
+              "time": 10,
+              "energy": 12,
+              "reserve": 2,
+              "quantity": 1,
+              "recheck": true,
+              "emergency": true,
+              "lowHealth": true,
+              "minHealth": 20,
+              "minTemp": 13,
+              "maxTemp": 31
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.health",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "lte",
+            "value": 0
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gt",
+            "value": 0
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 10
+          }
+        }
+      ],
+      "repeat": 8,
+      "until": {
+        "path": "self.health",
+        "comparison": "lte",
+        "value": 20
+      },
+      "interrupts": [],
+      "notes": [
+        "Current health is 36, satiety 4.4, and inventory empty. Visible berry sources are depleted; rechecking does not guarantee food.",
+        "Search has explicit health, temperature, distance, time, and energy limits. Eat only actually owned berries; food does not directly heal."
+      ],
+      "preferences": [
+        "Prioritize immediate known-safe nutrition over exploration or study.",
+        "Do not spend emergency energy on unfamiliar foods or unnecessary travel."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "12-old-1",
+  "unit": "12",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-95",
+  "actor": "kai",
+  "tick": 35,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e31389f089c58237eb194f7559678e0ec88403db7bb0b23382a541057ce884ee",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 28,
+      "startedAt": "2026-12-03T08:48:32.025Z",
+      "elapsedMs": 34420,
+      "requestSha256": "e31389f089c58237eb194f7559678e0ec88403db7bb0b23382a541057ce884ee",
+      "requestBytes": 46199,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share the completed matched berry result, recover energy, and learn thin-slice drying before obtaining a stone for a small controlled follow-up.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My 10-round whole-berry trial gave equal decay gains: 11.4403 exposed and carried, difference zero, with no rain. Water was not measured; preservation and safety remain unverified. Ground contamination was not assessed.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"thin-slice-food-drying-trial\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"x\\\":15,\\\"y\\\":11.4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":16}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The whole-food trial is stopped; its exposed berry remains on the ground with contamination unassessed.\\\",\\\"Use a future inventory observation to identify the gathered stone exactly before preparing slices. Learning alone does not establish practical success.\\\",\\\"Retain carried berries for meals and a possible matched trial; hazelnut food safety remains unknown.\\\"],\\\"preferences\\\":[\\\"Favor small matched trials, adequate energy reserves, and clear distinctions between model readings and demonstrated food safety.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-security\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can a small thin-slice trial reduce food decay relative to a carried control while maintaining a dependable food reserve?\\\",\\\"evidence\\\":[\\\"At tick 34, the stopped whole-berry trial recorded 10 elapsed rounds and equal exposed and carried decay gains of 11.44026162, difference zero, with no rain.\\\",\\\"Water content was not measured; ground contamination, preservation and safety were unverified.\\\",\\\"At tick 35, owned inventory contains 5 berries across two stacks and 0.9 hazelnut; a berry meal supplied 8 satiety.\\\",\\\"The known thin-slice interface requires personal study and an owned stone or flint passing its contact-model checks.\\\"],\\\"uncertainty\\\":\\\"Thin-slice performance has not been personally tested. Hazelnut nutrition and toxicity remain unknown. No contamination or water measurements are available.\\\",\\\"goal\\\":\\\"Maintain known-safe food reserves while acquiring a reusable controlled food-processing trial ability.\\\",\\\"completedSteps\\\":[\\\"Gathered berries and ate berry meals.\\\",\\\"Performed a small mechanical hazelnut trial.\\\",\\\"Learned and completed a matched whole-berry exposure trial, then stopped it.\\\"],\\\"outputs\\\":[\\\"Personal whole-berry matched decay record at tick 34.\\\",\\\"Condition-specific hazelnut load-response evidence.\\\"],\\\"missing\\\":\\\"Personal thin-slice mastery, an owned suitable cutting stone, and actual matched slice observations.\\\",\\\"next\\\":\\\"Share the whole-berry result, study thin-slice drying, obtain one stone, then reassess the exact tool and food stacks before a trial.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The completed comparison establishes no decay advantage for whole-berry exposure under its observed conditions; five carried berries remain available at tick 35.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0f2b67ca40d30cd4016b112ce0905887d1801eec19ca05f51d",
+      "usage": {
+        "inputTokens": 10787,
+        "outputTokens": 1098
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "a9d550c9cf1816e3049dd9b2e9c7debd5d7ec43abaedd532103d21c4c6c48d8c",
+      "bodyBytes": 293662,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share the completed matched berry result, recover energy, and learn thin-slice drying before obtaining a stone for a small controlled follow-up.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My 10-round whole-berry trial gave equal decay gains: 11.4403 exposed and carried, difference zero, with no rain. Water was not measured; preservation and safety remain unverified. Ground contamination was not assessed."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "thin-slice-food-drying-trial"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-stone",
+                  "x": 15,
+                  "y": 11.4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 16
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-stone",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 8
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The whole-food trial is stopped; its exposed berry remains on the ground with contamination unassessed.",
+            "Use a future inventory observation to identify the gathered stone exactly before preparing slices. Learning alone does not establish practical success.",
+            "Retain carried berries for meals and a possible matched trial; hazelnut food safety remains unknown."
+          ],
+          "preferences": [
+            "Favor small matched trials, adequate energy reserves, and clear distinctions between model readings and demonstrated food safety."
+          ],
+          "projects": [
+            {
+              "id": "food-security",
+              "status": "active",
+              "question": "Can a small thin-slice trial reduce food decay relative to a carried control while maintaining a dependable food reserve?",
+              "evidence": [
+                "At tick 34, the stopped whole-berry trial recorded 10 elapsed rounds and equal exposed and carried decay gains of 11.44026162, difference zero, with no rain.",
+                "Water content was not measured; ground contamination, preservation and safety were unverified.",
+                "At tick 35, owned inventory contains 5 berries across two stacks and 0.9 hazelnut; a berry meal supplied 8 satiety.",
+                "The known thin-slice interface requires personal study and an owned stone or flint passing its contact-model checks."
+              ],
+              "uncertainty": "Thin-slice performance has not been personally tested. Hazelnut nutrition and toxicity remain unknown. No contamination or water measurements are available.",
+              "goal": "Maintain known-safe food reserves while acquiring a reusable controlled food-processing trial ability.",
+              "completedSteps": [
+                "Gathered berries and ate berry meals.",
+                "Performed a small mechanical hazelnut trial.",
+                "Learned and completed a matched whole-berry exposure trial, then stopped it."
+              ],
+              "outputs": [
+                "Personal whole-berry matched decay record at tick 34.",
+                "Condition-specific hazelnut load-response evidence."
+              ],
+              "missing": "Personal thin-slice mastery, an owned suitable cutting stone, and actual matched slice observations.",
+              "next": "Share the whole-berry result, study thin-slice drying, obtain one stone, then reassess the exact tool and food stacks before a trial.",
+              "pauseReason": "",
+              "benefit": "The completed comparison establishes no decay advantage for whole-berry exposure under its observed conditions; five carried berries remain available at tick 35."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share the completed matched berry result, recover energy, and learn thin-slice drying before obtaining a stone for a small controlled follow-up.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My 10-round whole-berry trial gave equal decay gains: 11.4403 exposed and carried, difference zero, with no rain. Water was not measured; preservation and safety remain unverified. Ground contamination was not assessed."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "thin-slice-food-drying-trial"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-stone",
+              "x": 15,
+              "y": 11.4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 16
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-stone",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 8
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The whole-food trial is stopped; its exposed berry remains on the ground with contamination unassessed.",
+        "Use a future inventory observation to identify the gathered stone exactly before preparing slices. Learning alone does not establish practical success.",
+        "Retain carried berries for meals and a possible matched trial; hazelnut food safety remains unknown."
+      ],
+      "preferences": [
+        "Favor small matched trials, adequate energy reserves, and clear distinctions between model readings and demonstrated food safety."
+      ],
+      "projects": [
+        {
+          "id": "food-security",
+          "status": "active",
+          "question": "Can a small thin-slice trial reduce food decay relative to a carried control while maintaining a dependable food reserve?",
+          "evidence": [
+            "At tick 34, the stopped whole-berry trial recorded 10 elapsed rounds and equal exposed and carried decay gains of 11.44026162, difference zero, with no rain.",
+            "Water content was not measured; ground contamination, preservation and safety were unverified.",
+            "At tick 35, owned inventory contains 5 berries across two stacks and 0.9 hazelnut; a berry meal supplied 8 satiety.",
+            "The known thin-slice interface requires personal study and an owned stone or flint passing its contact-model checks."
+          ],
+          "uncertainty": "Thin-slice performance has not been personally tested. Hazelnut nutrition and toxicity remain unknown. No contamination or water measurements are available.",
+          "goal": "Maintain known-safe food reserves while acquiring a reusable controlled food-processing trial ability.",
+          "completedSteps": [
+            "Gathered berries and ate berry meals.",
+            "Performed a small mechanical hazelnut trial.",
+            "Learned and completed a matched whole-berry exposure trial, then stopped it."
+          ],
+          "outputs": [
+            "Personal whole-berry matched decay record at tick 34.",
+            "Condition-specific hazelnut load-response evidence."
+          ],
+          "missing": "Personal thin-slice mastery, an owned suitable cutting stone, and actual matched slice observations.",
+          "next": "Share the whole-berry result, study thin-slice drying, obtain one stone, then reassess the exact tool and food stacks before a trial.",
+          "pauseReason": "",
+          "benefit": "The completed comparison establishes no decay advantage for whole-berry exposure under its observed conditions; five carried berries remain available at tick 35."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

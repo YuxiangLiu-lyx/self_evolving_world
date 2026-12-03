@@ -1,0 +1,276 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "04-open-2",
+  "unit": "4",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-83",
+  "actor": "wren",
+  "tick": 24,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 154,
+      "startedAt": "2026-12-03T09:46:00.991Z",
+      "elapsedMs": 24167,
+      "requestSha256": "961174b25637f521aa3287ee16c58d0b40f8a286bb75b4ce6907aed9a3a28754",
+      "requestBytes": 38728,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Prepare to investigate the hazelnut casing without eating an unverified food: recover, obtain a stone striker, and study controlled cracking and separation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":78}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"x\\\":15,\\\"y\\\":10.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"crack-and-separate-casing\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Approach the solid stone through navigation's reachable interaction position, not its occupied center.\\\",\\\"Cracking separates material; its contract explicitly does not establish nutrition, edibility or toxin safety. Do not eat the hazelnut or kernel.\\\",\\\"After study, inspect the actual gathered striker and obtain a work quote before committing a sample.\\\"],\\\"preferences\\\":[\\\"Prefer small, evidence-producing trials and preserve known-safe roots for meals.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-foundations\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Which nearby foods can reliably support daily life?\\\",\\\"evidence\\\":[\\\"Personal root knowledge records nutrition 14 and toxicity 0; roots were eaten at ticks 5 and 21.\\\",\\\"At tick 24, inventory contains four roots and one hazelnut gathered at tick 23.\\\",\\\"The available cracking contract separates casing and kernel but explicitly leaves food value and toxicity unknown.\\\",\\\"An assessment method was requested at tick 24; the retrieved capability search returned no assessment interface.\\\"],\\\"uncertainty\\\":\\\"Hazelnut safety and nutrition remain unknown. No safe toxicity assessment has been established; striker suitability and cracking results also remain untested.\\\",\\\"goal\\\":\\\"Maintain safe provisions while developing practical, bounded knowledge of an additional food source.\\\",\\\"completedSteps\\\":[\\\"Obtained a hazelnut sample without ingesting it.\\\",\\\"Retrieved the controlled casing-cracking contract.\\\"],\\\"outputs\\\":[\\\"Known-safe root provisions and an untested hazelnut sample are currently owned.\\\"],\\\"missing\\\":\\\"Personal cracking mastery, a suitable owned striker, an actual processing trial, and independently supported food-safety evidence.\\\",\\\"next\\\":\\\"Recover energy, gather one stone and study casing cracking; then assess tools and quote a small trial.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The sample is available for investigation while known-safe roots remain available for meals.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0879f94052a5fa00016b113a598fb887d19afaae12c324ee2c",
+      "usage": {
+        "inputTokens": 8821,
+        "outputTokens": 839
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "97b5e47637b28f1d12ea0242c6965e6ef2710695254fbfad1f8b5af514daf4e2",
+      "bodyBytes": 241335,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Prepare to investigate the hazelnut casing without eating an unverified food: recover, obtain a stone striker, and study controlled cracking and separation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 78
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-stone",
+                  "x": 15,
+                  "y": 10.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-stone",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "crack-and-separate-casing"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Approach the solid stone through navigation's reachable interaction position, not its occupied center.",
+            "Cracking separates material; its contract explicitly does not establish nutrition, edibility or toxin safety. Do not eat the hazelnut or kernel.",
+            "After study, inspect the actual gathered striker and obtain a work quote before committing a sample."
+          ],
+          "preferences": [
+            "Prefer small, evidence-producing trials and preserve known-safe roots for meals."
+          ],
+          "projects": [
+            {
+              "id": "food-foundations",
+              "status": "active",
+              "question": "Which nearby foods can reliably support daily life?",
+              "evidence": [
+                "Personal root knowledge records nutrition 14 and toxicity 0; roots were eaten at ticks 5 and 21.",
+                "At tick 24, inventory contains four roots and one hazelnut gathered at tick 23.",
+                "The available cracking contract separates casing and kernel but explicitly leaves food value and toxicity unknown.",
+                "An assessment method was requested at tick 24; the retrieved capability search returned no assessment interface."
+              ],
+              "uncertainty": "Hazelnut safety and nutrition remain unknown. No safe toxicity assessment has been established; striker suitability and cracking results also remain untested.",
+              "goal": "Maintain safe provisions while developing practical, bounded knowledge of an additional food source.",
+              "completedSteps": [
+                "Obtained a hazelnut sample without ingesting it.",
+                "Retrieved the controlled casing-cracking contract."
+              ],
+              "outputs": [
+                "Known-safe root provisions and an untested hazelnut sample are currently owned."
+              ],
+              "missing": "Personal cracking mastery, a suitable owned striker, an actual processing trial, and independently supported food-safety evidence.",
+              "next": "Recover energy, gather one stone and study casing cracking; then assess tools and quote a small trial.",
+              "pauseReason": "",
+              "benefit": "The sample is available for investigation while known-safe roots remain available for meals."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Prepare to investigate the hazelnut casing without eating an unverified food: recover, obtain a stone striker, and study controlled cracking and separation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 78
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-stone",
+              "x": 15,
+              "y": 10.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-stone",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "crack-and-separate-casing"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Approach the solid stone through navigation's reachable interaction position, not its occupied center.",
+        "Cracking separates material; its contract explicitly does not establish nutrition, edibility or toxin safety. Do not eat the hazelnut or kernel.",
+        "After study, inspect the actual gathered striker and obtain a work quote before committing a sample."
+      ],
+      "preferences": [
+        "Prefer small, evidence-producing trials and preserve known-safe roots for meals."
+      ],
+      "projects": [
+        {
+          "id": "food-foundations",
+          "status": "active",
+          "question": "Which nearby foods can reliably support daily life?",
+          "evidence": [
+            "Personal root knowledge records nutrition 14 and toxicity 0; roots were eaten at ticks 5 and 21.",
+            "At tick 24, inventory contains four roots and one hazelnut gathered at tick 23.",
+            "The available cracking contract separates casing and kernel but explicitly leaves food value and toxicity unknown.",
+            "An assessment method was requested at tick 24; the retrieved capability search returned no assessment interface."
+          ],
+          "uncertainty": "Hazelnut safety and nutrition remain unknown. No safe toxicity assessment has been established; striker suitability and cracking results also remain untested.",
+          "goal": "Maintain safe provisions while developing practical, bounded knowledge of an additional food source.",
+          "completedSteps": [
+            "Obtained a hazelnut sample without ingesting it.",
+            "Retrieved the controlled casing-cracking contract."
+          ],
+          "outputs": [
+            "Known-safe root provisions and an untested hazelnut sample are currently owned."
+          ],
+          "missing": "Personal cracking mastery, a suitable owned striker, an actual processing trial, and independently supported food-safety evidence.",
+          "next": "Recover energy, gather one stone and study casing cracking; then assess tools and quote a small trial.",
+          "pauseReason": "",
+          "benefit": "The sample is available for investigation while known-safe roots remain available for meals."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

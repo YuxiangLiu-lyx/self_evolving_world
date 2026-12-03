@@ -1,0 +1,160 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "31-open-nolean-2",
+  "unit": "31",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-15",
+  "actor": "ivo",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 211,
+      "startedAt": "2026-12-03T10:09:47.301Z",
+      "elapsedMs": 17304,
+      "requestSha256": "59057a86df405468c0eade90c59a92fa24bce7e25ac9fe36bfe37c15c54a940e",
+      "requestBytes": 33265,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Learn how to inspect my held food, then examine the older berry stack before deciding how to use it.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I've enjoyed the lantern stories. I'm going to learn to inspect my berries rather than keep resting. My little sequel: the lantern asked what to do next. 'Look closely,' said the seed, 'then choose.'\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"unheated-food-preparation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"unheated-food-preparation\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"inputStackId\\\":\\\"item-52-ivo-614\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Energy is already at its cap; further rest currently recovers none.\\\",\\\"Inspection is not a safety test, and dry brushing would not improve nutrition, toxicity or freshness.\\\",\\\"Use the inspection result to guide the next food decision; do not assume a result in advance.\\\"],\\\"preferences\\\":[\\\"Keep a modest food reserve without exhausting nearby sources.\\\",\\\"Balance quiet company with small, purposeful investigations.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, living unhurriedly, noticing what is actually here, and leaving room for others to meet their needs.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0b12b1632a6ffd81016b113febd71887d194c8d9d1f9622462",
+      "usage": {
+        "inputTokens": 7517,
+        "outputTokens": 513
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "dc7546b07c0a25dc9aa7fb1120b3a44a4d7b71c4dd257976d8544c9d038f51b1",
+      "bodyBytes": 137759,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Learn how to inspect my held food, then examine the older berry stack before deciding how to use it.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I've enjoyed the lantern stories. I'm going to learn to inspect my berries rather than keep resting. My little sequel: the lantern asked what to do next. 'Look closely,' said the seed, 'then choose.'"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "unheated-food-preparation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "unheated-food-preparation",
+                "args": {
+                  "mode": "inspect",
+                  "inputStackId": "item-52-ivo-614"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Energy is already at its cap; further rest currently recovers none.",
+            "Inspection is not a safety test, and dry brushing would not improve nutrition, toxicity or freshness.",
+            "Use the inspection result to guide the next food decision; do not assume a result in advance."
+          ],
+          "preferences": [
+            "Keep a modest food reserve without exhausting nearby sources.",
+            "Balance quiet company with small, purposeful investigations."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, living unhurriedly, noticing what is actually here, and leaving room for others to meet their needs.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Learn how to inspect my held food, then examine the older berry stack before deciding how to use it.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I've enjoyed the lantern stories. I'm going to learn to inspect my berries rather than keep resting. My little sequel: the lantern asked what to do next. 'Look closely,' said the seed, 'then choose.'"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "unheated-food-preparation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "unheated-food-preparation",
+            "args": {
+              "mode": "inspect",
+              "inputStackId": "item-52-ivo-614"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Energy is already at its cap; further rest currently recovers none.",
+        "Inspection is not a safety test, and dry brushing would not improve nutrition, toxicity or freshness.",
+        "Use the inspection result to guide the next food decision; do not assume a result in advance."
+      ],
+      "preferences": [
+        "Keep a modest food reserve without exhausting nearby sources.",
+        "Balance quiet company with small, purposeful investigations."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, living unhurriedly, noticing what is actually here, and leaving room for others to meet their needs.",
+      "views": {}
+    }
+  }
+}

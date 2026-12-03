@@ -1,0 +1,200 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "25-open-nolean-2",
+  "unit": "25",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-263",
+  "actor": "kai",
+  "tick": 155,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 144,
+      "startedAt": "2026-12-03T09:42:09.766Z",
+      "elapsedMs": 13790,
+      "requestSha256": "d15eaf65146719406c1635c8e5116af9c9055a33a5514dbb4d27a1e9d9822327",
+      "requestBytes": 34963,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use the newly mastered emergency search to look for one real berry, eat it immediately if found, and recover energy only if fed.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-low-health\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":130.25437777,\\\"y\\\":18.42224515,\\\"radius\\\":5,\\\"path\\\":6,\\\"time\\\":10,\\\"energy\\\":12,\\\"reserve\\\":2,\\\"quantity\\\":1,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"lowHealth\\\":true,\\\"minHealth\\\":24,\\\"minTemp\\\":13,\\\"maxTemp\\\":31}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":3}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Current visible berry sources are empty; rechecking is a physical trial, not evidence of replenishment.\\\",\\\"Search ends after one collected berry or its safety and resource limits; reassess its actual outcome before further travel.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_04f6b11cc54372d4016b11397238a087d2a921c6ef3d038d0a",
+      "usage": {
+        "inputTokens": 7908,
+        "outputTokens": 485
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "3244dcd9c65dc37c23e0a394d50ada1380851cf19305018ca7b7b3cc472e3857",
+      "bodyBytes": 136313,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use the newly mastered emergency search to look for one real berry, eat it immediately if found, and recover energy only if fed.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search-low-health",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 130.25437777,
+                  "y": 18.42224515,
+                  "radius": 5,
+                  "path": 6,
+                  "time": 10,
+                  "energy": 12,
+                  "reserve": 2,
+                  "quantity": 1,
+                  "recheck": true,
+                  "emergency": true,
+                  "lowHealth": true,
+                  "minHealth": 24,
+                  "minTemp": 13,
+                  "maxTemp": 31
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 3
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Current visible berry sources are empty; rechecking is a physical trial, not evidence of replenishment.",
+            "Search ends after one collected berry or its safety and resource limits; reassess its actual outcome before further travel."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use the newly mastered emergency search to look for one real berry, eat it immediately if found, and recover energy only if fed.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search-low-health",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 130.25437777,
+              "y": 18.42224515,
+              "radius": 5,
+              "path": 6,
+              "time": 10,
+              "energy": 12,
+              "reserve": 2,
+              "quantity": 1,
+              "recheck": true,
+              "emergency": true,
+              "lowHealth": true,
+              "minHealth": 24,
+              "minTemp": 13,
+              "maxTemp": 31
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 3
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Current visible berry sources are empty; rechecking is a physical trial, not evidence of replenishment.",
+        "Search ends after one collected berry or its safety and resource limits; reassess its actual outcome before further travel."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

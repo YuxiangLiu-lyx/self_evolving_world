@@ -1,0 +1,220 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "31-open-nolean-1",
+  "unit": "31",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-15",
+  "actor": "ivo",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 95,
+      "startedAt": "2026-12-03T09:19:35.528Z",
+      "elapsedMs": 20231,
+      "requestSha256": "59057a86df405468c0eade90c59a92fa24bce7e25ac9fe36bfe37c15c54a940e",
+      "requestBytes": 33265,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Join the nearby company, replenish a modest berry reserve, and study unheated food preparation without mistaking it for a safety treatment.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I like the lantern's quiet welcome. I'll gather a few berries nearby, then learn what hand preparation can actually do—without assuming it makes raw food safer.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"x\\\":16.79,\\\"y\\\":17.58}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"unheated-food-preparation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are personally known food: nutrition 8, toxicity 0.\\\",\\\"The nearby source visibly holds six berries at tick 120; gathering four would leave two if the action succeeds.\\\",\\\"Dry brushing does not establish safety or improve nutrition, toxicity, or preservation.\\\"],\\\"preferences\\\":[\\\"Keep a modest food reserve without exhausting nearby sources.\\\",\\\"Balance quiet company with small, concrete investigations.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, living unhurriedly, learning through actual trials, and leaving room for others to meet their needs.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_08232274b1872e20016b113428032887d291d6b142c2ca1f17",
+      "usage": {
+        "inputTokens": 7517,
+        "outputTokens": 642
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "7b97113670115cdbc27b126c88ca86cc85ec0545f8d66d0daa4faa9ec0e6a6b4",
+      "bodyBytes": 162547,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Join the nearby company, replenish a modest berry reserve, and study unheated food preparation without mistaking it for a safety treatment.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I like the lantern's quiet welcome. I'll gather a few berries nearby, then learn what hand preparation can actually do—without assuming it makes raw food safer."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "x": 16.79,
+                  "y": 17.58
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "unheated-food-preparation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are personally known food: nutrition 8, toxicity 0.",
+            "The nearby source visibly holds six berries at tick 120; gathering four would leave two if the action succeeds.",
+            "Dry brushing does not establish safety or improve nutrition, toxicity, or preservation."
+          ],
+          "preferences": [
+            "Keep a modest food reserve without exhausting nearby sources.",
+            "Balance quiet company with small, concrete investigations."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, living unhurriedly, learning through actual trials, and leaving room for others to meet their needs.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Join the nearby company, replenish a modest berry reserve, and study unheated food preparation without mistaking it for a safety treatment.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I like the lantern's quiet welcome. I'll gather a few berries nearby, then learn what hand preparation can actually do—without assuming it makes raw food safer."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-1-0",
+              "x": 16.79,
+              "y": 17.58
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "unheated-food-preparation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are personally known food: nutrition 8, toxicity 0.",
+        "The nearby source visibly holds six berries at tick 120; gathering four would leave two if the action succeeds.",
+        "Dry brushing does not establish safety or improve nutrition, toxicity, or preservation."
+      ],
+      "preferences": [
+        "Keep a modest food reserve without exhausting nearby sources.",
+        "Balance quiet company with small, concrete investigations."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, living unhurriedly, learning through actual trials, and leaving room for others to meet their needs.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "03-open-nolean-1",
+  "unit": "3",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-87",
+  "actor": "moss",
+  "tick": 31,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 65,
+      "startedAt": "2026-12-03T09:06:43.500Z",
+      "elapsedMs": 26867,
+      "requestSha256": "d01cf92b19eff219c470fb85abd8cdea46ab6d7a589f8bceda895ac485c4ccb0",
+      "requestBytes": 45411,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Assess the nearby stone source, obtain one real stone unit, and study the thin-slice trial before attempting any food preparation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"x\\\":11,\\\"y\\\":20.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"cutting-edge-assessment\\\",\\\"args\\\":{\\\"mode\\\":\\\"select\\\",\\\"sourceId\\\":\\\"start-2-stone\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"thin-slice-food-drying-trial\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Navigate to the source's interaction area, not its occupied centre.\\\",\\\"Selection reports the source's contact-model properties; it does not gather or create equipment.\\\",\\\"After gathering, use the actual inventory identity to inspect the carried stone before preparing food. Neither edge assessment nor later shrinkage establishes food safety.\\\"],\\\"preferences\\\":[\\\"Use one stone and one food unit for the first preparation trial.\\\",\\\"Keep sufficient energy and food for ordinary care.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"thin-slice-feasibility\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?\\\",\\\"evidence\\\":[\\\"Mastered cutting-edge-assessment at tick 31 through actual study.\\\",\\\"Its supplied contract allows source selection and carried-piece inspection, but refuses shaping and instruments.\\\",\\\"The visible weathered stone source at (11,20.5) has stock 7; no personal assessment of this source has yet been performed.\\\",\\\"The thin-slice trial requires four study rounds and a suitable owned stone or flint edge; no calibrated balance is available.\\\"],\\\"uncertainty\\\":\\\"No stone is yet owned or personally assessed. The future trial cannot establish measured water loss, contamination status, preservation or safety.\\\",\\\"goal\\\":\\\"Establish the tool requirements and learn enough to run a small controlled root preparation trial safely.\\\",\\\"completedSteps\\\":[\\\"Requested a feasible cutting-edge assessment method.\\\",\\\"Personally mastered cutting-edge-assessment.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"Source assessment, one owned inspected stone, trial mastery and clear placement.\\\",\\\"next\\\":\\\"Travel to the stone source, select and gather one unit, then study the drying trial; inspect the actual carried stone before preparation.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Assessment can test tool feasibility without assuming that a visible rock is suitable or inventing sharpening equipment.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_082f5105b38f8ba2016b113124274887d19b72b453a3c53cac",
+      "usage": {
+        "inputTokens": 10325,
+        "outputTokens": 849
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "76c789798f65ae01068d2c1070587b9931fcf647769981d31c53af483cbac3c5",
+      "bodyBytes": 243331,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Assess the nearby stone source, obtain one real stone unit, and study the thin-slice trial before attempting any food preparation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-stone",
+                  "x": 11,
+                  "y": 20.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "cutting-edge-assessment",
+                "args": {
+                  "mode": "select",
+                  "sourceId": "start-2-stone"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-stone",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "thin-slice-food-drying-trial"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 12
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Navigate to the source's interaction area, not its occupied centre.",
+            "Selection reports the source's contact-model properties; it does not gather or create equipment.",
+            "After gathering, use the actual inventory identity to inspect the carried stone before preparing food. Neither edge assessment nor later shrinkage establishes food safety."
+          ],
+          "preferences": [
+            "Use one stone and one food unit for the first preparation trial.",
+            "Keep sufficient energy and food for ordinary care."
+          ],
+          "projects": [
+            {
+              "id": "thin-slice-feasibility",
+              "status": "active",
+              "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+              "evidence": [
+                "Mastered cutting-edge-assessment at tick 31 through actual study.",
+                "Its supplied contract allows source selection and carried-piece inspection, but refuses shaping and instruments.",
+                "The visible weathered stone source at (11,20.5) has stock 7; no personal assessment of this source has yet been performed.",
+                "The thin-slice trial requires four study rounds and a suitable owned stone or flint edge; no calibrated balance is available."
+              ],
+              "uncertainty": "No stone is yet owned or personally assessed. The future trial cannot establish measured water loss, contamination status, preservation or safety.",
+              "goal": "Establish the tool requirements and learn enough to run a small controlled root preparation trial safely.",
+              "completedSteps": [
+                "Requested a feasible cutting-edge assessment method.",
+                "Personally mastered cutting-edge-assessment."
+              ],
+              "outputs": [],
+              "missing": "Source assessment, one owned inspected stone, trial mastery and clear placement.",
+              "next": "Travel to the stone source, select and gather one unit, then study the drying trial; inspect the actual carried stone before preparation.",
+              "pauseReason": "",
+              "benefit": "Assessment can test tool feasibility without assuming that a visible rock is suitable or inventing sharpening equipment."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Assess the nearby stone source, obtain one real stone unit, and study the thin-slice trial before attempting any food preparation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-stone",
+              "x": 11,
+              "y": 20.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "cutting-edge-assessment",
+            "args": {
+              "mode": "select",
+              "sourceId": "start-2-stone"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-stone",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "thin-slice-food-drying-trial"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 12
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Navigate to the source's interaction area, not its occupied centre.",
+        "Selection reports the source's contact-model properties; it does not gather or create equipment.",
+        "After gathering, use the actual inventory identity to inspect the carried stone before preparing food. Neither edge assessment nor later shrinkage establishes food safety."
+      ],
+      "preferences": [
+        "Use one stone and one food unit for the first preparation trial.",
+        "Keep sufficient energy and food for ordinary care."
+      ],
+      "projects": [
+        {
+          "id": "thin-slice-feasibility",
+          "status": "active",
+          "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+          "evidence": [
+            "Mastered cutting-edge-assessment at tick 31 through actual study.",
+            "Its supplied contract allows source selection and carried-piece inspection, but refuses shaping and instruments.",
+            "The visible weathered stone source at (11,20.5) has stock 7; no personal assessment of this source has yet been performed.",
+            "The thin-slice trial requires four study rounds and a suitable owned stone or flint edge; no calibrated balance is available."
+          ],
+          "uncertainty": "No stone is yet owned or personally assessed. The future trial cannot establish measured water loss, contamination status, preservation or safety.",
+          "goal": "Establish the tool requirements and learn enough to run a small controlled root preparation trial safely.",
+          "completedSteps": [
+            "Requested a feasible cutting-edge assessment method.",
+            "Personally mastered cutting-edge-assessment."
+          ],
+          "outputs": [],
+          "missing": "Source assessment, one owned inspected stone, trial mastery and clear placement.",
+          "next": "Travel to the stone source, select and gather one unit, then study the drying trial; inspect the actual carried stone before preparation.",
+          "pauseReason": "",
+          "benefit": "Assessment can test tool feasibility without assuming that a visible rock is suitable or inventing sharpening equipment."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

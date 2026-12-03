@@ -1,0 +1,272 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "36-open-nolean-2",
+  "unit": "36",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-117",
+  "actor": "moss",
+  "tick": 177,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 127,
+      "startedAt": "2026-12-03T09:34:56.029Z",
+      "elapsedMs": 39659,
+      "requestSha256": "48079ac86faf36823348c4933bbf9a0eed795481a8d17a717a04188a22ac33ec",
+      "requestBytes": 42110,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Answer Kai with a little invented story, gather a modest food reserve within reach, and spend an unhurried interval nearby while eating before hunger becomes pressing.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Kai, I like that. Here's an invented sequel: the traveler found someone carrying an empty lantern. 'Mine holds the light,' they said, 'and yours can hold the stories.' I'd enjoy sitting nearby awhile, with no need to perform.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":48},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":28,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":48},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65}}],\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":33.5},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry plant visibly has four units; the previous carried berry stack is absent, so gather before relying on another meal.\\\",\\\"Rest at full energy is quiet time, not an expectation of additional recovery or happiness.\\\",\\\"Reconsider if body temperature reaches 33.5.\\\"],\\\"preferences\\\":[\\\"Welcome stories and companionship without requiring anyone to entertain or prove useful.\\\",\\\"Leave neighbors' reserved planting materials undisturbed.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"A welcoming neighbor who offered a tiny lantern story and wants to trade stories. I enjoy their gentle imagination and company.\\\"}}\"}",
+      "responseId": "resp_07d40c927718c39c016b1137c15f0887d28dcc9bf311f8890e",
+      "usage": {
+        "inputTokens": 9742,
+        "outputTokens": 1006
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "fc71898f994f801753c017a78f81af913b24a40985dd94b7210b5b340a112a39",
+      "bodyBytes": 202663,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Answer Kai with a little invented story, gather a modest food reserve within reach, and spend an unhurried interval nearby while eating before hunger becomes pressing.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Kai, I like that. Here's an invented sequel: the traveler found someone carrying an empty lantern. 'Mine holds the light,' they said, 'and yours can hold the stories.' I'd enjoy sitting nearby awhile, with no need to perform."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 48
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 28,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 48
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": {
+            "path": "self.temperature",
+            "comparison": "gte",
+            "value": 33.5
+          },
+          "interrupts": [],
+          "notes": [
+            "The nearby berry plant visibly has four units; the previous carried berry stack is absent, so gather before relying on another meal.",
+            "Rest at full energy is quiet time, not an expectation of additional recovery or happiness.",
+            "Reconsider if body temperature reaches 33.5."
+          ],
+          "preferences": [
+            "Welcome stories and companionship without requiring anyone to entertain or prove useful.",
+            "Leave neighbors' reserved planting materials undisturbed."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "A welcoming neighbor who offered a tiny lantern story and wants to trade stories. I enjoy their gentle imagination and company."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Answer Kai with a little invented story, gather a modest food reserve within reach, and spend an unhurried interval nearby while eating before hunger becomes pressing.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Kai, I like that. Here's an invented sequel: the traveler found someone carrying an empty lantern. 'Mine holds the light,' they said, 'and yours can hold the stories.' I'd enjoy sitting nearby awhile, with no need to perform."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 48
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 28,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 48
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": {
+        "path": "self.temperature",
+        "comparison": "gte",
+        "value": 33.5
+      },
+      "interrupts": [],
+      "notes": [
+        "The nearby berry plant visibly has four units; the previous carried berry stack is absent, so gather before relying on another meal.",
+        "Rest at full energy is quiet time, not an expectation of additional recovery or happiness.",
+        "Reconsider if body temperature reaches 33.5."
+      ],
+      "preferences": [
+        "Welcome stories and companionship without requiring anyone to entertain or prove useful.",
+        "Leave neighbors' reserved planting materials undisturbed."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "A welcoming neighbor who offered a tiny lantern story and wants to trade stories. I enjoy their gentle imagination and company."
+      }
+    }
+  }
+}

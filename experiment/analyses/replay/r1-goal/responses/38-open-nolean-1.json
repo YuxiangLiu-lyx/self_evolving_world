@@ -1,0 +1,256 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "38-open-nolean-1",
+  "unit": "38",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-158",
+  "actor": "ivo",
+  "tick": 193,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5ef5e7b68d8d1789d42456b771b911781da6c6b16f8fa90c459b9fd3a7584ced",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 67,
+      "startedAt": "2026-12-03T09:07:41.566Z",
+      "elapsedMs": 20377,
+      "requestSha256": "ebbf0fc34f5d62b880ac573bcbe32b637d85a2612bd4ec297ec5e32f5285f2d7",
+      "requestBytes": 38330,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Try a modest meal of known edible roots instead of more berries, acknowledge Bram's company, and then learn a simple food-handling skill after an unhurried interval.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Bram, I like that ending: somewhere to sit is a destination worth having. Thank you for the quiet tune. I'm going to try a small meal of roots nearby.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"x\\\":20.1,\\\"y\\\":14}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"unheated-food-preparation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":45}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous berry stack is gone; do not attempt to eat it.\\\",\\\"Roots are personally known as nutrition 14 and toxicity 0; the nearby source visibly holds four units.\\\",\\\"Learning dry-brushing does not make food safer or fresher, and no benefit is assumed before experience.\\\"],\\\"preferences\\\":[\\\"Gather modest portions rather than let reserves spoil.\\\",\\\"Allow variety and company alongside basic self-care.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, living unhurriedly, enjoying stories and small discoveries, and leaving room for others to meet their needs.\\\",\\\"views\\\":{\\\"bram\\\":\\\"I enjoy his gentle storytelling and quiet music; his imagined bench feels welcoming.\\\"}}\"}",
+      "responseId": "resp_06dfa3a0c2be1a63016b11315e350887d283aa6d749221ee96",
+      "usage": {
+        "inputTokens": 8761,
+        "outputTokens": 638
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "6bc17b1551208984fa762ffb485224f480ef6057bdfb36731a211353ef22cdf6",
+      "bodyBytes": 182971,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Try a modest meal of known edible roots instead of more berries, acknowledge Bram's company, and then learn a simple food-handling skill after an unhurried interval.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Bram, I like that ending: somewhere to sit is a destination worth having. Thank you for the quiet tune. I'm going to try a small meal of roots nearby."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-roots",
+                  "x": 20.1,
+                  "y": 14
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-roots",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "unheated-food-preparation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 45
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous berry stack is gone; do not attempt to eat it.",
+            "Roots are personally known as nutrition 14 and toxicity 0; the nearby source visibly holds four units.",
+            "Learning dry-brushing does not make food safer or fresher, and no benefit is assumed before experience."
+          ],
+          "preferences": [
+            "Gather modest portions rather than let reserves spoil.",
+            "Allow variety and company alongside basic self-care."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, living unhurriedly, enjoying stories and small discoveries, and leaving room for others to meet their needs.",
+          "views": {
+            "bram": "I enjoy his gentle storytelling and quiet music; his imagined bench feels welcoming."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Try a modest meal of known edible roots instead of more berries, acknowledge Bram's company, and then learn a simple food-handling skill after an unhurried interval.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Bram, I like that ending: somewhere to sit is a destination worth having. Thank you for the quiet tune. I'm going to try a small meal of roots nearby."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-roots",
+              "x": 20.1,
+              "y": 14
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-roots",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "unheated-food-preparation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 45
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous berry stack is gone; do not attempt to eat it.",
+        "Roots are personally known as nutrition 14 and toxicity 0; the nearby source visibly holds four units.",
+        "Learning dry-brushing does not make food safer or fresher, and no benefit is assumed before experience."
+      ],
+      "preferences": [
+        "Gather modest portions rather than let reserves spoil.",
+        "Allow variety and company alongside basic self-care."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, living unhurriedly, enjoying stories and small discoveries, and leaving room for others to meet their needs.",
+      "views": {
+        "bram": "I enjoy his gentle storytelling and quiet music; his imagined bench feels welcoming."
+      }
+    }
+  }
+}

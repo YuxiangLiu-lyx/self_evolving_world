@@ -1,0 +1,54 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "26-old-1",
+  "unit": "26",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-254",
+  "actor": "sol",
+  "tick": 152,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 123,
+      "startedAt": "2026-12-03T09:32:20.902Z",
+      "elapsedMs": 32261,
+      "requestSha256": "b0014305c86321601b78caad48ddaa74eacf7e86ddccb853e8e9c61b1ae9ae88",
+      "requestBytes": 39576,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Stop the unproductive root search, recover energy, and learn to recheck previously empty food sources before searching nearby for known-safe berries.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"cancel\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"bounded-resource-search-recheck\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":38,\\\"y\\\":14,\\\"radius\\\":8,\\\"path\\\":16,\\\"time\\\":20,\\\"energy\\\":32,\\\"reserve\\\":4,\\\"quantity\\\":6,\\\"recheck\\\":true,\\\"emergency\\\":true}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":80},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The current root search has collected nothing after 16 movement steps and 23.2 energy spent; cancellation does not refund those costs.\\\",\\\"Rechecking can establish current stock, but does not imply replenishment. Eat only berries actually acquired.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-foundation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Where can I obtain a sustainable supply of safe food?\\\",\\\"evidence\\\":[\\\"At tick 152 inventory is empty, satiety is 31.2, and energy is 16.8.\\\",\\\"The active root search has collected zero roots after 16 steps and 23.2 energy spent.\\\",\\\"Previously recorded berry nutrition is 8 with toxicity 0; many remembered food sources were empty when last seen.\\\"],\\\"uncertainty\\\":\\\"Current berry stock and replenishment are unknown. No stocked food source is presently visible.\\\",\\\"goal\\\":\\\"Find safe food before reserves become critical and establish a practical replenishment routine.\\\",\\\"completedSteps\\\":[\\\"Previously collected and ate roots and berries.\\\",\\\"Explored eastern ground without finding roots in the current search.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"A currently stocked, accessible safe-food source.\\\",\\\"next\\\":\\\"Recover energy, learn the recheck interface, and inspect nearby berry possibilities within explicit limits.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Earlier meals provided recorded nutrition; the current search has not supplied food.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_015b9ad124534404016b11372560a487d2885e046c993e949f",
+      "usage": {
+        "inputTokens": 9084,
+        "outputTokens": 1051
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "ed18a30c7a503c3755935b59cba00f88701286ae0edd1348979c06c0412a22be",
+      "bodyBytes": 244577,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

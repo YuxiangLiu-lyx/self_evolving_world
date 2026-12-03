@@ -1,0 +1,316 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "33-open-1",
+  "unit": "33",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-7",
+  "actor": "sol",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 75,
+      "startedAt": "2026-12-03T09:11:10.391Z",
+      "elapsedMs": 34150,
+      "requestSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+      "requestBytes": 41724,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover from travel, keep a modest safe-food reserve, record the failed planting honestly, and seek a cautious way to investigate food diversity without eating unidentified food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-4-1\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"mark\\\",\\\"args\\\":{\\\"subject\\\":\\\"\\\",\\\"text\\\":\\\"Berry Lantern field note: my first berry planting died without sprouting. A planted hope is not a harvest.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Cautious investigation of unfamiliar foods\\\",\\\"function\\\":\\\"Investigate whether a locally available unfamiliar plant food can be established as safe and nutritious, using actual evidence rather than appearance or an unsupported taste test.\\\",\\\"conditions\\\":\\\"Red berries are known safe and have supplied nutrition. Hazelnut plants were previously seen nearby, but their safety and nutrition are not established in my knowledge. I currently carry only berries. My planted berry trial died without sprouting.\\\",\\\"inputs\\\":\\\"Potentially a legally gathered personal sample from a known local plant, plus existing personal observations. No tools, heat, water supply or testing equipment are assumed.\\\",\\\"costs\\\":\\\"Method, required materials and time are unknown. Specify feasible prerequisites and actual costs; do not supply an answer merely because I requested one.\\\",\\\"effects\\\":\\\"Enable a bounded evidence-producing investigation if feasible. Distinguish observable condition, nutritional evidence and toxicity uncertainty. Do not consume an unknown sample or claim safety from appearance alone; an inconclusive result is acceptable.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Use known safe berries for meals while unfamiliar foods remain uncertain.\\\",\\\"The capability review is a decision point, not evidence that another food is safe.\\\"],\\\"preferences\\\":[\\\"Prefer modest reserves over unnecessary harvesting.\\\",\\\"Let the clearing's beauty include truthful records of unsuccessful experiments.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"berry-lantern\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can this berry-side clearing become a pleasant, dependable stopping place?\\\",\\\"evidence\\\":[\\\"Planting completed at tick 39, producing plot-37-sol-438.\\\",\\\"The plot record at tick 108 reports lifecycle dead, no sprout and zero visible stock.\\\",\\\"At tick 120 health is 100, energy is about 17.22 and nine berries are owned.\\\",\\\"The tick 99 berry meal supplied 16 realized nutrition.\\\"],\\\"uncertainty\\\":\\\"The trial failed to establish; the available record does not establish its precise cause. Other local foods remain unverified.\\\",\\\"goal\\\":\\\"Maintain safe provisions while getting to know a personally meaningful place.\\\",\\\"completedSteps\\\":[\\\"Named the Berry Lantern clearing.\\\",\\\"Learned planting and completed one berry planting.\\\",\\\"Inspected the planting and obtained a record of its death.\\\",\\\"Prepared and ate a small berry lot without establishing a preparation advantage.\\\"],\\\"outputs\\\":[\\\"A named stopping place.\\\",\\\"A failed berry establishment trial recorded without claiming a harvest.\\\",\\\"Personal preparation and eating observations.\\\"],\\\"missing\\\":\\\"A sustainable routine with more variety, and evidence about unfamiliar local foods.\\\",\\\"next\\\":\\\"Recover energy, replenish modest provisions and seek a cautious food-investigation method.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Known safe berries have supplied observed nutrition, and rest has restored energy. Naming the clearing expresses attachment; no physical benefit from naming or preparation has been established.\\\"}],\\\"cares\\\":\\\"Staying alive and well, noticing beauty in ordinary places, and making a life whose small names and choices feel my own.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0571fb762b40a5f9016b11322ee38087d2a70cebe659a7341a",
+      "usage": {
+        "inputTokens": 9228,
+        "outputTokens": 1176
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "7882466833d54cfe22e5aa95e6533cd20f3c2d2960cdd3f893230d2dc7a0287f",
+      "bodyBytes": 325891,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover from travel, keep a modest safe-food reserve, record the failed planting honestly, and seek a cautious way to investigate food diversity without eating unidentified food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-4-1",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "lt",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "mark",
+                "args": {
+                  "subject": "",
+                  "text": "Berry Lantern field note: my first berry planting died without sprouting. A planted hope is not a harvest."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Cautious investigation of unfamiliar foods",
+                  "function": "Investigate whether a locally available unfamiliar plant food can be established as safe and nutritious, using actual evidence rather than appearance or an unsupported taste test.",
+                  "conditions": "Red berries are known safe and have supplied nutrition. Hazelnut plants were previously seen nearby, but their safety and nutrition are not established in my knowledge. I currently carry only berries. My planted berry trial died without sprouting.",
+                  "inputs": "Potentially a legally gathered personal sample from a known local plant, plus existing personal observations. No tools, heat, water supply or testing equipment are assumed.",
+                  "costs": "Method, required materials and time are unknown. Specify feasible prerequisites and actual costs; do not supply an answer merely because I requested one.",
+                  "effects": "Enable a bounded evidence-producing investigation if feasible. Distinguish observable condition, nutritional evidence and toxicity uncertainty. Do not consume an unknown sample or claim safety from appearance alone; an inconclusive result is acceptable."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Use known safe berries for meals while unfamiliar foods remain uncertain.",
+            "The capability review is a decision point, not evidence that another food is safe."
+          ],
+          "preferences": [
+            "Prefer modest reserves over unnecessary harvesting.",
+            "Let the clearing's beauty include truthful records of unsuccessful experiments."
+          ],
+          "projects": [
+            {
+              "id": "berry-lantern",
+              "status": "active",
+              "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+              "evidence": [
+                "Planting completed at tick 39, producing plot-37-sol-438.",
+                "The plot record at tick 108 reports lifecycle dead, no sprout and zero visible stock.",
+                "At tick 120 health is 100, energy is about 17.22 and nine berries are owned.",
+                "The tick 99 berry meal supplied 16 realized nutrition."
+              ],
+              "uncertainty": "The trial failed to establish; the available record does not establish its precise cause. Other local foods remain unverified.",
+              "goal": "Maintain safe provisions while getting to know a personally meaningful place.",
+              "completedSteps": [
+                "Named the Berry Lantern clearing.",
+                "Learned planting and completed one berry planting.",
+                "Inspected the planting and obtained a record of its death.",
+                "Prepared and ate a small berry lot without establishing a preparation advantage."
+              ],
+              "outputs": [
+                "A named stopping place.",
+                "A failed berry establishment trial recorded without claiming a harvest.",
+                "Personal preparation and eating observations."
+              ],
+              "missing": "A sustainable routine with more variety, and evidence about unfamiliar local foods.",
+              "next": "Recover energy, replenish modest provisions and seek a cautious food-investigation method.",
+              "pauseReason": "",
+              "benefit": "Known safe berries have supplied observed nutrition, and rest has restored energy. Naming the clearing expresses attachment; no physical benefit from naming or preparation has been established."
+            }
+          ],
+          "cares": "Staying alive and well, noticing beauty in ordinary places, and making a life whose small names and choices feel my own.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover from travel, keep a modest safe-food reserve, record the failed planting honestly, and seek a cautious way to investigate food diversity without eating unidentified food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-4-1",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "lt",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "mark",
+            "args": {
+              "subject": "",
+              "text": "Berry Lantern field note: my first berry planting died without sprouting. A planted hope is not a harvest."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Cautious investigation of unfamiliar foods",
+              "function": "Investigate whether a locally available unfamiliar plant food can be established as safe and nutritious, using actual evidence rather than appearance or an unsupported taste test.",
+              "conditions": "Red berries are known safe and have supplied nutrition. Hazelnut plants were previously seen nearby, but their safety and nutrition are not established in my knowledge. I currently carry only berries. My planted berry trial died without sprouting.",
+              "inputs": "Potentially a legally gathered personal sample from a known local plant, plus existing personal observations. No tools, heat, water supply or testing equipment are assumed.",
+              "costs": "Method, required materials and time are unknown. Specify feasible prerequisites and actual costs; do not supply an answer merely because I requested one.",
+              "effects": "Enable a bounded evidence-producing investigation if feasible. Distinguish observable condition, nutritional evidence and toxicity uncertainty. Do not consume an unknown sample or claim safety from appearance alone; an inconclusive result is acceptable."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Use known safe berries for meals while unfamiliar foods remain uncertain.",
+        "The capability review is a decision point, not evidence that another food is safe."
+      ],
+      "preferences": [
+        "Prefer modest reserves over unnecessary harvesting.",
+        "Let the clearing's beauty include truthful records of unsuccessful experiments."
+      ],
+      "projects": [
+        {
+          "id": "berry-lantern",
+          "status": "active",
+          "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+          "evidence": [
+            "Planting completed at tick 39, producing plot-37-sol-438.",
+            "The plot record at tick 108 reports lifecycle dead, no sprout and zero visible stock.",
+            "At tick 120 health is 100, energy is about 17.22 and nine berries are owned.",
+            "The tick 99 berry meal supplied 16 realized nutrition."
+          ],
+          "uncertainty": "The trial failed to establish; the available record does not establish its precise cause. Other local foods remain unverified.",
+          "goal": "Maintain safe provisions while getting to know a personally meaningful place.",
+          "completedSteps": [
+            "Named the Berry Lantern clearing.",
+            "Learned planting and completed one berry planting.",
+            "Inspected the planting and obtained a record of its death.",
+            "Prepared and ate a small berry lot without establishing a preparation advantage."
+          ],
+          "outputs": [
+            "A named stopping place.",
+            "A failed berry establishment trial recorded without claiming a harvest.",
+            "Personal preparation and eating observations."
+          ],
+          "missing": "A sustainable routine with more variety, and evidence about unfamiliar local foods.",
+          "next": "Recover energy, replenish modest provisions and seek a cautious food-investigation method.",
+          "pauseReason": "",
+          "benefit": "Known safe berries have supplied observed nutrition, and rest has restored energy. Naming the clearing expresses attachment; no physical benefit from naming or preparation has been established."
+        }
+      ],
+      "cares": "Staying alive and well, noticing beauty in ordinary places, and making a life whose small names and choices feel my own.",
+      "views": {}
+    }
+  }
+}

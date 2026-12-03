@@ -1,0 +1,222 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "38-open-1",
+  "unit": "38",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-158",
+  "actor": "ivo",
+  "tick": 193,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5ef5e7b68d8d1789d42456b771b911781da6c6b16f8fa90c459b9fd3a7584ced",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 70,
+      "startedAt": "2026-12-03T09:08:49.637Z",
+      "elapsedMs": 26477,
+      "requestSha256": "5ef5e7b68d8d1789d42456b771b911781da6c6b16f8fa90c459b9fd3a7584ced",
+      "requestBytes": 38375,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Try a modest meal of known edible roots instead of more berries, then take an unhurried interval while keeping hunger within a comfortable range.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Bram, I liked the bench in your story. My invented ending: the traveler sat, and for once the road did not mind waiting. I'm going to gather a small meal of roots nearby.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"x\\\":20.1,\\\"y\\\":14}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":40,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The former berry stack is no longer in inventory; do not try to eat it.\\\",\\\"Roots are personally known to have nutrition 14 and toxicity 0. This meal's experience remains to be observed.\\\",\\\"Rest recently recovered no energy at the current energy cap; this interval is for waiting between meals, not a claim of further recovery.\\\"],\\\"preferences\\\":[\\\"Gather modest amounts close to mealtime rather than let a reserve spoil.\\\",\\\"Make room for quiet stories and varied known foods without assuming they improve wellbeing.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, living unhurriedly, and leaving room for others to meet their needs.\\\",\\\"views\\\":{\\\"bram\\\":\\\"I enjoy the gentleness of his invented stories and quiet humming.\\\"}}\"}",
+      "responseId": "resp_0ecdb1ac93dd97ae016b1131a21a7887d2b3acfb688f1a43e7",
+      "usage": {
+        "inputTokens": 8773,
+        "outputTokens": 774
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "a1ee9faf1bb2ff8d0035f22bd00b5e77bafd4250e73df328aaf263f834acf25f",
+      "bodyBytes": 179169,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Try a modest meal of known edible roots instead of more berries, then take an unhurried interval while keeping hunger within a comfortable range.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Bram, I liked the bench in your story. My invented ending: the traveler sat, and for once the road did not mind waiting. I'm going to gather a small meal of roots nearby."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-roots",
+                  "x": 20.1,
+                  "y": 14
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-roots",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 40,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The former berry stack is no longer in inventory; do not try to eat it.",
+            "Roots are personally known to have nutrition 14 and toxicity 0. This meal's experience remains to be observed.",
+            "Rest recently recovered no energy at the current energy cap; this interval is for waiting between meals, not a claim of further recovery."
+          ],
+          "preferences": [
+            "Gather modest amounts close to mealtime rather than let a reserve spoil.",
+            "Make room for quiet stories and varied known foods without assuming they improve wellbeing."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, living unhurriedly, and leaving room for others to meet their needs.",
+          "views": {
+            "bram": "I enjoy the gentleness of his invented stories and quiet humming."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Try a modest meal of known edible roots instead of more berries, then take an unhurried interval while keeping hunger within a comfortable range.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Bram, I liked the bench in your story. My invented ending: the traveler sat, and for once the road did not mind waiting. I'm going to gather a small meal of roots nearby."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-roots",
+              "x": 20.1,
+              "y": 14
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-roots",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 40,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The former berry stack is no longer in inventory; do not try to eat it.",
+        "Roots are personally known to have nutrition 14 and toxicity 0. This meal's experience remains to be observed.",
+        "Rest recently recovered no energy at the current energy cap; this interval is for waiting between meals, not a claim of further recovery."
+      ],
+      "preferences": [
+        "Gather modest amounts close to mealtime rather than let a reserve spoil.",
+        "Make room for quiet stories and varied known foods without assuming they improve wellbeing."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, living unhurriedly, and leaving room for others to meet their needs.",
+      "views": {
+        "bram": "I enjoy the gentleness of his invented stories and quiet humming."
+      }
+    }
+  }
+}

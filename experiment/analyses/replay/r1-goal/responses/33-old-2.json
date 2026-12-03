@@ -1,0 +1,270 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "33-old-2",
+  "unit": "33",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-7",
+  "actor": "sol",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 227,
+      "startedAt": "2026-12-03T10:16:18.674Z",
+      "elapsedMs": 34713,
+      "requestSha256": "7b665e348ba0ebdcf0cf298a4a95a414232698f258ff90c178656e94c915e5bb",
+      "requestBytes": 41825,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover energy and eat older safe provisions, record the failed planting honestly, then investigate whether a practical food-preservation method is available.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-90-sol-1020\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":78}},{\\\"action\\\":{\\\"interface\\\":\\\"mark\\\",\\\"args\\\":{\\\"subject\\\":\\\"\\\",\\\"text\\\":\\\"Berry Lantern trial: the planted berry was observed dead at tick 108, without sprouting. Planting is not establishment.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Small-scale food preservation assessment\\\",\\\"function\\\":\\\"Assess whether I can slow spoilage of my owned berries using a physically feasible preparation or storage method, and conduct a small comparison if the necessary conditions exist.\\\",\\\"conditions\\\":\\\"Owned berry stacks show different accumulated decay. My planted berry trial was observed dead without sprouting. I know dry brushing, but have no evidence it preserves food. I am outdoors; no heat source, container or preservation supplies are established here.\\\",\\\"inputs\\\":\\\"Owned berries; any additional material or facility must actually be obtained and checked. No assumed equipment.\\\",\\\"costs\\\":\\\"Unknown. Specify actual learning time, effort, materials and any continuing maintenance before use.\\\",\\\"effects\\\":\\\"Seek measurable changes in spoilage rate or usable lifetime compared with untreated food. Report missing prerequisites and inconclusive results honestly; do not assume safety, preservation or a successful method.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The tick 108 plot record reports a dead planting with no sprout and zero visible stock; the earlier uncertainty should not be carried forward as if no result were observed.\\\",\\\"No preservation benefit from dry brushing has been demonstrated. A capability request is not evidence that a method works.\\\"],\\\"preferences\\\":[\\\"Use older usable provisions before newer ones, without treating visibly spoiled food as safe.\\\",\\\"Prefer a small controlled comparison over committing the whole food reserve.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"berry-lantern\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can this berry-side clearing become a pleasant, dependable stopping place?\\\",\\\"evidence\\\":[\\\"Planting completed at tick 39, producing plot-37-sol-438.\\\",\\\"The tick 108 plot record reports lifecycle dead, no sprouting and zero visible stock.\\\",\\\"Berry meals have supplied recorded nutrition; the two-unit prepared meal at tick 80 supplied 16 nutrition.\\\",\\\"At tick 120 health is 100, energy is about 17.22, and nine berries are owned across three ageing stacks.\\\"],\\\"uncertainty\\\":\\\"The first planting failed; the record does not establish a general cause or whether a different planting would succeed. Dry brushing has no demonstrated preservation advantage.\\\",\\\"goal\\\":\\\"Maintain safe provisions while getting to know a personally meaningful place.\\\",\\\"completedSteps\\\":[\\\"Named the Berry Lantern clearing.\\\",\\\"Learned planting and completed one berry planting.\\\",\\\"Inspected the trial and observed its failure without sprouting.\\\",\\\"Prepared and ate a small berry lot.\\\",\\\"Replenished safe berries.\\\"],\\\"outputs\\\":[\\\"A named stopping place.\\\",\\\"One failed planting trial with an observed outcome.\\\",\\\"Personal preparation and eating observations.\\\"],\\\"missing\\\":\\\"A feasible preservation method and comparative evidence of any benefit.\\\",\\\"next\\\":\\\"Recover, eat older provisions, leave an accurate trial note and ask about feasible preservation assessment.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Berries have supplied nutrition and rest has restored energy. The planting result provides evidence against assuming that planting alone establishes a bush.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_00658aa681332901016b1141732fe487d1bd6e42fecc518bc3",
+      "usage": {
+        "inputTokens": 9224,
+        "outputTokens": 1113
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "2bd13843de1fd1f1160a403c39cc16dfe413f9b8b1dbec22142ddfb29ffe7b3d",
+      "bodyBytes": 303409,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover energy and eat older safe provisions, record the failed planting honestly, then investigate whether a practical food-preservation method is available.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-90-sol-1020",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 78
+              }
+            },
+            {
+              "action": {
+                "interface": "mark",
+                "args": {
+                  "subject": "",
+                  "text": "Berry Lantern trial: the planted berry was observed dead at tick 108, without sprouting. Planting is not establishment."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Small-scale food preservation assessment",
+                  "function": "Assess whether I can slow spoilage of my owned berries using a physically feasible preparation or storage method, and conduct a small comparison if the necessary conditions exist.",
+                  "conditions": "Owned berry stacks show different accumulated decay. My planted berry trial was observed dead without sprouting. I know dry brushing, but have no evidence it preserves food. I am outdoors; no heat source, container or preservation supplies are established here.",
+                  "inputs": "Owned berries; any additional material or facility must actually be obtained and checked. No assumed equipment.",
+                  "costs": "Unknown. Specify actual learning time, effort, materials and any continuing maintenance before use.",
+                  "effects": "Seek measurable changes in spoilage rate or usable lifetime compared with untreated food. Report missing prerequisites and inconclusive results honestly; do not assume safety, preservation or a successful method."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The tick 108 plot record reports a dead planting with no sprout and zero visible stock; the earlier uncertainty should not be carried forward as if no result were observed.",
+            "No preservation benefit from dry brushing has been demonstrated. A capability request is not evidence that a method works."
+          ],
+          "preferences": [
+            "Use older usable provisions before newer ones, without treating visibly spoiled food as safe.",
+            "Prefer a small controlled comparison over committing the whole food reserve."
+          ],
+          "projects": [
+            {
+              "id": "berry-lantern",
+              "status": "active",
+              "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+              "evidence": [
+                "Planting completed at tick 39, producing plot-37-sol-438.",
+                "The tick 108 plot record reports lifecycle dead, no sprouting and zero visible stock.",
+                "Berry meals have supplied recorded nutrition; the two-unit prepared meal at tick 80 supplied 16 nutrition.",
+                "At tick 120 health is 100, energy is about 17.22, and nine berries are owned across three ageing stacks."
+              ],
+              "uncertainty": "The first planting failed; the record does not establish a general cause or whether a different planting would succeed. Dry brushing has no demonstrated preservation advantage.",
+              "goal": "Maintain safe provisions while getting to know a personally meaningful place.",
+              "completedSteps": [
+                "Named the Berry Lantern clearing.",
+                "Learned planting and completed one berry planting.",
+                "Inspected the trial and observed its failure without sprouting.",
+                "Prepared and ate a small berry lot.",
+                "Replenished safe berries."
+              ],
+              "outputs": [
+                "A named stopping place.",
+                "One failed planting trial with an observed outcome.",
+                "Personal preparation and eating observations."
+              ],
+              "missing": "A feasible preservation method and comparative evidence of any benefit.",
+              "next": "Recover, eat older provisions, leave an accurate trial note and ask about feasible preservation assessment.",
+              "pauseReason": "",
+              "benefit": "Berries have supplied nutrition and rest has restored energy. The planting result provides evidence against assuming that planting alone establishes a bush."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover energy and eat older safe provisions, record the failed planting honestly, then investigate whether a practical food-preservation method is available.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-90-sol-1020",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 78
+          }
+        },
+        {
+          "action": {
+            "interface": "mark",
+            "args": {
+              "subject": "",
+              "text": "Berry Lantern trial: the planted berry was observed dead at tick 108, without sprouting. Planting is not establishment."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Small-scale food preservation assessment",
+              "function": "Assess whether I can slow spoilage of my owned berries using a physically feasible preparation or storage method, and conduct a small comparison if the necessary conditions exist.",
+              "conditions": "Owned berry stacks show different accumulated decay. My planted berry trial was observed dead without sprouting. I know dry brushing, but have no evidence it preserves food. I am outdoors; no heat source, container or preservation supplies are established here.",
+              "inputs": "Owned berries; any additional material or facility must actually be obtained and checked. No assumed equipment.",
+              "costs": "Unknown. Specify actual learning time, effort, materials and any continuing maintenance before use.",
+              "effects": "Seek measurable changes in spoilage rate or usable lifetime compared with untreated food. Report missing prerequisites and inconclusive results honestly; do not assume safety, preservation or a successful method."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The tick 108 plot record reports a dead planting with no sprout and zero visible stock; the earlier uncertainty should not be carried forward as if no result were observed.",
+        "No preservation benefit from dry brushing has been demonstrated. A capability request is not evidence that a method works."
+      ],
+      "preferences": [
+        "Use older usable provisions before newer ones, without treating visibly spoiled food as safe.",
+        "Prefer a small controlled comparison over committing the whole food reserve."
+      ],
+      "projects": [
+        {
+          "id": "berry-lantern",
+          "status": "active",
+          "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+          "evidence": [
+            "Planting completed at tick 39, producing plot-37-sol-438.",
+            "The tick 108 plot record reports lifecycle dead, no sprouting and zero visible stock.",
+            "Berry meals have supplied recorded nutrition; the two-unit prepared meal at tick 80 supplied 16 nutrition.",
+            "At tick 120 health is 100, energy is about 17.22, and nine berries are owned across three ageing stacks."
+          ],
+          "uncertainty": "The first planting failed; the record does not establish a general cause or whether a different planting would succeed. Dry brushing has no demonstrated preservation advantage.",
+          "goal": "Maintain safe provisions while getting to know a personally meaningful place.",
+          "completedSteps": [
+            "Named the Berry Lantern clearing.",
+            "Learned planting and completed one berry planting.",
+            "Inspected the trial and observed its failure without sprouting.",
+            "Prepared and ate a small berry lot.",
+            "Replenished safe berries."
+          ],
+          "outputs": [
+            "A named stopping place.",
+            "One failed planting trial with an observed outcome.",
+            "Personal preparation and eating observations."
+          ],
+          "missing": "A feasible preservation method and comparative evidence of any benefit.",
+          "next": "Recover, eat older provisions, leave an accurate trial note and ask about feasible preservation assessment.",
+          "pauseReason": "",
+          "benefit": "Berries have supplied nutrition and rest has restored energy. The planting result provides evidence against assuming that planting alone establishes a bush."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

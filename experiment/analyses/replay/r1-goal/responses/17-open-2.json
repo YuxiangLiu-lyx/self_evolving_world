@@ -1,0 +1,304 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "17-open-2",
+  "unit": "17",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex19",
+  "call": "ordinary-146",
+  "actor": "moss",
+  "tick": 61,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "eda61e2839c812fb9d2e91ce6dea767ab21c3ed87a3464fd4051f3e79f923f2d",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 170,
+      "startedAt": "2026-12-03T09:52:01.926Z",
+      "elapsedMs": 28740,
+      "requestSha256": "35d6b8aefa1e29f16cce0eb2c71ecdd930fa910277f806ae48cd85090dc5f5d9",
+      "requestBytes": 47012,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Close the initial sliced-root comparison, share its limited findings, replenish known food, and seek a genuine way to measure drying rather than infer it from appearance.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"stop\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My 13-round root trial: sliced sample gained 9.66 model decay versus 15.21 carried whole control, with no rain. Slices looked shrivelled. Water was not measured; ground contamination, preservation and safety remain unverified.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-26-moss-307\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-1-1\\\",\\\"x\\\":17,\\\"y\\\":19.22}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-1-1\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Food drying measurement\\\",\\\"function\\\":\\\"Provide a physically grounded method to measure change in food water or mass during a small drying trial, with uncertainty and limitations reported.\\\",\\\"conditions\\\":\\\"A completed thin-slice root trial showed visible shrinkage and lower model decay than a carried whole control. Neither water nor mass was measured. No calibrated balance is known to exist. Ground contamination and safety remain unverified.\\\",\\\"inputs\\\":\\\"Potential future root or berry samples and a same-stack control; available carried stone. Any further apparatus, materials or calibration must be identified and obtained, not assumed.\\\",\\\"costs\\\":\\\"Method, material requirements, learning time and measurement costs are unknown; specify feasible requirements before use.\\\",\\\"effects\\\":\\\"Actual paid measurements if physically supported, with units, uncertainty and comparison over time. If unsupported, explain the missing physical prerequisites. Do not infer safety or preservation from shrinkage or grant equipment.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Do not eat the ground-exposed slices; their contamination and safety were not assessed.\\\",\\\"The trial compares different forms, locations and handling, so its decay difference does not isolate a single cause.\\\"],\\\"preferences\\\":[\\\"Prefer known safe food and bounded trials over unverified preservation claims.\\\",\\\"Share useful observations with nearby people without overstating them.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"thin-slice-feasibility\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?\\\",\\\"evidence\\\":[\\\"Preparation at tick 48 succeeded with carried stone item-38-moss-458 and a one-root carried control.\\\",\\\"Paid inspection at tick 61 recorded 13 elapsed rounds without rain: slice decay gained 9.66135271 and control decay gained 15.20591773.\\\",\\\"Slices appeared shrivelled with no visible wetness; water and mass were not measured, and ground contamination was not assessed.\\\"],\\\"uncertainty\\\":\\\"One comparison with differing form, location and handling does not establish causation, preservation or food safety.\\\",\\\"goal\\\":\\\"Establish tool and placement feasibility and complete a small comparison.\\\",\\\"completedSteps\\\":[\\\"Obtained and assessed a suitable stone edge.\\\",\\\"Learned and successfully prepared the thin-slice trial.\\\",\\\"Completed an elapsed exposure and paid comparison inspection.\\\"],\\\"outputs\\\":[\\\"Personal trial record item-48-moss-575:thin-slice-drying.\\\"],\\\"missing\\\":\\\"Quantitative water or mass measurement and independent contamination or safety evidence.\\\",\\\"next\\\":\\\"Close this trial and investigate whether a physically supported measurement method is available.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Established practical preparation feasibility and recorded a lower model decay gain for this sliced sample; no preservation benefit is established.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_02604fd12cd7e26a016b113bc2750487d29cffd397be3ad77d",
+      "usage": {
+        "inputTokens": 11028,
+        "outputTokens": 1158
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "ff56f00581e88fe13c1f60b8c25231579ceafb9efeaada1ee39f1d18f385288a",
+      "bodyBytes": 319727,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Close the initial sliced-root comparison, share its limited findings, replenish known food, and seek a genuine way to measure drying rather than infer it from appearance.",
+          "steps": [
+            {
+              "action": {
+                "interface": "thin-slice-food-drying-trial",
+                "args": {
+                  "mode": "stop"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My 13-round root trial: sliced sample gained 9.66 model decay versus 15.21 carried whole control, with no rain. Slices looked shrivelled. Water was not measured; ground contamination, preservation and safety remain unverified."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-26-moss-307",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-1-1",
+                  "x": 17,
+                  "y": 19.22
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-1-1",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Food drying measurement",
+                  "function": "Provide a physically grounded method to measure change in food water or mass during a small drying trial, with uncertainty and limitations reported.",
+                  "conditions": "A completed thin-slice root trial showed visible shrinkage and lower model decay than a carried whole control. Neither water nor mass was measured. No calibrated balance is known to exist. Ground contamination and safety remain unverified.",
+                  "inputs": "Potential future root or berry samples and a same-stack control; available carried stone. Any further apparatus, materials or calibration must be identified and obtained, not assumed.",
+                  "costs": "Method, material requirements, learning time and measurement costs are unknown; specify feasible requirements before use.",
+                  "effects": "Actual paid measurements if physically supported, with units, uncertainty and comparison over time. If unsupported, explain the missing physical prerequisites. Do not infer safety or preservation from shrinkage or grant equipment."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Do not eat the ground-exposed slices; their contamination and safety were not assessed.",
+            "The trial compares different forms, locations and handling, so its decay difference does not isolate a single cause."
+          ],
+          "preferences": [
+            "Prefer known safe food and bounded trials over unverified preservation claims.",
+            "Share useful observations with nearby people without overstating them."
+          ],
+          "projects": [
+            {
+              "id": "thin-slice-feasibility",
+              "status": "completed",
+              "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+              "evidence": [
+                "Preparation at tick 48 succeeded with carried stone item-38-moss-458 and a one-root carried control.",
+                "Paid inspection at tick 61 recorded 13 elapsed rounds without rain: slice decay gained 9.66135271 and control decay gained 15.20591773.",
+                "Slices appeared shrivelled with no visible wetness; water and mass were not measured, and ground contamination was not assessed."
+              ],
+              "uncertainty": "One comparison with differing form, location and handling does not establish causation, preservation or food safety.",
+              "goal": "Establish tool and placement feasibility and complete a small comparison.",
+              "completedSteps": [
+                "Obtained and assessed a suitable stone edge.",
+                "Learned and successfully prepared the thin-slice trial.",
+                "Completed an elapsed exposure and paid comparison inspection."
+              ],
+              "outputs": [
+                "Personal trial record item-48-moss-575:thin-slice-drying."
+              ],
+              "missing": "Quantitative water or mass measurement and independent contamination or safety evidence.",
+              "next": "Close this trial and investigate whether a physically supported measurement method is available.",
+              "pauseReason": "",
+              "benefit": "Established practical preparation feasibility and recorded a lower model decay gain for this sliced sample; no preservation benefit is established."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Close the initial sliced-root comparison, share its limited findings, replenish known food, and seek a genuine way to measure drying rather than infer it from appearance.",
+      "steps": [
+        {
+          "action": {
+            "interface": "thin-slice-food-drying-trial",
+            "args": {
+              "mode": "stop"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My 13-round root trial: sliced sample gained 9.66 model decay versus 15.21 carried whole control, with no rain. Slices looked shrivelled. Water was not measured; ground contamination, preservation and safety remain unverified."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-26-moss-307",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-1-1",
+              "x": 17,
+              "y": 19.22
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-1-1",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Food drying measurement",
+              "function": "Provide a physically grounded method to measure change in food water or mass during a small drying trial, with uncertainty and limitations reported.",
+              "conditions": "A completed thin-slice root trial showed visible shrinkage and lower model decay than a carried whole control. Neither water nor mass was measured. No calibrated balance is known to exist. Ground contamination and safety remain unverified.",
+              "inputs": "Potential future root or berry samples and a same-stack control; available carried stone. Any further apparatus, materials or calibration must be identified and obtained, not assumed.",
+              "costs": "Method, material requirements, learning time and measurement costs are unknown; specify feasible requirements before use.",
+              "effects": "Actual paid measurements if physically supported, with units, uncertainty and comparison over time. If unsupported, explain the missing physical prerequisites. Do not infer safety or preservation from shrinkage or grant equipment."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Do not eat the ground-exposed slices; their contamination and safety were not assessed.",
+        "The trial compares different forms, locations and handling, so its decay difference does not isolate a single cause."
+      ],
+      "preferences": [
+        "Prefer known safe food and bounded trials over unverified preservation claims.",
+        "Share useful observations with nearby people without overstating them."
+      ],
+      "projects": [
+        {
+          "id": "thin-slice-feasibility",
+          "status": "completed",
+          "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+          "evidence": [
+            "Preparation at tick 48 succeeded with carried stone item-38-moss-458 and a one-root carried control.",
+            "Paid inspection at tick 61 recorded 13 elapsed rounds without rain: slice decay gained 9.66135271 and control decay gained 15.20591773.",
+            "Slices appeared shrivelled with no visible wetness; water and mass were not measured, and ground contamination was not assessed."
+          ],
+          "uncertainty": "One comparison with differing form, location and handling does not establish causation, preservation or food safety.",
+          "goal": "Establish tool and placement feasibility and complete a small comparison.",
+          "completedSteps": [
+            "Obtained and assessed a suitable stone edge.",
+            "Learned and successfully prepared the thin-slice trial.",
+            "Completed an elapsed exposure and paid comparison inspection."
+          ],
+          "outputs": [
+            "Personal trial record item-48-moss-575:thin-slice-drying."
+          ],
+          "missing": "Quantitative water or mass measurement and independent contamination or safety evidence.",
+          "next": "Close this trial and investigate whether a physically supported measurement method is available.",
+          "pauseReason": "",
+          "benefit": "Established practical preparation feasibility and recorded a lower model decay gain for this sliced sample; no preservation benefit is established."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

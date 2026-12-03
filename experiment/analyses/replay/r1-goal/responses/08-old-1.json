@@ -1,0 +1,302 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "08-old-1",
+  "unit": "8",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-6",
+  "actor": "moss",
+  "tick": 0,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "2fcd0173bc91eb794f13e575ef975fe69838cc87d70b9ac43e3bc984c793f14c",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 78,
+      "startedAt": "2026-12-03T09:12:24.035Z",
+      "elapsedMs": 19117,
+      "requestSha256": "2fcd0173bc91eb794f13e575ef975fe69838cc87d70b9ac43e3bc984c793f14c",
+      "requestBytes": 25899,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Establish a safe food reserve, recover energy, and learn to make direct observations before choosing further improvements.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-1-0\\\",\\\"x\\\":14.84,\\\"y\\\":18.71}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-1-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":6},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":6}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":90},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"probe\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-1-0\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Roots have authored nutrition 14 and toxicity 0; unfamiliar berries and fungi remain untested.\\\",\\\"Use the resulting observation to decide the next experiment; no properties or benefits are presumed.\\\"],\\\"preferences\\\":[\\\"Keep a food reserve and enough energy for safe travel.\\\",\\\"Prefer low-cost observation before material experiments.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-and-observation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can nearby meadow roots support a practical food reserve while I develop observation skills?\\\",\\\"evidence\\\":[\\\"Starting knowledge records root nutrition 14 and toxicity 0.\\\",\\\"Meadow roots at (14.84,18.71) were observed with stock 20 at tick 0.\\\"],\\\"uncertainty\\\":\\\"Current stock may change; collection and observation have not yet been performed.\\\",\\\"goal\\\":\\\"Obtain a modest safe food reserve and make a first direct observation with probe.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Actual collection, learning, and observation results.\\\",\\\"next\\\":\\\"Approach the root patch, collect conservatively, eat as needed, recover, learn probe, and observe.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Known safe food offers a basis for avoiding untested foods; no outcome yet observed.\\\"}],\\\"cares\\\":\\\"Staying healthy, understanding my surroundings through direct evidence, and developing skills that can support a good shared life.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_03061175bdccc932016b11327878f487d294b7b3d597bbbfdd",
+      "usage": {
+        "inputTokens": 5693,
+        "outputTokens": 720
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "a6e3048fe2860dd5804469b216273199db54aaab1a766cf6557bf118b4319c58",
+      "bodyBytes": 222475,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Establish a safe food reserve, recover energy, and learn to make direct observations before choosing further improvements.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-1-0",
+                  "x": 14.84,
+                  "y": 18.71
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-1-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 6
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 6
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 90
+              },
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "probe"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "commons-root-1-0",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Roots have authored nutrition 14 and toxicity 0; unfamiliar berries and fungi remain untested.",
+            "Use the resulting observation to decide the next experiment; no properties or benefits are presumed."
+          ],
+          "preferences": [
+            "Keep a food reserve and enough energy for safe travel.",
+            "Prefer low-cost observation before material experiments."
+          ],
+          "projects": [
+            {
+              "id": "food-and-observation",
+              "status": "active",
+              "question": "Can nearby meadow roots support a practical food reserve while I develop observation skills?",
+              "evidence": [
+                "Starting knowledge records root nutrition 14 and toxicity 0.",
+                "Meadow roots at (14.84,18.71) were observed with stock 20 at tick 0."
+              ],
+              "uncertainty": "Current stock may change; collection and observation have not yet been performed.",
+              "goal": "Obtain a modest safe food reserve and make a first direct observation with probe.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Actual collection, learning, and observation results.",
+              "next": "Approach the root patch, collect conservatively, eat as needed, recover, learn probe, and observe.",
+              "pauseReason": "",
+              "benefit": "Known safe food offers a basis for avoiding untested foods; no outcome yet observed."
+            }
+          ],
+          "cares": "Staying healthy, understanding my surroundings through direct evidence, and developing skills that can support a good shared life.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Establish a safe food reserve, recover energy, and learn to make direct observations before choosing further improvements.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-1-0",
+              "x": 14.84,
+              "y": 18.71
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-1-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 6
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 6
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 90
+          },
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "probe"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "commons-root-1-0",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Roots have authored nutrition 14 and toxicity 0; unfamiliar berries and fungi remain untested.",
+        "Use the resulting observation to decide the next experiment; no properties or benefits are presumed."
+      ],
+      "preferences": [
+        "Keep a food reserve and enough energy for safe travel.",
+        "Prefer low-cost observation before material experiments."
+      ],
+      "projects": [
+        {
+          "id": "food-and-observation",
+          "status": "active",
+          "question": "Can nearby meadow roots support a practical food reserve while I develop observation skills?",
+          "evidence": [
+            "Starting knowledge records root nutrition 14 and toxicity 0.",
+            "Meadow roots at (14.84,18.71) were observed with stock 20 at tick 0."
+          ],
+          "uncertainty": "Current stock may change; collection and observation have not yet been performed.",
+          "goal": "Obtain a modest safe food reserve and make a first direct observation with probe.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Actual collection, learning, and observation results.",
+          "next": "Approach the root patch, collect conservatively, eat as needed, recover, learn probe, and observe.",
+          "pauseReason": "",
+          "benefit": "Known safe food offers a basis for avoiding untested foods; no outcome yet observed."
+        }
+      ],
+      "cares": "Staying healthy, understanding my surroundings through direct evidence, and developing skills that can support a good shared life.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "28-open-2",
+  "unit": "28",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-257",
+  "actor": "ivo",
+  "tick": 153,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 189,
+      "startedAt": "2026-12-03T10:00:16.999Z",
+      "elapsedMs": 24418,
+      "requestSha256": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+      "requestBytes": 37478,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Move west away from the nearby wolves, recover energy, then search new western ground for personally known safe roots while excluding the observed predators.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":95.5,\\\"y\\\":23.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"bounded-resource-search-recheck\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":94,\\\"y\\\":23.5,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":24,\\\"energy\\\":32,\\\"reserve\\\":3,\\\"quantity\\\":4,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"avoidAreas\\\":[{\\\"x\\\":104.5,\\\"y\\\":23.5,\\\"radius\\\":7},{\\\"x\\\":112,\\\"y\\\":23,\\\"radius\\\":7}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":80},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":18}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Two wolves were observed about five units east at tick 153; moving west increases separation, but their future movement is unknown.\\\",\\\"The completed search collected no roots. Western food availability remains unknown; do not treat this plan as evidence of supplies.\\\",\\\"Emergency search permits continued foraging at low satiety but retains injury, health, temperature and resource limits.\\\"],\\\"preferences\\\":[\\\"Avoid predators rather than approach or confront them.\\\",\\\"Prioritize obtaining known safe food over optional exploration.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0eaef8ad080addcd016b113db1ada087d19fda1987bf08671f",
+      "usage": {
+        "inputTokens": 8399,
+        "outputTokens": 798
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "648ed104a4fb5ce54bbe906b3a1911aeb6d07e2adc3a9e349e431db20827ddb9",
+      "bodyBytes": 196265,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Move west away from the nearby wolves, recover energy, then search new western ground for personally known safe roots while excluding the observed predators.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 95.5,
+                  "y": 23.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "bounded-resource-search-recheck"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 94,
+                  "y": 23.5,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 24,
+                  "energy": 32,
+                  "reserve": 3,
+                  "quantity": 4,
+                  "recheck": true,
+                  "emergency": true,
+                  "avoidAreas": [
+                    {
+                      "x": 104.5,
+                      "y": 23.5,
+                      "radius": 7
+                    },
+                    {
+                      "x": 112,
+                      "y": 23,
+                      "radius": 7
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 80
+              },
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 36
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 18
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Two wolves were observed about five units east at tick 153; moving west increases separation, but their future movement is unknown.",
+            "The completed search collected no roots. Western food availability remains unknown; do not treat this plan as evidence of supplies.",
+            "Emergency search permits continued foraging at low satiety but retains injury, health, temperature and resource limits."
+          ],
+          "preferences": [
+            "Avoid predators rather than approach or confront them.",
+            "Prioritize obtaining known safe food over optional exploration."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Move west away from the nearby wolves, recover energy, then search new western ground for personally known safe roots while excluding the observed predators.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 95.5,
+              "y": 23.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "bounded-resource-search-recheck"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 94,
+              "y": 23.5,
+              "radius": 8,
+              "path": 12,
+              "time": 24,
+              "energy": 32,
+              "reserve": 3,
+              "quantity": 4,
+              "recheck": true,
+              "emergency": true,
+              "avoidAreas": [
+                {
+                  "x": 104.5,
+                  "y": 23.5,
+                  "radius": 7
+                },
+                {
+                  "x": 112,
+                  "y": 23,
+                  "radius": 7
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 80
+          },
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 36
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 18
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Two wolves were observed about five units east at tick 153; moving west increases separation, but their future movement is unknown.",
+        "The completed search collected no roots. Western food availability remains unknown; do not treat this plan as evidence of supplies.",
+        "Emergency search permits continued foraging at low satiety but retains injury, health, temperature and resource limits."
+      ],
+      "preferences": [
+        "Avoid predators rather than approach or confront them.",
+        "Prioritize obtaining known safe food over optional exploration."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

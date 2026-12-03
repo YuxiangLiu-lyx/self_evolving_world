@@ -1,0 +1,268 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "37-open-nolean-2",
+  "unit": "37",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex16",
+  "call": "ordinary-359",
+  "actor": "kai",
+  "tick": 265,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b63e39dca7275e03c0e5833fbac4b926e502153e7a16dfb87d491a545a95efd8",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 193,
+      "startedAt": "2026-12-03T10:01:59.974Z",
+      "elapsedMs": 22500,
+      "requestSha256": "f7d29933a4861e7c2dee68fe3ea8718eb09b2bb164fb4b9447bc97ff37bbbfa8",
+      "requestBytes": 34851,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Approach the hazelnuts from the south without crowding Sol, collect a modest reserve, and take an unhurried nourishing pause.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":9.2,\\\"y\\\":15.85}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-hazelnut-1\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"message\\\",\\\"args\\\":{\\\"recipient\\\":\\\"sol\\\",\\\"text\\\":\\\"My first approach to the hazelnuts would have crowded your space, so I'm trying a point south of the patch. I plan to take three from the eight now visible. I'd enjoy hearing what you noticed while studying the mat, whenever you feel like sharing.\\\",\\\"urgency\\\":\\\"ordinary\\\",\\\"subject\\\":\\\"A quiet pause and the mat\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":72},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":40,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous resolved approach was blocked; the southern coordinate is an alternative to test, not a verified route.\\\",\\\"Eight hazelnuts were visible at tick 265; gathering three would leave five if nothing else changes.\\\",\\\"Rest is a quiet pause, not evidence of improved happiness. Keep remaining nuts for later meals.\\\"],\\\"preferences\\\":[\\\"Leave others room and avoid disturbing wildlife.\\\",\\\"Maintain nourishment without taking the whole local food stock.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0a207f6d319df6d7016b113e1875c087d18cee062c9b8b66c8",
+      "usage": {
+        "inputTokens": 7778,
+        "outputTokens": 725
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "01b099272fc2b0b7380017db3e48c1584e5c94f3951dfe3eb802aba24e7d5903",
+      "bodyBytes": 188139,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Approach the hazelnuts from the south without crowding Sol, collect a modest reserve, and take an unhurried nourishing pause.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 9.2,
+                  "y": 15.85
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-hazelnut-1",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 8
+              }
+            },
+            {
+              "action": {
+                "interface": "message",
+                "args": {
+                  "recipient": "sol",
+                  "text": "My first approach to the hazelnuts would have crowded your space, so I'm trying a point south of the patch. I plan to take three from the eight now visible. I'd enjoy hearing what you noticed while studying the mat, whenever you feel like sharing.",
+                  "urgency": "ordinary",
+                  "subject": "A quiet pause and the mat"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 72
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:hazelnut",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 40,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous resolved approach was blocked; the southern coordinate is an alternative to test, not a verified route.",
+            "Eight hazelnuts were visible at tick 265; gathering three would leave five if nothing else changes.",
+            "Rest is a quiet pause, not evidence of improved happiness. Keep remaining nuts for later meals."
+          ],
+          "preferences": [
+            "Leave others room and avoid disturbing wildlife.",
+            "Maintain nourishment without taking the whole local food stock."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Approach the hazelnuts from the south without crowding Sol, collect a modest reserve, and take an unhurried nourishing pause.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 9.2,
+              "y": 15.85
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-hazelnut-1",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 8
+          }
+        },
+        {
+          "action": {
+            "interface": "message",
+            "args": {
+              "recipient": "sol",
+              "text": "My first approach to the hazelnuts would have crowded your space, so I'm trying a point south of the patch. I plan to take three from the eight now visible. I'd enjoy hearing what you noticed while studying the mat, whenever you feel like sharing.",
+              "urgency": "ordinary",
+              "subject": "A quiet pause and the mat"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 72
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:hazelnut",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 40,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous resolved approach was blocked; the southern coordinate is an alternative to test, not a verified route.",
+        "Eight hazelnuts were visible at tick 265; gathering three would leave five if nothing else changes.",
+        "Rest is a quiet pause, not evidence of improved happiness. Keep remaining nuts for later meals."
+      ],
+      "preferences": [
+        "Leave others room and avoid disturbing wildlife.",
+        "Maintain nourishment without taking the whole local food stock."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

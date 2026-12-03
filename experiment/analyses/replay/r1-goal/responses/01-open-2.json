@@ -1,0 +1,254 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "01-open-2",
+  "unit": "1",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-55",
+  "actor": "ivo",
+  "tick": 17,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 242,
+      "startedAt": "2026-12-03T10:22:26.967Z",
+      "elapsedMs": 27015,
+      "requestSha256": "85b321f986215280e8373994ed594c59ca60f43492820ded82c20d10da7b708d",
+      "requestBytes": 33377,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Maintain a modest safe-food reserve, recover energy, and seek a practical way to investigate unfamiliar foods without blindly eating them.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":2}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-3-0\\\",\\\"x\\\":10.37,\\\"y\\\":13.88}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":16}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-3-0\\\",\\\"quantity\\\":2}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":4},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Investigate unfamiliar food safely\\\",\\\"function\\\":\\\"Provide a feasible practical method for investigating whether a nearby unfamiliar plant food requires preparation or poses an ingestion hazard, without treating appearance or mechanical tests as proof of edibility.\\\",\\\"conditions\\\":\\\"I know berries have nutrition 8 and toxicity 0, and roots nutrition 14 and toxicity 0. I observed hazelnuts at start-1-nuts, but have not established their food properties. I have no known specialized testing equipment. A safe food reserve takes priority over experiments.\\\",\\\"inputs\\\":\\\"An accessible plant or an owned sample if required; other feasible prerequisites must be specified.\\\",\\\"costs\\\":\\\"Unknown; specify actual time, effort, material requirements and any risks before use.\\\",\\\"effects\\\":\\\"Enable a bounded evidence-producing investigation or preparation trial, with explicit limits on what its results establish. Do not grant untested knowledge, equipment, or guaranteed safety.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The root patch held twenty units when seen at tick 4; current stock is unconfirmed.\\\",\\\"Hazelnut observation established visible state, not nutritional safety.\\\",\\\"Requests and rest are practical actions, not assumed sources of happiness.\\\"],\\\"preferences\\\":[\\\"Keep a modest reserve without exhausting shared food patches.\\\",\\\"Prefer calm, low-risk investigations with explicit evidential limits.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0bc28a2358be2768016b1142e3804c87d1bf92ecd2ba7e1a2a",
+      "usage": {
+        "inputTokens": 7557,
+        "outputTokens": 843
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "8767fee83efdd4a7589a3354a11ddbceed868d8b1813239e1216aaea7ba7dcbd",
+      "bodyBytes": 214265,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Maintain a modest safe-food reserve, recover energy, and seek a practical way to investigate unfamiliar foods without blindly eating them.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 2
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-3-0",
+                  "x": 10.37,
+                  "y": 13.88
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 16
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-3-0",
+                  "quantity": 2
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 4
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Investigate unfamiliar food safely",
+                  "function": "Provide a feasible practical method for investigating whether a nearby unfamiliar plant food requires preparation or poses an ingestion hazard, without treating appearance or mechanical tests as proof of edibility.",
+                  "conditions": "I know berries have nutrition 8 and toxicity 0, and roots nutrition 14 and toxicity 0. I observed hazelnuts at start-1-nuts, but have not established their food properties. I have no known specialized testing equipment. A safe food reserve takes priority over experiments.",
+                  "inputs": "An accessible plant or an owned sample if required; other feasible prerequisites must be specified.",
+                  "costs": "Unknown; specify actual time, effort, material requirements and any risks before use.",
+                  "effects": "Enable a bounded evidence-producing investigation or preparation trial, with explicit limits on what its results establish. Do not grant untested knowledge, equipment, or guaranteed safety."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The root patch held twenty units when seen at tick 4; current stock is unconfirmed.",
+            "Hazelnut observation established visible state, not nutritional safety.",
+            "Requests and rest are practical actions, not assumed sources of happiness."
+          ],
+          "preferences": [
+            "Keep a modest reserve without exhausting shared food patches.",
+            "Prefer calm, low-risk investigations with explicit evidential limits."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Maintain a modest safe-food reserve, recover energy, and seek a practical way to investigate unfamiliar foods without blindly eating them.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 2
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-3-0",
+              "x": 10.37,
+              "y": 13.88
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 16
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-3-0",
+              "quantity": 2
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 4
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Investigate unfamiliar food safely",
+              "function": "Provide a feasible practical method for investigating whether a nearby unfamiliar plant food requires preparation or poses an ingestion hazard, without treating appearance or mechanical tests as proof of edibility.",
+              "conditions": "I know berries have nutrition 8 and toxicity 0, and roots nutrition 14 and toxicity 0. I observed hazelnuts at start-1-nuts, but have not established their food properties. I have no known specialized testing equipment. A safe food reserve takes priority over experiments.",
+              "inputs": "An accessible plant or an owned sample if required; other feasible prerequisites must be specified.",
+              "costs": "Unknown; specify actual time, effort, material requirements and any risks before use.",
+              "effects": "Enable a bounded evidence-producing investigation or preparation trial, with explicit limits on what its results establish. Do not grant untested knowledge, equipment, or guaranteed safety."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The root patch held twenty units when seen at tick 4; current stock is unconfirmed.",
+        "Hazelnut observation established visible state, not nutritional safety.",
+        "Requests and rest are practical actions, not assumed sources of happiness."
+      ],
+      "preferences": [
+        "Keep a modest reserve without exhausting shared food patches.",
+        "Prefer calm, low-risk investigations with explicit evidential limits."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

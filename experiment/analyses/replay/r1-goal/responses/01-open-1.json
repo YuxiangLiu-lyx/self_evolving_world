@@ -1,0 +1,224 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "01-open-1",
+  "unit": "1",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-55",
+  "actor": "ivo",
+  "tick": 17,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 106,
+      "startedAt": "2026-12-03T09:24:12.944Z",
+      "elapsedMs": 29420,
+      "requestSha256": "85b321f986215280e8373994ed594c59ca60f43492820ded82c20d10da7b708d",
+      "requestBytes": 33377,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Obtain a small hazelnut sample and seek a feasible way to investigate its food safety without eating an unverified food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"x\\\":15.95,\\\"y\\\":14.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Investigate food safety using a small sample\\\",\\\"function\\\":\\\"Provide a physically feasible way to investigate an owned unfamiliar food sample before deciding whether to eat it. Report only properties the actual method can establish, including uncertainty and limitations.\\\",\\\"conditions\\\":\\\"Nearby hazelnuts are visibly harvestable, but I have no verified knowledge of their nutrition or toxicity. Berries and roots are known safe foods. I want to avoid using ingestion of unknown food as the test.\\\",\\\"inputs\\\":\\\"A small owned hazelnut sample if gathering succeeds; other required materials or equipment are not yet known.\\\",\\\"costs\\\":\\\"Method, time, equipment and sample costs are unknown. Specify feasible requirements; do not assume I already possess tools or mastery.\\\",\\\"effects\\\":\\\"Actual examination or testing may establish limited evidence relevant to food safety or preparation. Do not infer universal safety from appearance, grant nutrition without eating, or guarantee that every hazard can be detected.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.hazelnut\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Four berries are currently owned; their known nutrition is 8 and toxicity is 0.\\\",\\\"The completed observation established visible hazelnut state, not edibility.\\\",\\\"Review any returned method and prerequisites before committing to tests.\\\"],\\\"preferences\\\":[\\\"Keep a modest safe-food reserve.\\\",\\\"Prefer small, informative trials and acknowledge what they cannot establish.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy, learn through evidence, and build practical ways to make daily life safer and more interesting for myself and others.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_05e9750ce5fe816f016b11353d74c887d1a0b87d53d14acd53",
+      "usage": {
+        "inputTokens": 7557,
+        "outputTokens": 824
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "51090b04e0ed782e722dcecbda418c97d6500e831ba7e8d86a8acdd6f71823e9",
+      "bodyBytes": 208507,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Obtain a small hazelnut sample and seek a feasible way to investigate its food safety without eating an unverified food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-nuts",
+                  "x": 15.95,
+                  "y": 14.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Investigate food safety using a small sample",
+                  "function": "Provide a physically feasible way to investigate an owned unfamiliar food sample before deciding whether to eat it. Report only properties the actual method can establish, including uncertainty and limitations.",
+                  "conditions": "Nearby hazelnuts are visibly harvestable, but I have no verified knowledge of their nutrition or toxicity. Berries and roots are known safe foods. I want to avoid using ingestion of unknown food as the test.",
+                  "inputs": "A small owned hazelnut sample if gathering succeeds; other required materials or equipment are not yet known.",
+                  "costs": "Method, time, equipment and sample costs are unknown. Specify feasible requirements; do not assume I already possess tools or mastery.",
+                  "effects": "Actual examination or testing may establish limited evidence relevant to food safety or preparation. Do not infer universal safety from appearance, grant nutrition without eating, or guarantee that every hazard can be detected."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.hazelnut",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Four berries are currently owned; their known nutrition is 8 and toxicity is 0.",
+            "The completed observation established visible hazelnut state, not edibility.",
+            "Review any returned method and prerequisites before committing to tests."
+          ],
+          "preferences": [
+            "Keep a modest safe-food reserve.",
+            "Prefer small, informative trials and acknowledge what they cannot establish."
+          ],
+          "projects": [],
+          "cares": "Stay healthy, learn through evidence, and build practical ways to make daily life safer and more interesting for myself and others.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Obtain a small hazelnut sample and seek a feasible way to investigate its food safety without eating an unverified food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-nuts",
+              "x": 15.95,
+              "y": 14.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Investigate food safety using a small sample",
+              "function": "Provide a physically feasible way to investigate an owned unfamiliar food sample before deciding whether to eat it. Report only properties the actual method can establish, including uncertainty and limitations.",
+              "conditions": "Nearby hazelnuts are visibly harvestable, but I have no verified knowledge of their nutrition or toxicity. Berries and roots are known safe foods. I want to avoid using ingestion of unknown food as the test.",
+              "inputs": "A small owned hazelnut sample if gathering succeeds; other required materials or equipment are not yet known.",
+              "costs": "Method, time, equipment and sample costs are unknown. Specify feasible requirements; do not assume I already possess tools or mastery.",
+              "effects": "Actual examination or testing may establish limited evidence relevant to food safety or preparation. Do not infer universal safety from appearance, grant nutrition without eating, or guarantee that every hazard can be detected."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.hazelnut",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Four berries are currently owned; their known nutrition is 8 and toxicity is 0.",
+        "The completed observation established visible hazelnut state, not edibility.",
+        "Review any returned method and prerequisites before committing to tests."
+      ],
+      "preferences": [
+        "Keep a modest safe-food reserve.",
+        "Prefer small, informative trials and acknowledge what they cannot establish."
+      ],
+      "projects": [],
+      "cares": "Stay healthy, learn through evidence, and build practical ways to make daily life safer and more interesting for myself and others.",
+      "views": {}
+    }
+  }
+}

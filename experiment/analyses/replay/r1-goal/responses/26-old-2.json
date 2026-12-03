@@ -1,0 +1,280 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "26-old-2",
+  "unit": "26",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-254",
+  "actor": "sol",
+  "tick": 152,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 186,
+      "startedAt": "2026-12-03T09:58:57.564Z",
+      "elapsedMs": 25051,
+      "requestSha256": "b0014305c86321601b78caad48ddaa74eacf7e86ddccb853e8e9c61b1ae9ae88",
+      "requestBytes": 39576,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Stop the nearly exhausted root search, recover energy, and use a bounded berry search that can recheck depleted patches rather than assuming they remain empty.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"cancel\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"bounded-resource-search-recheck\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":38,\\\"y\\\":17,\\\"radius\\\":8,\\\"path\\\":16,\\\"time\\\":24,\\\"energy\\\":35,\\\"reserve\\\":3,\\\"quantity\\\":8,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"minHealth\\\":85,\\\"avoidDirections\\\":[\\\"east\\\"]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":75},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":9,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"At tick 152 the active root search has collected nothing and spent 23.2 of its 24 energy budget; cancellation preserves those spent costs.\\\",\\\"Berries have personally recorded nutrition 8 and toxicity 0. No stocked berry source is established here; this search is a bounded test, not a promised supply.\\\",\\\"Search west of its origin to avoid repeating the recent eastern exploration. Rechecking can establish present stock, but does not cause replenishment.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_070752bf20a57088016b113d623b3487d28ab009be6b1fd9e2",
+      "usage": {
+        "inputTokens": 9084,
+        "outputTokens": 844
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c1dff6d7e59943550b5bc621386d566742718b13ab66fef49d7136728f6fdd3f",
+      "bodyBytes": 190085,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Stop the nearly exhausted root search, recover energy, and use a bounded berry search that can recheck depleted patches rather than assuming they remain empty.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "cancel"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "bounded-resource-search-recheck"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 38,
+                  "y": 17,
+                  "radius": 8,
+                  "path": 16,
+                  "time": 24,
+                  "energy": 35,
+                  "reserve": 3,
+                  "quantity": 8,
+                  "recheck": true,
+                  "emergency": true,
+                  "minHealth": 85,
+                  "avoidDirections": [
+                    "east"
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 75
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 9,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 12
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "At tick 152 the active root search has collected nothing and spent 23.2 of its 24 energy budget; cancellation preserves those spent costs.",
+            "Berries have personally recorded nutrition 8 and toxicity 0. No stocked berry source is established here; this search is a bounded test, not a promised supply.",
+            "Search west of its origin to avoid repeating the recent eastern exploration. Rechecking can establish present stock, but does not cause replenishment."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Stop the nearly exhausted root search, recover energy, and use a bounded berry search that can recheck depleted patches rather than assuming they remain empty.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "cancel"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "bounded-resource-search-recheck"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 38,
+              "y": 17,
+              "radius": 8,
+              "path": 16,
+              "time": 24,
+              "energy": 35,
+              "reserve": 3,
+              "quantity": 8,
+              "recheck": true,
+              "emergency": true,
+              "minHealth": 85,
+              "avoidDirections": [
+                "east"
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 75
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 9,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 12
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "At tick 152 the active root search has collected nothing and spent 23.2 of its 24 energy budget; cancellation preserves those spent costs.",
+        "Berries have personally recorded nutrition 8 and toxicity 0. No stocked berry source is established here; this search is a bounded test, not a promised supply.",
+        "Search west of its origin to avoid repeating the recent eastern exploration. Rechecking can establish present stock, but does not cause replenishment."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

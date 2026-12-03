@@ -1,0 +1,246 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "40-open-2",
+  "unit": "40",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex16",
+  "call": "ordinary-263",
+  "actor": "lin",
+  "tick": 192,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "48900bfd46273b3fdaa200200fef752a1999581d294529c64517c2f8b4b478ac",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 163,
+      "startedAt": "2026-12-03T09:49:28.039Z",
+      "elapsedMs": 17384,
+      "requestSha256": "48900bfd46273b3fdaa200200fef752a1999581d294529c64517c2f8b4b478ac",
+      "requestBytes": 34786,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover my energy, eat the remaining apples, and explore a little farther east before returning toward a known berry source to replenish food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-131-lin-1518\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":18,\\\"y\\\":29}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-1\\\",\\\"x\\\":15.47,\\\"y\\\":20.03}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-1\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Replace the paused eastward journey with recovery first; its paid travel is already reflected in my current position.\\\",\\\"The berry source was previously observed, not confirmed to retain its old stock. Gathering will test current availability.\\\",\\\"Keep the five carried hazelnuts in reserve during this short excursion.\\\"],\\\"preferences\\\":[\\\"Explore at a modest pace with energy and known safe food in reserve.\\\",\\\"Do not treat a quiet rest or a meal as proof of a lasting change in wellbeing.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_02b094811b216ec9016b113b287c6887d2bcb737bad190d6c0",
+      "usage": {
+        "inputTokens": 7896,
+        "outputTokens": 666
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "4913b3abdbce1ddb050e2d8691c816a5da29564b4aaeb3d98e6aec7478922578",
+      "bodyBytes": 166958,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover my energy, eat the remaining apples, and explore a little farther east before returning toward a known berry source to replenish food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-131-lin-1518",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 18,
+                  "y": 29
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-1-1",
+                  "x": 15.47,
+                  "y": 20.03
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-1",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Replace the paused eastward journey with recovery first; its paid travel is already reflected in my current position.",
+            "The berry source was previously observed, not confirmed to retain its old stock. Gathering will test current availability.",
+            "Keep the five carried hazelnuts in reserve during this short excursion."
+          ],
+          "preferences": [
+            "Explore at a modest pace with energy and known safe food in reserve.",
+            "Do not treat a quiet rest or a meal as proof of a lasting change in wellbeing."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover my energy, eat the remaining apples, and explore a little farther east before returning toward a known berry source to replenish food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-131-lin-1518",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 18,
+              "y": 29
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-1-1",
+              "x": 15.47,
+              "y": 20.03
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-1",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Replace the paused eastward journey with recovery first; its paid travel is already reflected in my current position.",
+        "The berry source was previously observed, not confirmed to retain its old stock. Gathering will test current availability.",
+        "Keep the five carried hazelnuts in reserve during this short excursion."
+      ],
+      "preferences": [
+        "Explore at a modest pace with energy and known safe food in reserve.",
+        "Do not treat a quiet rest or a meal as proof of a lasting change in wellbeing."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

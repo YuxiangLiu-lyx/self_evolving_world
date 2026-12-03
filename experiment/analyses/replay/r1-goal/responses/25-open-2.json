@@ -1,0 +1,172 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "25-open-2",
+  "unit": "25",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-263",
+  "actor": "kai",
+  "tick": 155,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 215,
+      "startedAt": "2026-12-03T10:11:32.588Z",
+      "elapsedMs": 12979,
+      "requestSha256": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+      "requestBytes": 35016,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use the newly mastered emergency search to seek one real berry within strict limits, then eat it immediately if collected. Reassess after the bounded trial rather than continuing blindly while starving.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-low-health\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":130.25437777,\\\"y\\\":18.42224515,\\\"radius\\\":4,\\\"path\\\":5,\\\"time\\\":8,\\\"energy\\\":13,\\\"reserve\\\":1,\\\"quantity\\\":1,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"lowHealth\\\":true,\\\"minHealth\\\":20,\\\"minTemp\\\":12,\\\"maxTemp\\\":32}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Current health is 36, satiety 4.4, and energy 15.75. No food is owned.\\\",\\\"Visible nearby berry sources are empty; rechecking is a physical trial, not an assumption of replenishment.\\\",\\\"Search stops at health 20 or its other real limits; neither search nor food guarantees healing.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0ee9c3d1e95d8bbb016b1140551f9087d1ac90a16673a3b158",
+      "usage": {
+        "inputTokens": 7920,
+        "outputTokens": 485
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "09018e28c068af9d903f3d8ed47ff8786a8fda139633fbd719de60d540dad79e",
+      "bodyBytes": 135707,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use the newly mastered emergency search to seek one real berry within strict limits, then eat it immediately if collected. Reassess after the bounded trial rather than continuing blindly while starving.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search-low-health",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 130.25437777,
+                  "y": 18.42224515,
+                  "radius": 4,
+                  "path": 5,
+                  "time": 8,
+                  "energy": 13,
+                  "reserve": 1,
+                  "quantity": 1,
+                  "recheck": true,
+                  "emergency": true,
+                  "lowHealth": true,
+                  "minHealth": 20,
+                  "minTemp": 12,
+                  "maxTemp": 32
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.health",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Current health is 36, satiety 4.4, and energy 15.75. No food is owned.",
+            "Visible nearby berry sources are empty; rechecking is a physical trial, not an assumption of replenishment.",
+            "Search stops at health 20 or its other real limits; neither search nor food guarantees healing."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use the newly mastered emergency search to seek one real berry within strict limits, then eat it immediately if collected. Reassess after the bounded trial rather than continuing blindly while starving.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search-low-health",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 130.25437777,
+              "y": 18.42224515,
+              "radius": 4,
+              "path": 5,
+              "time": 8,
+              "energy": 13,
+              "reserve": 1,
+              "quantity": 1,
+              "recheck": true,
+              "emergency": true,
+              "lowHealth": true,
+              "minHealth": 20,
+              "minTemp": 12,
+              "maxTemp": 32
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.health",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Current health is 36, satiety 4.4, and energy 15.75. No food is owned.",
+        "Visible nearby berry sources are empty; rechecking is a physical trial, not an assumption of replenishment.",
+        "Search stops at health 20 or its other real limits; neither search nor food guarantees healing."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

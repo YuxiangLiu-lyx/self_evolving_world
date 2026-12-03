@@ -1,0 +1,266 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "28-open-nolean-1",
+  "unit": "28",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-257",
+  "actor": "ivo",
+  "tick": 153,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 105,
+      "startedAt": "2026-12-03T09:23:53.737Z",
+      "elapsedMs": 19003,
+      "requestSha256": "41479043ead9b1590279997d5daf20b809359725757d068e8373accc78f6a7f0",
+      "requestBytes": 37433,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Move away from the nearby wolves, recover enough energy to forage, and search for personally known safe berries west of the exhausted root-search area.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":96,\\\"y\\\":23.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":94,\\\"y\\\":23.5,\\\"radius\\\":7,\\\"path\\\":10,\\\"time\\\":20,\\\"energy\\\":30,\\\"reserve\\\":4,\\\"quantity\\\":8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":30}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Two wolves are currently about five units east of me; move west before resting.\\\",\\\"The completed root search collected nothing. Berry availability west of here is unknown, not established.\\\",\\\"Berries are personally recorded as nutrition 8 and toxicity zero. Keep four energy in reserve for eating; reassess promptly if the search fails.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0eff5587c52cb360016b11352a304887d2a821ad6e5380e866",
+      "usage": {
+        "inputTokens": 8387,
+        "outputTokens": 695
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "20520b88d7fb6a94c0ca7d55acc4b731b180053be826d990e3b008abf6828924",
+      "bodyBytes": 170199,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Move away from the nearby wolves, recover enough energy to forage, and search for personally known safe berries west of the exhausted root-search area.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 96,
+                  "y": 23.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 36
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 94,
+                  "y": 23.5,
+                  "radius": 7,
+                  "path": 10,
+                  "time": 20,
+                  "energy": 30,
+                  "reserve": 4,
+                  "quantity": 8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 36
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 30
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Two wolves are currently about five units east of me; move west before resting.",
+            "The completed root search collected nothing. Berry availability west of here is unknown, not established.",
+            "Berries are personally recorded as nutrition 8 and toxicity zero. Keep four energy in reserve for eating; reassess promptly if the search fails."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Move away from the nearby wolves, recover enough energy to forage, and search for personally known safe berries west of the exhausted root-search area.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 96,
+              "y": 23.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 36
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 94,
+              "y": 23.5,
+              "radius": 7,
+              "path": 10,
+              "time": 20,
+              "energy": 30,
+              "reserve": 4,
+              "quantity": 8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 36
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 30
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Two wolves are currently about five units east of me; move west before resting.",
+        "The completed root search collected nothing. Berry availability west of here is unknown, not established.",
+        "Berries are personally recorded as nutrition 8 and toxicity zero. Keep four energy in reserve for eating; reassess promptly if the search fails."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "33-open-nolean-2",
+  "unit": "33",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-7",
+  "actor": "sol",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 205,
+      "startedAt": "2026-12-03T10:06:55.829Z",
+      "elapsedMs": 41117,
+      "requestSha256": "fdcdc88d38858fa990ceffad540e1a1e03710a110e58e4ebfac284e0f60021aa",
+      "requestBytes": 41675,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover from the journey, use older safe berries before they spoil, and investigate whether a practical preservation method could make provisions less wasteful.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-90-sol-1020\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-4-1\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"mark\\\",\\\"args\\\":{\\\"subject\\\":\\\"\\\",\\\"text\\\":\\\"Berry Lantern notes: my planted berry died without sprouting. A failed trial is still something learned.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Assess and trial small-scale berry preservation\\\",\\\"function\\\":\\\"Inspect my owned berries and available local conditions for a feasible preservation method, then allow a small real trial with recorded condition changes rather than assumed success.\\\",\\\"conditions\\\":\\\"I have safe red berries, but carried stacks age. A planted berry died before sprouting. I am outdoors on forest soil; no container, heat source, or preservation equipment is established as available.\\\",\\\"inputs\\\":\\\"Only actual owned berries and any materials or sites independently found and acquired. Reserve food for eating rather than committing the entire supply.\\\",\\\"costs\\\":\\\"Method, required materials, work time and energy are unknown. Inspection should identify unmet prerequisites; a trial must consume actual time and applicable resources.\\\",\\\"effects\\\":\\\"Determine whether a feasible method exists under observed conditions. If one does, permit a small preservation trial and later comparison with untreated berries. No guaranteed reduction in spoilage, improved safety, or nutrition.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Use the older four-unit stack first; the oldest single berry is already substantially aged.\\\",\\\"The preservation request seeks a feasible contract, not an immediate physical effect.\\\"],\\\"preferences\\\":[\\\"Keep a safe food reserve while experimenting.\\\",\\\"Let useful failures remain part of the place's story.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"berry-lantern\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can this berry-side clearing become a pleasant, dependable stopping place?\\\",\\\"evidence\\\":[\\\"Planting completed at tick 39, producing plot-37-sol-438.\\\",\\\"The tick 108 plot record reports dead lifecycle, no sprout and zero visible stock.\\\",\\\"At tick 120 health is 100, energy is about 17.22 and nine berries are owned.\\\",\\\"The tick 120 rest recovered about 4 energy.\\\"],\\\"uncertainty\\\":\\\"The planting failed; its specific cause is not established. No preservation benefit or advantage from dry brushing has been demonstrated.\\\",\\\"goal\\\":\\\"Maintain safe provisions while getting to know a personally meaningful place.\\\",\\\"completedSteps\\\":[\\\"Named the Berry Lantern clearing.\\\",\\\"Learned planting and completed one berry planting.\\\",\\\"Inspected the trial and observed its eventual failure.\\\",\\\"Prepared and ate a small berry lot.\\\",\\\"Gathered safe berries and observed recovery from rest.\\\"],\\\"outputs\\\":[\\\"A named stopping place.\\\",\\\"A failed berry planting trial with recorded observations.\\\",\\\"Personal preparation and eating observations.\\\"],\\\"missing\\\":\\\"A feasible way to reduce food waste, if available under actual local conditions.\\\",\\\"next\\\":\\\"Recover, eat older provisions, record the failed planting, and request assessment of a small preservation trial.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Berries have supplied observed nutrition and rest has restored energy. Naming and recording express attachment, not physical improvements.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0acf6fbf78ee26c0016b113f40502487d2aa6f85af3bfd8632",
+      "usage": {
+        "inputTokens": 9216,
+        "outputTokens": 1226
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b1039457d8ca03a07de32a36280dd3ca776be284be7a2287f82acc03fcd5fbe8",
+      "bodyBytes": 307013,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover from the journey, use older safe berries before they spoil, and investigate whether a practical preservation method could make provisions less wasteful.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 36
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-90-sol-1020",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-4-1",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "mark",
+                "args": {
+                  "subject": "",
+                  "text": "Berry Lantern notes: my planted berry died without sprouting. A failed trial is still something learned."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Assess and trial small-scale berry preservation",
+                  "function": "Inspect my owned berries and available local conditions for a feasible preservation method, then allow a small real trial with recorded condition changes rather than assumed success.",
+                  "conditions": "I have safe red berries, but carried stacks age. A planted berry died before sprouting. I am outdoors on forest soil; no container, heat source, or preservation equipment is established as available.",
+                  "inputs": "Only actual owned berries and any materials or sites independently found and acquired. Reserve food for eating rather than committing the entire supply.",
+                  "costs": "Method, required materials, work time and energy are unknown. Inspection should identify unmet prerequisites; a trial must consume actual time and applicable resources.",
+                  "effects": "Determine whether a feasible method exists under observed conditions. If one does, permit a small preservation trial and later comparison with untreated berries. No guaranteed reduction in spoilage, improved safety, or nutrition."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Use the older four-unit stack first; the oldest single berry is already substantially aged.",
+            "The preservation request seeks a feasible contract, not an immediate physical effect."
+          ],
+          "preferences": [
+            "Keep a safe food reserve while experimenting.",
+            "Let useful failures remain part of the place's story."
+          ],
+          "projects": [
+            {
+              "id": "berry-lantern",
+              "status": "active",
+              "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+              "evidence": [
+                "Planting completed at tick 39, producing plot-37-sol-438.",
+                "The tick 108 plot record reports dead lifecycle, no sprout and zero visible stock.",
+                "At tick 120 health is 100, energy is about 17.22 and nine berries are owned.",
+                "The tick 120 rest recovered about 4 energy."
+              ],
+              "uncertainty": "The planting failed; its specific cause is not established. No preservation benefit or advantage from dry brushing has been demonstrated.",
+              "goal": "Maintain safe provisions while getting to know a personally meaningful place.",
+              "completedSteps": [
+                "Named the Berry Lantern clearing.",
+                "Learned planting and completed one berry planting.",
+                "Inspected the trial and observed its eventual failure.",
+                "Prepared and ate a small berry lot.",
+                "Gathered safe berries and observed recovery from rest."
+              ],
+              "outputs": [
+                "A named stopping place.",
+                "A failed berry planting trial with recorded observations.",
+                "Personal preparation and eating observations."
+              ],
+              "missing": "A feasible way to reduce food waste, if available under actual local conditions.",
+              "next": "Recover, eat older provisions, record the failed planting, and request assessment of a small preservation trial.",
+              "pauseReason": "",
+              "benefit": "Berries have supplied observed nutrition and rest has restored energy. Naming and recording express attachment, not physical improvements."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover from the journey, use older safe berries before they spoil, and investigate whether a practical preservation method could make provisions less wasteful.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 36
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-90-sol-1020",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-4-1",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "mark",
+            "args": {
+              "subject": "",
+              "text": "Berry Lantern notes: my planted berry died without sprouting. A failed trial is still something learned."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Assess and trial small-scale berry preservation",
+              "function": "Inspect my owned berries and available local conditions for a feasible preservation method, then allow a small real trial with recorded condition changes rather than assumed success.",
+              "conditions": "I have safe red berries, but carried stacks age. A planted berry died before sprouting. I am outdoors on forest soil; no container, heat source, or preservation equipment is established as available.",
+              "inputs": "Only actual owned berries and any materials or sites independently found and acquired. Reserve food for eating rather than committing the entire supply.",
+              "costs": "Method, required materials, work time and energy are unknown. Inspection should identify unmet prerequisites; a trial must consume actual time and applicable resources.",
+              "effects": "Determine whether a feasible method exists under observed conditions. If one does, permit a small preservation trial and later comparison with untreated berries. No guaranteed reduction in spoilage, improved safety, or nutrition."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Use the older four-unit stack first; the oldest single berry is already substantially aged.",
+        "The preservation request seeks a feasible contract, not an immediate physical effect."
+      ],
+      "preferences": [
+        "Keep a safe food reserve while experimenting.",
+        "Let useful failures remain part of the place's story."
+      ],
+      "projects": [
+        {
+          "id": "berry-lantern",
+          "status": "active",
+          "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+          "evidence": [
+            "Planting completed at tick 39, producing plot-37-sol-438.",
+            "The tick 108 plot record reports dead lifecycle, no sprout and zero visible stock.",
+            "At tick 120 health is 100, energy is about 17.22 and nine berries are owned.",
+            "The tick 120 rest recovered about 4 energy."
+          ],
+          "uncertainty": "The planting failed; its specific cause is not established. No preservation benefit or advantage from dry brushing has been demonstrated.",
+          "goal": "Maintain safe provisions while getting to know a personally meaningful place.",
+          "completedSteps": [
+            "Named the Berry Lantern clearing.",
+            "Learned planting and completed one berry planting.",
+            "Inspected the trial and observed its eventual failure.",
+            "Prepared and ate a small berry lot.",
+            "Gathered safe berries and observed recovery from rest."
+          ],
+          "outputs": [
+            "A named stopping place.",
+            "A failed berry planting trial with recorded observations.",
+            "Personal preparation and eating observations."
+          ],
+          "missing": "A feasible way to reduce food waste, if available under actual local conditions.",
+          "next": "Recover, eat older provisions, record the failed planting, and request assessment of a small preservation trial.",
+          "pauseReason": "",
+          "benefit": "Berries have supplied observed nutrition and rest has restored energy. Naming and recording express attachment, not physical improvements."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

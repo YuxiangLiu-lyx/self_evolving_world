@@ -1,0 +1,282 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "26-open-1",
+  "unit": "26",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-254",
+  "actor": "sol",
+  "tick": 152,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 43,
+      "startedAt": "2026-12-03T08:55:39.182Z",
+      "elapsedMs": 28121,
+      "requestSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+      "requestBytes": 39475,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Protect my remaining energy and search nearby for known-safe berries, including sources that may have replenished, rather than continue the exhausted root search.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"cancel\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"bounded-resource-search-recheck\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":39,\\\"y\\\":17,\\\"radius\\\":8,\\\"path\\\":14,\\\"time\\\":20,\\\"energy\\\":30,\\\"reserve\\\":5,\\\"quantity\\\":8,\\\"recheck\\\":true,\\\"emergency\\\":false}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":9}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":80},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":18}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous search collected no roots and has spent 23.2 of its 24 energy budget; cancellation does not refund that effort.\\\",\\\"Berries are personally recorded as nutrition 8 and toxicity 0. No stocked berry source nearby is confirmed.\\\",\\\"Rechecking requires learning first. Eat only berries actually obtained; reassess when this bounded attempt ends.\\\"],\\\"preferences\\\":[\\\"Prioritize safe food and an energy reserve over further aimless travel.\\\",\\\"Keep room for beauty and companionship without treating either as a substitute for nourishment.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_09d0b05d2c005b61016b112e8ba9cc87d19616ddc44b3afbbb",
+      "usage": {
+        "inputTokens": 9088,
+        "outputTokens": 804
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "f4f4907559ea3f323033697707ef1c26cb6c2bbcdcd7e20d6c41bbf92964a36a",
+      "bodyBytes": 192355,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Protect my remaining energy and search nearby for known-safe berries, including sources that may have replenished, rather than continue the exhausted root search.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "cancel"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "bounded-resource-search-recheck"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 39,
+                  "y": 17,
+                  "radius": 8,
+                  "path": 14,
+                  "time": 20,
+                  "energy": 30,
+                  "reserve": 5,
+                  "quantity": 8,
+                  "recheck": true,
+                  "emergency": false
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 9
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 80
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 18
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous search collected no roots and has spent 23.2 of its 24 energy budget; cancellation does not refund that effort.",
+            "Berries are personally recorded as nutrition 8 and toxicity 0. No stocked berry source nearby is confirmed.",
+            "Rechecking requires learning first. Eat only berries actually obtained; reassess when this bounded attempt ends."
+          ],
+          "preferences": [
+            "Prioritize safe food and an energy reserve over further aimless travel.",
+            "Keep room for beauty and companionship without treating either as a substitute for nourishment."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Protect my remaining energy and search nearby for known-safe berries, including sources that may have replenished, rather than continue the exhausted root search.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "cancel"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "bounded-resource-search-recheck"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 39,
+              "y": 17,
+              "radius": 8,
+              "path": 14,
+              "time": 20,
+              "energy": 30,
+              "reserve": 5,
+              "quantity": 8,
+              "recheck": true,
+              "emergency": false
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 9
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 80
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 18
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous search collected no roots and has spent 23.2 of its 24 energy budget; cancellation does not refund that effort.",
+        "Berries are personally recorded as nutrition 8 and toxicity 0. No stocked berry source nearby is confirmed.",
+        "Rechecking requires learning first. Eat only berries actually obtained; reassess when this bounded attempt ends."
+      ],
+      "preferences": [
+        "Prioritize safe food and an energy reserve over further aimless travel.",
+        "Keep room for beauty and companionship without treating either as a substitute for nourishment."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

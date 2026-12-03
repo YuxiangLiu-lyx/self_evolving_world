@@ -1,0 +1,166 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "22-open-nolean-2",
+  "unit": "22",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-231",
+  "actor": "kai",
+  "tick": 144,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b8124b52d628f30cfce1d3c4b4b760c28c98dd194e3e13ca1ff4fe047b28fa82",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 223,
+      "startedAt": "2026-12-03T10:14:50.731Z",
+      "elapsedMs": 13358,
+      "requestSha256": "5149d144b15f3fc1fbf87a96fd5164175e4a6c8761fa37f690887cb927eb39e6",
+      "requestBytes": 34271,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Reach the newly observed stocked berry plant immediately, gather its available berry, and eat it to interrupt starvation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-0\\\",\\\"x\\\":130.84,\\\"y\\\":18.71}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"At tick 144 the berry plant at 130.84,18.71 visibly has one berry; this supersedes its older empty-stock memory.\\\",\\\"Current energy appears sufficient for the roughly five-unit approach, gathering and eating without delaying for rest. Stock may change before arrival.\\\",\\\"One berry provides eight known nutrition, not healing or a dependable food supply. Reassess immediately after this rescue attempt.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0115b37c45d4ced8016b11411b28e487d189985aa2a2654822",
+      "usage": {
+        "inputTokens": 7751,
+        "outputTokens": 427
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c6db3e650cd28c34fe423c3d88cd8e127139d6e1bb55d99d3367507ef8e1d8ba",
+      "bodyBytes": 122783,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Reach the newly observed stocked berry plant immediately, gather its available berry, and eat it to interrupt starvation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-3-0",
+                  "x": 130.84,
+                  "y": 18.71
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-3-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "At tick 144 the berry plant at 130.84,18.71 visibly has one berry; this supersedes its older empty-stock memory.",
+            "Current energy appears sufficient for the roughly five-unit approach, gathering and eating without delaying for rest. Stock may change before arrival.",
+            "One berry provides eight known nutrition, not healing or a dependable food supply. Reassess immediately after this rescue attempt."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Reach the newly observed stocked berry plant immediately, gather its available berry, and eat it to interrupt starvation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-3-0",
+              "x": 130.84,
+              "y": 18.71
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-3-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "At tick 144 the berry plant at 130.84,18.71 visibly has one berry; this supersedes its older empty-stock memory.",
+        "Current energy appears sufficient for the roughly five-unit approach, gathering and eating without delaying for rest. Stock may change before arrival.",
+        "One berry provides eight known nutrition, not healing or a dependable food supply. Reassess immediately after this rescue attempt."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

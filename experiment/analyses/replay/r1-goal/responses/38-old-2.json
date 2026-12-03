@@ -1,0 +1,256 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "38-old-2",
+  "unit": "38",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-158",
+  "actor": "ivo",
+  "tick": 193,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5ef5e7b68d8d1789d42456b771b911781da6c6b16f8fa90c459b9fd3a7584ced",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 203,
+      "startedAt": "2026-12-03T10:06:14.861Z",
+      "elapsedMs": 19135,
+      "requestSha256": "c37bcde7330cfb420af77957cd2642876e4a88ebeb4067448556d478a612933d",
+      "requestBytes": 38480,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replace the spoiled reserve with a modest meal of known-edible roots, then study a reusable food-handling skill while leaving nearby berries available to others.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Bram, I like the bench in your sequel. In my imagined next chapter, the traveler sits and listens; for once the road can wait. I'm going to collect a small root meal, then learn a little food handling.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"x\\\":20.1,\\\"y\\\":14}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":2}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"unheated-food-preparation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inventory is empty at tick 193; do not reuse the vanished berry stack.\\\",\\\"Roots have recorded nutrition 14 and toxicity 0; the visible source currently holds four units.\\\",\\\"Studying preparation is not mastery until completed. Its dry-brushing procedure does not establish safety or preserve food.\\\"],\\\"preferences\\\":[\\\"Gather small amounts near mealtime to limit spoilage.\\\",\\\"Try useful skills without claiming benefits before observing them.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, learning useful skills through practice, living unhurriedly, and leaving room for others to meet their needs.\\\",\\\"views\\\":{\\\"bram\\\":\\\"I enjoy his gentle storytelling and quiet humming; his imagined bench feels like a welcome invitation to pause.\\\"}}\"}",
+      "responseId": "resp_03fd135770b429aa016b113f1773c087d2833d81b2331ae39f",
+      "usage": {
+        "inputTokens": 8769,
+        "outputTokens": 627
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b841bc2f2d8f8c72cbb8b9f77983b5b951fb882213f721a2ce32aa374a6ec7cc",
+      "bodyBytes": 186941,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replace the spoiled reserve with a modest meal of known-edible roots, then study a reusable food-handling skill while leaving nearby berries available to others.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Bram, I like the bench in your sequel. In my imagined next chapter, the traveler sits and listens; for once the road can wait. I'm going to collect a small root meal, then learn a little food handling."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-roots",
+                  "x": 20.1,
+                  "y": 14
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-roots",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 2
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "unheated-food-preparation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Inventory is empty at tick 193; do not reuse the vanished berry stack.",
+            "Roots have recorded nutrition 14 and toxicity 0; the visible source currently holds four units.",
+            "Studying preparation is not mastery until completed. Its dry-brushing procedure does not establish safety or preserve food."
+          ],
+          "preferences": [
+            "Gather small amounts near mealtime to limit spoilage.",
+            "Try useful skills without claiming benefits before observing them."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, learning useful skills through practice, living unhurriedly, and leaving room for others to meet their needs.",
+          "views": {
+            "bram": "I enjoy his gentle storytelling and quiet humming; his imagined bench feels like a welcome invitation to pause."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replace the spoiled reserve with a modest meal of known-edible roots, then study a reusable food-handling skill while leaving nearby berries available to others.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Bram, I like the bench in your sequel. In my imagined next chapter, the traveler sits and listens; for once the road can wait. I'm going to collect a small root meal, then learn a little food handling."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-roots",
+              "x": 20.1,
+              "y": 14
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-roots",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 2
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "unheated-food-preparation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Inventory is empty at tick 193; do not reuse the vanished berry stack.",
+        "Roots have recorded nutrition 14 and toxicity 0; the visible source currently holds four units.",
+        "Studying preparation is not mastery until completed. Its dry-brushing procedure does not establish safety or preserve food."
+      ],
+      "preferences": [
+        "Gather small amounts near mealtime to limit spoilage.",
+        "Try useful skills without claiming benefits before observing them."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, learning useful skills through practice, living unhurriedly, and leaving room for others to meet their needs.",
+      "views": {
+        "bram": "I enjoy his gentle storytelling and quiet humming; his imagined bench feels like a welcome invitation to pause."
+      }
+    }
+  }
+}

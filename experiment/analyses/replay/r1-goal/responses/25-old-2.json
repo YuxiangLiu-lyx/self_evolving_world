@@ -1,0 +1,166 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "25-old-2",
+  "unit": "25",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-263",
+  "actor": "kai",
+  "tick": 155,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 168,
+      "startedAt": "2026-12-03T09:51:29.057Z",
+      "elapsedMs": 10798,
+      "requestSha256": "62018be3d365daf7a9dcec3d247997572dbdd94e536ee9038a589fec86784738",
+      "requestBytes": 35113,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use the newly learned emergency search to physically recheck nearby berry sources within strict limits, and immediately eat any berry actually collected.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-low-health\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":130.25437777,\\\"y\\\":18.42224515,\\\"radius\\\":4,\\\"path\\\":6,\\\"time\\\":9,\\\"energy\\\":12,\\\"reserve\\\":2,\\\"quantity\\\":1,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"lowHealth\\\":true,\\\"minHealth\\\":24,\\\"minTemp\\\":13,\\\"maxTemp\\\":31}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Nearby visible berry sources are empty; rechecking is a trial, not evidence of replenishment.\\\",\\\"Stop this short search at its declared limits rather than repeat a failing starvation routine. Any collected berry must actually be eaten; searching alone provides no nutrition.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0a2a6e00f80b1501016b113ba1befc87d19945704854f54c4c",
+      "usage": {
+        "inputTokens": 7916,
+        "outputTokens": 401
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b30bdbb269648789fe60ef87f1ba8d15b01bc7af1e787b63fb096fd289e5e46b",
+      "bodyBytes": 121465,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use the newly learned emergency search to physically recheck nearby berry sources within strict limits, and immediately eat any berry actually collected.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search-low-health",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 130.25437777,
+                  "y": 18.42224515,
+                  "radius": 4,
+                  "path": 6,
+                  "time": 9,
+                  "energy": 12,
+                  "reserve": 2,
+                  "quantity": 1,
+                  "recheck": true,
+                  "emergency": true,
+                  "lowHealth": true,
+                  "minHealth": 24,
+                  "minTemp": 13,
+                  "maxTemp": 31
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Nearby visible berry sources are empty; rechecking is a trial, not evidence of replenishment.",
+            "Stop this short search at its declared limits rather than repeat a failing starvation routine. Any collected berry must actually be eaten; searching alone provides no nutrition."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use the newly learned emergency search to physically recheck nearby berry sources within strict limits, and immediately eat any berry actually collected.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search-low-health",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 130.25437777,
+              "y": 18.42224515,
+              "radius": 4,
+              "path": 6,
+              "time": 9,
+              "energy": 12,
+              "reserve": 2,
+              "quantity": 1,
+              "recheck": true,
+              "emergency": true,
+              "lowHealth": true,
+              "minHealth": 24,
+              "minTemp": 13,
+              "maxTemp": 31
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Nearby visible berry sources are empty; rechecking is a trial, not evidence of replenishment.",
+        "Stop this short search at its declared limits rather than repeat a failing starvation routine. Any collected berry must actually be eaten; searching alone provides no nutrition."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

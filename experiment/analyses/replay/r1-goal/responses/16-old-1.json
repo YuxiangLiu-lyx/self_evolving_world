@@ -1,0 +1,50 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "16-old-1",
+  "unit": "16",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-134",
+  "actor": "sol",
+  "tick": 51,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "19a94173dfec55354241c949fefff78ccc3e2003b6e826efc6b447c9ff9168e1",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 93,
+      "startedAt": "2026-12-03T09:18:29.148Z",
+      "elapsedMs": 42279,
+      "requestSha256": "19a94173dfec55354241c949fefff78ccc3e2003b6e826efc6b447c9ff9168e1",
+      "requestBytes": 38952,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Provision a modest food reserve, recover energy, and study wooden digging-tool work while the newly sown berry trial remains unestablished.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-roots\\\",\\\"x\\\":16.5,\\\"y\\\":23.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-roots\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-2-sol-11\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":16,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"shape-and-use-wooden-digging-tool\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":50}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The completed sowing produced patch sowing-50-sol-566 at (17.6,23), not a rooted plant or food. Its observed establishment is zero at tick 51, with no emergence.\\\",\\\"Later inspect the patch from within reach. Darkness can stall establishment; elapsed time alone will not demonstrate viable seeds.\\\",\\\"Learning tool work does not supply wood, an abrasive, a finished tool, or evidence of digging performance.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain reliable food access without unnecessarily exhausting nearby plants?\\\",\\\"evidence\\\":[\\\"Berry and root meals supplied nutrition in earlier eating trials.\\\",\\\"Extracting one owned berry produced a seed lot and pulp retaining food value.\\\",\\\"At tick 51, two paid sowing phases were complete and the seed lot had left inventory.\\\",\\\"Observed patch sowing-50-sol-566 is at (17.6,23), with establishment zero, stock zero and no emergence.\\\"],\\\"uncertainty\\\":\\\"Seed viability, time to emergence under actual conditions, and eventual fruit production remain unknown. The offset sowing succeeded, but the cause of earlier overlap refusals is not isolated.\\\",\\\"goal\\\":\\\"Maintain safe food access and test whether propagation can support future shared supplies.\\\",\\\"completedSteps\\\":[\\\"Gathered and ate berry and root meals.\\\",\\\"Learned seed propagation and extracted a berry seed lot.\\\",\\\"Inspected candidate sites and completed sowing at an offset site.\\\"],\\\"outputs\\\":[\\\"One sown berry patch with no observed emergence.\\\",\\\"Recorded site inspections and sowing evidence.\\\"],\\\"missing\\\":\\\"Observed emergence, establishment and eventual fruit; continued food provisioning during the trial.\\\",\\\"next\\\":\\\"Gather a modest root reserve, then revisit the patch after other useful activity and inspect its actual condition.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Earlier meals supplied nutrition. Successful sowing now permits a real establishment trial, but has not yet added food.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0d7e9b07b38df51e016b1133e5a3d887d2a6f8a26dd477ef9a",
+      "usage": {
+        "inputTokens": 8904,
+        "outputTokens": 1114
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "9a67e33e410e19470ae559488f20591aeb8c59f22441d7636137cc1cf0c26ca2",
+      "bodyBytes": 262591,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

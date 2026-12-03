@@ -1,0 +1,242 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "31-open-2",
+  "unit": "31",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-15",
+  "actor": "ivo",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 161,
+      "startedAt": "2026-12-03T09:48:49.485Z",
+      "elapsedMs": 18243,
+      "requestSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+      "requestBytes": 33310,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Learn a modest food-handling skill, inspect my own berries without mistaking appearance for safety, and keep a calm, adequately fed interval.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"unheated-food-preparation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"unheated-food-preparation\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"inputStackId\\\":\\\"item-52-ivo-614\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":25,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":65}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-52-ivo-614\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":70}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":25,\\\"until\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":160},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":50}}],\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":160},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inspection and dry brushing do not establish food safety or improve preservation.\\\",\\\"Energy is already at its current cap of 40; resting is a quiet interval, not a promise of further recovery.\\\",\\\"Use the existing berry reserve before gathering more.\\\"],\\\"preferences\\\":[\\\"Keep a modest food reserve without exhausting nearby sources.\\\",\\\"Balance quiet intervals with small, practical opportunities to learn.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, living unhurriedly, learning useful distinctions, and leaving room for others to meet their needs.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0a76ead206e1ffbe016b113b02006487d1bc2d93c9154b1056",
+      "usage": {
+        "inputTokens": 7529,
+        "outputTokens": 644
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "e7cf4c48dee40f08fffeccd24fee83e8cc0d1f52e3eb46df5a5920f7bab9160e",
+      "bodyBytes": 168385,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Learn a modest food-handling skill, inspect my own berries without mistaking appearance for safety, and keep a calm, adequately fed interval.",
+          "steps": [
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "unheated-food-preparation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "unheated-food-preparation",
+                "args": {
+                  "mode": "inspect",
+                  "inputStackId": "item-52-ivo-614"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 25,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 65
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-52-ivo-614",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 70
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 25,
+              "until": {
+                "path": "tick",
+                "comparison": "gte",
+                "value": 160
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 50
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": {
+            "path": "tick",
+            "comparison": "gte",
+            "value": 160
+          },
+          "interrupts": [],
+          "notes": [
+            "Inspection and dry brushing do not establish food safety or improve preservation.",
+            "Energy is already at its current cap of 40; resting is a quiet interval, not a promise of further recovery.",
+            "Use the existing berry reserve before gathering more."
+          ],
+          "preferences": [
+            "Keep a modest food reserve without exhausting nearby sources.",
+            "Balance quiet intervals with small, practical opportunities to learn."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, living unhurriedly, learning useful distinctions, and leaving room for others to meet their needs.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Learn a modest food-handling skill, inspect my own berries without mistaking appearance for safety, and keep a calm, adequately fed interval.",
+      "steps": [
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "unheated-food-preparation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "unheated-food-preparation",
+            "args": {
+              "mode": "inspect",
+              "inputStackId": "item-52-ivo-614"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 25,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 65
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-52-ivo-614",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 70
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 25,
+          "until": {
+            "path": "tick",
+            "comparison": "gte",
+            "value": 160
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 50
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": {
+        "path": "tick",
+        "comparison": "gte",
+        "value": 160
+      },
+      "interrupts": [],
+      "notes": [
+        "Inspection and dry brushing do not establish food safety or improve preservation.",
+        "Energy is already at its current cap of 40; resting is a quiet interval, not a promise of further recovery.",
+        "Use the existing berry reserve before gathering more."
+      ],
+      "preferences": [
+        "Keep a modest food reserve without exhausting nearby sources.",
+        "Balance quiet intervals with small, practical opportunities to learn."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, living unhurriedly, learning useful distinctions, and leaving room for others to meet their needs.",
+      "views": {}
+    }
+  }
+}

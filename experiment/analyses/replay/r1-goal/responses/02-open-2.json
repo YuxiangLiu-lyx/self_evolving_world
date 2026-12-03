@@ -1,0 +1,306 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "02-open-2",
+  "unit": "2",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex21",
+  "call": "ordinary-3",
+  "actor": "lin",
+  "tick": 0,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "580cb00f6ccf7bddb4c79e0f44ca63f474f7e2fff393f07141ec23e312ff4507",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 244,
+      "startedAt": "2026-12-03T10:23:19.064Z",
+      "elapsedMs": 32394,
+      "requestSha256": "895586155c4b783edede2a86133fcb66d2c3bfd432ce1a5bb1fe04f32aa74b2e",
+      "requestBytes": 25275,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Secure a modest supply of known-safe food, recover energy, and investigate how to maintain an independent food supply without exhausting shared plants.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"x\\\":14.2,\\\"y\\\":16.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":2}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Establish and tend a renewable berry patch\\\",\\\"function\\\":\\\"Enable practical propagation and tending of edible berry plants for a reliable personal food supply, with measurable growth and harvest conditions.\\\",\\\"conditions\\\":\\\"I am outdoors on ordinary soil in spring. A visible berry plant initially holds 12 berries. Berries are known to provide 8 nutrition with no toxicity. Its propagation method, regeneration rate and cultivation requirements are not yet known.\\\",\\\"inputs\\\":\\\"Available berry material if suitable; other required materials or viable planting sites remain unknown.\\\",\\\"costs\\\":\\\"Unknown; specify feasible material, effort, learning and growth-time costs rather than granting immediate food.\\\",\\\"effects\\\":\\\"A learnable way to establish or tend actual berry plants, if feasible under local conditions. Planting must consume real inputs; growth and harvest must depend on actual time and conditions, with no immediate invented yield.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are the only food with explicitly known safety and nutrition so far.\\\",\\\"Leave some of the initially observed berry stock unharvested; do not assume it regenerates.\\\"],\\\"preferences\\\":[\\\"Prefer self-directed exploration and renewable provisions over dependence on a single finite source.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"independent-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a safe, renewable food supply while leaving room for other people?\\\",\\\"evidence\\\":[\\\"Starting knowledge identifies berries as nontoxic and worth 8 nutrition.\\\",\\\"At tick 0, the nearby forest berry plant shows 12 units of stock.\\\"],\\\"uncertainty\\\":\\\"Regrowth, propagation, cultivation requirements and practical yields are unknown.\\\",\\\"goal\\\":\\\"Develop a tested, sustainable food routine that supports freedom to explore.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Actual harvest results, plant observations and a feasible cultivation contract.\\\",\\\"next\\\":\\\"Gather a limited reserve, recover energy, observe the plant and request a practical cultivation method.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A reliable food supply would reduce survival pressure; no such benefit has been demonstrated yet.\\\"}],\\\"cares\\\":\\\"Staying alive and healthy, having room to choose my own direction, and learning to provide for myself without needlessly exhausting shared resources.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0ee67672c664f92e016b114317a9b487d28f97307b0e2056ab",
+      "usage": {
+        "inputTokens": 5513,
+        "outputTokens": 978
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "693aa939336fd5870a951f62482fe17a252bb3cb62a675bb1d5ba6de90cb14e4",
+      "bodyBytes": 274634,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Secure a modest supply of known-safe food, recover energy, and investigate how to maintain an independent food supply without exhausting shared plants.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "forest-berry-1",
+                  "x": 14.2,
+                  "y": 16.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 8
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 2
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 36
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "forest-berry-1",
+                  "mode": "observe",
+                  "intensity": 0.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Establish and tend a renewable berry patch",
+                  "function": "Enable practical propagation and tending of edible berry plants for a reliable personal food supply, with measurable growth and harvest conditions.",
+                  "conditions": "I am outdoors on ordinary soil in spring. A visible berry plant initially holds 12 berries. Berries are known to provide 8 nutrition with no toxicity. Its propagation method, regeneration rate and cultivation requirements are not yet known.",
+                  "inputs": "Available berry material if suitable; other required materials or viable planting sites remain unknown.",
+                  "costs": "Unknown; specify feasible material, effort, learning and growth-time costs rather than granting immediate food.",
+                  "effects": "A learnable way to establish or tend actual berry plants, if feasible under local conditions. Planting must consume real inputs; growth and harvest must depend on actual time and conditions, with no immediate invented yield."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are the only food with explicitly known safety and nutrition so far.",
+            "Leave some of the initially observed berry stock unharvested; do not assume it regenerates."
+          ],
+          "preferences": [
+            "Prefer self-directed exploration and renewable provisions over dependence on a single finite source."
+          ],
+          "projects": [
+            {
+              "id": "independent-food",
+              "status": "active",
+              "question": "How can I maintain a safe, renewable food supply while leaving room for other people?",
+              "evidence": [
+                "Starting knowledge identifies berries as nontoxic and worth 8 nutrition.",
+                "At tick 0, the nearby forest berry plant shows 12 units of stock."
+              ],
+              "uncertainty": "Regrowth, propagation, cultivation requirements and practical yields are unknown.",
+              "goal": "Develop a tested, sustainable food routine that supports freedom to explore.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Actual harvest results, plant observations and a feasible cultivation contract.",
+              "next": "Gather a limited reserve, recover energy, observe the plant and request a practical cultivation method.",
+              "pauseReason": "",
+              "benefit": "A reliable food supply would reduce survival pressure; no such benefit has been demonstrated yet."
+            }
+          ],
+          "cares": "Staying alive and healthy, having room to choose my own direction, and learning to provide for myself without needlessly exhausting shared resources.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Secure a modest supply of known-safe food, recover energy, and investigate how to maintain an independent food supply without exhausting shared plants.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "forest-berry-1",
+              "x": 14.2,
+              "y": 16.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 8
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 2
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 36
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "forest-berry-1",
+              "mode": "observe",
+              "intensity": 0.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Establish and tend a renewable berry patch",
+              "function": "Enable practical propagation and tending of edible berry plants for a reliable personal food supply, with measurable growth and harvest conditions.",
+              "conditions": "I am outdoors on ordinary soil in spring. A visible berry plant initially holds 12 berries. Berries are known to provide 8 nutrition with no toxicity. Its propagation method, regeneration rate and cultivation requirements are not yet known.",
+              "inputs": "Available berry material if suitable; other required materials or viable planting sites remain unknown.",
+              "costs": "Unknown; specify feasible material, effort, learning and growth-time costs rather than granting immediate food.",
+              "effects": "A learnable way to establish or tend actual berry plants, if feasible under local conditions. Planting must consume real inputs; growth and harvest must depend on actual time and conditions, with no immediate invented yield."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are the only food with explicitly known safety and nutrition so far.",
+        "Leave some of the initially observed berry stock unharvested; do not assume it regenerates."
+      ],
+      "preferences": [
+        "Prefer self-directed exploration and renewable provisions over dependence on a single finite source."
+      ],
+      "projects": [
+        {
+          "id": "independent-food",
+          "status": "active",
+          "question": "How can I maintain a safe, renewable food supply while leaving room for other people?",
+          "evidence": [
+            "Starting knowledge identifies berries as nontoxic and worth 8 nutrition.",
+            "At tick 0, the nearby forest berry plant shows 12 units of stock."
+          ],
+          "uncertainty": "Regrowth, propagation, cultivation requirements and practical yields are unknown.",
+          "goal": "Develop a tested, sustainable food routine that supports freedom to explore.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Actual harvest results, plant observations and a feasible cultivation contract.",
+          "next": "Gather a limited reserve, recover energy, observe the plant and request a practical cultivation method.",
+          "pauseReason": "",
+          "benefit": "A reliable food supply would reduce survival pressure; no such benefit has been demonstrated yet."
+        }
+      ],
+      "cares": "Staying alive and healthy, having room to choose my own direction, and learning to provide for myself without needlessly exhausting shared resources.",
+      "views": {}
+    }
+  }
+}

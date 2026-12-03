@@ -1,0 +1,166 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "22-old-1",
+  "unit": "22",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-231",
+  "actor": "kai",
+  "tick": 144,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b8124b52d628f30cfce1d3c4b4b760c28c98dd194e3e13ca1ff4fe047b28fa82",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 8,
+      "startedAt": "2026-12-03T08:38:54.881Z",
+      "elapsedMs": 14793,
+      "requestSha256": "cb745ea50228772bed5c30f05dce08d5bdc9ec45ea3b63981666e4a9b081f191",
+      "requestBytes": 34421,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Divert immediately to the one visibly stocked berry plant, collect its available berry and eat it to interrupt starvation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-0\\\",\\\"x\\\":130.84,\\\"y\\\":18.71}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Replace the unfinished southern exploration with travel to the berry plant observed with stock 1 at tick 144.\\\",\\\"Starvation has reduced health to 92. The visible berry is an urgent, limited food opportunity, not a dependable supply; reassess after attempting to eat it.\\\",\\\"Current energy is sufficient for the approximately five-unit approach and one gather and eat, absent additional costs or obstacles.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0e569ad7e4f67c29016b112a9f81f087d1b0f968eadeaf047a",
+      "usage": {
+        "inputTokens": 7759,
+        "outputTokens": 422
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "ad124fdb1d0fb02f711067600ff51d6475e08a3da320d57f26261b5c31d31687",
+      "bodyBytes": 122695,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Divert immediately to the one visibly stocked berry plant, collect its available berry and eat it to interrupt starvation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-3-0",
+                  "x": 130.84,
+                  "y": 18.71
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-3-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Replace the unfinished southern exploration with travel to the berry plant observed with stock 1 at tick 144.",
+            "Starvation has reduced health to 92. The visible berry is an urgent, limited food opportunity, not a dependable supply; reassess after attempting to eat it.",
+            "Current energy is sufficient for the approximately five-unit approach and one gather and eat, absent additional costs or obstacles."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Divert immediately to the one visibly stocked berry plant, collect its available berry and eat it to interrupt starvation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-3-0",
+              "x": 130.84,
+              "y": 18.71
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-3-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Replace the unfinished southern exploration with travel to the berry plant observed with stock 1 at tick 144.",
+        "Starvation has reduced health to 92. The visible berry is an urgent, limited food opportunity, not a dependable supply; reassess after attempting to eat it.",
+        "Current energy is sufficient for the approximately five-unit approach and one gather and eat, absent additional costs or obstacles."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

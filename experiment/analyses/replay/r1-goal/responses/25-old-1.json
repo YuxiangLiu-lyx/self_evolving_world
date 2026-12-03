@@ -1,0 +1,54 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "25-old-1",
+  "unit": "25",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-263",
+  "actor": "kai",
+  "tick": 155,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5ec70740176ed60511d425e78622dcac95b6ac2b8ddba6e5a5e9d49e1bccbaa1",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 85,
+      "startedAt": "2026-12-03T09:15:19.220Z",
+      "elapsedMs": 16292,
+      "requestSha256": "62018be3d365daf7a9dcec3d247997572dbdd94e536ee9038a589fec86784738",
+      "requestBytes": 35113,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use the newly mastered low-health search to seek one real berry promptly, eat any berry obtained, and conserve enough energy to continue safely.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-low-health\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":130.25437777,\\\"y\\\":18.42224515,\\\"radius\\\":8,\\\"path\\\":6,\\\"time\\\":10,\\\"energy\\\":12,\\\"reserve\\\":2,\\\"quantity\\\":1,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"lowHealth\\\":true,\\\"minHealth\\\":20,\\\"minTemp\\\":13,\\\"maxTemp\\\":31.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":4}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Visible berry sources are currently empty; replenishment and search success are unknown.\\\",\\\"The search performs actual movement, inspection and gathering; it neither eats nor heals. Stop at health 20 rather than repeatedly attempting a blocked search.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_00c5ba75dc2e1c93016b113327a9dc87d193dd733a42bb0968",
+      "usage": {
+        "inputTokens": 7916,
+        "outputTokens": 576
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "ec14c18bd75c3357435b8411a81f04d349627220e7689d3e46a3234e897fab19",
+      "bodyBytes": 143757,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

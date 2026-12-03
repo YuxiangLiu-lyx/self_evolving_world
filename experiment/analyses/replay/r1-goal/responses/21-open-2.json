@@ -1,0 +1,184 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "21-open-2",
+  "unit": "21",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-212",
+  "actor": "kai",
+  "tick": 131,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9afe7e2e3941e3bb35e8f803f67e77c48cef8aafd4c374df89dc2a0367465c65",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 160,
+      "startedAt": "2026-12-03T09:48:28.076Z",
+      "elapsedMs": 21191,
+      "requestSha256": "9afe7e2e3941e3bb35e8f803f67e77c48cef8aafd4c374df89dc2a0367465c65",
+      "requestBytes": 35796,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Avoid imminent starvation by reaching the nearest remembered stocked root plant and, if gathering succeeds, testing one small meal. This is an uncertain emergency food trial, not an assumption that roots are safe.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-5-0\\\",\\\"x\\\":126.37,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-5-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"At tick 131 health is 100, satiety 10.1, energy 11.11, and inventory is empty; nearby visible food plants have no stock.\\\",\\\"The root plant at 126.37,16.12 had four units when seen at tick 10; its current stock is unknown.\\\",\\\"Root nutrition and toxicity are unknown. One-unit consumption is an emergency physical trial given the dwindling hunger margin; reassess its actual effects before eating more.\\\"],\\\"preferences\\\":[\\\"Prefer established safe berries when actually available; do not mistake old stock observations for current supplies.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0dc3c6d2577ee391016b113aec83e887d2831e9c21b8e94905",
+      "usage": {
+        "inputTokens": 8085,
+        "outputTokens": 613
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "a2cae50130b29eda2985980f167e26dbbf13361eadbdfd16c6d4077b95f85737",
+      "bodyBytes": 149791,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Avoid imminent starvation by reaching the nearest remembered stocked root plant and, if gathering succeeds, testing one small meal. This is an uncertain emergency food trial, not an assumption that roots are safe.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-5-0",
+                  "x": 126.37,
+                  "y": 16.12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-5-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "At tick 131 health is 100, satiety 10.1, energy 11.11, and inventory is empty; nearby visible food plants have no stock.",
+            "The root plant at 126.37,16.12 had four units when seen at tick 10; its current stock is unknown.",
+            "Root nutrition and toxicity are unknown. One-unit consumption is an emergency physical trial given the dwindling hunger margin; reassess its actual effects before eating more."
+          ],
+          "preferences": [
+            "Prefer established safe berries when actually available; do not mistake old stock observations for current supplies."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Avoid imminent starvation by reaching the nearest remembered stocked root plant and, if gathering succeeds, testing one small meal. This is an uncertain emergency food trial, not an assumption that roots are safe.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-5-0",
+              "x": 126.37,
+              "y": 16.12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-5-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "At tick 131 health is 100, satiety 10.1, energy 11.11, and inventory is empty; nearby visible food plants have no stock.",
+        "The root plant at 126.37,16.12 had four units when seen at tick 10; its current stock is unknown.",
+        "Root nutrition and toxicity are unknown. One-unit consumption is an emergency physical trial given the dwindling hunger margin; reassess its actual effects before eating more."
+      ],
+      "preferences": [
+        "Prefer established safe berries when actually available; do not mistake old stock observations for current supplies."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

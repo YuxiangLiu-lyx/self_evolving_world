@@ -1,0 +1,246 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "01-open-nolean-2",
+  "unit": "1",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-55",
+  "actor": "ivo",
+  "tick": 17,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 152,
+      "startedAt": "2026-12-03T09:45:17.927Z",
+      "elapsedMs": 23869,
+      "requestSha256": "4417d7812c3d3c336c34dd1ff203617fb6b5453764688e442407c427a8881620",
+      "requestBytes": 33332,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Collect a small hazelnut sample without eating it, maintain safe food and energy reserves, and seek a practical way to assess unfamiliar food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"x\\\":15.9,\\\"y\\\":14.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":83}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Assess unfamiliar food samples\\\",\\\"function\\\":\\\"Provide a physically grounded way to investigate whether an owned unfamiliar food sample is safe to eat and nutritionally useful, reporting only properties that the available method can actually establish.\\\",\\\"conditions\\\":\\\"I know berries have nutrition 8 and toxicity 0. Nearby hazelnuts have only been visually observed by me; their nutritional and toxicity properties are unknown. I want to avoid eating unknown food merely to discover whether it is harmful.\\\",\\\"inputs\\\":\\\"A small owned hazelnut sample, if collection succeeds. Any further required tools, materials or prerequisites must be identified rather than assumed available.\\\",\\\"costs\\\":\\\"Method, time, equipment and sample costs are unknown. Prefer a low-risk approach; disclose limitations and any unavoidable exposure before use.\\\",\\\"effects\\\":\\\"Enable an actual assessment or preparation-and-test procedure with evidence and explicit uncertainty, if feasible. Do not infer safety from a name or appearance, grant facts without testing, or automatically consume the sample.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The hazelnut observation established visible plant state, not food safety.\\\",\\\"Keep the unfamiliar sample uneaten pending a suitable method. The request outcome will determine the next investigation.\\\"],\\\"preferences\\\":[\\\"Keep a modest known-safe food reserve.\\\",\\\"Prefer informative, low-risk physical trials over unsupported food assumptions.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy, learn through evidence, and build practical ways to make daily life safer and more interesting for myself and others.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0d8832fcf28c52df016b113a2e7f9087d18926ca6f2fb4520f",
+      "usage": {
+        "inputTokens": 7545,
+        "outputTokens": 762
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "bcc48a0b905a0b521f22db559d959a311e2e6cf6961c9db92196a8f6ea8e4966",
+      "bodyBytes": 214635,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Collect a small hazelnut sample without eating it, maintain safe food and energy reserves, and seek a practical way to assess unfamiliar food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-nuts",
+                  "x": 15.9,
+                  "y": 14.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 83
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Assess unfamiliar food samples",
+                  "function": "Provide a physically grounded way to investigate whether an owned unfamiliar food sample is safe to eat and nutritionally useful, reporting only properties that the available method can actually establish.",
+                  "conditions": "I know berries have nutrition 8 and toxicity 0. Nearby hazelnuts have only been visually observed by me; their nutritional and toxicity properties are unknown. I want to avoid eating unknown food merely to discover whether it is harmful.",
+                  "inputs": "A small owned hazelnut sample, if collection succeeds. Any further required tools, materials or prerequisites must be identified rather than assumed available.",
+                  "costs": "Method, time, equipment and sample costs are unknown. Prefer a low-risk approach; disclose limitations and any unavoidable exposure before use.",
+                  "effects": "Enable an actual assessment or preparation-and-test procedure with evidence and explicit uncertainty, if feasible. Do not infer safety from a name or appearance, grant facts without testing, or automatically consume the sample."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The hazelnut observation established visible plant state, not food safety.",
+            "Keep the unfamiliar sample uneaten pending a suitable method. The request outcome will determine the next investigation."
+          ],
+          "preferences": [
+            "Keep a modest known-safe food reserve.",
+            "Prefer informative, low-risk physical trials over unsupported food assumptions."
+          ],
+          "projects": [],
+          "cares": "Stay healthy, learn through evidence, and build practical ways to make daily life safer and more interesting for myself and others.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Collect a small hazelnut sample without eating it, maintain safe food and energy reserves, and seek a practical way to assess unfamiliar food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-nuts",
+              "x": 15.9,
+              "y": 14.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 83
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Assess unfamiliar food samples",
+              "function": "Provide a physically grounded way to investigate whether an owned unfamiliar food sample is safe to eat and nutritionally useful, reporting only properties that the available method can actually establish.",
+              "conditions": "I know berries have nutrition 8 and toxicity 0. Nearby hazelnuts have only been visually observed by me; their nutritional and toxicity properties are unknown. I want to avoid eating unknown food merely to discover whether it is harmful.",
+              "inputs": "A small owned hazelnut sample, if collection succeeds. Any further required tools, materials or prerequisites must be identified rather than assumed available.",
+              "costs": "Method, time, equipment and sample costs are unknown. Prefer a low-risk approach; disclose limitations and any unavoidable exposure before use.",
+              "effects": "Enable an actual assessment or preparation-and-test procedure with evidence and explicit uncertainty, if feasible. Do not infer safety from a name or appearance, grant facts without testing, or automatically consume the sample."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The hazelnut observation established visible plant state, not food safety.",
+        "Keep the unfamiliar sample uneaten pending a suitable method. The request outcome will determine the next investigation."
+      ],
+      "preferences": [
+        "Keep a modest known-safe food reserve.",
+        "Prefer informative, low-risk physical trials over unsupported food assumptions."
+      ],
+      "projects": [],
+      "cares": "Stay healthy, learn through evidence, and build practical ways to make daily life safer and more interesting for myself and others.",
+      "views": {}
+    }
+  }
+}

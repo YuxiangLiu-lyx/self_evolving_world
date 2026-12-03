@@ -1,0 +1,218 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "39-open-1",
+  "unit": "39",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-248",
+  "actor": "wren",
+  "tick": 151,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "46f775c6915f69755f35cc97fd6d37efd51bc2a11fb1f655efbc208d43b77f99",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 107,
+      "startedAt": "2026-12-03T09:24:42.434Z",
+      "elapsedMs": 22778,
+      "requestSha256": "46f775c6915f69755f35cc97fd6d37efd51bc2a11fb1f655efbc208d43b77f99",
+      "requestBytes": 35701,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover energy, then search the less-explored southeastern area for berries already known to be safe, keeping firm travel and energy reserves.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":130,\\\"y\\\":26,\\\"radius\\\":8,\\\"path\\\":14,\\\"time\\\":32,\\\"energy\\\":28,\\\"reserve\\\":10,\\\"quantity\\\":10}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The completed southern root search collected nothing; the locally observed root and plum sources are empty.\\\",\\\"Berries have personally recorded nutrition 8 and toxicity zero. The proposed search does not assume that any ripe berries exist.\\\",\\\"If the search produces no food, the inventory guard returns control for reassessment rather than repeating an exhausted search.\\\"],\\\"preferences\\\":[\\\"Prioritize safe food and energy reserves over experimental work.\\\",\\\"Explore new ground rather than repeatedly visiting recently depleted plants.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0856d1af3fbe0091016b11355ae88087d19836a7b4fb654373",
+      "usage": {
+        "inputTokens": 8120,
+        "outputTokens": 661
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "598306e8b93111ca43fff9925e5cd44f08ba30e77477c9c1edcd8f3b98693074",
+      "bodyBytes": 156726,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover energy, then search the less-explored southeastern area for berries already known to be safe, keeping firm travel and energy reserves.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 130,
+                  "y": 26,
+                  "radius": 8,
+                  "path": 14,
+                  "time": 32,
+                  "energy": 28,
+                  "reserve": 10,
+                  "quantity": 10
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The completed southern root search collected nothing; the locally observed root and plum sources are empty.",
+            "Berries have personally recorded nutrition 8 and toxicity zero. The proposed search does not assume that any ripe berries exist.",
+            "If the search produces no food, the inventory guard returns control for reassessment rather than repeating an exhausted search."
+          ],
+          "preferences": [
+            "Prioritize safe food and energy reserves over experimental work.",
+            "Explore new ground rather than repeatedly visiting recently depleted plants."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover energy, then search the less-explored southeastern area for berries already known to be safe, keeping firm travel and energy reserves.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 130,
+              "y": 26,
+              "radius": 8,
+              "path": 14,
+              "time": 32,
+              "energy": 28,
+              "reserve": 10,
+              "quantity": 10
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The completed southern root search collected nothing; the locally observed root and plum sources are empty.",
+        "Berries have personally recorded nutrition 8 and toxicity zero. The proposed search does not assume that any ripe berries exist.",
+        "If the search produces no food, the inventory guard returns control for reassessment rather than repeating an exhausted search."
+      ],
+      "preferences": [
+        "Prioritize safe food and energy reserves over experimental work.",
+        "Explore new ground rather than repeatedly visiting recently depleted plants."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

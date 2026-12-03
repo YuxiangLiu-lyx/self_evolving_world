@@ -1,0 +1,252 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "07-old-2",
+  "unit": "7",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex23",
+  "call": "ordinary-149",
+  "actor": "kai",
+  "tick": 60,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 172,
+      "startedAt": "2026-12-03T09:52:50.839Z",
+      "elapsedMs": 34847,
+      "requestSha256": "121fb422669e5012eb5b7fa2b355a61868565af10eda5b347626c9e38e8ac2f3",
+      "requestBytes": 43862,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Monitor the completed berry sowing through several ordinary growth intervals while maintaining food and energy reserves.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-36-kai-397\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"propagate-from-seed\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\",\\\"target\\\":\\\"sowing-57-kai-643\\\",\\\"x\\\":17.5,\\\"y\\\":6.86}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":90},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inspect the existing patch by its exact identity; its reserved surface is not evidence that the completed sowing failed.\\\",\\\"Darkness can stall establishment. A sown patch is not yet an established plant or a food supply.\\\",\\\"Do not eat the unverified hazelnut kernel.\\\"],\\\"preferences\\\":[\\\"Preserve health and enough energy for subsequent work.\\\",\\\"Prefer repeated observations over assuming seed viability or growth.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"berry-propagation-trial\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?\\\",\\\"evidence\\\":[\\\"Learned propagate-from-seed at tick 40 and extracted one seed lot at tick 44.\\\",\\\"Sowing work completed at tick 58, producing patch sowing-57-kai-643 at 17.5,6.86.\\\",\\\"At tick 60 the visible patch was sown with nothing emerged, establishment 0 and stock 0; local light was 0.\\\"],\\\"uncertainty\\\":\\\"Seed viability, emergence, establishment and eventual fruit production remain unverified. The site-only inspection reported an overlap at the now-reserved patch.\\\",\\\"goal\\\":\\\"Monitor one actual planting trial while maintaining personal food reserves.\\\",\\\"completedSteps\\\":[\\\"Learned propagation interface\\\",\\\"Extracted one seed lot\\\",\\\"Inspected initial site\\\",\\\"Completed two-phase sowing\\\"],\\\"outputs\\\":[\\\"Sown patch sowing-57-kai-643\\\",\\\"Observed no emergence at tick 60\\\"],\\\"missing\\\":\\\"Observed emergence, establishment and fruit production.\\\",\\\"next\\\":\\\"Inspect the exact patch repeatedly after ordinary elapsed time, maintaining food and energy between observations.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The trial has produced a real sown patch and baseline observations, but no additional food yet.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0cfba3ca3ab8fa9e016b113bf3bce487d1a12ca93c9974e4cd",
+      "usage": {
+        "inputTokens": 10414,
+        "outputTokens": 1035
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c9d260e172a11fa315cc9c47bf316f78aac066623e9be6f8e22812f8bf80fdc1",
+      "bodyBytes": 235122,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Monitor the completed berry sowing through several ordinary growth intervals while maintaining food and energy reserves.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-36-kai-397",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "propagate-from-seed",
+                "args": {
+                  "mode": "inspect",
+                  "target": "sowing-57-kai-643",
+                  "x": 17.5,
+                  "y": 6.86
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 4,
+          "until": {
+            "path": "self.health",
+            "comparison": "lt",
+            "value": 90
+          },
+          "interrupts": [],
+          "notes": [
+            "Inspect the existing patch by its exact identity; its reserved surface is not evidence that the completed sowing failed.",
+            "Darkness can stall establishment. A sown patch is not yet an established plant or a food supply.",
+            "Do not eat the unverified hazelnut kernel."
+          ],
+          "preferences": [
+            "Preserve health and enough energy for subsequent work.",
+            "Prefer repeated observations over assuming seed viability or growth."
+          ],
+          "projects": [
+            {
+              "id": "berry-propagation-trial",
+              "status": "active",
+              "question": "Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?",
+              "evidence": [
+                "Learned propagate-from-seed at tick 40 and extracted one seed lot at tick 44.",
+                "Sowing work completed at tick 58, producing patch sowing-57-kai-643 at 17.5,6.86.",
+                "At tick 60 the visible patch was sown with nothing emerged, establishment 0 and stock 0; local light was 0."
+              ],
+              "uncertainty": "Seed viability, emergence, establishment and eventual fruit production remain unverified. The site-only inspection reported an overlap at the now-reserved patch.",
+              "goal": "Monitor one actual planting trial while maintaining personal food reserves.",
+              "completedSteps": [
+                "Learned propagation interface",
+                "Extracted one seed lot",
+                "Inspected initial site",
+                "Completed two-phase sowing"
+              ],
+              "outputs": [
+                "Sown patch sowing-57-kai-643",
+                "Observed no emergence at tick 60"
+              ],
+              "missing": "Observed emergence, establishment and fruit production.",
+              "next": "Inspect the exact patch repeatedly after ordinary elapsed time, maintaining food and energy between observations.",
+              "pauseReason": "",
+              "benefit": "The trial has produced a real sown patch and baseline observations, but no additional food yet."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Monitor the completed berry sowing through several ordinary growth intervals while maintaining food and energy reserves.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-36-kai-397",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "propagate-from-seed",
+            "args": {
+              "mode": "inspect",
+              "target": "sowing-57-kai-643",
+              "x": 17.5,
+              "y": 6.86
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 4,
+      "until": {
+        "path": "self.health",
+        "comparison": "lt",
+        "value": 90
+      },
+      "interrupts": [],
+      "notes": [
+        "Inspect the existing patch by its exact identity; its reserved surface is not evidence that the completed sowing failed.",
+        "Darkness can stall establishment. A sown patch is not yet an established plant or a food supply.",
+        "Do not eat the unverified hazelnut kernel."
+      ],
+      "preferences": [
+        "Preserve health and enough energy for subsequent work.",
+        "Prefer repeated observations over assuming seed viability or growth."
+      ],
+      "projects": [
+        {
+          "id": "berry-propagation-trial",
+          "status": "active",
+          "question": "Can seeds from a locally harvested berry establish a new shared berry plant on suitable open soil?",
+          "evidence": [
+            "Learned propagate-from-seed at tick 40 and extracted one seed lot at tick 44.",
+            "Sowing work completed at tick 58, producing patch sowing-57-kai-643 at 17.5,6.86.",
+            "At tick 60 the visible patch was sown with nothing emerged, establishment 0 and stock 0; local light was 0."
+          ],
+          "uncertainty": "Seed viability, emergence, establishment and eventual fruit production remain unverified. The site-only inspection reported an overlap at the now-reserved patch.",
+          "goal": "Monitor one actual planting trial while maintaining personal food reserves.",
+          "completedSteps": [
+            "Learned propagation interface",
+            "Extracted one seed lot",
+            "Inspected initial site",
+            "Completed two-phase sowing"
+          ],
+          "outputs": [
+            "Sown patch sowing-57-kai-643",
+            "Observed no emergence at tick 60"
+          ],
+          "missing": "Observed emergence, establishment and fruit production.",
+          "next": "Inspect the exact patch repeatedly after ordinary elapsed time, maintaining food and energy between observations.",
+          "pauseReason": "",
+          "benefit": "The trial has produced a real sown patch and baseline observations, but no additional food yet."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

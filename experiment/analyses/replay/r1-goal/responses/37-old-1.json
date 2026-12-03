@@ -1,0 +1,244 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "37-old-1",
+  "unit": "37",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex16",
+  "call": "ordinary-359",
+  "actor": "kai",
+  "tick": 265,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b63e39dca7275e03c0e5833fbac4b926e502153e7a16dfb87d491a545a95efd8",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 87,
+      "startedAt": "2026-12-03T09:15:49.126Z",
+      "elapsedMs": 22001,
+      "requestSha256": "99f4655f5c2f29bb84b0631efb5a1c89f6a965600ce331a601d5064c96bd3fcd",
+      "requestBytes": 35001,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Approach the hazelnuts from the south without crowding Sol, gather a small reserve, then take a quiet pause.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":9.1,\\\"y\\\":16.4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":8.9,\\\"y\\\":15.85}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-hazelnut-1\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"message\\\",\\\"args\\\":{\\\"recipient\\\":\\\"sol\\\",\\\"text\\\":\\\"My first approach to the hazelnuts was blocked, so I'm trying the south side rather than crowding your spot. I plan to take three; the patch last showed eight. I'd enjoy hearing what you noticed while studying the mat, whenever you feel like sharing.\\\",\\\"urgency\\\":\\\"ordinary\\\",\\\"subject\\\":\\\"A little space and quiet company\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The failed approach reported goal-overlap; it did not establish that every route is blocked.\\\",\\\"Use explicit southern waypoints rather than the target's automatically selected approach point.\\\",\\\"Current inventory is empty; gathering has not yet succeeded. Leave nearby wildlife alone.\\\"],\\\"preferences\\\":[\\\"Keep a modest food reserve without exhausting shared plants.\\\",\\\"Respect other people's space and welcome unhurried company.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_05766368bff1872c016b113345a44087d19230c9653eb4fd32",
+      "usage": {
+        "inputTokens": 7786,
+        "outputTokens": 699
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "0192288bc9687b9174b35e860fe6575390621af572c1a44dc6676da233d90327",
+      "bodyBytes": 174783,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Approach the hazelnuts from the south without crowding Sol, gather a small reserve, then take a quiet pause.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 9.1,
+                  "y": 16.4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 8.9,
+                  "y": 15.85
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-hazelnut-1",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 8
+              }
+            },
+            {
+              "action": {
+                "interface": "message",
+                "args": {
+                  "recipient": "sol",
+                  "text": "My first approach to the hazelnuts was blocked, so I'm trying the south side rather than crowding your spot. I plan to take three; the patch last showed eight. I'd enjoy hearing what you noticed while studying the mat, whenever you feel like sharing.",
+                  "urgency": "ordinary",
+                  "subject": "A little space and quiet company"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The failed approach reported goal-overlap; it did not establish that every route is blocked.",
+            "Use explicit southern waypoints rather than the target's automatically selected approach point.",
+            "Current inventory is empty; gathering has not yet succeeded. Leave nearby wildlife alone."
+          ],
+          "preferences": [
+            "Keep a modest food reserve without exhausting shared plants.",
+            "Respect other people's space and welcome unhurried company."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Approach the hazelnuts from the south without crowding Sol, gather a small reserve, then take a quiet pause.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 9.1,
+              "y": 16.4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 8.9,
+              "y": 15.85
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-hazelnut-1",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 8
+          }
+        },
+        {
+          "action": {
+            "interface": "message",
+            "args": {
+              "recipient": "sol",
+              "text": "My first approach to the hazelnuts was blocked, so I'm trying the south side rather than crowding your spot. I plan to take three; the patch last showed eight. I'd enjoy hearing what you noticed while studying the mat, whenever you feel like sharing.",
+              "urgency": "ordinary",
+              "subject": "A little space and quiet company"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The failed approach reported goal-overlap; it did not establish that every route is blocked.",
+        "Use explicit southern waypoints rather than the target's automatically selected approach point.",
+        "Current inventory is empty; gathering has not yet succeeded. Leave nearby wildlife alone."
+      ],
+      "preferences": [
+        "Keep a modest food reserve without exhausting shared plants.",
+        "Respect other people's space and welcome unhurried company."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

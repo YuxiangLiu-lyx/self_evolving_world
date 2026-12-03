@@ -1,0 +1,308 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "03-open-2",
+  "unit": "3",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex19",
+  "call": "ordinary-87",
+  "actor": "moss",
+  "tick": 31,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 224,
+      "startedAt": "2026-12-03T10:15:04.174Z",
+      "elapsedMs": 22198,
+      "requestSha256": "18b8a48f2f83b2a1d6b32f8c82ea8d5d06c864bb9c9b65746b5e079b26f1997a",
+      "requestBytes": 45466,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Recover briefly, eat a known root, then assess and collect one stone and study the thin-slice trial before attempting food preparation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-2-moss-11\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"x\\\":11,\\\"y\\\":20.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"cutting-edge-assessment\\\",\\\"args\\\":{\\\"mode\\\":\\\"select\\\",\\\"sourceId\\\":\\\"start-2-stone\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"thin-slice-food-drying-trial\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Navigate to the stone's interaction area, not its occupied centre.\\\",\\\"Selection reports source properties but does not gather or shape anything. Inspect the actual acquired item before preparing food.\\\",\\\"No food preparation or safety conclusion is authorized by this plan.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"thin-slice-feasibility\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?\\\",\\\"evidence\\\":[\\\"At tick 31 I personally mastered cutting-edge-assessment through study.\\\",\\\"Its contract permits a paid source selection assessment and carried-item inspection; shaping is refused.\\\",\\\"The contact model describes intact unworn whole stone as hardness 8 with edge radius 0.000125; this source and any acquired unit have not yet been assessed.\\\",\\\"The thin-slice trial requires four study rounds and independently checks the carried edge. Inspection cannot measure water content.\\\"],\\\"uncertainty\\\":\\\"No suitable owned stone has yet been demonstrated. Drying, preservation and safety remain unverified.\\\",\\\"goal\\\":\\\"Learn the trial and establish its actual tool and placement requirements at tolerable risk.\\\",\\\"completedSteps\\\":[\\\"Requested a feasible cutting-edge assessment method.\\\",\\\"Mastered cutting-edge-assessment at tick 31.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"Paid source assessment, owned stone and its inspection, trial mastery, and feasible clear placement.\\\",\\\"next\\\":\\\"Assess the reachable stone source, gather one unit, and study the thin-slice trial; inspect the acquired unit before preparation.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Provides a route to an evidence-based prepared-root comparison without claiming that whole-root exposure establishes drying.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_07b4a6af3af80c95016b114128ad9887d2bbe55730ec2a9d43",
+      "usage": {
+        "inputTokens": 10338,
+        "outputTokens": 888
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "603900ab46c12eefa1f66d1310cbace8158a7d9708a903e01b296e697cda9d42",
+      "bodyBytes": 251152,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover briefly, eat a known root, then assess and collect one stone and study the thin-slice trial before attempting food preparation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-2-moss-11",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-stone",
+                  "x": 11,
+                  "y": 20.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "cutting-edge-assessment",
+                "args": {
+                  "mode": "select",
+                  "sourceId": "start-2-stone"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-stone",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "thin-slice-food-drying-trial"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 8
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Navigate to the stone's interaction area, not its occupied centre.",
+            "Selection reports source properties but does not gather or shape anything. Inspect the actual acquired item before preparing food.",
+            "No food preparation or safety conclusion is authorized by this plan."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "thin-slice-feasibility",
+              "status": "active",
+              "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+              "evidence": [
+                "At tick 31 I personally mastered cutting-edge-assessment through study.",
+                "Its contract permits a paid source selection assessment and carried-item inspection; shaping is refused.",
+                "The contact model describes intact unworn whole stone as hardness 8 with edge radius 0.000125; this source and any acquired unit have not yet been assessed.",
+                "The thin-slice trial requires four study rounds and independently checks the carried edge. Inspection cannot measure water content."
+              ],
+              "uncertainty": "No suitable owned stone has yet been demonstrated. Drying, preservation and safety remain unverified.",
+              "goal": "Learn the trial and establish its actual tool and placement requirements at tolerable risk.",
+              "completedSteps": [
+                "Requested a feasible cutting-edge assessment method.",
+                "Mastered cutting-edge-assessment at tick 31."
+              ],
+              "outputs": [],
+              "missing": "Paid source assessment, owned stone and its inspection, trial mastery, and feasible clear placement.",
+              "next": "Assess the reachable stone source, gather one unit, and study the thin-slice trial; inspect the acquired unit before preparation.",
+              "pauseReason": "",
+              "benefit": "Provides a route to an evidence-based prepared-root comparison without claiming that whole-root exposure establishes drying."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover briefly, eat a known root, then assess and collect one stone and study the thin-slice trial before attempting food preparation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-2-moss-11",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-stone",
+              "x": 11,
+              "y": 20.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "cutting-edge-assessment",
+            "args": {
+              "mode": "select",
+              "sourceId": "start-2-stone"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-stone",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "thin-slice-food-drying-trial"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 8
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Navigate to the stone's interaction area, not its occupied centre.",
+        "Selection reports source properties but does not gather or shape anything. Inspect the actual acquired item before preparing food.",
+        "No food preparation or safety conclusion is authorized by this plan."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "thin-slice-feasibility",
+          "status": "active",
+          "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+          "evidence": [
+            "At tick 31 I personally mastered cutting-edge-assessment through study.",
+            "Its contract permits a paid source selection assessment and carried-item inspection; shaping is refused.",
+            "The contact model describes intact unworn whole stone as hardness 8 with edge radius 0.000125; this source and any acquired unit have not yet been assessed.",
+            "The thin-slice trial requires four study rounds and independently checks the carried edge. Inspection cannot measure water content."
+          ],
+          "uncertainty": "No suitable owned stone has yet been demonstrated. Drying, preservation and safety remain unverified.",
+          "goal": "Learn the trial and establish its actual tool and placement requirements at tolerable risk.",
+          "completedSteps": [
+            "Requested a feasible cutting-edge assessment method.",
+            "Mastered cutting-edge-assessment at tick 31."
+          ],
+          "outputs": [],
+          "missing": "Paid source assessment, owned stone and its inspection, trial mastery, and feasible clear placement.",
+          "next": "Assess the reachable stone source, gather one unit, and study the thin-slice trial; inspect the acquired unit before preparation.",
+          "pauseReason": "",
+          "benefit": "Provides a route to an evidence-based prepared-root comparison without claiming that whole-root exposure establishes drying."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

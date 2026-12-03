@@ -1,0 +1,246 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "31-open-1",
+  "unit": "31",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-15",
+  "actor": "ivo",
+  "tick": 120,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 109,
+      "startedAt": "2026-12-03T09:25:41.317Z",
+      "elapsedMs": 25326,
+      "requestSha256": "b929e45662b7136a7c627d9147d4535ec34457e98722cf391a2a9da1222ffd1f",
+      "requestBytes": 33310,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Keep an unhurried, well-fed interval, use the older berries first, and replenish a modest reserve from the fuller nearby bush.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-52-ivo-614\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-1\\\",\\\"x\\\":19.34,\\\"y\\\":15.81}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-1\\\",\\\"quantity\\\":8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I like the lantern's welcome. In my imagined sequel, the traveler sat quietly until the stars appeared; nobody asked the silence to become anything else.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":45,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The eastern berry bush visibly holds twenty units at tick 120; gathering eight would leave twelve if its stock remains unchanged.\\\",\\\"Rest has recently recovered zero energy at the current energy cap; these intervals are quiet time, not a claim of further recovery.\\\",\\\"Reassess the food reserve and surroundings after this interval.\\\"],\\\"preferences\\\":[\\\"Use older owned food before gathering more.\\\",\\\"Keep a modest reserve and leave food available for others.\\\",\\\"Allow quiet time without requiring it to produce happiness.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, living unhurriedly, and leaving room for others to meet their needs.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_046ea65bfc443777016b113595d62087d2901c23c3318e5e62",
+      "usage": {
+        "inputTokens": 7529,
+        "outputTokens": 775
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "a6473beed258a7ed71e8092154634a426888d9f5aa3fe4cd46dbfda4121887d7",
+      "bodyBytes": 183235,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Keep an unhurried, well-fed interval, use the older berries first, and replenish a modest reserve from the fuller nearby bush.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-52-ivo-614",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-0-1",
+                  "x": 19.34,
+                  "y": 15.81
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-0-1",
+                  "quantity": 8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I like the lantern's welcome. In my imagined sequel, the traveler sat quietly until the stars appeared; nobody asked the silence to become anything else."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 45,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The eastern berry bush visibly holds twenty units at tick 120; gathering eight would leave twelve if its stock remains unchanged.",
+            "Rest has recently recovered zero energy at the current energy cap; these intervals are quiet time, not a claim of further recovery.",
+            "Reassess the food reserve and surroundings after this interval."
+          ],
+          "preferences": [
+            "Use older owned food before gathering more.",
+            "Keep a modest reserve and leave food available for others.",
+            "Allow quiet time without requiring it to produce happiness."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, living unhurriedly, and leaving room for others to meet their needs.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Keep an unhurried, well-fed interval, use the older berries first, and replenish a modest reserve from the fuller nearby bush.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-52-ivo-614",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-0-1",
+              "x": 19.34,
+              "y": 15.81
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-0-1",
+              "quantity": 8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I like the lantern's welcome. In my imagined sequel, the traveler sat quietly until the stars appeared; nobody asked the silence to become anything else."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 45,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The eastern berry bush visibly holds twenty units at tick 120; gathering eight would leave twelve if its stock remains unchanged.",
+        "Rest has recently recovered zero energy at the current energy cap; these intervals are quiet time, not a claim of further recovery.",
+        "Reassess the food reserve and surroundings after this interval."
+      ],
+      "preferences": [
+        "Use older owned food before gathering more.",
+        "Keep a modest reserve and leave food available for others.",
+        "Allow quiet time without requiring it to produce happiness."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, living unhurriedly, and leaving room for others to meet their needs.",
+      "views": {}
+    }
+  }
+}

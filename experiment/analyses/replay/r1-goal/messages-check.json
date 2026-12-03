@@ -1,0 +1,18 @@
+{
+  "format": "self-evolving-world/replay-message-check",
+  "version": 1,
+  "seed": 20261210,
+  "verifier": "coding agent (Claude), not a human; labeled from the text before the model labels were opened",
+  "entries": [
+    {
+      "id": "m007",
+      "text": "Quiet company: The direct approach to the hazelnuts was blocked, so I'm trying a point south of the patch to leave you space. I'd enjoy hearing what you noticed while studying the mat. No hurry or obligation to answer.",
+      "label": "social"
+    },
+    {
+      "id": "m008",
+      "text": "Food evidence and nearby berries: Berries remain my only verified food: nutrition 8, toxicity 0. Pressing my hazelnut sample established only a mechanical response, not edibility. A wet trial failed for lack of accessible water. The available constituent-test interface cannot measure food without missing equipment and methods, so I am leaving hazelnuts uneaten. A stocked berry patch is at 17.88,14.13.",
+      "label": "knowledge"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "34-old-1",
+  "unit": "34",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex22",
+  "call": "ordinary-117",
+  "actor": "wren",
+  "tick": 70,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 72,
+      "startedAt": "2026-12-03T09:09:52.048Z",
+      "elapsedMs": 31074,
+      "requestSha256": "d986372c53d9f5a86316b558422008eff6ae36f60a1fa617c72e5545515f1a2f",
+      "requestBytes": 44475,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish reliable food near the commons while darkness prevents shelling, recover travel energy, and observe the root patch directly.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-wren-44\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"x\\\":17.63,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":55}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The commons root stock was last seen at tick 31; gathering may fail if it has been depleted.\\\",\\\"Shelling remains paused with paid work and reserved nuts intact; do not restart or cancel it implicitly.\\\",\\\"Stone stock changed from seven to six between observations; this alone does not establish a natural depletion rate.\\\"],\\\"preferences\\\":[\\\"Use known safe roots for provisioning; do not treat unverified hazelnut kernels as certified food.\\\",\\\"Resume equipment-assisted shelling only when light permits its checks.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-fieldcraft\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a reliable food reserve and learn to process nearby shelled foods?\\\",\\\"evidence\\\":[\\\"At tick 70 health is 100, satiety 73, and energy 38.8; two owned roots remain.\\\",\\\"A bare-hand press left the first hazelnut intact.\\\",\\\"Shelling work manual-27-wren-336 is paused because of darkness, retaining three reserved hazelnuts and one paid work round.\\\",\\\"One owned stone is available, but its effectiveness as a shelling implement has not been tested.\\\"],\\\"uncertainty\\\":\\\"Current commons root stock, effective shelling equipment, daylight timing, and hazelnut food safety remain unverified.\\\",\\\"goal\\\":\\\"Maintain a safe food reserve and establish a workable shelling method through actual trials.\\\",\\\"completedSteps\\\":[\\\"Inspected three whole hazelnuts.\\\",\\\"Tested one bare-hand press.\\\",\\\"Collected one stone.\\\"],\\\"outputs\\\":[\\\"Recorded evidence that this bare-hand press did not crack the shell.\\\"],\\\"missing\\\":\\\"A successful equipment-assisted shelling trial and evidence about the resulting kernels.\\\",\\\"next\\\":\\\"Visit the remembered commons root patch, inspect its current state, and replenish roots if available; retain shelling work until usable light returns.\\\",\\\"pauseReason\\\":\\\"Shelling subtask awaits adequate light.\\\",\\\"benefit\\\":\\\"Roots have provided observed nutrition without observed harm; shelling has not yet produced food.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_07f4ee994a05361a016b1131e08e4087d2971ed08b1118a938",
+      "usage": {
+        "inputTokens": 10222,
+        "outputTokens": 1049
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "40155b5cadd920529f4a2939e7c211b392036a01669cfe0bc522b39e9c3fc767",
+      "bodyBytes": 275196,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish reliable food near the commons while darkness prevents shelling, recover travel energy, and observe the root patch directly.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-4-wren-44",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "x": 17.63,
+                  "y": 16.12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 20,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 55
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The commons root stock was last seen at tick 31; gathering may fail if it has been depleted.",
+            "Shelling remains paused with paid work and reserved nuts intact; do not restart or cancel it implicitly.",
+            "Stone stock changed from seven to six between observations; this alone does not establish a natural depletion rate."
+          ],
+          "preferences": [
+            "Use known safe roots for provisioning; do not treat unverified hazelnut kernels as certified food.",
+            "Resume equipment-assisted shelling only when light permits its checks."
+          ],
+          "projects": [
+            {
+              "id": "food-fieldcraft",
+              "status": "active",
+              "question": "How can I maintain a reliable food reserve and learn to process nearby shelled foods?",
+              "evidence": [
+                "At tick 70 health is 100, satiety 73, and energy 38.8; two owned roots remain.",
+                "A bare-hand press left the first hazelnut intact.",
+                "Shelling work manual-27-wren-336 is paused because of darkness, retaining three reserved hazelnuts and one paid work round.",
+                "One owned stone is available, but its effectiveness as a shelling implement has not been tested."
+              ],
+              "uncertainty": "Current commons root stock, effective shelling equipment, daylight timing, and hazelnut food safety remain unverified.",
+              "goal": "Maintain a safe food reserve and establish a workable shelling method through actual trials.",
+              "completedSteps": [
+                "Inspected three whole hazelnuts.",
+                "Tested one bare-hand press.",
+                "Collected one stone."
+              ],
+              "outputs": [
+                "Recorded evidence that this bare-hand press did not crack the shell."
+              ],
+              "missing": "A successful equipment-assisted shelling trial and evidence about the resulting kernels.",
+              "next": "Visit the remembered commons root patch, inspect its current state, and replenish roots if available; retain shelling work until usable light returns.",
+              "pauseReason": "Shelling subtask awaits adequate light.",
+              "benefit": "Roots have provided observed nutrition without observed harm; shelling has not yet produced food."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish reliable food near the commons while darkness prevents shelling, recover travel energy, and observe the root patch directly.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-4-wren-44",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-0-0",
+              "x": 17.63,
+              "y": 16.12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "commons-root-0-0",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-0-0",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 20,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 55
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The commons root stock was last seen at tick 31; gathering may fail if it has been depleted.",
+        "Shelling remains paused with paid work and reserved nuts intact; do not restart or cancel it implicitly.",
+        "Stone stock changed from seven to six between observations; this alone does not establish a natural depletion rate."
+      ],
+      "preferences": [
+        "Use known safe roots for provisioning; do not treat unverified hazelnut kernels as certified food.",
+        "Resume equipment-assisted shelling only when light permits its checks."
+      ],
+      "projects": [
+        {
+          "id": "food-fieldcraft",
+          "status": "active",
+          "question": "How can I maintain a reliable food reserve and learn to process nearby shelled foods?",
+          "evidence": [
+            "At tick 70 health is 100, satiety 73, and energy 38.8; two owned roots remain.",
+            "A bare-hand press left the first hazelnut intact.",
+            "Shelling work manual-27-wren-336 is paused because of darkness, retaining three reserved hazelnuts and one paid work round.",
+            "One owned stone is available, but its effectiveness as a shelling implement has not been tested."
+          ],
+          "uncertainty": "Current commons root stock, effective shelling equipment, daylight timing, and hazelnut food safety remain unverified.",
+          "goal": "Maintain a safe food reserve and establish a workable shelling method through actual trials.",
+          "completedSteps": [
+            "Inspected three whole hazelnuts.",
+            "Tested one bare-hand press.",
+            "Collected one stone."
+          ],
+          "outputs": [
+            "Recorded evidence that this bare-hand press did not crack the shell."
+          ],
+          "missing": "A successful equipment-assisted shelling trial and evidence about the resulting kernels.",
+          "next": "Visit the remembered commons root patch, inspect its current state, and replenish roots if available; retain shelling work until usable light returns.",
+          "pauseReason": "Shelling subtask awaits adequate light.",
+          "benefit": "Roots have provided observed nutrition without observed harm; shelling has not yet produced food."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "11-open-1",
+  "unit": "11",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-53",
+  "actor": "sol",
+  "tick": 13,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d7e54fcc7a429099185e1b02517f51e4489d2e125eace356820de47f045a9d2a",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 115,
+      "startedAt": "2026-12-03T09:28:56.483Z",
+      "elapsedMs": 34882,
+      "requestSha256": "125a4677de5d7ef685532813e21202300355f60b68722129332e25b797b6d0e9",
+      "requestBytes": 34227,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Stay nourished and rested, then seek a preservation method that can actually change food rather than repeat a trial whose contract explicitly rules out drying.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-2-sol-11\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Small-batch food preparation and drying\\\",\\\"function\\\":\\\"Provide a learnable, physically grounded method to prepare and dry a small batch of owned berries, with actual water loss and measurable comparison against an untreated reference if conditions permit.\\\",\\\"conditions\\\":\\\"I mastered air-dry-food-trial at tick 13. Its contract states that whole food never evaporates and turning changes no represented food state. I have owned berries but no known drying equipment, cutting tool or suitable support. Nearby stone is visible, not owned. Current surroundings are outdoors in spring.\\\",\\\"inputs\\\":\\\"Specify necessary tools, clean supports and food quantities. All materials must actually be acquired; do not assume stone has suitable properties. Prefer a small batch retaining food for meals.\\\",\\\"costs\\\":\\\"Preparation, equipment, learning, energy and time costs are unknown. Specify prerequisites, practical limits and cancellation behavior before any work.\\\",\\\"effects\\\":\\\"Enable a real preparation and drying trial only if physically feasible, with recorded water loss, decay and retained nutrition. Do not grant equipment, reset spoilage, guarantee safety or preservation, or treat requesting or learning as a successful trial.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The mastered whole-food trial explicitly cannot dry food; no preservation benefit has been observed.\\\",\\\"Keep the remaining berries available for meals rather than commit them to a trial with no represented drying mechanism.\\\"],\\\"preferences\\\":[\\\"Favor small, informative trials and leave room for enjoying the place rather than pursuing preservation indefinitely.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a safe local food reserve without assuming replenishment?\\\",\\\"evidence\\\":[\\\"Eight berries were gathered at tick 2 and two supplied 16 nutrition at tick 3.\\\",\\\"At tick 13 six berries remain; their stack reports decay 13.56798149, and the original source has zero stock.\\\",\\\"Mastered air-dry-food-trial at tick 13; its contract states whole food never evaporates and turning changes no represented food state.\\\"],\\\"uncertainty\\\":\\\"No preservation outcome has been tested. A feasible preparation and water-removal mechanism, necessary equipment and its properties remain unknown.\\\",\\\"goal\\\":\\\"Maintain food for meals and investigate a modest, genuinely effective way to limit waste.\\\",\\\"completedSteps\\\":[\\\"Gathered berries and ate a meal.\\\",\\\"Observed the source and owned stack.\\\",\\\"Requested and studied the whole-food air-drying trial.\\\"],\\\"outputs\\\":[\\\"Personal evidence that a two-berry meal supplied 16 nutrition.\\\",\\\"A mastered trial interface whose stated limitations rule out drying whole berries.\\\"],\\\"missing\\\":\\\"A feasible preparation mechanism, actual materials and an informative physical comparison.\\\",\\\"next\\\":\\\"Eat if needed, restore energy, and request a method that addresses the whole-food evaporation limitation.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The earlier meal supplied nutrition. No food preservation or reduced decay has been demonstrated.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_03c0fc9b1093857f016b113658f9c887d1ac6b82ca0a734ad4",
+      "usage": {
+        "inputTokens": 7740,
+        "outputTokens": 990
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "52baaa7a4af5df8380cbf160db2464f13fa0089d0a17b6596b669f4758d51ddf",
+      "bodyBytes": 281749,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Stay nourished and rested, then seek a preservation method that can actually change food rather than repeat a trial whose contract explicitly rules out drying.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-2-sol-11",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Small-batch food preparation and drying",
+                  "function": "Provide a learnable, physically grounded method to prepare and dry a small batch of owned berries, with actual water loss and measurable comparison against an untreated reference if conditions permit.",
+                  "conditions": "I mastered air-dry-food-trial at tick 13. Its contract states that whole food never evaporates and turning changes no represented food state. I have owned berries but no known drying equipment, cutting tool or suitable support. Nearby stone is visible, not owned. Current surroundings are outdoors in spring.",
+                  "inputs": "Specify necessary tools, clean supports and food quantities. All materials must actually be acquired; do not assume stone has suitable properties. Prefer a small batch retaining food for meals.",
+                  "costs": "Preparation, equipment, learning, energy and time costs are unknown. Specify prerequisites, practical limits and cancellation behavior before any work.",
+                  "effects": "Enable a real preparation and drying trial only if physically feasible, with recorded water loss, decay and retained nutrition. Do not grant equipment, reset spoilage, guarantee safety or preservation, or treat requesting or learning as a successful trial."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The mastered whole-food trial explicitly cannot dry food; no preservation benefit has been observed.",
+            "Keep the remaining berries available for meals rather than commit them to a trial with no represented drying mechanism."
+          ],
+          "preferences": [
+            "Favor small, informative trials and leave room for enjoying the place rather than pursuing preservation indefinitely."
+          ],
+          "projects": [
+            {
+              "id": "local-food",
+              "status": "active",
+              "question": "How can I maintain a safe local food reserve without assuming replenishment?",
+              "evidence": [
+                "Eight berries were gathered at tick 2 and two supplied 16 nutrition at tick 3.",
+                "At tick 13 six berries remain; their stack reports decay 13.56798149, and the original source has zero stock.",
+                "Mastered air-dry-food-trial at tick 13; its contract states whole food never evaporates and turning changes no represented food state."
+              ],
+              "uncertainty": "No preservation outcome has been tested. A feasible preparation and water-removal mechanism, necessary equipment and its properties remain unknown.",
+              "goal": "Maintain food for meals and investigate a modest, genuinely effective way to limit waste.",
+              "completedSteps": [
+                "Gathered berries and ate a meal.",
+                "Observed the source and owned stack.",
+                "Requested and studied the whole-food air-drying trial."
+              ],
+              "outputs": [
+                "Personal evidence that a two-berry meal supplied 16 nutrition.",
+                "A mastered trial interface whose stated limitations rule out drying whole berries."
+              ],
+              "missing": "A feasible preparation mechanism, actual materials and an informative physical comparison.",
+              "next": "Eat if needed, restore energy, and request a method that addresses the whole-food evaporation limitation.",
+              "pauseReason": "",
+              "benefit": "The earlier meal supplied nutrition. No food preservation or reduced decay has been demonstrated."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Stay nourished and rested, then seek a preservation method that can actually change food rather than repeat a trial whose contract explicitly rules out drying.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-2-sol-11",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Small-batch food preparation and drying",
+              "function": "Provide a learnable, physically grounded method to prepare and dry a small batch of owned berries, with actual water loss and measurable comparison against an untreated reference if conditions permit.",
+              "conditions": "I mastered air-dry-food-trial at tick 13. Its contract states that whole food never evaporates and turning changes no represented food state. I have owned berries but no known drying equipment, cutting tool or suitable support. Nearby stone is visible, not owned. Current surroundings are outdoors in spring.",
+              "inputs": "Specify necessary tools, clean supports and food quantities. All materials must actually be acquired; do not assume stone has suitable properties. Prefer a small batch retaining food for meals.",
+              "costs": "Preparation, equipment, learning, energy and time costs are unknown. Specify prerequisites, practical limits and cancellation behavior before any work.",
+              "effects": "Enable a real preparation and drying trial only if physically feasible, with recorded water loss, decay and retained nutrition. Do not grant equipment, reset spoilage, guarantee safety or preservation, or treat requesting or learning as a successful trial."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The mastered whole-food trial explicitly cannot dry food; no preservation benefit has been observed.",
+        "Keep the remaining berries available for meals rather than commit them to a trial with no represented drying mechanism."
+      ],
+      "preferences": [
+        "Favor small, informative trials and leave room for enjoying the place rather than pursuing preservation indefinitely."
+      ],
+      "projects": [
+        {
+          "id": "local-food",
+          "status": "active",
+          "question": "How can I maintain a safe local food reserve without assuming replenishment?",
+          "evidence": [
+            "Eight berries were gathered at tick 2 and two supplied 16 nutrition at tick 3.",
+            "At tick 13 six berries remain; their stack reports decay 13.56798149, and the original source has zero stock.",
+            "Mastered air-dry-food-trial at tick 13; its contract states whole food never evaporates and turning changes no represented food state."
+          ],
+          "uncertainty": "No preservation outcome has been tested. A feasible preparation and water-removal mechanism, necessary equipment and its properties remain unknown.",
+          "goal": "Maintain food for meals and investigate a modest, genuinely effective way to limit waste.",
+          "completedSteps": [
+            "Gathered berries and ate a meal.",
+            "Observed the source and owned stack.",
+            "Requested and studied the whole-food air-drying trial."
+          ],
+          "outputs": [
+            "Personal evidence that a two-berry meal supplied 16 nutrition.",
+            "A mastered trial interface whose stated limitations rule out drying whole berries."
+          ],
+          "missing": "A feasible preparation mechanism, actual materials and an informative physical comparison.",
+          "next": "Eat if needed, restore energy, and request a method that addresses the whole-food evaporation limitation.",
+          "pauseReason": "",
+          "benefit": "The earlier meal supplied nutrition. No food preservation or reduced decay has been demonstrated."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

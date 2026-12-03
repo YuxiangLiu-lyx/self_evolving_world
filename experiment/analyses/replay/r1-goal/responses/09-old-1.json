@@ -1,0 +1,232 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "09-old-1",
+  "unit": "9",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-26",
+  "actor": "wren",
+  "tick": 9,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "ec8dae88561bc9f2dda31da760132fe995eb04314a510e10f7ac8b87ebaf28f4",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 19,
+      "startedAt": "2026-12-03T08:44:15.507Z",
+      "elapsedMs": 28046,
+      "requestSha256": "ec8dae88561bc9f2dda31da760132fe995eb04314a510e10f7ac8b87ebaf28f4",
+      "requestBytes": 26632,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Finish recovering energy, then seek a learnable way to prepare known-safe roots using locally obtainable materials.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Prepare a simple root meal\\\",\\\"function\\\":\\\"Provide a reusable, learnable method for preparing gathered edible roots into a meal through actual work and suitable materials.\\\",\\\"conditions\\\":\\\"I own three roots gathered from Meadow roots. Root nutrition 14 and toxicity 0 are known. I have eaten one raw root. No cooking ability appeared in the catalogue search, and I have no demonstrated cooking equipment or fire. Fallen branches are visible nearby, but their suitability as fuel has not been tested.\\\",\\\"inputs\\\":\\\"Owned edible roots; any necessary equipment, fuel, water or other materials must be specified and acquired, not assumed present.\\\",\\\"costs\\\":\\\"Unknown. Specify feasible material, energy and time costs, learning prerequisites and any required setup.\\\",\\\"effects\\\":\\\"Enable practical food preparation with explicitly specified outcomes and risks. Any nutrition, preservation or meal-quality changes must follow from the implemented method and actual execution, not from this request.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Keep the remaining roots available for hunger while investigating preparation.\\\",\\\"A capability request is not preparation, equipment acquisition or personal mastery.\\\"],\\\"preferences\\\":[\\\"Prefer low-risk practical trials with observable results.\\\",\\\"Acquire required materials and learn methods before attempting production.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-foundation\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"How can I establish a modest known-safe food reserve?\\\",\\\"evidence\\\":[\\\"Direct observation at tick 4 recorded meadow-root stock 6 and mature stage.\\\",\\\"Gathered four roots and ate one; tick 9 inventory contains three roots.\\\",\\\"Root nutrition 14 and toxicity 0 are recorded; the meal at tick 6 realized nutrition 14.\\\"],\\\"uncertainty\\\":\\\"Renewal rate and the meaning of the inventory decay measure remain untested.\\\",\\\"goal\\\":\\\"Obtain a modest safe-food reserve and identify a useful next investigation.\\\",\\\"completedSteps\\\":[\\\"Observed the root source.\\\",\\\"Gathered four roots.\\\",\\\"Ate one root and retained three.\\\",\\\"Recovered energy to about 38.1 by tick 9.\\\"],\\\"outputs\\\":[\\\"Three owned roots at tick 9.\\\",\\\"A recorded raw-root meal with realized nutrition 14.\\\"],\\\"missing\\\":\\\"No further evidence needed for this initial provisioning goal.\\\",\\\"next\\\":\\\"Investigate a feasible preparation method while retaining food for hunger.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"An actual food reserve and a successfully consumed known-safe meal.\\\"},{\\\"id\\\":\\\"root-preparation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I learn a feasible local method for preparing roots into meals?\\\",\\\"evidence\\\":[\\\"Three owned roots are available at tick 9.\\\",\\\"The cooking catalogue search returned no matching ability.\\\"],\\\"uncertainty\\\":\\\"Method, prerequisites, equipment, costs and outcomes are unknown.\\\",\\\"goal\\\":\\\"Learn and test one practical root-preparation method without assuming equipment or benefits.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"A feasible capability specification, prerequisites and an actual trial.\\\",\\\"next\\\":\\\"Request a method specification, then assess its requirements before learning or production.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"No preparation benefit observed yet; the intended benefit is a reusable food skill.\\\"}],\\\"cares\\\":\\\"Staying healthy, understanding local materials through real observation, developing useful skills, and leaving room for others to thrive.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0275d15600cc274a016b112be037a087d19f9d1efcc32f6fbc",
+      "usage": {
+        "inputTokens": 6008,
+        "outputTokens": 923
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "5c3bed8394d17bb7f0a7974b22e8a3fff618a04597641fc4ff574e8b53689943",
+      "bodyBytes": 282607,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Finish recovering energy, then seek a learnable way to prepare known-safe roots using locally obtainable materials.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Prepare a simple root meal",
+                  "function": "Provide a reusable, learnable method for preparing gathered edible roots into a meal through actual work and suitable materials.",
+                  "conditions": "I own three roots gathered from Meadow roots. Root nutrition 14 and toxicity 0 are known. I have eaten one raw root. No cooking ability appeared in the catalogue search, and I have no demonstrated cooking equipment or fire. Fallen branches are visible nearby, but their suitability as fuel has not been tested.",
+                  "inputs": "Owned edible roots; any necessary equipment, fuel, water or other materials must be specified and acquired, not assumed present.",
+                  "costs": "Unknown. Specify feasible material, energy and time costs, learning prerequisites and any required setup.",
+                  "effects": "Enable practical food preparation with explicitly specified outcomes and risks. Any nutrition, preservation or meal-quality changes must follow from the implemented method and actual execution, not from this request."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Keep the remaining roots available for hunger while investigating preparation.",
+            "A capability request is not preparation, equipment acquisition or personal mastery."
+          ],
+          "preferences": [
+            "Prefer low-risk practical trials with observable results.",
+            "Acquire required materials and learn methods before attempting production."
+          ],
+          "projects": [
+            {
+              "id": "food-foundation",
+              "status": "completed",
+              "question": "How can I establish a modest known-safe food reserve?",
+              "evidence": [
+                "Direct observation at tick 4 recorded meadow-root stock 6 and mature stage.",
+                "Gathered four roots and ate one; tick 9 inventory contains three roots.",
+                "Root nutrition 14 and toxicity 0 are recorded; the meal at tick 6 realized nutrition 14."
+              ],
+              "uncertainty": "Renewal rate and the meaning of the inventory decay measure remain untested.",
+              "goal": "Obtain a modest safe-food reserve and identify a useful next investigation.",
+              "completedSteps": [
+                "Observed the root source.",
+                "Gathered four roots.",
+                "Ate one root and retained three.",
+                "Recovered energy to about 38.1 by tick 9."
+              ],
+              "outputs": [
+                "Three owned roots at tick 9.",
+                "A recorded raw-root meal with realized nutrition 14."
+              ],
+              "missing": "No further evidence needed for this initial provisioning goal.",
+              "next": "Investigate a feasible preparation method while retaining food for hunger.",
+              "pauseReason": "",
+              "benefit": "An actual food reserve and a successfully consumed known-safe meal."
+            },
+            {
+              "id": "root-preparation",
+              "status": "active",
+              "question": "Can I learn a feasible local method for preparing roots into meals?",
+              "evidence": [
+                "Three owned roots are available at tick 9.",
+                "The cooking catalogue search returned no matching ability."
+              ],
+              "uncertainty": "Method, prerequisites, equipment, costs and outcomes are unknown.",
+              "goal": "Learn and test one practical root-preparation method without assuming equipment or benefits.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "A feasible capability specification, prerequisites and an actual trial.",
+              "next": "Request a method specification, then assess its requirements before learning or production.",
+              "pauseReason": "",
+              "benefit": "No preparation benefit observed yet; the intended benefit is a reusable food skill."
+            }
+          ],
+          "cares": "Staying healthy, understanding local materials through real observation, developing useful skills, and leaving room for others to thrive.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Finish recovering energy, then seek a learnable way to prepare known-safe roots using locally obtainable materials.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Prepare a simple root meal",
+              "function": "Provide a reusable, learnable method for preparing gathered edible roots into a meal through actual work and suitable materials.",
+              "conditions": "I own three roots gathered from Meadow roots. Root nutrition 14 and toxicity 0 are known. I have eaten one raw root. No cooking ability appeared in the catalogue search, and I have no demonstrated cooking equipment or fire. Fallen branches are visible nearby, but their suitability as fuel has not been tested.",
+              "inputs": "Owned edible roots; any necessary equipment, fuel, water or other materials must be specified and acquired, not assumed present.",
+              "costs": "Unknown. Specify feasible material, energy and time costs, learning prerequisites and any required setup.",
+              "effects": "Enable practical food preparation with explicitly specified outcomes and risks. Any nutrition, preservation or meal-quality changes must follow from the implemented method and actual execution, not from this request."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Keep the remaining roots available for hunger while investigating preparation.",
+        "A capability request is not preparation, equipment acquisition or personal mastery."
+      ],
+      "preferences": [
+        "Prefer low-risk practical trials with observable results.",
+        "Acquire required materials and learn methods before attempting production."
+      ],
+      "projects": [
+        {
+          "id": "food-foundation",
+          "status": "completed",
+          "question": "How can I establish a modest known-safe food reserve?",
+          "evidence": [
+            "Direct observation at tick 4 recorded meadow-root stock 6 and mature stage.",
+            "Gathered four roots and ate one; tick 9 inventory contains three roots.",
+            "Root nutrition 14 and toxicity 0 are recorded; the meal at tick 6 realized nutrition 14."
+          ],
+          "uncertainty": "Renewal rate and the meaning of the inventory decay measure remain untested.",
+          "goal": "Obtain a modest safe-food reserve and identify a useful next investigation.",
+          "completedSteps": [
+            "Observed the root source.",
+            "Gathered four roots.",
+            "Ate one root and retained three.",
+            "Recovered energy to about 38.1 by tick 9."
+          ],
+          "outputs": [
+            "Three owned roots at tick 9.",
+            "A recorded raw-root meal with realized nutrition 14."
+          ],
+          "missing": "No further evidence needed for this initial provisioning goal.",
+          "next": "Investigate a feasible preparation method while retaining food for hunger.",
+          "pauseReason": "",
+          "benefit": "An actual food reserve and a successfully consumed known-safe meal."
+        },
+        {
+          "id": "root-preparation",
+          "status": "active",
+          "question": "Can I learn a feasible local method for preparing roots into meals?",
+          "evidence": [
+            "Three owned roots are available at tick 9.",
+            "The cooking catalogue search returned no matching ability."
+          ],
+          "uncertainty": "Method, prerequisites, equipment, costs and outcomes are unknown.",
+          "goal": "Learn and test one practical root-preparation method without assuming equipment or benefits.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "A feasible capability specification, prerequisites and an actual trial.",
+          "next": "Request a method specification, then assess its requirements before learning or production.",
+          "pauseReason": "",
+          "benefit": "No preparation benefit observed yet; the intended benefit is a reusable food skill."
+        }
+      ],
+      "cares": "Staying healthy, understanding local materials through real observation, developing useful skills, and leaving room for others to thrive.",
+      "views": {}
+    }
+  }
+}

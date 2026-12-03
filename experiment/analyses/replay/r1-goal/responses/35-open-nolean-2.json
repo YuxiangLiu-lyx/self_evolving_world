@@ -1,0 +1,290 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "35-open-nolean-2",
+  "unit": "35",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex16",
+  "call": "ordinary-257",
+  "actor": "sol",
+  "tick": 181,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 239,
+      "startedAt": "2026-12-03T10:21:24.426Z",
+      "elapsedMs": 18766,
+      "requestSha256": "b7f0a928b66eb915acc784cd7cb3a1eb3ab052509cdf8f277d090674504be5fe",
+      "requestBytes": 46515,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Choose an unoccupied resting spot near my companions rather than retrying the blocked approach; enjoy quiet time, eat the reserved fresh hazelnut when hungry, then return to the western hazelnuts for a modest resupply.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":14,\\\"y\\\":18.6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":50}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-171-sol-1912\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":25,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-hazelnut-1\\\",\\\"x\\\":9.2,\\\"y\\\":15.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-hazelnut-1\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous screen approach failed with goal-overlap near Kai; this plan uses a different coordinate, not an occupied meeting point.\\\",\\\"Quiet company and the woven pattern matter to me without assuming shelter, happiness, or improved recovery.\\\",\\\"Use the explicit fresh food identity; the older hazelnut stack remains separate. Future source availability is not guaranteed.\\\"],\\\"preferences\\\":[\\\"Leave companions room and avoid unnecessary disturbance.\\\",\\\"Keep food and energy margins while allowing time simply to be nearby.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0e28970c669332e9016b1142a4fca487d2a09e18e2ddaef531",
+      "usage": {
+        "inputTokens": 10906,
+        "outputTokens": 774
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "85ca784a03fa19dee18e9f4439e9131fb16d1dbc6a03b75032e174093c02ffd3",
+      "bodyBytes": 194651,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Choose an unoccupied resting spot near my companions rather than retrying the blocked approach; enjoy quiet time, eat the reserved fresh hazelnut when hungry, then return to the western hazelnuts for a modest resupply.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 14,
+                  "y": 18.6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 50
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-171-sol-1912",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 25,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 45
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "forest-hazelnut-1",
+                  "x": 9.2,
+                  "y": 15.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-hazelnut-1",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 8
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous screen approach failed with goal-overlap near Kai; this plan uses a different coordinate, not an occupied meeting point.",
+            "Quiet company and the woven pattern matter to me without assuming shelter, happiness, or improved recovery.",
+            "Use the explicit fresh food identity; the older hazelnut stack remains separate. Future source availability is not guaranteed."
+          ],
+          "preferences": [
+            "Leave companions room and avoid unnecessary disturbance.",
+            "Keep food and energy margins while allowing time simply to be nearby."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Choose an unoccupied resting spot near my companions rather than retrying the blocked approach; enjoy quiet time, eat the reserved fresh hazelnut when hungry, then return to the western hazelnuts for a modest resupply.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 14,
+              "y": 18.6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 50
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-171-sol-1912",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 25,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 45
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "forest-hazelnut-1",
+              "x": 9.2,
+              "y": 15.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-hazelnut-1",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 8
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous screen approach failed with goal-overlap near Kai; this plan uses a different coordinate, not an occupied meeting point.",
+        "Quiet company and the woven pattern matter to me without assuming shelter, happiness, or improved recovery.",
+        "Use the explicit fresh food identity; the older hazelnut stack remains separate. Future source availability is not guaranteed."
+      ],
+      "preferences": [
+        "Leave companions room and avoid unnecessary disturbance.",
+        "Keep food and energy margins while allowing time simply to be nearby."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

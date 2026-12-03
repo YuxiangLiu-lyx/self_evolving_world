@@ -1,0 +1,220 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "34-open-1",
+  "unit": "34",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex22",
+  "call": "ordinary-117",
+  "actor": "wren",
+  "tick": 70,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 89,
+      "startedAt": "2026-12-03T09:16:33.672Z",
+      "elapsedMs": 25133,
+      "requestSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+      "requestBytes": 44376,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use the aging root reserve while it remains available, then replenish food from the remembered meadow-root patch and recover the energy spent travelling and gathering.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-wren-44\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"x\\\":17.63,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The root patch was last seen at tick 31; its present stock must be checked through arrival and actual gathering.\\\",\\\"Keep the shelling work paused with its existing paid progress and reserved nuts. Resume only with adequate light and a supported method.\\\",\\\"The observed stone stock fell from seven to six after I gathered one stone; that observation alone does not demonstrate natural depletion or regrowth.\\\"],\\\"preferences\\\":[\\\"Prioritize a dependable safe food reserve over experimenting with unverified kernels.\\\",\\\"Use retained work rather than restarting or discarding paid progress.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0b5968f8118cb534016b113372175887d1a5cdf386fc05b25c",
+      "usage": {
+        "inputTokens": 10226,
+        "outputTokens": 702
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "bb3f04ce7afa64169c3912489a9476c87f0c02ea7594aa882224a2f34c538554",
+      "bodyBytes": 163116,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use the aging root reserve while it remains available, then replenish food from the remembered meadow-root patch and recover the energy spent travelling and gathering.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-4-wren-44",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "x": 17.63,
+                  "y": 16.12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The root patch was last seen at tick 31; its present stock must be checked through arrival and actual gathering.",
+            "Keep the shelling work paused with its existing paid progress and reserved nuts. Resume only with adequate light and a supported method.",
+            "The observed stone stock fell from seven to six after I gathered one stone; that observation alone does not demonstrate natural depletion or regrowth."
+          ],
+          "preferences": [
+            "Prioritize a dependable safe food reserve over experimenting with unverified kernels.",
+            "Use retained work rather than restarting or discarding paid progress."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use the aging root reserve while it remains available, then replenish food from the remembered meadow-root patch and recover the energy spent travelling and gathering.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-4-wren-44",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-0-0",
+              "x": 17.63,
+              "y": 16.12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-0-0",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "commons-root-0-0",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The root patch was last seen at tick 31; its present stock must be checked through arrival and actual gathering.",
+        "Keep the shelling work paused with its existing paid progress and reserved nuts. Resume only with adequate light and a supported method.",
+        "The observed stone stock fell from seven to six after I gathered one stone; that observation alone does not demonstrate natural depletion or regrowth."
+      ],
+      "preferences": [
+        "Prioritize a dependable safe food reserve over experimenting with unverified kernels.",
+        "Use retained work rather than restarting or discarding paid progress."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

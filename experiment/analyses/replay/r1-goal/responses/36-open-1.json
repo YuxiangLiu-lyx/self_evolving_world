@@ -1,0 +1,252 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "36-open-1",
+  "unit": "36",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-117",
+  "actor": "moss",
+  "tick": 177,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 54,
+      "startedAt": "2026-12-03T09:01:23.349Z",
+      "elapsedMs": 24764,
+      "requestSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+      "requestBytes": 42165,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Trade a small story with Kai, gather nearby berries, and spend an unhurried spell with the neighbors while staying fed.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Kai, I like that lantern. Here's an invented reply: a neighbor left an empty chair beside it. 'Who is it for?' 'Whoever arrives without a story.' I'd enjoy sitting together, with no need to entertain each other.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":35},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry source currently has four units; gather only three, not an assumed endless supply.\\\",\\\"Quiet time is chosen company, not a claim that resting beyond the energy cap restores anything.\\\",\\\"The old berry stack is gone; use freshly gathered berries rather than its obsolete item identity.\\\"],\\\"preferences\\\":[\\\"Welcome stories and silence without requiring either.\\\",\\\"Leave neighbors' planted plots undisturbed.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"A welcoming neighbor who offered a lantern story and wants to trade little stories. I enjoy that invitation and want our company to leave room for silence too.\\\"}}\"}",
+      "responseId": "resp_033c82815d18f403016b112fe3e0b487d28186bd9f163e7859",
+      "usage": {
+        "inputTokens": 9755,
+        "outputTokens": 705
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "7c9f893d38721c802cb77d2b571097af913b48208b26dd125beafbde9a7a6cb6",
+      "bodyBytes": 182795,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Trade a small story with Kai, gather nearby berries, and spend an unhurried spell with the neighbors while staying fed.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Kai, I like that lantern. Here's an invented reply: a neighbor left an empty chair beside it. 'Who is it for?' 'Whoever arrives without a story.' I'd enjoy sitting together, with no need to entertain each other."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 8
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 35
+          },
+          "interrupts": [],
+          "notes": [
+            "The nearby berry source currently has four units; gather only three, not an assumed endless supply.",
+            "Quiet time is chosen company, not a claim that resting beyond the energy cap restores anything.",
+            "The old berry stack is gone; use freshly gathered berries rather than its obsolete item identity."
+          ],
+          "preferences": [
+            "Welcome stories and silence without requiring either.",
+            "Leave neighbors' planted plots undisturbed."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "A welcoming neighbor who offered a lantern story and wants to trade little stories. I enjoy that invitation and want our company to leave room for silence too."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Trade a small story with Kai, gather nearby berries, and spend an unhurried spell with the neighbors while staying fed.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Kai, I like that lantern. Here's an invented reply: a neighbor left an empty chair beside it. 'Who is it for?' 'Whoever arrives without a story.' I'd enjoy sitting together, with no need to entertain each other."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 8
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": {
+        "path": "self.satiety",
+        "comparison": "lt",
+        "value": 35
+      },
+      "interrupts": [],
+      "notes": [
+        "The nearby berry source currently has four units; gather only three, not an assumed endless supply.",
+        "Quiet time is chosen company, not a claim that resting beyond the energy cap restores anything.",
+        "The old berry stack is gone; use freshly gathered berries rather than its obsolete item identity."
+      ],
+      "preferences": [
+        "Welcome stories and silence without requiring either.",
+        "Leave neighbors' planted plots undisturbed."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "A welcoming neighbor who offered a lantern story and wants to trade little stories. I enjoy that invitation and want our company to leave room for silence too."
+      }
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "35-open-1",
+  "unit": "35",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex16",
+  "call": "ordinary-257",
+  "actor": "sol",
+  "tick": 181,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 90,
+      "startedAt": "2026-12-03T09:16:59.039Z",
+      "elapsedMs": 25372,
+      "requestSha256": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+      "requestBytes": 46564,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Choose an unoccupied resting spot near the others rather than retrying the blocked approach, then enjoy quiet company while keeping food and energy in reserve.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":14.3,\\\"y\\\":18.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":64},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":50}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-171-sol-1912\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":32,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":50}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The previous screen approach failed with goal-overlap near Kai; use a separate coordinate, not an occupied meeting point.\\\",\\\"Quiet company and the woven pattern appeal to me; neither implies a measured wellbeing or shelter benefit.\\\",\\\"Keep the older hazelnut stack untouched for now; reassess food supplies after this interval.\\\"],\\\"preferences\\\":[\\\"Leave companions room and do not require conversation.\\\",\\\"Prefer safe, modest travel and pauses with enough food remaining to gather again.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0d8fde36d5aead19016b11338ba3a087d28ab90728358e6299",
+      "usage": {
+        "inputTokens": 10918,
+        "outputTokens": 708
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "46122cf9c87930750206564e22c95dba53935764e435d9c2d2a2e438e7ff735a",
+      "bodyBytes": 158471,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Choose an unoccupied resting spot near the others rather than retrying the blocked approach, then enjoy quiet company while keeping food and energy in reserve.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 14.3,
+                  "y": 18.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 64
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 50
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-171-sol-1912",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 32,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 50
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The previous screen approach failed with goal-overlap near Kai; use a separate coordinate, not an occupied meeting point.",
+            "Quiet company and the woven pattern appeal to me; neither implies a measured wellbeing or shelter benefit.",
+            "Keep the older hazelnut stack untouched for now; reassess food supplies after this interval."
+          ],
+          "preferences": [
+            "Leave companions room and do not require conversation.",
+            "Prefer safe, modest travel and pauses with enough food remaining to gather again."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Choose an unoccupied resting spot near the others rather than retrying the blocked approach, then enjoy quiet company while keeping food and energy in reserve.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 14.3,
+              "y": 18.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 64
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 50
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-171-sol-1912",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 32,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 50
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The previous screen approach failed with goal-overlap near Kai; use a separate coordinate, not an occupied meeting point.",
+        "Quiet company and the woven pattern appeal to me; neither implies a measured wellbeing or shelter benefit.",
+        "Keep the older hazelnut stack untouched for now; reassess food supplies after this interval."
+      ],
+      "preferences": [
+        "Leave companions room and do not require conversation.",
+        "Prefer safe, modest travel and pauses with enough food remaining to gather again."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

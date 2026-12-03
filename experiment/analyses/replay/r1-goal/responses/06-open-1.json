@@ -1,0 +1,360 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "06-open-1",
+  "unit": "6",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-160",
+  "actor": "lin",
+  "tick": 68,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9739b6066b9c69d8ee35af45571097e56d4a834537af52f64403ee42003e99bc",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 66,
+      "startedAt": "2026-12-03T09:07:10.597Z",
+      "elapsedMs": 30894,
+      "requestSha256": "e081cd54540efea47af6f63341e9de61e23d6ba8022e8d11ab068c13c94b7193",
+      "requestBytes": 52326,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share the completed trial cautiously, replenish food nearby, and study relative-mass measurement while keeping healthy.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My 11-round sliced-berry trial: decay gain 9.389 versus 13.623 carried whole control; slices shrivelled, no rain. Form, location and handling differ. Mass/water unmeasured; ground contamination, safety and preservation unverified.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-5-1\\\",\\\"x\\\":17.37,\\\"y\\\":10.78}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-5-1\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"lever-mass-comparator\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The sliced sample remains on the ground; stopping did not preserve it or certify it as safe.\\\",\\\"Prefer fresh food for future trials; old controls continue ageing.\\\",\\\"Study does not assemble or validate a comparator.\\\"],\\\"preferences\\\":[\\\"Maintain food and energy margins before additional experiments.\\\",\\\"Use measurements to narrow uncertainty rather than treating visible shrinkage as proof of preservation.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"slice-drying\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"How does thin-sliced berry exposure compare with a carried same-stack control under current conditions?\\\",\\\"evidence\\\":[\\\"The personally recorded trial stopped at tick 68 after 11 rounds.\\\",\\\"Slices gained 9.38927754 model decay; the carried whole control gained 13.62309842, a difference of -4.23382088.\\\",\\\"Slices appeared shrivelled, with no visible wetness or spoilage; no rain rounds were recorded.\\\",\\\"Mass and water were not measured; ground contamination was not assessed.\\\"],\\\"uncertainty\\\":\\\"Form, location and handling differed. Model decay is not a microbial test. Preservation and safety remain unverified.\\\",\\\"goal\\\":\\\"Record a bounded comparison without overstating its meaning.\\\",\\\"completedSteps\\\":[\\\"Prepared one sliced berry and retained a same-stack whole control.\\\",\\\"Inspected and stopped the trial after 11 rounds.\\\"],\\\"outputs\\\":[\\\"Personal stopped-trial record item-57-lin-686:thin-slice-drying.\\\"],\\\"missing\\\":\\\"Relative-mass measurements and stronger controls.\\\",\\\"next\\\":\\\"Study the lever mass comparator before designing another trial.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Obtained a personal comparison showing lower recorded model decay for this sliced sample, without establishing preservation.\\\"},{\\\"id\\\":\\\"relative-mass\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can a tested lever comparator detect changes in a food sample's mass relative to a stable reference?\\\",\\\"evidence\\\":[\\\"The available comparator contract requires actual study, suitable parts, assembly and repeated empty and loaded tests.\\\",\\\"The completed sliced-berry trial did not measure mass.\\\"],\\\"uncertainty\\\":\\\"No personal mastery, assembled comparator or validated readings yet. Relative mass alone would not establish water loss or food safety.\\\",\\\"goal\\\":\\\"Learn and validate a practical relative-mass measurement method.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Study, suitable beam and reference, assembly, repeatability tests and baseline readings.\\\",\\\"next\\\":\\\"Study lever-mass-comparator, then assess available materials.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Could address the explicit measurement gap in future exposure trials; no benefit demonstrated yet.\\\"}],\\\"cares\\\":\\\"Staying healthy and free to choose my work; learning useful practical skills, sharing bounded findings, and avoiding needless depletion.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_018e642cfbb8af85016b11313f12b487d18b2a5381473a10e6",
+      "usage": {
+        "inputTokens": 12113,
+        "outputTokens": 1147
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d75da379d5c1c19a3081c2dd423fdd3682ddb23589a8f58ed7c55c0dcf1a89e4",
+      "bodyBytes": 333069,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share the completed trial cautiously, replenish food nearby, and study relative-mass measurement while keeping healthy.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My 11-round sliced-berry trial: decay gain 9.389 versus 13.623 carried whole control; slices shrivelled, no rain. Form, location and handling differ. Mass/water unmeasured; ground contamination, safety and preservation unverified."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-5-1",
+                  "x": 17.37,
+                  "y": 10.78
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-5-1",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "lever-mass-comparator"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 8
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The sliced sample remains on the ground; stopping did not preserve it or certify it as safe.",
+            "Prefer fresh food for future trials; old controls continue ageing.",
+            "Study does not assemble or validate a comparator."
+          ],
+          "preferences": [
+            "Maintain food and energy margins before additional experiments.",
+            "Use measurements to narrow uncertainty rather than treating visible shrinkage as proof of preservation."
+          ],
+          "projects": [
+            {
+              "id": "slice-drying",
+              "status": "completed",
+              "question": "How does thin-sliced berry exposure compare with a carried same-stack control under current conditions?",
+              "evidence": [
+                "The personally recorded trial stopped at tick 68 after 11 rounds.",
+                "Slices gained 9.38927754 model decay; the carried whole control gained 13.62309842, a difference of -4.23382088.",
+                "Slices appeared shrivelled, with no visible wetness or spoilage; no rain rounds were recorded.",
+                "Mass and water were not measured; ground contamination was not assessed."
+              ],
+              "uncertainty": "Form, location and handling differed. Model decay is not a microbial test. Preservation and safety remain unverified.",
+              "goal": "Record a bounded comparison without overstating its meaning.",
+              "completedSteps": [
+                "Prepared one sliced berry and retained a same-stack whole control.",
+                "Inspected and stopped the trial after 11 rounds."
+              ],
+              "outputs": [
+                "Personal stopped-trial record item-57-lin-686:thin-slice-drying."
+              ],
+              "missing": "Relative-mass measurements and stronger controls.",
+              "next": "Study the lever mass comparator before designing another trial.",
+              "pauseReason": "",
+              "benefit": "Obtained a personal comparison showing lower recorded model decay for this sliced sample, without establishing preservation."
+            },
+            {
+              "id": "relative-mass",
+              "status": "active",
+              "question": "Can a tested lever comparator detect changes in a food sample's mass relative to a stable reference?",
+              "evidence": [
+                "The available comparator contract requires actual study, suitable parts, assembly and repeated empty and loaded tests.",
+                "The completed sliced-berry trial did not measure mass."
+              ],
+              "uncertainty": "No personal mastery, assembled comparator or validated readings yet. Relative mass alone would not establish water loss or food safety.",
+              "goal": "Learn and validate a practical relative-mass measurement method.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Study, suitable beam and reference, assembly, repeatability tests and baseline readings.",
+              "next": "Study lever-mass-comparator, then assess available materials.",
+              "pauseReason": "",
+              "benefit": "Could address the explicit measurement gap in future exposure trials; no benefit demonstrated yet."
+            }
+          ],
+          "cares": "Staying healthy and free to choose my work; learning useful practical skills, sharing bounded findings, and avoiding needless depletion.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share the completed trial cautiously, replenish food nearby, and study relative-mass measurement while keeping healthy.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My 11-round sliced-berry trial: decay gain 9.389 versus 13.623 carried whole control; slices shrivelled, no rain. Form, location and handling differ. Mass/water unmeasured; ground contamination, safety and preservation unverified."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-5-1",
+              "x": 17.37,
+              "y": 10.78
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-5-1",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "lever-mass-comparator"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 8
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The sliced sample remains on the ground; stopping did not preserve it or certify it as safe.",
+        "Prefer fresh food for future trials; old controls continue ageing.",
+        "Study does not assemble or validate a comparator."
+      ],
+      "preferences": [
+        "Maintain food and energy margins before additional experiments.",
+        "Use measurements to narrow uncertainty rather than treating visible shrinkage as proof of preservation."
+      ],
+      "projects": [
+        {
+          "id": "slice-drying",
+          "status": "completed",
+          "question": "How does thin-sliced berry exposure compare with a carried same-stack control under current conditions?",
+          "evidence": [
+            "The personally recorded trial stopped at tick 68 after 11 rounds.",
+            "Slices gained 9.38927754 model decay; the carried whole control gained 13.62309842, a difference of -4.23382088.",
+            "Slices appeared shrivelled, with no visible wetness or spoilage; no rain rounds were recorded.",
+            "Mass and water were not measured; ground contamination was not assessed."
+          ],
+          "uncertainty": "Form, location and handling differed. Model decay is not a microbial test. Preservation and safety remain unverified.",
+          "goal": "Record a bounded comparison without overstating its meaning.",
+          "completedSteps": [
+            "Prepared one sliced berry and retained a same-stack whole control.",
+            "Inspected and stopped the trial after 11 rounds."
+          ],
+          "outputs": [
+            "Personal stopped-trial record item-57-lin-686:thin-slice-drying."
+          ],
+          "missing": "Relative-mass measurements and stronger controls.",
+          "next": "Study the lever mass comparator before designing another trial.",
+          "pauseReason": "",
+          "benefit": "Obtained a personal comparison showing lower recorded model decay for this sliced sample, without establishing preservation."
+        },
+        {
+          "id": "relative-mass",
+          "status": "active",
+          "question": "Can a tested lever comparator detect changes in a food sample's mass relative to a stable reference?",
+          "evidence": [
+            "The available comparator contract requires actual study, suitable parts, assembly and repeated empty and loaded tests.",
+            "The completed sliced-berry trial did not measure mass."
+          ],
+          "uncertainty": "No personal mastery, assembled comparator or validated readings yet. Relative mass alone would not establish water loss or food safety.",
+          "goal": "Learn and validate a practical relative-mass measurement method.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Study, suitable beam and reference, assembly, repeatability tests and baseline readings.",
+          "next": "Study lever-mass-comparator, then assess available materials.",
+          "pauseReason": "",
+          "benefit": "Could address the explicit measurement gap in future exposure trials; no benefit demonstrated yet."
+        }
+      ],
+      "cares": "Staying healthy and free to choose my work; learning useful practical skills, sharing bounded findings, and avoiding needless depletion.",
+      "views": {}
+    }
+  }
+}

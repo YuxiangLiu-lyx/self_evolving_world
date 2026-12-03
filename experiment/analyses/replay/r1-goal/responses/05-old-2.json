@@ -1,0 +1,290 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "05-old-2",
+  "unit": "5",
+  "arm": "OLD",
+  "replicate": 2,
+  "archive": "ex21",
+  "call": "ordinary-18",
+  "actor": "ivo",
+  "tick": 0,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 158,
+      "startedAt": "2026-12-03T09:47:41.960Z",
+      "elapsedMs": 18023,
+      "requestSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+      "requestBytes": 24937,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Secure a modest supply of known-safe food, recover travel energy, and investigate nearby hazelnuts before deciding whether to eat them.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-berries\\\",\\\"x\\\":16.7,\\\"y\\\":11.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-berries\\\",\\\"quantity\\\":5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":90}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"x\\\":15.4,\\\"y\\\":14.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are known to provide 8 nutrition with zero toxicity. Hazelnut food properties are not yet known.\\\",\\\"Gathering and probing are planned actions, not completed findings.\\\"],\\\"preferences\\\":[\\\"Maintain a food reserve and recover energy before sustained work.\\\",\\\"Investigate unfamiliar foods before consuming them.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"local-food-security\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Which nearby foods can support a safe, sustainable routine?\\\",\\\"evidence\\\":[\\\"Starting knowledge identifies berries as 8 nutrition with zero toxicity and roots as 14 nutrition with zero toxicity.\\\",\\\"At tick 0, the nearby berry source showed 5 units and the hazelnut source showed 5 units.\\\"],\\\"uncertainty\\\":\\\"Hazelnut properties and source replenishment are unknown.\\\",\\\"goal\\\":\\\"Build a modest safe-food reserve and obtain evidence about another local food.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Actual gathering results and a direct hazelnut observation.\\\",\\\"next\\\":\\\"Gather known-safe berries, recover energy, then observe the hazelnut source.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A reserve could reduce immediate hunger risk; investigation could inform later food choices.\\\"}],\\\"cares\\\":\\\"Staying healthy, understanding the place through direct evidence, and developing useful ways to live well with others.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0d6249830e88016b016b113abe665887d2b73ee2cc05a7597b",
+      "usage": {
+        "inputTokens": 5429,
+        "outputTokens": 752
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "83a1c22cbdd68b1690239605790b0882d811dd92644485e839b9d4def3f5bd6c",
+      "bodyBytes": 219057,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Secure a modest supply of known-safe food, recover travel energy, and investigate nearby hazelnuts before deciding whether to eat them.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-berries",
+                  "x": 16.7,
+                  "y": 11.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-berries",
+                  "quantity": 5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 90
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-nuts",
+                  "x": 15.4,
+                  "y": 14.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "start-1-nuts",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are known to provide 8 nutrition with zero toxicity. Hazelnut food properties are not yet known.",
+            "Gathering and probing are planned actions, not completed findings."
+          ],
+          "preferences": [
+            "Maintain a food reserve and recover energy before sustained work.",
+            "Investigate unfamiliar foods before consuming them."
+          ],
+          "projects": [
+            {
+              "id": "local-food-security",
+              "status": "active",
+              "question": "Which nearby foods can support a safe, sustainable routine?",
+              "evidence": [
+                "Starting knowledge identifies berries as 8 nutrition with zero toxicity and roots as 14 nutrition with zero toxicity.",
+                "At tick 0, the nearby berry source showed 5 units and the hazelnut source showed 5 units."
+              ],
+              "uncertainty": "Hazelnut properties and source replenishment are unknown.",
+              "goal": "Build a modest safe-food reserve and obtain evidence about another local food.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Actual gathering results and a direct hazelnut observation.",
+              "next": "Gather known-safe berries, recover energy, then observe the hazelnut source.",
+              "pauseReason": "",
+              "benefit": "A reserve could reduce immediate hunger risk; investigation could inform later food choices."
+            }
+          ],
+          "cares": "Staying healthy, understanding the place through direct evidence, and developing useful ways to live well with others.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Secure a modest supply of known-safe food, recover travel energy, and investigate nearby hazelnuts before deciding whether to eat them.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-berries",
+              "x": 16.7,
+              "y": 11.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-berries",
+              "quantity": 5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 90
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-nuts",
+              "x": 15.4,
+              "y": 14.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "start-1-nuts",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are known to provide 8 nutrition with zero toxicity. Hazelnut food properties are not yet known.",
+        "Gathering and probing are planned actions, not completed findings."
+      ],
+      "preferences": [
+        "Maintain a food reserve and recover energy before sustained work.",
+        "Investigate unfamiliar foods before consuming them."
+      ],
+      "projects": [
+        {
+          "id": "local-food-security",
+          "status": "active",
+          "question": "Which nearby foods can support a safe, sustainable routine?",
+          "evidence": [
+            "Starting knowledge identifies berries as 8 nutrition with zero toxicity and roots as 14 nutrition with zero toxicity.",
+            "At tick 0, the nearby berry source showed 5 units and the hazelnut source showed 5 units."
+          ],
+          "uncertainty": "Hazelnut properties and source replenishment are unknown.",
+          "goal": "Build a modest safe-food reserve and obtain evidence about another local food.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Actual gathering results and a direct hazelnut observation.",
+          "next": "Gather known-safe berries, recover energy, then observe the hazelnut source.",
+          "pauseReason": "",
+          "benefit": "A reserve could reduce immediate hunger risk; investigation could inform later food choices."
+        }
+      ],
+      "cares": "Staying healthy, understanding the place through direct evidence, and developing useful ways to live well with others.",
+      "views": {}
+    }
+  }
+}

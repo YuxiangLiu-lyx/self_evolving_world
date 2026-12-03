@@ -1,0 +1,284 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "30-open-nolean-2",
+  "unit": "30",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex20",
+  "call": "ordinary-95",
+  "actor": "ivo",
+  "tick": 44,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 125,
+      "startedAt": "2026-12-03T09:33:26.728Z",
+      "elapsedMs": 28911,
+      "requestSha256": "c82067cb552e9be3f923418be4d5c0325859204c52adb10c2e97b72670d419ed",
+      "requestBytes": 30100,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Eat from my existing berry reserve, visit the shared drawing, and spend a calm interval nearby before another meal.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":94},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I'd like to come look at the drawings at The Redberry Pause and rest nearby. Quiet company sounds good to me; I haven't tried making marks myself yet.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"mark-11-sol-117\\\",\\\"x\\\":13.2,\\\"y\\\":16.6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"mark-11-sol-117\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":90},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are known food; use the owned reserve before harvesting more.\\\",\\\"The drawing's reported durability remains untested. Observing it does not establish lasting effects.\\\"],\\\"preferences\\\":[\\\"Quiet company without an obligation to contribute\\\",\\\"Balance food security with personally interesting activity\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy and safe, living calmly, and finding worthwhile activity and easy companionship.\\\",\\\"views\\\":{\\\"sol\\\":\\\"An inviting maker whose shared drawing I would like to see.\\\",\\\"moss\\\":\\\"A curious contributor who seems welcoming of quiet company.\\\"}}\"}",
+      "responseId": "resp_0d7a73863316bce8016b113767471887d1a97f08efabf45ba8",
+      "usage": {
+        "inputTokens": 6935,
+        "outputTokens": 826
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "8409550fd3e72df2f498c05becc61ab3246110a2ff6388a317fe859e77778f18",
+      "bodyBytes": 192467,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Eat from my existing berry reserve, visit the shared drawing, and spend a calm interval nearby before another meal.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 94
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I'd like to come look at the drawings at The Redberry Pause and rest nearby. Quiet company sounds good to me; I haven't tried making marks myself yet."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "mark-11-sol-117",
+                  "x": 13.2,
+                  "y": 16.6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "mark-11-sol-117",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 30,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 90
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are known food; use the owned reserve before harvesting more.",
+            "The drawing's reported durability remains untested. Observing it does not establish lasting effects."
+          ],
+          "preferences": [
+            "Quiet company without an obligation to contribute",
+            "Balance food security with personally interesting activity"
+          ],
+          "projects": [],
+          "cares": "Staying healthy and safe, living calmly, and finding worthwhile activity and easy companionship.",
+          "views": {
+            "sol": "An inviting maker whose shared drawing I would like to see.",
+            "moss": "A curious contributor who seems welcoming of quiet company."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Eat from my existing berry reserve, visit the shared drawing, and spend a calm interval nearby before another meal.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 94
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I'd like to come look at the drawings at The Redberry Pause and rest nearby. Quiet company sounds good to me; I haven't tried making marks myself yet."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "mark-11-sol-117",
+              "x": 13.2,
+              "y": 16.6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "mark-11-sol-117",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 30,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 90
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are known food; use the owned reserve before harvesting more.",
+        "The drawing's reported durability remains untested. Observing it does not establish lasting effects."
+      ],
+      "preferences": [
+        "Quiet company without an obligation to contribute",
+        "Balance food security with personally interesting activity"
+      ],
+      "projects": [],
+      "cares": "Staying healthy and safe, living calmly, and finding worthwhile activity and easy companionship.",
+      "views": {
+        "sol": "An inviting maker whose shared drawing I would like to see.",
+        "moss": "A curious contributor who seems welcoming of quiet company."
+      }
+    }
+  }
+}

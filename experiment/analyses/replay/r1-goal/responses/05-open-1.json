@@ -1,0 +1,266 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "05-open-1",
+  "unit": "5",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-18",
+  "actor": "ivo",
+  "tick": 0,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 94,
+      "startedAt": "2026-12-03T09:19:11.606Z",
+      "elapsedMs": 23673,
+      "requestSha256": "da8437807b13a578ef341c2a436d845a4e8aeedce4b51485bc71c11b84c47fe9",
+      "requestBytes": 24832,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Establish a modest reserve of known-safe berries, recover energy, and inspect the food source before choosing a longer-term routine.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"x\\\":14.2,\\\"y\\\":16.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are known to provide 8 nutrition with no toxicity; the observed nearby source initially holds 12.\\\",\\\"Keep remaining gathered food as a reserve. Inspect the actual result before assuming replenishment or a sustainable harvest rate.\\\"],\\\"preferences\\\":[\\\"Prefer calm, low-risk routines with food in reserve and time to recover.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-and-calm\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I establish a reliable, low-effort food routine near this meadow?\\\",\\\"evidence\\\":[\\\"At tick 0, forest-berry-1 was observed at (14.2,16.3) with stock 12.\\\",\\\"Starting knowledge identifies berries as nontoxic with nutrition 8.\\\"],\\\"uncertainty\\\":\\\"Replenishment and longer-term local food availability have not been tested.\\\",\\\"goal\\\":\\\"Maintain safe nourishment and energy while leaving room for quiet exploration.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"An actual harvest, recovery, and closer observation of the source.\\\",\\\"next\\\":\\\"Gather a modest reserve, eat as needed, rest, and inspect the plant.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A food reserve could reduce immediate pressure; no benefit has yet been observed.\\\"}],\\\"cares\\\":\\\"Staying healthy, having enough without rushing, and finding a calm place and rhythm of life.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0cb6c798c49d2f02016b11341019f087d282972c31cf9133f6",
+      "usage": {
+        "inputTokens": 5433,
+        "outputTokens": 738
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "529f67e1b205163db00d421faddcca453c3e257f59e7177855a4b52c340a6f9d",
+      "bodyBytes": 207941,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Establish a modest reserve of known-safe berries, recover energy, and inspect the food source before choosing a longer-term routine.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "forest-berry-1",
+                  "x": 14.2,
+                  "y": 16.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "forest-berry-1",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are known to provide 8 nutrition with no toxicity; the observed nearby source initially holds 12.",
+            "Keep remaining gathered food as a reserve. Inspect the actual result before assuming replenishment or a sustainable harvest rate."
+          ],
+          "preferences": [
+            "Prefer calm, low-risk routines with food in reserve and time to recover."
+          ],
+          "projects": [
+            {
+              "id": "food-and-calm",
+              "status": "active",
+              "question": "Can I establish a reliable, low-effort food routine near this meadow?",
+              "evidence": [
+                "At tick 0, forest-berry-1 was observed at (14.2,16.3) with stock 12.",
+                "Starting knowledge identifies berries as nontoxic with nutrition 8."
+              ],
+              "uncertainty": "Replenishment and longer-term local food availability have not been tested.",
+              "goal": "Maintain safe nourishment and energy while leaving room for quiet exploration.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "An actual harvest, recovery, and closer observation of the source.",
+              "next": "Gather a modest reserve, eat as needed, rest, and inspect the plant.",
+              "pauseReason": "",
+              "benefit": "A food reserve could reduce immediate pressure; no benefit has yet been observed."
+            }
+          ],
+          "cares": "Staying healthy, having enough without rushing, and finding a calm place and rhythm of life.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Establish a modest reserve of known-safe berries, recover energy, and inspect the food source before choosing a longer-term routine.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "forest-berry-1",
+              "x": 14.2,
+              "y": 16.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "forest-berry-1",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are known to provide 8 nutrition with no toxicity; the observed nearby source initially holds 12.",
+        "Keep remaining gathered food as a reserve. Inspect the actual result before assuming replenishment or a sustainable harvest rate."
+      ],
+      "preferences": [
+        "Prefer calm, low-risk routines with food in reserve and time to recover."
+      ],
+      "projects": [
+        {
+          "id": "food-and-calm",
+          "status": "active",
+          "question": "Can I establish a reliable, low-effort food routine near this meadow?",
+          "evidence": [
+            "At tick 0, forest-berry-1 was observed at (14.2,16.3) with stock 12.",
+            "Starting knowledge identifies berries as nontoxic with nutrition 8."
+          ],
+          "uncertainty": "Replenishment and longer-term local food availability have not been tested.",
+          "goal": "Maintain safe nourishment and energy while leaving room for quiet exploration.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "An actual harvest, recovery, and closer observation of the source.",
+          "next": "Gather a modest reserve, eat as needed, rest, and inspect the plant.",
+          "pauseReason": "",
+          "benefit": "A food reserve could reduce immediate pressure; no benefit has yet been observed."
+        }
+      ],
+      "cares": "Staying healthy, having enough without rushing, and finding a calm place and rhythm of life.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "32-open-1",
+  "unit": "32",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex24",
+  "call": "ordinary-110",
+  "actor": "kai",
+  "tick": 47,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 103,
+      "startedAt": "2026-12-03T09:22:58.918Z",
+      "elapsedMs": 31108,
+      "requestSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+      "requestBytes": 44905,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Enjoy some neighborly company while maintaining food and energy, without taking more of the small nearby berry supply.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Lin, Moss told me roots provide 14 nutrition without toxicity, though I haven't tested that myself. I'm staying with berries for now. Shelter measurements remain blocked. While we rest, what would you each enjoy making or exploring?\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-24-kai-284\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":22,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":72},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":86},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Four berries are currently owned; consume the oldest stack first and leave the source's two observed berries available to neighbors.\\\",\\\"Moss's root statement is testimony, not my own safety test. No qualifying measurement standard has been established.\\\"],\\\"preferences\\\":[\\\"Favor company and shared curiosity over unnecessary stockpiling.\\\",\\\"Keep the shelter project paused until a workable measurement approach is available.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying alive and healthy, treating neighbors fairly, and building a cooperative life with room for curiosity and friendship.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_04c1988a073e8927016b1134f3a69487d29be13c561ec6e9cd",
+      "usage": {
+        "inputTokens": 10108,
+        "outputTokens": 798
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "022342355e7edb0d7eef39051326f5bf01e75dc92b3852e582249f55204df9e4",
+      "bodyBytes": 186569,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Enjoy some neighborly company while maintaining food and energy, without taking more of the small nearby berry supply.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Lin, Moss told me roots provide 14 nutrition without toxicity, though I haven't tested that myself. I'm staying with berries for now. Shelter measurements remain blocked. While we rest, what would you each enjoy making or exploring?"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-24-kai-284",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 22,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 72
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 86
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Four berries are currently owned; consume the oldest stack first and leave the source's two observed berries available to neighbors.",
+            "Moss's root statement is testimony, not my own safety test. No qualifying measurement standard has been established."
+          ],
+          "preferences": [
+            "Favor company and shared curiosity over unnecessary stockpiling.",
+            "Keep the shelter project paused until a workable measurement approach is available."
+          ],
+          "projects": [],
+          "cares": "Staying alive and healthy, treating neighbors fairly, and building a cooperative life with room for curiosity and friendship.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Enjoy some neighborly company while maintaining food and energy, without taking more of the small nearby berry supply.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Lin, Moss told me roots provide 14 nutrition without toxicity, though I haven't tested that myself. I'm staying with berries for now. Shelter measurements remain blocked. While we rest, what would you each enjoy making or exploring?"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-24-kai-284",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 22,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 72
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 86
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Four berries are currently owned; consume the oldest stack first and leave the source's two observed berries available to neighbors.",
+        "Moss's root statement is testimony, not my own safety test. No qualifying measurement standard has been established."
+      ],
+      "preferences": [
+        "Favor company and shared curiosity over unnecessary stockpiling.",
+        "Keep the shelter project paused until a workable measurement approach is available."
+      ],
+      "projects": [],
+      "cares": "Staying alive and healthy, treating neighbors fairly, and building a cooperative life with room for curiosity and friendship.",
+      "views": {}
+    }
+  }
+}

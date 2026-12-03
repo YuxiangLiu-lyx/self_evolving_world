@@ -1,0 +1,334 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "27-open-nolean-1",
+  "unit": "27",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-251",
+  "actor": "lin",
+  "tick": 152,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "24073fb8a08c96f7cb796d05935e66841129078855aae3f1e816a1a70248c183",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 52,
+      "startedAt": "2026-12-03T09:00:33.292Z",
+      "elapsedMs": 18297,
+      "requestSha256": "7d71b93a824c4a42c980ca49e1da0abbdd1639c4a26c64f6aee664367aaf5fd8",
+      "requestBytes": 38921,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Continue the paid, bounded food search without discarding its progress. Eat any berries actually collected, recover energy, then search west toward previously observed berry sources, rechecking their current stock rather than assuming replenishment.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":23,\\\"y\\\":32,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":18,\\\"energy\\\":27,\\\"reserve\\\":2,\\\"quantity\\\":4,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"minHealth\\\":75,\\\"minTemp\\\":14,\\\"maxTemp\\\":31,\\\"avoidAreas\\\":[],\\\"avoidDirections\\\":[]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":65},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":17,\\\"y\\\":24,\\\"radius\\\":8,\\\"path\\\":16,\\\"time\\\":40,\\\"energy\\\":36,\\\"reserve\\\":2,\\\"quantity\\\":2,\\\"recheck\\\":true,\\\"emergency\\\":true,\\\"minHealth\\\":60,\\\"minTemp\\\":14,\\\"maxTemp\\\":31,\\\"avoidAreas\\\":[],\\\"avoidDirections\\\":[]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":60}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":65},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":34},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"At tick 152 health is 100, satiety 7.2, energy approximately 21.73, and inventory is empty. Food is urgent.\\\",\\\"The active search has collected nothing after eight rounds; continuing retains its existing limits and paid travel.\\\",\\\"Previously seen berry sources westward were empty when observed. Their present stock is unknown; neither search guarantees food.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying alive and healthy, retaining freedom of direction, and finding a genuinely workable food supply without needless risks.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0ec8c8d0ec7bde62016b112fb1ce1087d192b80e001d2002f3",
+      "usage": {
+        "inputTokens": 8994,
+        "outputTokens": 803
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "bf4b8070e9bc456a1f1fea01a856bdd0fd07b2de4f4a30a76b0698d78a32fb0c",
+      "bodyBytes": 223435,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Continue the paid, bounded food search without discarding its progress. Eat any berries actually collected, recover energy, then search west toward previously observed berry sources, rechecking their current stock rather than assuming replenishment.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 23,
+                  "y": 32,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 18,
+                  "energy": 27,
+                  "reserve": 2,
+                  "quantity": 4,
+                  "recheck": true,
+                  "emergency": true,
+                  "minHealth": 75,
+                  "minTemp": 14,
+                  "maxTemp": 31,
+                  "avoidAreas": [],
+                  "avoidDirections": []
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 65
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 17,
+                  "y": 24,
+                  "radius": 8,
+                  "path": 16,
+                  "time": 40,
+                  "energy": 36,
+                  "reserve": 2,
+                  "quantity": 2,
+                  "recheck": true,
+                  "emergency": true,
+                  "minHealth": 60,
+                  "minTemp": 14,
+                  "maxTemp": 31,
+                  "avoidAreas": [],
+                  "avoidDirections": []
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.health",
+                "comparison": "gt",
+                "value": 60
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 65
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 34
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "At tick 152 health is 100, satiety 7.2, energy approximately 21.73, and inventory is empty. Food is urgent.",
+            "The active search has collected nothing after eight rounds; continuing retains its existing limits and paid travel.",
+            "Previously seen berry sources westward were empty when observed. Their present stock is unknown; neither search guarantees food."
+          ],
+          "preferences": [],
+          "projects": [],
+          "cares": "Staying alive and healthy, retaining freedom of direction, and finding a genuinely workable food supply without needless risks.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Continue the paid, bounded food search without discarding its progress. Eat any berries actually collected, recover energy, then search west toward previously observed berry sources, rechecking their current stock rather than assuming replenishment.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 23,
+              "y": 32,
+              "radius": 8,
+              "path": 12,
+              "time": 18,
+              "energy": 27,
+              "reserve": 2,
+              "quantity": 4,
+              "recheck": true,
+              "emergency": true,
+              "minHealth": 75,
+              "minTemp": 14,
+              "maxTemp": 31,
+              "avoidAreas": [],
+              "avoidDirections": []
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 65
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 17,
+              "y": 24,
+              "radius": 8,
+              "path": 16,
+              "time": 40,
+              "energy": 36,
+              "reserve": 2,
+              "quantity": 2,
+              "recheck": true,
+              "emergency": true,
+              "minHealth": 60,
+              "minTemp": 14,
+              "maxTemp": 31,
+              "avoidAreas": [],
+              "avoidDirections": []
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.health",
+            "comparison": "gt",
+            "value": 60
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 65
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 34
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "At tick 152 health is 100, satiety 7.2, energy approximately 21.73, and inventory is empty. Food is urgent.",
+        "The active search has collected nothing after eight rounds; continuing retains its existing limits and paid travel.",
+        "Previously seen berry sources westward were empty when observed. Their present stock is unknown; neither search guarantees food."
+      ],
+      "preferences": [],
+      "projects": [],
+      "cares": "Staying alive and healthy, retaining freedom of direction, and finding a genuinely workable food supply without needless risks.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "23-open-1",
+  "unit": "23",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-184",
+  "actor": "kai",
+  "tick": 103,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 17,
+      "startedAt": "2026-12-03T08:43:32.859Z",
+      "elapsedMs": 16344,
+      "requestSha256": "9776264bf3a658537399433a5a7b26c171e3addce650eefc8a3a92bbf8ee4b64",
+      "requestBytes": 35461,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Seek known-safe berries in a different, nearby search area while retaining enough energy to recover. Eat any berries actually obtained; do not treat the new assessment ability as proof that unfamiliar roots are safe.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":134,\\\"y\\\":4,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":20,\\\"energy\\\":28,\\\"reserve\\\":12,\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":75},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":32},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":14}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries have established personal nutrition and safety knowledge; no alternative food has yet been established safe.\\\",\\\"The food assessment contract cannot establish unfamiliar food safety from observation or matching material responses alone.\\\",\\\"This search is bounded and explores a different area rather than assuming depleted plants have replenished.\\\"],\\\"preferences\\\":[\\\"Preserve health and an energy reserve while seeking actual food.\\\",\\\"Avoid consuming unidentified roots without applicable safety evidence.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_08d36fae19d15ad7016b112bb5586487d2915d7aa82eda5d59",
+      "usage": {
+        "inputTokens": 7883,
+        "outputTokens": 556
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "fe9576086058ac984a81a3e973fe21c1ec81d389c51f773843410f2577e7e0d5",
+      "bodyBytes": 149817,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Seek known-safe berries in a different, nearby search area while retaining enough energy to recover. Eat any berries actually obtained; do not treat the new assessment ability as proof that unfamiliar roots are safe.",
+          "steps": [
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 134,
+                  "y": 4,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 20,
+                  "energy": 28,
+                  "reserve": 12,
+                  "quantity": 6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 75
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 32
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 14
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries have established personal nutrition and safety knowledge; no alternative food has yet been established safe.",
+            "The food assessment contract cannot establish unfamiliar food safety from observation or matching material responses alone.",
+            "This search is bounded and explores a different area rather than assuming depleted plants have replenished."
+          ],
+          "preferences": [
+            "Preserve health and an energy reserve while seeking actual food.",
+            "Avoid consuming unidentified roots without applicable safety evidence."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Seek known-safe berries in a different, nearby search area while retaining enough energy to recover. Eat any berries actually obtained; do not treat the new assessment ability as proof that unfamiliar roots are safe.",
+      "steps": [
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 134,
+              "y": 4,
+              "radius": 8,
+              "path": 12,
+              "time": 20,
+              "energy": 28,
+              "reserve": 12,
+              "quantity": 6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 75
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 32
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 14
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries have established personal nutrition and safety knowledge; no alternative food has yet been established safe.",
+        "The food assessment contract cannot establish unfamiliar food safety from observation or matching material responses alone.",
+        "This search is bounded and explores a different area rather than assuming depleted plants have replenished."
+      ],
+      "preferences": [
+        "Preserve health and an energy reserve while seeking actual food.",
+        "Avoid consuming unidentified roots without applicable safety evidence."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

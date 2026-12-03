@@ -1,0 +1,232 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "28-open-nolean-2",
+  "unit": "28",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-257",
+  "actor": "ivo",
+  "tick": 153,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "7c9bb8e04b3ba76a0144e18e1cec4a533fb041894c4debaf57968dcff6509ac0",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 225,
+      "startedAt": "2026-12-03T10:15:26.440Z",
+      "elapsedMs": 23601,
+      "requestSha256": "41479043ead9b1590279997d5daf20b809359725757d068e8373accc78f6a7f0",
+      "requestBytes": 37433,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Move away from the nearby wolves, recover enough energy to forage, and search new western ground for personally known safe berries.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":94.7,\\\"y\\\":23.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":7,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":35},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":23}},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":94.7,\\\"y\\\":23.5,\\\"radius\\\":8,\\\"path\\\":12,\\\"time\\\":18,\\\"energy\\\":28,\\\"reserve\\\":4,\\\"quantity\\\":6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Two wolves are currently about five units east; move west rather than toward them or the previously injurious boar.\\\",\\\"The completed root search collected nothing. Western berry availability is unknown; this is a bounded physical search, not an assumed food supply.\\\",\\\"Limit search time and preserve energy for eating. Reassess after this attempt rather than repeat an exhausted search.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_08505c3918b1b553016b11413efbf887d29ad4015239477d90",
+      "usage": {
+        "inputTokens": 8387,
+        "outputTokens": 659
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "264ee7ff758ca34be33a24cc6e8e54de05b572a61e4521d2aa5f9c39ae326bee",
+      "bodyBytes": 157241,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Move away from the nearby wolves, recover enough energy to forage, and search new western ground for personally known safe berries.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 94.7,
+                  "y": 23.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 7,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 35
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 23
+              }
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 94.7,
+                  "y": 23.5,
+                  "radius": 8,
+                  "path": 12,
+                  "time": 18,
+                  "energy": 28,
+                  "reserve": 4,
+                  "quantity": 6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Two wolves are currently about five units east; move west rather than toward them or the previously injurious boar.",
+            "The completed root search collected nothing. Western berry availability is unknown; this is a bounded physical search, not an assumed food supply.",
+            "Limit search time and preserve energy for eating. Reassess after this attempt rather than repeat an exhausted search."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Move away from the nearby wolves, recover enough energy to forage, and search new western ground for personally known safe berries.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 94.7,
+              "y": 23.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 7,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 35
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 23
+          }
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 94.7,
+              "y": 23.5,
+              "radius": 8,
+              "path": 12,
+              "time": 18,
+              "energy": 28,
+              "reserve": 4,
+              "quantity": 6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Two wolves are currently about five units east; move west rather than toward them or the previously injurious boar.",
+        "The completed root search collected nothing. Western berry availability is unknown; this is a bounded physical search, not an assumed food supply.",
+        "Limit search time and preserve energy for eating. Reassess after this attempt rather than repeat an exhausted search."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

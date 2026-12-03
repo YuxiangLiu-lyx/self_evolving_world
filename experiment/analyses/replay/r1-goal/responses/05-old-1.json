@@ -1,0 +1,264 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "05-old-1",
+  "unit": "5",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-18",
+  "actor": "ivo",
+  "tick": 0,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 53,
+      "startedAt": "2026-12-03T09:00:51.768Z",
+      "elapsedMs": 31313,
+      "requestSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+      "requestBytes": 24937,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Establish a modest safe-food reserve, recover travel and gathering energy, and inspect the harvested root source for useful evidence.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"x\\\":20.1,\\\"y\\\":14}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-roots\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Roots are known to provide 14 nutrition with zero toxicity; hazelnut and acorn safety is not yet known.\\\",\\\"The observed eastern root source has six units. Taking four would leave some stock if it remains available; no regrowth is assumed.\\\"],\\\"preferences\\\":[\\\"Keep a food reserve before pursuing more costly experiments.\\\",\\\"Use measured outcomes rather than assuming that a source regenerates.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"root-reserve\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can the nearby meadow roots provide a practical initial food reserve, and what can inspection reveal about the source?\\\",\\\"evidence\\\":[\\\"Starting knowledge records root nutrition as 14 and toxicity as zero.\\\",\\\"At tick zero, start-1-roots was observed at (20.1,14) with stock six.\\\"],\\\"uncertainty\\\":\\\"Collection has not yet been attempted; source replenishment and additional properties are unknown.\\\",\\\"goal\\\":\\\"Acquire a modest reserve without exhausting the observed source and record actual inspection results.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Actual harvest and inspection results.\\\",\\\"next\\\":\\\"Travel to the eastern root source, collect four if available, eat as needed, recover energy, and inspect.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Intended benefit is a safe-food buffer and better evidence for subsequent decisions; neither has yet been achieved.\\\"}],\\\"cares\\\":\\\"Staying alive with manageable effort, learning through small real trials, and leaving room for others to meet their needs.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_06c8f456ca793a49016b112fc4380087d29aded61e62a6a7e1",
+      "usage": {
+        "inputTokens": 5429,
+        "outputTokens": 902
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b5870dbb0e7f17a8e843d061091f67f7d53656894f8f47ac4f3513d1a3f06b1e",
+      "bodyBytes": 223229,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Establish a modest safe-food reserve, recover travel and gathering energy, and inspect the harvested root source for useful evidence.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-roots",
+                  "x": 20.1,
+                  "y": 14
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-roots",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "start-1-roots",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Roots are known to provide 14 nutrition with zero toxicity; hazelnut and acorn safety is not yet known.",
+            "The observed eastern root source has six units. Taking four would leave some stock if it remains available; no regrowth is assumed."
+          ],
+          "preferences": [
+            "Keep a food reserve before pursuing more costly experiments.",
+            "Use measured outcomes rather than assuming that a source regenerates."
+          ],
+          "projects": [
+            {
+              "id": "root-reserve",
+              "status": "active",
+              "question": "Can the nearby meadow roots provide a practical initial food reserve, and what can inspection reveal about the source?",
+              "evidence": [
+                "Starting knowledge records root nutrition as 14 and toxicity as zero.",
+                "At tick zero, start-1-roots was observed at (20.1,14) with stock six."
+              ],
+              "uncertainty": "Collection has not yet been attempted; source replenishment and additional properties are unknown.",
+              "goal": "Acquire a modest reserve without exhausting the observed source and record actual inspection results.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Actual harvest and inspection results.",
+              "next": "Travel to the eastern root source, collect four if available, eat as needed, recover energy, and inspect.",
+              "pauseReason": "",
+              "benefit": "Intended benefit is a safe-food buffer and better evidence for subsequent decisions; neither has yet been achieved."
+            }
+          ],
+          "cares": "Staying alive with manageable effort, learning through small real trials, and leaving room for others to meet their needs.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Establish a modest safe-food reserve, recover travel and gathering energy, and inspect the harvested root source for useful evidence.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-roots",
+              "x": 20.1,
+              "y": 14
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-roots",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "start-1-roots",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Roots are known to provide 14 nutrition with zero toxicity; hazelnut and acorn safety is not yet known.",
+        "The observed eastern root source has six units. Taking four would leave some stock if it remains available; no regrowth is assumed."
+      ],
+      "preferences": [
+        "Keep a food reserve before pursuing more costly experiments.",
+        "Use measured outcomes rather than assuming that a source regenerates."
+      ],
+      "projects": [
+        {
+          "id": "root-reserve",
+          "status": "active",
+          "question": "Can the nearby meadow roots provide a practical initial food reserve, and what can inspection reveal about the source?",
+          "evidence": [
+            "Starting knowledge records root nutrition as 14 and toxicity as zero.",
+            "At tick zero, start-1-roots was observed at (20.1,14) with stock six."
+          ],
+          "uncertainty": "Collection has not yet been attempted; source replenishment and additional properties are unknown.",
+          "goal": "Acquire a modest reserve without exhausting the observed source and record actual inspection results.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Actual harvest and inspection results.",
+          "next": "Travel to the eastern root source, collect four if available, eat as needed, recover energy, and inspect.",
+          "pauseReason": "",
+          "benefit": "Intended benefit is a safe-food buffer and better evidence for subsequent decisions; neither has yet been achieved."
+        }
+      ],
+      "cares": "Staying alive with manageable effort, learning through small real trials, and leaving room for others to meet their needs.",
+      "views": {}
+    }
+  }
+}

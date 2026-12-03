@@ -1,0 +1,184 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "21-open-nolean-2",
+  "unit": "21",
+  "arm": "OPEN-NOLEAN",
+  "replicate": 2,
+  "archive": "ex26",
+  "call": "ordinary-212",
+  "actor": "kai",
+  "tick": 131,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9afe7e2e3941e3bb35e8f803f67e77c48cef8aafd4c374df89dc2a0367465c65",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 151,
+      "startedAt": "2026-12-03T09:44:58.818Z",
+      "elapsedMs": 18873,
+      "requestSha256": "74a95bad3017da02cc741ea110a0b2dcf749d9bd6035be687c3eadf6b34e993c",
+      "requestBytes": 35743,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Seek the nearest remembered stocked food source, conserving enough energy to reach and gather it. If roots are available, try one unit as a cautious emergency food trial rather than continue starving while searching depleted berry plants.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":2,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-5-0\\\",\\\"x\\\":126.37,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-5-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"At tick 131 the nearby berry, nut and root plants shown in current observations are empty; inventory is empty, satiety 10.1 and energy 11.11.\\\",\\\"The root source at 126.37,16.12 had four units at tick 10; current availability is unconfirmed and gathering may fail.\\\",\\\"Root nutrition and toxicity are unknown. A single-unit emergency trial limits quantity, not guaranteed harm; examine its actual outcome before eating more.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0b2cd5d137faab9c016b113a1b53dc87d2b189969c080444d5",
+      "usage": {
+        "inputTokens": 8073,
+        "outputTokens": 560
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "736d8bb333d8cdf41886ab9e8b73aaa5f8712cb20c8a97cacddd140533fcf01e",
+      "bodyBytes": 143691,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Seek the nearest remembered stocked food source, conserving enough energy to reach and gather it. If roots are available, try one unit as a cautious emergency food trial rather than continue starving while searching depleted berry plants.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 2,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-5-0",
+                  "x": 126.37,
+                  "y": 16.12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-5-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "At tick 131 the nearby berry, nut and root plants shown in current observations are empty; inventory is empty, satiety 10.1 and energy 11.11.",
+            "The root source at 126.37,16.12 had four units at tick 10; current availability is unconfirmed and gathering may fail.",
+            "Root nutrition and toxicity are unknown. A single-unit emergency trial limits quantity, not guaranteed harm; examine its actual outcome before eating more."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Seek the nearest remembered stocked food source, conserving enough energy to reach and gather it. If roots are available, try one unit as a cautious emergency food trial rather than continue starving while searching depleted berry plants.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 2,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-5-0",
+              "x": 126.37,
+              "y": 16.12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-5-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "At tick 131 the nearby berry, nut and root plants shown in current observations are empty; inventory is empty, satiety 10.1 and energy 11.11.",
+        "The root source at 126.37,16.12 had four units at tick 10; current availability is unconfirmed and gathering may fail.",
+        "Root nutrition and toxicity are unknown. A single-unit emergency trial limits quantity, not guaranteed harm; examine its actual outcome before eating more."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

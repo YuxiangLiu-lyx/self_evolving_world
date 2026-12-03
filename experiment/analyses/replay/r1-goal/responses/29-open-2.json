@@ -1,0 +1,278 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r1",
+  "key": "29-open-2",
+  "unit": "29",
+  "arm": "OPEN",
+  "replicate": 2,
+  "archive": "ex22",
+  "call": "ordinary-77",
+  "actor": "lin",
+  "tick": 34,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 147,
+      "startedAt": "2026-12-03T09:43:12.962Z",
+      "elapsedMs": 27492,
+      "requestSha256": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+      "requestBytes": 47111,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Join the others without crowding them, share what I notice in our drawings, and enjoy a short, well-fed rest together.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My root study is finished: four branching strokes at (17.8,16.65). Your berry drawings both have five strokes and little closed shapes; I like the different details we chose. I'll come nearer for company.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.7,\\\"y\\\":18.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol and Kai, what detail caught your attention first? I chose the branching shape for my roots. I like that our pictures needn't match. I'm going to eat and rest here a while; company is welcome.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-17-lin-192\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The meeting coordinate is currently unoccupied and leaves room around visible people and plants; navigation must still check the actual route.\\\",\\\"I have four roots before this meal. Drawing completion establishes visible strokes, not likeness, durability, or improved wellbeing.\\\"],\\\"preferences\\\":[\\\"Make room for unhurried company and individual interpretations rather than competitive drawing.\\\",\\\"Keep a small food reserve and avoid resting repeatedly at the energy cap.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"root-sketch\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"Can I make a small observational drawing of the meadow roots in nearby soil?\\\",\\\"evidence\\\":[\\\"The test at (17.8,16.65) retained a visible finger groove at tick 29.\\\",\\\"At tick 31, direct observation recorded four visible strokes with total length 0.2006 in drawing-29-lin-371.\\\"],\\\"uncertainty\\\":\\\"Likeness has not been assessed and durability has not been tested.\\\",\\\"goal\\\":\\\"Make a small drawing from direct observation using a tested soil patch.\\\",\\\"completedSteps\\\":[\\\"Learned draw-from-observation.\\\",\\\"Tested the reachable meadow-soil patch.\\\",\\\"Traced four strokes while observing the roots and observed their visibility.\\\"],\\\"outputs\\\":[\\\"drawing-29-lin-371: completed four-stroke root study\\\"],\\\"missing\\\":\\\"Nothing further is required for the small drawing goal.\\\",\\\"next\\\":\\\"Share observations with willing companions; consider another subject only if it interests me.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Made a visible drawing without consuming carried materials and gained a concrete subject for comparing observations.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0506f46acca1797a016b1139b192d887d2acb224d93282b743",
+      "usage": {
+        "inputTokens": 11455,
+        "outputTokens": 947
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "a34bde909a559dca4663648b2d9a6f472fc4a56636a816b23028c7bfef588c68",
+      "bodyBytes": 252186,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Join the others without crowding them, share what I notice in our drawings, and enjoy a short, well-fed rest together.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My root study is finished: four branching strokes at (17.8,16.65). Your berry drawings both have five strokes and little closed shapes; I like the different details we chose. I'll come nearer for company."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.7,
+                  "y": 18.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Sol and Kai, what detail caught your attention first? I chose the branching shape for my roots. I like that our pictures needn't match. I'm going to eat and rest here a while; company is welcome."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-17-lin-192",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The meeting coordinate is currently unoccupied and leaves room around visible people and plants; navigation must still check the actual route.",
+            "I have four roots before this meal. Drawing completion establishes visible strokes, not likeness, durability, or improved wellbeing."
+          ],
+          "preferences": [
+            "Make room for unhurried company and individual interpretations rather than competitive drawing.",
+            "Keep a small food reserve and avoid resting repeatedly at the energy cap."
+          ],
+          "projects": [
+            {
+              "id": "root-sketch",
+              "status": "completed",
+              "question": "Can I make a small observational drawing of the meadow roots in nearby soil?",
+              "evidence": [
+                "The test at (17.8,16.65) retained a visible finger groove at tick 29.",
+                "At tick 31, direct observation recorded four visible strokes with total length 0.2006 in drawing-29-lin-371."
+              ],
+              "uncertainty": "Likeness has not been assessed and durability has not been tested.",
+              "goal": "Make a small drawing from direct observation using a tested soil patch.",
+              "completedSteps": [
+                "Learned draw-from-observation.",
+                "Tested the reachable meadow-soil patch.",
+                "Traced four strokes while observing the roots and observed their visibility."
+              ],
+              "outputs": [
+                "drawing-29-lin-371: completed four-stroke root study"
+              ],
+              "missing": "Nothing further is required for the small drawing goal.",
+              "next": "Share observations with willing companions; consider another subject only if it interests me.",
+              "pauseReason": "",
+              "benefit": "Made a visible drawing without consuming carried materials and gained a concrete subject for comparing observations."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Join the others without crowding them, share what I notice in our drawings, and enjoy a short, well-fed rest together.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My root study is finished: four branching strokes at (17.8,16.65). Your berry drawings both have five strokes and little closed shapes; I like the different details we chose. I'll come nearer for company."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.7,
+              "y": 18.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Sol and Kai, what detail caught your attention first? I chose the branching shape for my roots. I like that our pictures needn't match. I'm going to eat and rest here a while; company is welcome."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-17-lin-192",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The meeting coordinate is currently unoccupied and leaves room around visible people and plants; navigation must still check the actual route.",
+        "I have four roots before this meal. Drawing completion establishes visible strokes, not likeness, durability, or improved wellbeing."
+      ],
+      "preferences": [
+        "Make room for unhurried company and individual interpretations rather than competitive drawing.",
+        "Keep a small food reserve and avoid resting repeatedly at the energy cap."
+      ],
+      "projects": [
+        {
+          "id": "root-sketch",
+          "status": "completed",
+          "question": "Can I make a small observational drawing of the meadow roots in nearby soil?",
+          "evidence": [
+            "The test at (17.8,16.65) retained a visible finger groove at tick 29.",
+            "At tick 31, direct observation recorded four visible strokes with total length 0.2006 in drawing-29-lin-371."
+          ],
+          "uncertainty": "Likeness has not been assessed and durability has not been tested.",
+          "goal": "Make a small drawing from direct observation using a tested soil patch.",
+          "completedSteps": [
+            "Learned draw-from-observation.",
+            "Tested the reachable meadow-soil patch.",
+            "Traced four strokes while observing the roots and observed their visibility."
+          ],
+          "outputs": [
+            "drawing-29-lin-371: completed four-stroke root study"
+          ],
+          "missing": "Nothing further is required for the small drawing goal.",
+          "next": "Share observations with willing companions; consider another subject only if it interests me.",
+          "pauseReason": "",
+          "benefit": "Made a visible drawing without consuming carried materials and gained a concrete subject for comparing observations."
+        }
+      ],
+      "views": {}
+    }
+  }
+}
