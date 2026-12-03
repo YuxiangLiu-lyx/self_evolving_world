@@ -70,12 +70,14 @@ import {
   itemRequest,
   newSession,
   readRecords,
+  replayDecision,
   replaySender,
   runUnits,
   sendCounted,
   writeJson,
 } from './decision-replay-run.js';
-import type { Session, Unit } from './decision-replay-run.js';
+import type { DecisionRecord, Session, Unit } from './decision-replay-run.js';
+import { runDemo } from './decision-replay-demo.js';
 
 /*
  * Single-decision counterfactuals on archived inputs. The design, its samples and its rules are
@@ -789,7 +791,11 @@ const USAGE = `Usage: pnpm experiment:replay -- <command>
   run r3 --model ID           the cross-model check
   annotate r1|r3              blinded message labels, then the verification sample
   report r1|r2|r3             results.json and the tables of report.md (no call)
-  verify r1|r2|r3             rebuild the requests and parse the stored answers again (no call)`;
+  verify r1|r2|r3             rebuild the requests and parse the stored answers again (no call)
+  --demo [r1|r2] [--cached] [--state N]
+                              the live demonstration: one decision, asked twice (two calls, up to
+                              six for r2 when the person asks queries); --cached makes no call`;
+export const DEMO_DIRECTORY = 'validation-results/replay/demo';
 
 async function connect(root: string): Promise<Session> {
   let token: string;
@@ -811,6 +817,35 @@ async function connect(root: string): Promise<Session> {
     },
   });
 }
+/**
+ * One planned decision, asked again in front of an audience. Nothing waits on stage: where the
+ * runner would pause and repeat the call, the demonstration shows the stored answer instead.
+ */
+export function liveDemo(
+  root: string,
+  open: () => Promise<Session>,
+): (study: 'r1' | 'r2', key: string) => Promise<DecisionRecord> {
+  let session: Promise<Session> | null = null;
+  return async (study, key) => {
+    const unit = plannedUnits(root, study, committedPreregistration(root)).find(
+      (u) => u.key === key,
+    );
+    if (!unit) throw new Error(`${key} was not planned.`);
+    session ??= open();
+    const record = await replayDecision(
+      {
+        ...(await session),
+        sleep: () => Promise.reject(new ReplayStop('The call failed.')),
+      },
+      { ...unit, experiment: 'demo' },
+    );
+    writeJson(
+      resolve(root, DEMO_DIRECTORY, `${key}-${String(Date.now())}.json`),
+      record,
+    );
+    return record;
+  };
+}
 export async function main(
   argv: readonly string[],
   root = process.cwd(),
@@ -822,6 +857,22 @@ export async function main(
   };
   const [command, study] = args;
   const json = resolve(root, `${PREREGISTRATION}.json`);
+  if (args.includes('--demo')) {
+    const state = option('--state');
+    await runDemo({
+      root,
+      study: option('--demo') === 'r2' ? 'r2' : 'r1',
+      value: continuousRead<Preregistration>(json),
+      ...(state ? { state: Number(state) } : {}),
+      live: args.includes('--cached')
+        ? null
+        : liveDemo(root, () => connect(root)),
+      print: (text) => {
+        console.log(text);
+      },
+    });
+    return 0;
+  }
   if (command === 'prepare') {
     const ledger = new CallLedger(resolve(root, LEDGER_PATH));
     if (ledger.used())

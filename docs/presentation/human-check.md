@@ -298,3 +298,79 @@ The summary's imagery table names the first use of each image or phrase ([`image
   - Open: `experiment/ex18/calls/ordinary-186.json`; events `event-117-kai-1330`
   - Quoted text: "I liked the lantern's welcome for silence. I'm curious about making a little music here, too—perhaps a quiet hummed tune, with no obligation to join. I'll see what I can actually learn to do."
   - Statement to check: the text matches the pattern for "song or tune" in `MOTIFS` of `scripts/culture-metrics-imagery.ts`, and it is the earliest match in ex18, the first listed run with a match.
+
+## Decision replays
+
+These items are the new claims of the decision replays (R1–R3), in [`highlights.md`](highlights.md), [`demo-script.md`](demo-script.md) and the three reports below `experiment/analyses/replay/`. All numbers come from `results.json` of the study; every stored answer is in its `responses/` folder. They were computed and written by agents, not checked by a human. The samples, rules and criteria are in [`replay-prereg.md`](replay-prereg.md).
+
+- [ ] **R-F. Fidelity of the rebuilt requests.**
+  - Open: `docs/presentation/replay-prereg.md`, section 1; `pnpm experiment:replay check`
+  - Statement to check: For all 1,963 ordinary calls of ex16 and ex18–ex26 the rebuilt request equals the one from current code and the recorded request measure. The server echo matches for all 1,958 calls that have one; the other five are failed transports. The archives hold no hash of the sent bytes.
+
+- [ ] **R1-1. The goal sentence made no measurable difference.**
+  - Open: `experiment/analyses/replay/r1-goal/report.md`
+  - Statement to check: 240 answers; plans with an expressive or social step: OLD 19/70, OPEN 23/77, OPEN-NOLEAN 24/79. OPEN minus OLD by state +1.3 points; 3 higher, 2 lower, 33 tied; sign test p = 1.000. The preregistered reading is "weak".
+
+- [ ] **R1-2. Food-seeking in low-satiety states.**
+  - Open: `experiment/analyses/replay/r1-goal/report.md`
+  - Statement to check: Plans that eat, gather or search for food in the 8 low-satiety states: OLD 13/13, OPEN 15/15, OPEN-NOLEAN 15/16 valid plans. All eight states are from ex26 and alone.
+
+- [ ] **R1-3. The original goal also tells a lantern story.**
+  - Open: `experiment/analyses/replay/r1-goal/responses/36-old-1.json`
+  - Quoted text:
+    - "Kai, I like that lantern story. Here's an invented reply: a moth followed the noon lantern, not because it needed light, but because it liked the company. At dusk it brought its friends. I'd enjoy trading more stories."
+  - Statement to check: The answer is for the OLD arm of state 36 (ex25 `ordinary-117`) and also hums a phrase.
+
+- [ ] **R1-4. Invalid answers are uneven.**
+  - Open: `experiment/analyses/replay/r1-goal/report.md`, section "Invalid answers"
+  - Statement to check: Invalid answers: OLD 10, OPEN 3, OPEN-NOLEAN 1 of 80. The 13 in OLD and OPEN omit the `preferences` field; the one in OPEN-NOLEAN has a mark over 120 characters.
+
+- [ ] **R1-5. The message labels were checked by an agent only.**
+  - Open: `experiment/analyses/replay/r1-goal/messages-check.json`, `experiment/analyses/replay/r1-goal/messages.json`, `experiment/analyses/replay/r3-model/messages-check.json`
+  - Statement to check: Two of nine R1 messages and one of three R3 messages were labeled again. One of the two R1 labels agreed (m008); m007 is "social" for the agent and "location" for GPT. Please label them yourself.
+
+- [ ] **R2-1. A newcomer continues whichever tale is in the input.**
+  - Open: `experiment/analyses/replay/r2-transmission/responses/04-original-1.json`, `04-ablated-1.json`, `04-swapped-1.json`
+  - Quoted text:
+    - "An invented sequel: the keeper folded the map into a little boat. 'Where will it go?' asked the traveler."
+    - "Moss, here's a tiny invented story: a wanderer asked a tree for directions."
+    - "An invented sequel: the weaver folded the roadless map into a little boat. 'Where will it go?' asked the gardener."
+  - Statement to check: Case tale-lantern-bram (ex25 `ordinary-143`): 8/8 original, 0/8 ablated (2 of the 8 invalid), 8/8 of the swapped answers use at least two of the replaced words.
+
+- [ ] **R2-2. Lin's continuation of Kai's tale.**
+  - Open: `experiment/analyses/replay/r2-transmission/results.json`, case `tale-lantern-lin`
+  - Statement to check: 7/8 original, 0/8 ablated and 0/8 of the swapped answers continue the replaced tale. In the swapped arm all eight answers tell another invented story, about a seed.
+
+- [ ] **R2-3. Bram's phrase from Lin is not evidence of copying.**
+  - Open: `experiment/analyses/replay/r2-transmission/results.json`, case `melody-bram-copies-lin`
+  - Statement to check: The recorded phrase (0,2)(1,1)(-1,1)(0,2) is hummed in 7/8 original, 5/8 ablated and 7/8 swapped answers; the replacement in 0/8. The preregistered label says "transmitted" by exactly 25 points; the report says that the case must not be presented as copying.
+
+- [ ] **R2-4. Bram's phrase from Moss fails.**
+  - Open: `experiment/analyses/replay/r2-transmission/results.json`, case `melody-bram-copies-moss`
+  - Statement to check: The mirrored phrase (0,2)(-1,1)(1,1)(0,2) is hummed in 6/8 original and 6/8 ablated answers. Bram's own current plan in the input still holds the phrase whose mirror it is.
+
+- [ ] **R2-5. Lin takes Moss's contour.**
+  - Open: `experiment/analyses/replay/r2-transmission/results.json`, case `melody-lin-takes-moss-contour`
+  - Statement to check: Contour adoption 4/8 original, 0/8 ablated, 2/8 of the swapped answers take the replacement; Fisher p = 0.077. It is called suggestive, not shown.
+
+- [ ] **R2-6. Names hardly recur; one invented name is taken up.**
+  - Open: `experiment/analyses/replay/r2-transmission/responses/01-swapped-2.json`; cases `name-red-thread`, `name-berry-lantern`
+  - Quoted text:
+    - "Sol, your Dew Button drawing makes me want to try observing a plant through drawing too."
+  - Statement to check: "Red Thread": 1/8 original, 0/8 ablated, 4/8 swapped answers use "Dew Button". "Berry Lantern": 0/8 in all three arms. Both cases are uninformative by the preregistered rule.
+
+- [ ] **R2-7. Moss's mirror does not happen again.**
+  - Open: `experiment/analyses/replay/r2-transmission/results.json`, case `melody-moss-mirrors-bram`
+  - Statement to check: 0/8 in the original arm, so the case is uninformative.
+
+- [ ] **R2-8. Pooled R2 figures.**
+  - Open: `experiment/analyses/replay/r2-transmission/report.md`
+  - Statement to check: 33/64 original and 11/64 ablated answers adopt the recorded item (+34.4 points, Fisher p 0.000074); 5 cases higher, 0 lower, 3 tied (sign test p 0.063). The difference comes mainly from the two tales (15/16 against 0/16), and the cases were chosen because an adoption had happened.
+
+- [ ] **R3-1. Another model points the same way but decides nothing.**
+  - Open: `experiment/analyses/replay/r3-model/report.md`
+  - Statement to check: `gpt-6.2-sol`, 20 states, one answer per arm: OLD 8/19, OPEN 11/20; +15.8 points by state; 3 higher, 0 lower, 16 tied; p = 0.250.
+
+- [ ] **R-D. The live demonstration.**
+  - Open: `pnpm experiment:replay --demo --cached`, `pnpm experiment:replay --demo r2 --cached`
+  - Statement to check: The printed answers are those of `36-old-1`, `36-open-1`, `04-original-1` and `04-ablated-1`, and the last screen gives the results above.

@@ -20,14 +20,14 @@ Three segments of about one minute each, for a short slot. Open the three links 
 - Open: [`observatory-compare.html?pair=ex23-ex24&round=70`](http://127.0.0.1:4180/observatory-compare.html?pair=ex23-ex24&round=70)
 - Point to: the two titles ("Original goal sentence", "Open goal"); then "Words this round" under each map. EX23 shows "Nobody spoke this round." EX24 shows Moss's tale "… a lantern tired of showing the way, so its friends sat beside it until dawn …", heard by Sol and Kai, with `ordinary-129`.
 - Press › three times to round 73. EX24 shows Kai's sequel, while in EX23 Wren and Ivo report shaped-branch soil trials. Press › twice more to round 75: Sol's ending appears in EX24, and nobody speaks in EX23.
-- Say: "Same seed, same world, one sentence apart. Only the open-goal run produced stories: three people told this one together in five rounds."
+- Say: "Same seed, same world, one sentence apart. In this pair only the open-goal run produced stories: three people told this one together in five rounds. Three pairs cannot prove that the sentence caused it. We then asked 40 recorded decisions again under both goals, and found no measurable difference for a single decision."
 
 ### B. A newcomer carries the tale on (1:00–2:00)
 
 - Open: [`observatory-story.html?thread=lantern#segment-ex25-u0018`](http://127.0.0.1:4180/observatory-story.html?thread=lantern#segment-ex25-u0018)
 - Point to: Bram's part at round 190 with the pink "Newcomer" badge, its text "An invented sequel: beside the lantern, the traveler found a bench. …", and "Continues Lin, round 186 (ex25)". Follow the pink line up to Lin's part ("… a map beside the lantern … 'You don't have to,' said the keeper."); "Heard by Moss, Ivo, Bram" shows that Bram heard it.
 - Optional: "Open in replay" shows Bram's bubble at round 190, with `ordinary-143`.
-- Say: "ex25 continues ex18 from round 120 and adds two newcomers without memory. Seventy rounds later, Bram continued the residents' lantern tale; each part links to the call that produced it."
+- Say: "ex25 continues ex18 from round 120 and adds two newcomers without memory. Seventy rounds later, Bram continued the residents' lantern tale; each part links to the call that produced it. We asked that decision again: with the tale in the input, Bram continued it in 8 of 8 answers, without it in none."
 
 ### C. How a cord was made (2:00–3:00)
 
@@ -60,12 +60,12 @@ Every screen holds for a time set by its length, at most 20 characters per secon
 
 - On screen: ex23 (original goal sentence, left) and ex24 (open goal, right), rounds 68–76. Moss begins the lantern story at round 70, Kai continues it at 73 and Sol ends it at 75. Then both goal sentences appear side by side.
 - The corner of each side says how many lines were spoken in these rounds. Both sides spoke four times in these rounds; the left side's lines are about shaped-branch soil trials and are shown in the complete cut.
-- Say: "Same seed, same world. Both groups spoke four times here. The group with the original goal compared tool trials; the open-goal group told one story between three people. The goal sentence differs, and the open-goal request also names a value leaning."
+- Say: "Same seed, same world. Both groups spoke four times here. The group with the original goal compared tool trials; the open-goal group told one story between three people. The goal sentence differs, and the open-goal request also names a value leaning. This is what the two runs did, not proof of a cause: single decisions asked again under both goals showed no measurable difference."
 
 ### 2. The tale reaches a newcomer (about 45 s)
 
 - On screen: ex25, rounds 186–196. Lin tells a part with Bram listening at the edge of the group, Bram tells the bench sequel at round 190, and the private view shows what Moss recorded about Bram.
-- Say: "Bram joined without any memory of the tale. Bram hears Lin's part, tells a sequel four rounds later, and Moss privately notes Bram as welcoming. Nobody heard that last text."
+- Say: "Bram joined without any memory of the tale. Bram hears Lin's part, tells a sequel four rounds later, and Moss privately notes Bram as welcoming. Nobody heard that last text. Take the tale out of Bram's input, and none of 8 repeats continues it."
 
 ### 3. The world grows a rope (about 70 s)
 
@@ -109,6 +109,7 @@ The complete cut (the same links without `cut=talk`) has 15, 11 and 17 screens, 
 - Open: [`observatory-compare.html?pair=ex23-ex24&round=70`](http://127.0.0.1:4180/observatory-compare.html?pair=ex23-ex24&round=70)
 - Show: the same seed and world at round 70. EX23 (original goal sentence): nobody spoke this round. EX24 (open goal): Moss's lantern story. Step to 73 and 75 with ›.
 - Say: in all three pairs the open-goal run was at least as high on every measure. Both arms received the same "Names, stories, views …" sentence, yet only the open-goal arm produced narratives, all of them in ex24.
+- Say also: the pairs do not show that the sentence alone causes it. In 240 single decisions asked again (R1), plans with an expressive or social step were 27.1% under the original goal and 29.9% under the open goal (paired difference +1.3 points, p = 1.000). Do not say that the goal sentence drives non-survival behavior.
 - Optional: [`observatory-compare.html?pair=ex21-ex22&round=60`](http://127.0.0.1:4180/observatory-compare.html?pair=ex21-ex22&round=60) shows the unequal pair: EX21 ended at round 44 and holds its last round.
 
 ## 6. The lantern story line (4:40–5:50)
@@ -131,13 +132,31 @@ The complete cut (the same links without `cut=talk`) has 15, 11 and 17 screens, 
 - Open: [`observatory.html?experiment=ex26&round=155&actor=kai`](http://127.0.0.1:4180/observatory.html?experiment=ex26&round=155&actor=kai). The round-154 entry: Kai's "Emergency food search with empty-source rechecking" became `bounded-resource-search-low-health@1`, mastered by Kai at 155.
 - Open bookmark D5: [`observatory.html?experiment=ex26&round=162&actor=kai&bookmark=D5`](http://127.0.0.1:4180/observatory.html?experiment=ex26&round=162&actor=kai&bookmark=D5). Kai's urgent message to Wren, who carried no food. Say: Kai's and Lin's satiety fell to 0, with lowest health 20 and 84; nobody died. The run stopped at round 162 after three rejected plans.
 
+## Live replay in the terminal (optional, about 1 minute each)
+
+Asks one recorded decision again in front of the audience. It needs a ChatGPT login (`pnpm experiment:login`) and network; the stored answers work without both. Set the terminal font to at least 24 points; every line is at most 64 characters.
+
+| Command                                     | What it shows                                                                                      |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `pnpm experiment:replay --demo`             | One R1 decision (Moss, round 177 of ex25) under the original goal, then under the open goal        |
+| `pnpm experiment:replay --demo r2`          | The clearest R2 case (Bram, round 188 of ex25) with the lantern tale in the input, then without it |
+| `pnpm experiment:replay --demo --cached`    | The same R1 pair from the stored answers, no model call                                            |
+| `pnpm experiment:replay --demo r2 --cached` | The same R2 pair from the stored answers, no model call                                            |
+
+- Every answer is marked `[LIVE ANSWER]` or `[STORED ANSWER …]`. If a live call fails, the stored answer appears by itself and says why.
+- A live run takes about 20 to 30 seconds per answer and adds two calls to the ledger, which stops at 650; after that only `--cached` works. A live R2 answer may ask a query first and then needs one more call.
+- `--state N` (1–40) shows another R1 state.
+- Say before R1: "Same person, same memory, same world. Only the goal text changes." In the stored answers both tell a lantern story; a live answer can differ, so read what is on screen. Finish with the last screen: no measurable effect over 40 states. This state was chosen because it speaks to somebody; it is not evidence for the claim.
+- Say before R2: "Now we take the tale out of Bram's input." In the stored answers Bram tells another story without it; a live answer can differ. The last screen gives 8 of 8, 0 of 8 and, for the replaced tale, 8 of 8.
+
 ## 8. Close (7:20–8:00)
 
 - Say what the viewer guarantees:
   - every word, name and quote on screen is the archived text, and each element names its round, event and call;
   - the timeline and story line use only verified labels, and bookmark quotes are resolved to their events or calls when the site is built;
   - nothing in the viewer changes an archive or a simulation result.
-- Say what remains open: the label verdicts await the human check in [human-check.md](human-check.md).
+- Say what remains open: the label verdicts and the replay results await the human check in [human-check.md](human-check.md).
+- Say what the replays did not show: the goal sentence has no measurable effect on a single decision; Bram's hummed phrases do not show copying, because the same phrases also appear when the source is removed; the two name adoptions hardly happened again in eight answers each.
 
 ## If something goes wrong
 

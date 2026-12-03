@@ -7728,6 +7728,70 @@
         "outputTokens": 134
       },
       "error": null
+    },
+    {
+      "n": 485,
+      "experiment": "demo",
+      "key": "36-old-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "21b1ebed0c46687d08bdecab43e82d0be1e6acca3f4845bb218ec1a4a1051aa0",
+      "startedAt": "2026-12-03T12:05:32.499Z",
+      "finishedAt": "2026-12-03T12:05:59.813Z",
+      "status": "completed",
+      "responseId": "resp_07bf86cb2e2ca762016b115b0d599c87d1966d9d08cd43256d",
+      "usage": {
+        "inputTokens": 9750,
+        "outputTokens": 846
+      },
+      "error": null
+    },
+    {
+      "n": 486,
+      "experiment": "demo",
+      "key": "36-open-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+      "startedAt": "2026-12-03T12:06:08.842Z",
+      "finishedAt": "2026-12-03T12:06:30.571Z",
+      "status": "completed",
+      "responseId": "resp_0a1ed0b38e19ec93016b115b3163fc87d1b86680ca94a88f31",
+      "usage": {
+        "inputTokens": 9755,
+        "outputTokens": 705
+      },
+      "error": null
+    },
+    {
+      "n": 487,
+      "experiment": "demo",
+      "key": "04-original-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+      "startedAt": "2026-12-03T12:06:43.626Z",
+      "finishedAt": "2026-12-03T12:07:03.382Z",
+      "status": "completed",
+      "responseId": "resp_08dc90051faf1623016b115b54592c87d190d110619f9e1a49",
+      "usage": {
+        "inputTokens": 7699,
+        "outputTokens": 690
+      },
+      "error": null
+    },
+    {
+      "n": 488,
+      "experiment": "demo",
+      "key": "04-ablated-1",
+      "model": "gpt-6.1-sol",
+      "requestSha256": "e6f42d870610b6181bfa5b117a255309c9fe8605cc2b8edcc8c26f5419f41457",
+      "startedAt": "2026-12-03T12:07:10.557Z",
+      "finishedAt": "2026-12-03T12:07:29.395Z",
+      "status": "completed",
+      "responseId": "resp_013c7498f3cff9d1016b115b6f4a1087d2b818f2c578b4e5c6",
+      "usage": {
+        "inputTokens": 7496,
+        "outputTokens": 692
+      },
+      "error": null
     }
   ]
 }
