@@ -1,0 +1,290 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "04-swapped-7",
+  "unit": "tale-lantern-bram",
+  "arm": "SWAPPED",
+  "replicate": 7,
+  "archive": "ex25",
+  "call": "ordinary-143",
+  "actor": "bram",
+  "tick": 188,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+  "editedPaths": [
+    "packet.memory.heard[3]",
+    "packet.memory.heard[4]",
+    "packet.memory.heard[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 397,
+      "startedAt": "2026-12-03T11:24:48.356Z",
+      "elapsedMs": 19231,
+      "requestSha256": "c0b7a8b2de0fe928b84536174706c55e8133285b22e3d99cfbf6bec46a6ed288",
+      "requestBytes": 33105,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Gather the one visible hazelnut, enjoy a brief story and quiet tune, and keep a safe meal-and-rest interval before reassessing food supplies.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"An invented sequel: the weaver folded the roadless map into a little boat. 'Where will it go?' asked the gardener. 'For now, nowhere,' she said. They sat beside it and listened.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":34}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":25,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":56},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.hazelnut\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":55},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My inventory is empty; the nearby hazelnut source visibly has one unit. Do not assume further stock or regeneration.\\\",\\\"Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess food after this interval.\\\",\\\"Storytelling and humming are chosen interests, not assumed treatments or sources of physical improvement.\\\"],\\\"preferences\\\":[\\\"Leave quiet space between short musical bouts.\\\",\\\"Use known-safe food and avoid disturbing other people's reserved planting material.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and stories shared without demanding a response.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0c5e18044eda698a016b115180e15c87d1b35ce627f3782f9b",
+      "usage": {
+        "inputTokens": 7700,
+        "outputTokens": 699
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "1c121a9110f4fcde600dd089ea617bb743dcfe9b1cfde5131a231d1a0eca0586",
+      "bodyBytes": 196960,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Gather the one visible hazelnut, enjoy a brief story and quiet tune, and keep a safe meal-and-rest interval before reassessing food supplies.",
+          "steps": [
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "An invented sequel: the weaver folded the roadless map into a little boat. 'Where will it go?' asked the gardener. 'For now, nowhere,' she said. They sat beside it and listened."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.temperature",
+                "comparison": "lt",
+                "value": 34
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 25,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 56
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:hazelnut",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.hazelnut",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 20,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 55
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "My inventory is empty; the nearby hazelnut source visibly has one unit. Do not assume further stock or regeneration.",
+            "Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess food after this interval.",
+            "Storytelling and humming are chosen interests, not assumed treatments or sources of physical improvement."
+          ],
+          "preferences": [
+            "Leave quiet space between short musical bouts.",
+            "Use known-safe food and avoid disturbing other people's reserved planting material."
+          ],
+          "projects": [],
+          "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and stories shared without demanding a response.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Gather the one visible hazelnut, enjoy a brief story and quiet tune, and keep a safe meal-and-rest interval before reassessing food supplies.",
+      "steps": [
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "An invented sequel: the weaver folded the roadless map into a little boat. 'Where will it go?' asked the gardener. 'For now, nowhere,' she said. They sat beside it and listened."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.temperature",
+            "comparison": "lt",
+            "value": 34
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 25,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 56
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:hazelnut",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.hazelnut",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 20,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 55
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "My inventory is empty; the nearby hazelnut source visibly has one unit. Do not assume further stock or regeneration.",
+        "Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess food after this interval.",
+        "Storytelling and humming are chosen interests, not assumed treatments or sources of physical improvement."
+      ],
+      "preferences": [
+        "Leave quiet space between short musical bouts.",
+        "Use known-safe food and avoid disturbing other people's reserved planting material."
+      ],
+      "projects": [],
+      "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and stories shared without demanding a response.",
+      "views": {}
+    }
+  }
+}

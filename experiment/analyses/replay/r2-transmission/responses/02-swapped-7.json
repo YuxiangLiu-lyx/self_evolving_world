@@ -1,0 +1,225 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "02-swapped-7",
+  "unit": "name-berry-lantern",
+  "arm": "SWAPPED",
+  "replicate": 7,
+  "archive": "ex18",
+  "call": "ordinary-35",
+  "actor": "moss",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+  "editedPaths": [
+    "packet.memory.heard[2]",
+    "packet.observation.signs.records[0]",
+    "packet.observation.events.records[2]",
+    "packet.observation.events.records[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 395,
+      "startedAt": "2026-12-03T11:24:14.913Z",
+      "elapsedMs": 10542,
+      "requestSha256": "710db4388f99f524af83d7cd60dda423f68afb23f0496edcfe9b5c4b459f6ef9",
+      "requestBytes": 29384,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Follow through on my invitation to Kai by reaching the fallen branches and making a first observation, then maintain my food and energy reserves.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"x\\\":12.2,\\\"y\\\":19.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Probe is now mastered; no further study is needed for this observation.\\\",\\\"Observe before drawing conclusions about the branches. Kai's participation is welcome, not assumed.\\\"],\\\"preferences\\\":[\\\"Keep exploration close to neighbors and maintain a reserve of safe food.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"sol\\\":\\\"A neighbor who named our clearing the Amber Thimble and is investigating planting cautiously. I like the idea of a shared place with a name.\\\"}}\"}",
+      "responseId": "resp_07b5ec6b8d9f841a016b11515f84b887d286dd6e8ea8987fad",
+      "usage": {
+        "inputTokens": 6731,
+        "outputTokens": 417
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c229e571f79c6128ba0c35b554a6424b8c898793e470d69520a4002c62b41378",
+      "bodyBytes": 143318,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Follow through on my invitation to Kai by reaching the fallen branches and making a first observation, then maintain my food and energy reserves.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "canopy-41",
+                  "x": 12.2,
+                  "y": 19.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "canopy-41",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 75
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Probe is now mastered; no further study is needed for this observation.",
+            "Observe before drawing conclusions about the branches. Kai's participation is welcome, not assumed."
+          ],
+          "preferences": [
+            "Keep exploration close to neighbors and maintain a reserve of safe food."
+          ],
+          "projects": [],
+          "views": {
+            "sol": "A neighbor who named our clearing the Amber Thimble and is investigating planting cautiously. I like the idea of a shared place with a name."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Follow through on my invitation to Kai by reaching the fallen branches and making a first observation, then maintain my food and energy reserves.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "canopy-41",
+              "x": 12.2,
+              "y": 19.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "canopy-41",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 75
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Probe is now mastered; no further study is needed for this observation.",
+        "Observe before drawing conclusions about the branches. Kai's participation is welcome, not assumed."
+      ],
+      "preferences": [
+        "Keep exploration close to neighbors and maintain a reserve of safe food."
+      ],
+      "projects": [],
+      "views": {
+        "sol": "A neighbor who named our clearing the Amber Thimble and is investigating planting cautiously. I like the idea of a shared place with a name."
+      }
+    }
+  }
+}

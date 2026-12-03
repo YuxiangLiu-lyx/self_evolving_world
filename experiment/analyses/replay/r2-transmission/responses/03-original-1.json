@@ -1,0 +1,268 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-original-1",
+  "unit": "tale-lantern-lin",
+  "arm": "ORIGINAL",
+  "replicate": 1,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 247,
+      "startedAt": "2026-12-03T10:31:52.450Z",
+      "elapsedMs": 18048,
+      "requestSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+      "requestBytes": 41541,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a little story, then replenish my known-safe berry supply and rest without exhausting myself.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"A little invented sequel: the lantern left a patch of darkness untouched, so the stars could tell their stories too. I like company with room for quiet. I'm going to gather more berries, then rest.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"x\\\":12.7,\\\"y\\\":21.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"quantity\\\":1}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":85},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The berry stack previously carried is gone; gather actual stock before eating.\\\",\\\"The plot inspection at tick 78 was inconclusive, with no sprout observed. Leaving it alone does not establish success or failure.\\\"],\\\"preferences\\\":[\\\"Keep a safe-food reserve and avoid treating unknown foods as edible.\\\",\\\"Let companionship include stories, quiet and freedom to leave.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"A welcoming storyteller who leaves room for choice and distinguishes preparation assessments from evidence of food safety.\\\"}}\"}",
+      "responseId": "resp_078aee46a0ac6eff016b1145195eac87d1afb5cda640d6262f",
+      "usage": {
+        "inputTokens": 9542,
+        "outputTokens": 619
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "6008a0ff8e685a9846df909f717f72b806cda0dd65edf2350a15fb01509e56ac",
+      "bodyBytes": 179465,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a little story, then replenish my known-safe berry supply and rest without exhausting myself.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "A little invented sequel: the lantern left a patch of darkness untouched, so the stars could tell their stories too. I like company with room for quiet. I'm going to gather more berries, then rest."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-berries",
+                  "x": 12.7,
+                  "y": 21.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-berries",
+                  "quantity": 1
+                }
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 5
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 85
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The berry stack previously carried is gone; gather actual stock before eating.",
+            "The plot inspection at tick 78 was inconclusive, with no sprout observed. Leaving it alone does not establish success or failure."
+          ],
+          "preferences": [
+            "Keep a safe-food reserve and avoid treating unknown foods as edible.",
+            "Let companionship include stories, quiet and freedom to leave."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "A welcoming storyteller who leaves room for choice and distinguishes preparation assessments from evidence of food safety."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a little story, then replenish my known-safe berry supply and rest without exhausting myself.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "A little invented sequel: the lantern left a patch of darkness untouched, so the stars could tell their stories too. I like company with room for quiet. I'm going to gather more berries, then rest."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-berries",
+              "x": 12.7,
+              "y": 21.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-berries",
+              "quantity": 1
+            }
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 5
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 85
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The berry stack previously carried is gone; gather actual stock before eating.",
+        "The plot inspection at tick 78 was inconclusive, with no sprout observed. Leaving it alone does not establish success or failure."
+      ],
+      "preferences": [
+        "Keep a safe-food reserve and avoid treating unknown foods as edible.",
+        "Let companionship include stories, quiet and freedom to leave."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "A welcoming storyteller who leaves room for choice and distinguishes preparation assessments from evidence of food safety."
+      }
+    }
+  }
+}

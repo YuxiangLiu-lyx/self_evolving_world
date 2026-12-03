@@ -1,0 +1,410 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "01-original-3",
+  "unit": "name-red-thread",
+  "arm": "ORIGINAL",
+  "replicate": 3,
+  "archive": "ex22",
+  "call": "ordinary-50",
+  "actor": "kai",
+  "tick": 20,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 300,
+      "startedAt": "2026-12-03T10:51:15.431Z",
+      "elapsedMs": 23101,
+      "requestSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+      "requestBytes": 36233,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Try making a small observational drawing of the nearby berry plant, inspired by Sol, while keeping food and energy in reserve.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol, I like the idea of noticing a plant closely enough to draw it. I'll try a little berry sketch in the soil here. I'd enjoy comparing our drawings, without needing them to look alike.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"draw-from-observation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"test\\\",\\\"surfaceRef\\\":\\\"ground\\\",\\\"method\\\":\\\"finger-groove\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"x\\\":13.0,\\\"y\\\":18.3,\\\"extent\\\":0.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"draw\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"strokes\\\":[{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":-0.11},{\\\"x\\\":0,\\\"y\\\":0},{\\\"x\\\":0.02,\\\"y\\\":0.1}]},{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":0},{\\\"x\\\":-0.07,\\\"y\\\":0.04},{\\\"x\\\":-0.09,\\\"y\\\":0.01},{\\\"x\\\":-0.04,\\\"y\\\":-0.02},{\\\"x\\\":0,\\\"y\\\":0}]},{\\\"points\\\":[{\\\"x\\\":0.03,\\\"y\\\":0.06},{\\\"x\\\":0.06,\\\"y\\\":0.09},{\\\"x\\\":0.09,\\\"y\\\":0.06},{\\\"x\\\":0.06,\\\"y\\\":0.03},{\\\"x\\\":0.03,\\\"y\\\":0.06}]}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":90},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The ground test must establish whether this patch supports grooves before drawing proceeds.\\\",\\\"The intended sketch is a stem, leaf and berry; its resemblance and personal value remain to be discovered.\\\"],\\\"preferences\\\":[\\\"Leave shared plants available to others; use the existing food reserve before gathering more.\\\",\\\"Explore companionship and attentive observation without assuming either will produce a particular feeling.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_071931149bbdb7c2016b1149a3e33887d2bea674b48ea09192",
+      "usage": {
+        "inputTokens": 8781,
+        "outputTokens": 913
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "7e0cea149eabef44bdf312a0e1fde4489e0472704a346e7964c16b75551eda37",
+      "bodyBytes": 248761,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Try making a small observational drawing of the nearby berry plant, inspired by Sol, while keeping food and energy in reserve.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Sol, I like the idea of noticing a plant closely enough to draw it. I'll try a little berry sketch in the soil here. I'd enjoy comparing our drawings, without needing them to look alike."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "draw-from-observation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "draw-from-observation",
+                "args": {
+                  "mode": "test",
+                  "surfaceRef": "ground",
+                  "method": "finger-groove",
+                  "subjectRef": "commons-berry-2-0",
+                  "x": 13,
+                  "y": 18.3,
+                  "extent": 0.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "draw-from-observation",
+                "args": {
+                  "mode": "draw",
+                  "subjectRef": "commons-berry-2-0",
+                  "strokes": [
+                    {
+                      "points": [
+                        {
+                          "x": 0,
+                          "y": -0.11
+                        },
+                        {
+                          "x": 0,
+                          "y": 0
+                        },
+                        {
+                          "x": 0.02,
+                          "y": 0.1
+                        }
+                      ]
+                    },
+                    {
+                      "points": [
+                        {
+                          "x": 0,
+                          "y": 0
+                        },
+                        {
+                          "x": -0.07,
+                          "y": 0.04
+                        },
+                        {
+                          "x": -0.09,
+                          "y": 0.01
+                        },
+                        {
+                          "x": -0.04,
+                          "y": -0.02
+                        },
+                        {
+                          "x": 0,
+                          "y": 0
+                        }
+                      ]
+                    },
+                    {
+                      "points": [
+                        {
+                          "x": 0.03,
+                          "y": 0.06
+                        },
+                        {
+                          "x": 0.06,
+                          "y": 0.09
+                        },
+                        {
+                          "x": 0.09,
+                          "y": 0.06
+                        },
+                        {
+                          "x": 0.06,
+                          "y": 0.03
+                        },
+                        {
+                          "x": 0.03,
+                          "y": 0.06
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 90
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 45
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The ground test must establish whether this patch supports grooves before drawing proceeds.",
+            "The intended sketch is a stem, leaf and berry; its resemblance and personal value remain to be discovered."
+          ],
+          "preferences": [
+            "Leave shared plants available to others; use the existing food reserve before gathering more.",
+            "Explore companionship and attentive observation without assuming either will produce a particular feeling."
+          ],
+          "projects": [],
+          "cares": "Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Try making a small observational drawing of the nearby berry plant, inspired by Sol, while keeping food and energy in reserve.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Sol, I like the idea of noticing a plant closely enough to draw it. I'll try a little berry sketch in the soil here. I'd enjoy comparing our drawings, without needing them to look alike."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "draw-from-observation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "draw-from-observation",
+            "args": {
+              "mode": "test",
+              "surfaceRef": "ground",
+              "method": "finger-groove",
+              "subjectRef": "commons-berry-2-0",
+              "x": 13,
+              "y": 18.3,
+              "extent": 0.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "draw-from-observation",
+            "args": {
+              "mode": "draw",
+              "subjectRef": "commons-berry-2-0",
+              "strokes": [
+                {
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": -0.11
+                    },
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.02,
+                      "y": 0.1
+                    }
+                  ]
+                },
+                {
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": -0.07,
+                      "y": 0.04
+                    },
+                    {
+                      "x": -0.09,
+                      "y": 0.01
+                    },
+                    {
+                      "x": -0.04,
+                      "y": -0.02
+                    },
+                    {
+                      "x": 0,
+                      "y": 0
+                    }
+                  ]
+                },
+                {
+                  "points": [
+                    {
+                      "x": 0.03,
+                      "y": 0.06
+                    },
+                    {
+                      "x": 0.06,
+                      "y": 0.09
+                    },
+                    {
+                      "x": 0.09,
+                      "y": 0.06
+                    },
+                    {
+                      "x": 0.06,
+                      "y": 0.03
+                    },
+                    {
+                      "x": 0.03,
+                      "y": 0.06
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 90
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 45
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The ground test must establish whether this patch supports grooves before drawing proceeds.",
+        "The intended sketch is a stem, leaf and berry; its resemblance and personal value remain to be discovered."
+      ],
+      "preferences": [
+        "Leave shared plants available to others; use the existing food reserve before gathering more.",
+        "Explore companionship and attentive observation without assuming either will produce a particular feeling."
+      ],
+      "projects": [],
+      "cares": "Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.",
+      "views": {}
+    }
+  }
+}

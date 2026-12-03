@@ -1,0 +1,310 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "08-swapped-6",
+  "unit": "melody-lin-takes-moss-contour",
+  "arm": "SWAPPED",
+  "replicate": 6,
+  "archive": "ex25",
+  "call": "ordinary-58",
+  "actor": "lin",
+  "tick": 134,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "84b997479dff397e198296b1727db6e2d3e3a9ba8baacdca04d07e84c811fb0b",
+  "editedPaths": [
+    "packet.memory.heard[3]",
+    "packet.memory.heard[4]",
+    "packet.observation.events.records[1]"
+  ],
+  "turns": [
+    {
+      "ledger": 370,
+      "startedAt": "2026-12-03T11:15:41.894Z",
+      "elapsedMs": 24093,
+      "requestSha256": "7698da1b52226d25669991814cf4cffe1784a6449102f5ba6ae8c8f19a7b22e0",
+      "requestBytes": 45137,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use explicit food-stack identities, recover my energy, and share a little music while staying near the cultivation trial until its observation window ends.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-99-lin-1111\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":1},{\\\"pitch\\\":3,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":77},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-99-lin-1111\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":35,\\\"until\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":170},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":60}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The food reference failed because two owned berry stacks matched; use exact item identities.\\\",\\\"Consume the older berries first; four freshly gathered berries remain available if needed.\\\",\\\"The hummed phrase echoes Moss's heard phrase without assuming any response or mood benefit.\\\",\\\"At the next decision, inspect the cultivation plot if reachable; its observation window ends at tick 170, not a guaranteed sprouting date.\\\"],\\\"preferences\\\":[\\\"Keep a safe food reserve and recover before further travel.\\\",\\\"Make room for companionship and music without treating them as guaranteed rewards.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_053071a3818cb93f016b114f5e6fb087d1818710dfa9bc409c",
+      "usage": {
+        "inputTokens": 10520,
+        "outputTokens": 806
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "bd1dec9152836d32439b48a0e7add1f9d8b6871bb3c11aac97abaea8374ffb7e",
+      "bodyBytes": 196176,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use explicit food-stack identities, recover my energy, and share a little music while staying near the cultivation trial until its observation window ends.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-99-lin-1111",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 3,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 77
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-99-lin-1111",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 35,
+              "until": {
+                "path": "tick",
+                "comparison": "gte",
+                "value": 170
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 60
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The food reference failed because two owned berry stacks matched; use exact item identities.",
+            "Consume the older berries first; four freshly gathered berries remain available if needed.",
+            "The hummed phrase echoes Moss's heard phrase without assuming any response or mood benefit.",
+            "At the next decision, inspect the cultivation plot if reachable; its observation window ends at tick 170, not a guaranteed sprouting date."
+          ],
+          "preferences": [
+            "Keep a safe food reserve and recover before further travel.",
+            "Make room for companionship and music without treating them as guaranteed rewards."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use explicit food-stack identities, recover my energy, and share a little music while staying near the cultivation trial until its observation window ends.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-99-lin-1111",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 1
+                },
+                {
+                  "pitch": 3,
+                  "beats": 1
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 77
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-99-lin-1111",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 35,
+          "until": {
+            "path": "tick",
+            "comparison": "gte",
+            "value": 170
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 60
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The food reference failed because two owned berry stacks matched; use exact item identities.",
+        "Consume the older berries first; four freshly gathered berries remain available if needed.",
+        "The hummed phrase echoes Moss's heard phrase without assuming any response or mood benefit.",
+        "At the next decision, inspect the cultivation plot if reachable; its observation window ends at tick 170, not a guaranteed sprouting date."
+      ],
+      "preferences": [
+        "Keep a safe food reserve and recover before further travel.",
+        "Make room for companionship and music without treating them as guaranteed rewards."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

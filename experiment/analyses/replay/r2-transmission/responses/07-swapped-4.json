@@ -1,0 +1,52 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "07-swapped-4",
+  "unit": "melody-bram-copies-moss",
+  "arm": "SWAPPED",
+  "replicate": 4,
+  "archive": "ex25",
+  "call": "ordinary-143",
+  "actor": "bram",
+  "tick": 188,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+  "editedPaths": [
+    "packet.memory.heard[2]"
+  ],
+  "turns": [
+    {
+      "ledger": 332,
+      "startedAt": "2026-12-03T11:02:03.948Z",
+      "elapsedMs": 19718,
+      "requestSha256": "9f04548333ebca48a53c1c0471eacd40f543de7513047e8c590ae5bcedbb2118",
+      "requestBytes": 33105,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Collect the remaining visible hazelnut, share a small invented story, and spend a quiet interval resting and humming before reassessing food supplies.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"An invented sequel: the keeper folded the map into a little boat. 'Where will it go?' asked the traveler. 'For tonight, nowhere. Even boats may rest.'\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":56},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.hazelnut\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":3}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":56},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My inventory is empty; the nearby hazelnut source visibly holds one unit. Gathering must succeed before that food is available.\\\",\\\"Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess food after this interval rather than assume regeneration.\\\",\\\"The story is fiction and humming is a chosen pleasure, not an assumed physical treatment.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and stories shared without demanding a response.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_059d300a598e7041016b114c2ca65c87d1bf0b484671e7afc9",
+      "usage": {
+        "inputTokens": 7699,
+        "outputTokens": 688
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "36a5be4a7ed90b899e04bca0ed2d05a2293708a055eab36558439160712cd4ae",
+      "bodyBytes": 183833,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

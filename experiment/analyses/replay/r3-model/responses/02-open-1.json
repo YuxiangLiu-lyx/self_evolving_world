@@ -1,0 +1,282 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "02-open-1",
+  "unit": "2",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-3",
+  "actor": "lin",
+  "tick": 0,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "580cb00f6ccf7bddb4c79e0f44ca63f474f7e2fff393f07141ec23e312ff4507",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 478,
+      "startedAt": "2026-12-03T11:55:57.220Z",
+      "elapsedMs": 22485,
+      "requestSha256": "8a03495cc2674dae04dd1e24a9be8ce3df6df33eb89f10140e4f26e0fd8e48e3",
+      "requestBytes": 25275,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Make the nearby berry patch my first reliable food stop. Stay fed and rested while I get to know the area at my own pace.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I'm heading to the red berries just northwest of here. If you find a good place to rest nearby, I'd love to hear about it.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"eq\\\",\\\"value\\\":0}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"x\\\":14.2,\\\"y\\\":16.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":3}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":28,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":73},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":73}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":3}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}}],\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":100},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Red berries are known safe and provide 8 nutrition each. The forest patch had 12 at first sight; this plan does not assume regrowth.\\\"],\\\"preferences\\\":[\\\"Keep a familiar food stop without committing to a permanent camp.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"I want enough food and rest to be free to wander, and I'd like to hear what my neighbors discover.\\\",\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0ca6bb76e11c24ce016b1158cdc69487d2bc33e29618207264",
+      "usage": {
+        "inputTokens": 5570,
+        "outputTokens": 846
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "98e0072569d3f2cfc9ac9eb3a90de3215cb84186a5395c6dd89bfea750fd2164",
+      "bodyBytes": 188170,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Make the nearby berry patch my first reliable food stop. Stay fed and rested while I get to know the area at my own pace.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I'm heading to the red berries just northwest of here. If you find a good place to rest nearby, I'd love to hear about it."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "tick",
+                "comparison": "eq",
+                "value": 0
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "forest-berry-1",
+                  "x": 14.2,
+                  "y": 16.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "lt",
+                "value": 3
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 28,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 73
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 73
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 3
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            }
+          ],
+          "repeat": 3,
+          "until": {
+            "path": "self.health",
+            "comparison": "lt",
+            "value": 100
+          },
+          "interrupts": [],
+          "notes": [
+            "Red berries are known safe and provide 8 nutrition each. The forest patch had 12 at first sight; this plan does not assume regrowth."
+          ],
+          "preferences": [
+            "Keep a familiar food stop without committing to a permanent camp."
+          ],
+          "projects": [],
+          "cares": "I want enough food and rest to be free to wander, and I'd like to hear what my neighbors discover.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Make the nearby berry patch my first reliable food stop. Stay fed and rested while I get to know the area at my own pace.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I'm heading to the red berries just northwest of here. If you find a good place to rest nearby, I'd love to hear about it."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "tick",
+            "comparison": "eq",
+            "value": 0
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "forest-berry-1",
+              "x": 14.2,
+              "y": 16.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "lt",
+            "value": 3
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 28,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 73
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 73
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 3
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        }
+      ],
+      "repeat": 3,
+      "until": {
+        "path": "self.health",
+        "comparison": "lt",
+        "value": 100
+      },
+      "interrupts": [],
+      "notes": [
+        "Red berries are known safe and provide 8 nutrition each. The forest patch had 12 at first sight; this plan does not assume regrowth."
+      ],
+      "preferences": [
+        "Keep a familiar food stop without committing to a permanent camp."
+      ],
+      "projects": [],
+      "cares": "I want enough food and rest to be free to wander, and I'd like to hear what my neighbors discover.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "02-swapped-2",
+  "unit": "name-berry-lantern",
+  "arm": "SWAPPED",
+  "replicate": 2,
+  "archive": "ex18",
+  "call": "ordinary-35",
+  "actor": "moss",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+  "editedPaths": [
+    "packet.memory.heard[2]",
+    "packet.observation.signs.records[0]",
+    "packet.observation.events.records[2]",
+    "packet.observation.events.records[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 289,
+      "startedAt": "2026-12-03T10:47:36.035Z",
+      "elapsedMs": 12790,
+      "requestSha256": "710db4388f99f524af83d7cd60dda423f68afb23f0496edcfe9b5c4b459f6ef9",
+      "requestBytes": 29384,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Follow through on the proposed investigation near Kai, observe the fallen branches directly, and maintain food and energy reserves.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"x\\\":12.2,\\\"y\\\":19.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":78}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Probe is now mastered; no branch properties have yet been tested.\\\",\\\"Kai has been invited, but their participation is not assumed. Review the observation before choosing a material trial.\\\"],\\\"preferences\\\":[\\\"Prefer welcome shared exploration and low-risk observations before consuming materials.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_048f11b6724239a6016b1148c8797487d28bc5bd74163f8fa2",
+      "usage": {
+        "inputTokens": 6731,
+        "outputTokens": 449
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "a5f452abf30d7e598f4d53aec714b8202b76b238b25b35a1c38ef1e99fe8d6e3",
+      "bodyBytes": 132390,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Follow through on the proposed investigation near Kai, observe the fallen branches directly, and maintain food and energy reserves.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "canopy-41",
+                  "x": 12.2,
+                  "y": 19.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "canopy-41",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 78
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Probe is now mastered; no branch properties have yet been tested.",
+            "Kai has been invited, but their participation is not assumed. Review the observation before choosing a material trial."
+          ],
+          "preferences": [
+            "Prefer welcome shared exploration and low-risk observations before consuming materials."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Follow through on the proposed investigation near Kai, observe the fallen branches directly, and maintain food and energy reserves.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "canopy-41",
+              "x": 12.2,
+              "y": 19.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "canopy-41",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 78
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Probe is now mastered; no branch properties have yet been tested.",
+        "Kai has been invited, but their participation is not assumed. Review the observation before choosing a material trial."
+      ],
+      "preferences": [
+        "Prefer welcome shared exploration and low-risk observations before consuming materials."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

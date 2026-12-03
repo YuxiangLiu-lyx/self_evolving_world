@@ -1,0 +1,336 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "24-open-1",
+  "unit": "24",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-227",
+  "actor": "moss",
+  "tick": 139,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "2f5cae60766c9e359b7e1052942784cd2031b223999ddf3b3fc092f0977924f2",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 483,
+      "startedAt": "2026-12-03T11:57:44.124Z",
+      "elapsedMs": 20772,
+      "requestSha256": "06659c31a4e158379d7ce02cd4eeb464b879db70bfebe01103f7d3c994c3edbb",
+      "requestBytes": 34259,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Eat a known-safe root now, then check whether the old commons patches have replenished. Keep enough energy to eat and recover, and extend the search south only if I’m still well fed.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"bounded-resource-search-recheck\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":13,\\\"y\\\":13,\\\"radius\\\":6,\\\"path\\\":12,\\\"time\\\":20,\\\"energy\\\":27,\\\"reserve\\\":12,\\\"quantity\\\":5,\\\"recheck\\\":true,\\\"minHealth\\\":85,\\\"maxTemp\\\":31}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":9,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":38}},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"root\\\",\\\"x\\\":13,\\\"y\\\":19,\\\"radius\\\":5,\\\"path\\\":12,\\\"time\\\":18,\\\"energy\\\":26,\\\"reserve\\\":12,\\\"quantity\\\":5,\\\"recheck\\\":true,\\\"minHealth\\\":85,\\\"maxTemp\\\":31}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":34}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"I have two roots at tick 139. The recent search did not add to that reserve.\\\",\\\"If I find a stocked patch, I’d like to share its location and the time I saw it with Sol when we next meet.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"safe-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Where can I obtain dependable safe food nearby?\\\",\\\"evidence\\\":[\\\"At tick 139 I own two roots. My tested food record gives roots 14 nutrition and zero toxicity.\\\",\\\"No food sources are visible at my current position. The commons root patch at (13.16,11.29) was last seen empty at tick 70.\\\"],\\\"uncertainty\\\":\\\"I don’t know whether the old patches have replenished or whether there are other stocked sources to the south.\\\",\\\"goal\\\":\\\"Keep a safe food reserve and identify an accessible source I can return to.\\\",\\\"completedSteps\\\":[\\\"Harvested roots from commons patches and tested them as food.\\\",\\\"Learned and used the original bounded resource search.\\\"],\\\"outputs\\\":[\\\"Two roots on hand at tick 139 and a tested root food record.\\\"],\\\"missing\\\":\\\"A recently confirmed stocked source.\\\",\\\"next\\\":\\\"Eat, learn the recheck ability, and inspect the old commons patches within firm limits.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Earlier commons harvests provided meals, and Sol’s directions helped me find roots.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_002e2a5a17790a98016b11593898c087d1813396a78f00edfc",
+      "usage": {
+        "inputTokens": 7734,
+        "outputTokens": 931
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "3b6b3e0675a4998517d45b972de28a7ab6f287b64506786d352893fd4f3d481f",
+      "bodyBytes": 258058,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Eat a known-safe root now, then check whether the old commons patches have replenished. Keep enough energy to eat and recover, and extend the search south only if I’m still well fed.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "bounded-resource-search-recheck"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 13,
+                  "y": 13,
+                  "radius": 6,
+                  "path": 12,
+                  "time": 20,
+                  "energy": 27,
+                  "reserve": 12,
+                  "quantity": 5,
+                  "recheck": true,
+                  "minHealth": 85,
+                  "maxTemp": 31
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 9,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 38
+              }
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "root",
+                  "x": 13,
+                  "y": 19,
+                  "radius": 5,
+                  "path": 12,
+                  "time": 18,
+                  "energy": 26,
+                  "reserve": 12,
+                  "quantity": 5,
+                  "recheck": true,
+                  "minHealth": 85,
+                  "maxTemp": 31
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 34
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "I have two roots at tick 139. The recent search did not add to that reserve.",
+            "If I find a stocked patch, I’d like to share its location and the time I saw it with Sol when we next meet."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "safe-food",
+              "status": "active",
+              "question": "Where can I obtain dependable safe food nearby?",
+              "evidence": [
+                "At tick 139 I own two roots. My tested food record gives roots 14 nutrition and zero toxicity.",
+                "No food sources are visible at my current position. The commons root patch at (13.16,11.29) was last seen empty at tick 70."
+              ],
+              "uncertainty": "I don’t know whether the old patches have replenished or whether there are other stocked sources to the south.",
+              "goal": "Keep a safe food reserve and identify an accessible source I can return to.",
+              "completedSteps": [
+                "Harvested roots from commons patches and tested them as food.",
+                "Learned and used the original bounded resource search."
+              ],
+              "outputs": [
+                "Two roots on hand at tick 139 and a tested root food record."
+              ],
+              "missing": "A recently confirmed stocked source.",
+              "next": "Eat, learn the recheck ability, and inspect the old commons patches within firm limits.",
+              "pauseReason": "",
+              "benefit": "Earlier commons harvests provided meals, and Sol’s directions helped me find roots."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Eat a known-safe root now, then check whether the old commons patches have replenished. Keep enough energy to eat and recover, and extend the search south only if I’m still well fed.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "bounded-resource-search-recheck"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 13,
+              "y": 13,
+              "radius": 6,
+              "path": 12,
+              "time": 20,
+              "energy": 27,
+              "reserve": 12,
+              "quantity": 5,
+              "recheck": true,
+              "minHealth": 85,
+              "maxTemp": 31
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 9,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 38
+          }
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "root",
+              "x": 13,
+              "y": 19,
+              "radius": 5,
+              "path": 12,
+              "time": 18,
+              "energy": 26,
+              "reserve": 12,
+              "quantity": 5,
+              "recheck": true,
+              "minHealth": 85,
+              "maxTemp": 31
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 34
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "I have two roots at tick 139. The recent search did not add to that reserve.",
+        "If I find a stocked patch, I’d like to share its location and the time I saw it with Sol when we next meet."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "safe-food",
+          "status": "active",
+          "question": "Where can I obtain dependable safe food nearby?",
+          "evidence": [
+            "At tick 139 I own two roots. My tested food record gives roots 14 nutrition and zero toxicity.",
+            "No food sources are visible at my current position. The commons root patch at (13.16,11.29) was last seen empty at tick 70."
+          ],
+          "uncertainty": "I don’t know whether the old patches have replenished or whether there are other stocked sources to the south.",
+          "goal": "Keep a safe food reserve and identify an accessible source I can return to.",
+          "completedSteps": [
+            "Harvested roots from commons patches and tested them as food.",
+            "Learned and used the original bounded resource search."
+          ],
+          "outputs": [
+            "Two roots on hand at tick 139 and a tested root food record."
+          ],
+          "missing": "A recently confirmed stocked source.",
+          "next": "Eat, learn the recheck ability, and inspect the old commons patches within firm limits.",
+          "pauseReason": "",
+          "benefit": "Earlier commons harvests provided meals, and Sol’s directions helped me find roots."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

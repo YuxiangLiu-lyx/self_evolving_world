@@ -1,0 +1,274 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "06-original-6",
+  "unit": "melody-moss-mirrors-bram",
+  "arm": "ORIGINAL",
+  "replicate": 6,
+  "archive": "ex25",
+  "call": "ordinary-105",
+  "actor": "moss",
+  "tick": 172,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "093ddf3b85ef95721e06f0f2315d57f76a5ca3cf9aacddc295b985d3f68c6d42",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 371,
+      "startedAt": "2026-12-03T11:16:06.036Z",
+      "elapsedMs": 20843,
+      "requestSha256": "093ddf3b85ef95721e06f0f2315d57f76a5ca3cf9aacddc295b985d3f68c6d42",
+      "requestBytes": 42881,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Stay with my neighbors for quiet company, replenish my berry reserve, and leave room for conversation between a short tune and rest.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I've enjoyed hearing your different tunes. Does anyone have a small story about a place they felt welcome? Mine is becoming this clearing: familiar voices, and room to sit without needing an answer.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":33}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-108-moss-1234\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry plant currently has three berries and is within interaction range.\\\",\\\"Review the gathered inventory and food needs after this interval; do not assume a new stack identity or any response to the story invitation.\\\"],\\\"preferences\\\":[\\\"Welcome company without pressuring anyone to speak.\\\",\\\"Keep substantial quiet intervals between musical phrases.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_03326f985e90bb75016b114f76880c87d280811b8183a94869",
+      "usage": {
+        "inputTokens": 9980,
+        "outputTokens": 697
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "893311efc38feb9c45542c94d2d4825291ae46c0e00635da36224e468939e17f",
+      "bodyBytes": 176017,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Stay with my neighbors for quiet company, replenish my berry reserve, and leave room for conversation between a short tune and rest.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I've enjoyed hearing your different tunes. Does anyone have a small story about a place they felt welcome? Mine is becoming this clearing: familiar voices, and room to sit without needing an answer."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.temperature",
+                "comparison": "lte",
+                "value": 33
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-108-moss-1234",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The nearby berry plant currently has three berries and is within interaction range.",
+            "Review the gathered inventory and food needs after this interval; do not assume a new stack identity or any response to the story invitation."
+          ],
+          "preferences": [
+            "Welcome company without pressuring anyone to speak.",
+            "Keep substantial quiet intervals between musical phrases."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Stay with my neighbors for quiet company, replenish my berry reserve, and leave room for conversation between a short tune and rest.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I've enjoyed hearing your different tunes. Does anyone have a small story about a place they felt welcome? Mine is becoming this clearing: familiar voices, and room to sit without needing an answer."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.temperature",
+            "comparison": "lte",
+            "value": 33
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-108-moss-1234",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The nearby berry plant currently has three berries and is within interaction range.",
+        "Review the gathered inventory and food needs after this interval; do not assume a new stack identity or any response to the story invitation."
+      ],
+      "preferences": [
+        "Welcome company without pressuring anyone to speak.",
+        "Keep substantial quiet intervals between musical phrases."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

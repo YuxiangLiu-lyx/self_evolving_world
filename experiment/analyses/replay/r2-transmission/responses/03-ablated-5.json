@@ -1,0 +1,245 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-ablated-5",
+  "unit": "tale-lantern-lin",
+  "arm": "ABLATED",
+  "replicate": 5,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [
+    "packet.memory.heard: 1 removed",
+    "packet.observation.events.records: 2 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 352,
+      "startedAt": "2026-12-03T11:09:25.255Z",
+      "elapsedMs": 17995,
+      "requestSha256": "e3157fca0f3d2d9981a98b4f2458f75567ab79837d872aea5a026e66ef807796",
+      "requestBytes": 39579,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish my known-safe berry supply, recover energy, then return to check the hazelnut plot without assuming it has established.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"x\\\":12.7,\\\"y\\\":21.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"quantity\\\":5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"plot-48-lin-564\\\",\\\"x\\\":16.4,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"plant-establishment-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect-progress\\\",\\\"target\\\":\\\"plot-48-lin-564\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My berry inventory is exhausted; five berries were last observed on the nearby source at tick 79.\\\",\\\"The tick-78 plot inspection was inconclusive, with no sprout observed. Planting is not evidence of establishment.\\\"],\\\"preferences\\\":[\\\"Maintain a safe-food reserve rather than experiment by eating foods of unknown toxicity.\\\",\\\"Leave room for companionship and curiosity rather than constant work.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0600fc0390ce1734016b114de6456487d2ae846507f1cfc141",
+      "usage": {
+        "inputTokens": 9099,
+        "outputTokens": 584
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "cb276669601e6666778c3be72bc9183e0dc76df818e2879c77d915e76d7b6cc3",
+      "bodyBytes": 161106,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish my known-safe berry supply, recover energy, then return to check the hazelnut plot without assuming it has established.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-berries",
+                  "x": 12.7,
+                  "y": 21.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-berries",
+                  "quantity": 5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "plot-48-lin-564",
+                  "x": 16.4,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "plant-establishment-trial",
+                "args": {
+                  "mode": "inspect-progress",
+                  "target": "plot-48-lin-564"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "My berry inventory is exhausted; five berries were last observed on the nearby source at tick 79.",
+            "The tick-78 plot inspection was inconclusive, with no sprout observed. Planting is not evidence of establishment."
+          ],
+          "preferences": [
+            "Maintain a safe-food reserve rather than experiment by eating foods of unknown toxicity.",
+            "Leave room for companionship and curiosity rather than constant work."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish my known-safe berry supply, recover energy, then return to check the hazelnut plot without assuming it has established.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-berries",
+              "x": 12.7,
+              "y": 21.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-berries",
+              "quantity": 5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "plot-48-lin-564",
+              "x": 16.4,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "plant-establishment-trial",
+            "args": {
+              "mode": "inspect-progress",
+              "target": "plot-48-lin-564"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "My berry inventory is exhausted; five berries were last observed on the nearby source at tick 79.",
+        "The tick-78 plot inspection was inconclusive, with no sprout observed. Planting is not evidence of establishment."
+      ],
+      "preferences": [
+        "Maintain a safe-food reserve rather than experiment by eating foods of unknown toxicity.",
+        "Leave room for companionship and curiosity rather than constant work."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

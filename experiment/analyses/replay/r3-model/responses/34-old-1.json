@@ -1,0 +1,276 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "34-old-1",
+  "unit": "34",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex22",
+  "call": "ordinary-117",
+  "actor": "wren",
+  "tick": 70,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 446,
+      "startedAt": "2026-12-03T11:45:14.800Z",
+      "elapsedMs": 25858,
+      "requestSha256": "92f3cb9217ad5e6a357b06acd851b2ed82e52b86660f30e04c3b6267678109bb",
+      "requestBytes": 44475,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Gather a small reserve from the nearby berry bush and rest while it is dark. Save the shelling trial for when I can see the nut and both working surfaces.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-berries\\\",\\\"x\\\":16.7,\\\"y\\\":11.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-berries\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":60}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-4-wren-44\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The latest root gave 14 satiety. Lin reported eating berries without observed harm; I have not tested berries myself.\\\",\\\"The stone observation confirmed a stock change from 7 to 6, not whether its surface is suitable for shelling.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"food-fieldcraft\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I keep a reliable food reserve and learn to process nearby shelled foods?\\\",\\\"evidence\\\":[\\\"Two roots remain at tick 70; the root eaten at tick 69 gave 14 satiety.\\\",\\\"The nearby berry bush showed five ripe units at tick 70.\\\",\\\"One bare-hand press left a hazelnut intact. Darkness later blocked work before any additional charge; three units remain reserved.\\\"],\\\"uncertainty\\\":\\\"The stone setup has not been tested, and shelling would not establish kernel edibility.\\\",\\\"goal\\\":\\\"Keep dependable food on hand and verify a repeatable shelling method.\\\",\\\"completedSteps\\\":[\\\"Inspected three whole hazelnuts for visible defects.\\\",\\\"Tested one bare-hand press and gathered a loose stone.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"Light and a validated implement-and-support setup.\\\",\\\"next\\\":\\\"Recheck light after replenishing food. In adequate light, try the owned loose stone on the weathered stone within reach using work ID manual-27-wren-336, and inspect the result without tasting it.\\\",\\\"pauseReason\\\":\\\"Local light is zero at tick 70.\\\",\\\"benefit\\\":\\\"Roots have provided measured nutrition, and the hand trial showed that a single bare-hand press did not open the shell.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0b0612865e86e4b6016b11564b67dc87d180b81c26655282ea",
+      "usage": {
+        "inputTokens": 10279,
+        "outputTokens": 1035
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "c6a0135bd47a0d354bb7797571afc45751499f4049e1a54d5dadb704abc5c58b",
+      "bodyBytes": 243988,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Gather a small reserve from the nearby berry bush and rest while it is dark. Save the shelling trial for when I can see the nut and both working surfaces.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-berries",
+                  "x": 16.7,
+                  "y": 11.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-berries",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 60
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-4-wren-44",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The latest root gave 14 satiety. Lin reported eating berries without observed harm; I have not tested berries myself.",
+            "The stone observation confirmed a stock change from 7 to 6, not whether its surface is suitable for shelling."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "food-fieldcraft",
+              "status": "active",
+              "question": "How can I keep a reliable food reserve and learn to process nearby shelled foods?",
+              "evidence": [
+                "Two roots remain at tick 70; the root eaten at tick 69 gave 14 satiety.",
+                "The nearby berry bush showed five ripe units at tick 70.",
+                "One bare-hand press left a hazelnut intact. Darkness later blocked work before any additional charge; three units remain reserved."
+              ],
+              "uncertainty": "The stone setup has not been tested, and shelling would not establish kernel edibility.",
+              "goal": "Keep dependable food on hand and verify a repeatable shelling method.",
+              "completedSteps": [
+                "Inspected three whole hazelnuts for visible defects.",
+                "Tested one bare-hand press and gathered a loose stone."
+              ],
+              "outputs": [],
+              "missing": "Light and a validated implement-and-support setup.",
+              "next": "Recheck light after replenishing food. In adequate light, try the owned loose stone on the weathered stone within reach using work ID manual-27-wren-336, and inspect the result without tasting it.",
+              "pauseReason": "Local light is zero at tick 70.",
+              "benefit": "Roots have provided measured nutrition, and the hand trial showed that a single bare-hand press did not open the shell."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Gather a small reserve from the nearby berry bush and rest while it is dark. Save the shelling trial for when I can see the nut and both working surfaces.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-berries",
+              "x": 16.7,
+              "y": 11.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-berries",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 60
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-4-wren-44",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The latest root gave 14 satiety. Lin reported eating berries without observed harm; I have not tested berries myself.",
+        "The stone observation confirmed a stock change from 7 to 6, not whether its surface is suitable for shelling."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "food-fieldcraft",
+          "status": "active",
+          "question": "How can I keep a reliable food reserve and learn to process nearby shelled foods?",
+          "evidence": [
+            "Two roots remain at tick 70; the root eaten at tick 69 gave 14 satiety.",
+            "The nearby berry bush showed five ripe units at tick 70.",
+            "One bare-hand press left a hazelnut intact. Darkness later blocked work before any additional charge; three units remain reserved."
+          ],
+          "uncertainty": "The stone setup has not been tested, and shelling would not establish kernel edibility.",
+          "goal": "Keep dependable food on hand and verify a repeatable shelling method.",
+          "completedSteps": [
+            "Inspected three whole hazelnuts for visible defects.",
+            "Tested one bare-hand press and gathered a loose stone."
+          ],
+          "outputs": [],
+          "missing": "Light and a validated implement-and-support setup.",
+          "next": "Recheck light after replenishing food. In adequate light, try the owned loose stone on the weathered stone within reach using work ID manual-27-wren-336, and inspect the result without tasting it.",
+          "pauseReason": "Local light is zero at tick 70.",
+          "benefit": "Roots have provided measured nutrition, and the hand trial showed that a single bare-hand press did not open the shell."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

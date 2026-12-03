@@ -1,0 +1,260 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-original-2",
+  "unit": "tale-lantern-lin",
+  "arm": "ORIGINAL",
+  "replicate": 2,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 278,
+      "startedAt": "2026-12-03T10:43:30.470Z",
+      "elapsedMs": 21378,
+      "requestSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+      "requestBytes": 41541,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Answer Kai's story, replenish my exhausted berry supply, and return to the gathering place after resting.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My invented ending: the lantern left a little darkness for the stars, and stayed where friends could find it. I like company without obligations. I'm off to gather more berries, then I hope to return.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"x\\\":10.13,\\\"y\\\":19.22}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"quantity\\\":8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":70}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.9,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The last berries were consumed; gather actual stock before relying on another meal.\\\",\\\"The remembered berry source may have changed; a failed gathering requires reassessment.\\\",\\\"The planted hazelnut is not yet visibly sprouted; return does not itself inspect it or establish growth.\\\"],\\\"preferences\\\":[\\\"Keep a reserve of known-safe food while making room for freely chosen company and experiments.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"I enjoy Kai's gentle storytelling and the invitation to share company without having to prove useful.\\\"}}\"}",
+      "responseId": "resp_0f66c6d93edc9eee016b1147d2ecc087d1a06521174e40ce91",
+      "usage": {
+        "inputTokens": 9542,
+        "outputTokens": 692
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "23a5651983bcb4a5505765359b40439ed05d3e77b61389557395b4516d69bb07",
+      "bodyBytes": 180573,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Answer Kai's story, replenish my exhausted berry supply, and return to the gathering place after resting.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My invented ending: the lantern left a little darkness for the stars, and stayed where friends could find it. I like company without obligations. I'm off to gather more berries, then I hope to return."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "x": 10.13,
+                  "y": 19.22
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "quantity": 8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 70
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.9,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The last berries were consumed; gather actual stock before relying on another meal.",
+            "The remembered berry source may have changed; a failed gathering requires reassessment.",
+            "The planted hazelnut is not yet visibly sprouted; return does not itself inspect it or establish growth."
+          ],
+          "preferences": [
+            "Keep a reserve of known-safe food while making room for freely chosen company and experiments."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "I enjoy Kai's gentle storytelling and the invitation to share company without having to prove useful."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Answer Kai's story, replenish my exhausted berry supply, and return to the gathering place after resting.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My invented ending: the lantern left a little darkness for the stars, and stayed where friends could find it. I like company without obligations. I'm off to gather more berries, then I hope to return."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-2-1",
+              "x": 10.13,
+              "y": 19.22
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-2-1",
+              "quantity": 8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 70
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.9,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The last berries were consumed; gather actual stock before relying on another meal.",
+        "The remembered berry source may have changed; a failed gathering requires reassessment.",
+        "The planted hazelnut is not yet visibly sprouted; return does not itself inspect it or establish growth."
+      ],
+      "preferences": [
+        "Keep a reserve of known-safe food while making room for freely chosen company and experiments."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "I enjoy Kai's gentle storytelling and the invitation to share company without having to prove useful."
+      }
+    }
+  }
+}

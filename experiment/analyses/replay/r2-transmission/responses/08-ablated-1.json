@@ -1,0 +1,289 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "08-ablated-1",
+  "unit": "melody-lin-takes-moss-contour",
+  "arm": "ABLATED",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-58",
+  "actor": "lin",
+  "tick": 134,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "84b997479dff397e198296b1727db6e2d3e3a9ba8baacdca04d07e84c811fb0b",
+  "editedPaths": [
+    "packet.memory.heard: 2 removed",
+    "packet.observation.events.records: 1 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 256,
+      "startedAt": "2026-12-03T10:35:47.279Z",
+      "elapsedMs": 22173,
+      "requestSha256": "a79db72dddc604ca6ca51c7b875fe50a3f1744070a68ec1e6ecd12462570b898",
+      "requestBytes": 43626,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Resolve the ambiguous meal reference, recover energy, and enjoy a little music while resting through the planting trial's observation window.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-99-lin-1111\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":2,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":3,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":2},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":40,\\\"until\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":170},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":55}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-134-lin-1579\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Use exact owned item identities when multiple berry stacks exist.\\\",\\\"The humming is an activity I choose, not a claimed mood improvement.\\\",\\\"After this rest, check the cultivation plot from within reach; planting has not yet demonstrated establishment.\\\"],\\\"preferences\\\":[\\\"Keep enough energy and known safe food for unhurried choices.\\\",\\\"Leave room for music and curiosity rather than treating every moment as production.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0eb5f37c819d8444016b114603b85087d2932d678eed2a032a",
+      "usage": {
+        "inputTokens": 10139,
+        "outputTokens": 806
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "4ced4cb6a726cf297fcd18801c4970c003bf0cb4a15cd1dd201211a2592b4d0b",
+      "bodyBytes": 179582,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Resolve the ambiguous meal reference, recover energy, and enjoy a little music while resting through the planting trial's observation window.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-99-lin-1111",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 2,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 3,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 40,
+              "until": {
+                "path": "tick",
+                "comparison": "gte",
+                "value": 170
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 55
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-134-lin-1579",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Use exact owned item identities when multiple berry stacks exist.",
+            "The humming is an activity I choose, not a claimed mood improvement.",
+            "After this rest, check the cultivation plot from within reach; planting has not yet demonstrated establishment."
+          ],
+          "preferences": [
+            "Keep enough energy and known safe food for unhurried choices.",
+            "Leave room for music and curiosity rather than treating every moment as production."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Resolve the ambiguous meal reference, recover energy, and enjoy a little music while resting through the planting trial's observation window.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-99-lin-1111",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 2,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 3,
+                  "beats": 1
+                },
+                {
+                  "pitch": 1,
+                  "beats": 2
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 40,
+          "until": {
+            "path": "tick",
+            "comparison": "gte",
+            "value": 170
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 55
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-134-lin-1579",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Use exact owned item identities when multiple berry stacks exist.",
+        "The humming is an activity I choose, not a claimed mood improvement.",
+        "After this rest, check the cultivation plot from within reach; planting has not yet demonstrated establishment."
+      ],
+      "preferences": [
+        "Keep enough energy and known safe food for unhurried choices.",
+        "Leave room for music and curiosity rather than treating every moment as production."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

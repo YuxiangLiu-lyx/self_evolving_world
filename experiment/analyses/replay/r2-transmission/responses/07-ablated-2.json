@@ -1,0 +1,278 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "07-ablated-2",
+  "unit": "melody-bram-copies-moss",
+  "arm": "ABLATED",
+  "replicate": 2,
+  "archive": "ex25",
+  "call": "ordinary-143",
+  "actor": "bram",
+  "tick": 188,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+  "editedPaths": [
+    "packet.memory.heard: 1 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 277,
+      "startedAt": "2026-12-03T10:43:13.099Z",
+      "elapsedMs": 17194,
+      "requestSha256": "8b34a3d9bc33f4480639963101bd988dd26f3ea0f0fca6f4559de4e0d1d1f6e3",
+      "requestBytes": 32842,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Collect the one visible ripe hazelnut, share a quiet invented story, and pace rest and one known-safe meal before reassessing food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"An invented sequel: the keeper folded the roadless map into a little boat. It stayed beside the lantern, holding a single note: 'You may rest here without having arrived.'\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":56},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.hazelnut\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":56},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inventory is empty at tick 188; the nearby hazelnut source visibly has one unit. Do not assume further stock or regeneration.\\\",\\\"Hazelnuts have personally observed nutrition 18 and toxicity zero. Reassess supplies after this meal and rest interval.\\\",\\\"The story is invented and humming is a chosen activity, not an assumed treatment or source of happiness.\\\"],\\\"preferences\\\":[\\\"Leave comfortable silence between brief musical phrases.\\\",\\\"Prefer personally established safe food while maintaining a reserve of energy.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0e0c021c23d98178016b1147c2199087d2a82105688457f8dc",
+      "usage": {
+        "inputTokens": 7624,
+        "outputTokens": 654
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "5a4b426e223c20a91b5e31b8326432f2a1a35d17523c5d3210b1df54243e3412",
+      "bodyBytes": 184409,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Collect the one visible ripe hazelnut, share a quiet invented story, and pace rest and one known-safe meal before reassessing food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "An invented sequel: the keeper folded the roadless map into a little boat. It stayed beside the lantern, holding a single note: 'You may rest here without having arrived.'"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 56
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:hazelnut",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.hazelnut",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 56
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Inventory is empty at tick 188; the nearby hazelnut source visibly has one unit. Do not assume further stock or regeneration.",
+            "Hazelnuts have personally observed nutrition 18 and toxicity zero. Reassess supplies after this meal and rest interval.",
+            "The story is invented and humming is a chosen activity, not an assumed treatment or source of happiness."
+          ],
+          "preferences": [
+            "Leave comfortable silence between brief musical phrases.",
+            "Prefer personally established safe food while maintaining a reserve of energy."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Collect the one visible ripe hazelnut, share a quiet invented story, and pace rest and one known-safe meal before reassessing food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "An invented sequel: the keeper folded the roadless map into a little boat. It stayed beside the lantern, holding a single note: 'You may rest here without having arrived.'"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 56
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:hazelnut",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.hazelnut",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 56
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Inventory is empty at tick 188; the nearby hazelnut source visibly has one unit. Do not assume further stock or regeneration.",
+        "Hazelnuts have personally observed nutrition 18 and toxicity zero. Reassess supplies after this meal and rest interval.",
+        "The story is invented and humming is a chosen activity, not an assumed treatment or source of happiness."
+      ],
+      "preferences": [
+        "Leave comfortable silence between brief musical phrases.",
+        "Prefer personally established safe food while maintaining a reserve of energy."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

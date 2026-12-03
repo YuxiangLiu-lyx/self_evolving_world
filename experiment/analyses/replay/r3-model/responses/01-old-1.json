@@ -1,0 +1,300 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "01-old-1",
+  "unit": "1",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-55",
+  "actor": "ivo",
+  "tick": 17,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 454,
+      "startedAt": "2026-12-03T11:48:23.702Z",
+      "elapsedMs": 25574,
+      "requestSha256": "b82283167d0ba24cce5a9300520257650b71cddee6711afb0e15c9169fe971b9",
+      "requestBytes": 33482,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Check whether the remembered root patch can diversify my safe food supply, then request a way to test unfamiliar foods without eating them.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-3-0\\\",\\\"x\\\":10.37,\\\"y\\\":13.88}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":24}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-3-0\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":16}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-8-ivo-77\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":2}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Non-ingestive food assessment\\\",\\\"function\\\":\\\"Run a practical test on a small owned food sample to assess whether it is suitable to eat, without tasting it.\\\",\\\"conditions\\\":\\\"I observed the hazelnut plant, but that showed its stock and growth stage, not food safety. A load test does not establish edibility either.\\\",\\\"inputs\\\":\\\"A small owned sample of the food; any needed tools or comparison materials should be specified by review.\\\",\\\"costs\\\":\\\"Unknown; a modest cost in time and sample material is acceptable.\\\",\\\"effects\\\":\\\"Record what the test actually measures and under what conditions. If it cannot establish safety, report the result as inconclusive.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The root stock was last seen at tick 4; treat it as a lead, not a current count.\\\",\\\"Leave the nearby commons berries for now; their observed stock fell from twenty to six.\\\"],\\\"preferences\\\":[\\\"Keep a modest food reserve rather than exhaust a shared patch.\\\",\\\"Use actual trial results to choose further investigations.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-security\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I maintain a small reserve of known-safe food while finding a reliable way to assess unfamiliar foods?\\\",\\\"evidence\\\":[\\\"Known food properties: berries provide 8 nutrition and roots provide 14; both have zero known toxicity.\\\",\\\"I ate two berries at tick 9 and received 16 nutrition. Four berries remain in my inventory at tick 17.\\\",\\\"The nearby commons berry patch held six at tick 17, down from twenty observed at tick 3. The cause of the decline is unknown.\\\",\\\"My hazelnut observation at tick 17 showed four units on a mature plant; it did not test food properties.\\\"],\\\"uncertainty\\\":\\\"Current root stock, replenishment rates, and hazelnut food properties are unknown.\\\",\\\"goal\\\":\\\"Keep a small reserve from more than one known-safe source and find a non-ingestive way to assess unfamiliar food.\\\",\\\"completedSteps\\\":[\\\"Gathered and ate known-safe berries.\\\",\\\"Observed the hazelnut plant without eating its fruit.\\\"],\\\"outputs\\\":[\\\"Four carried berries at tick 17.\\\",\\\"A dated hazelnut stock and growth observation.\\\"],\\\"missing\\\":\\\"A fresh check of the root patch and a method that gives relevant food-safety evidence.\\\",\\\"next\\\":\\\"Check the remembered root patch, take a small harvest if available, and request a sample-assessment capability.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The berry meal supplied 16 nutrition, and four berries remain available for later meals.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_09623ceddea72d65016b115708229c87d1b970ee73192934fb",
+      "usage": {
+        "inputTokens": 7610,
+        "outputTokens": 1124
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "21c870969ad7057b31c3dc7c8edd1ace567013689d4c321d570886974e189c77",
+      "bodyBytes": 298722,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Check whether the remembered root patch can diversify my safe food supply, then request a way to test unfamiliar foods without eating them.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-3-0",
+                  "x": 10.37,
+                  "y": 13.88
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 24
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-3-0",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 16
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-8-ivo-77",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 2
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Non-ingestive food assessment",
+                  "function": "Run a practical test on a small owned food sample to assess whether it is suitable to eat, without tasting it.",
+                  "conditions": "I observed the hazelnut plant, but that showed its stock and growth stage, not food safety. A load test does not establish edibility either.",
+                  "inputs": "A small owned sample of the food; any needed tools or comparison materials should be specified by review.",
+                  "costs": "Unknown; a modest cost in time and sample material is acceptable.",
+                  "effects": "Record what the test actually measures and under what conditions. If it cannot establish safety, report the result as inconclusive."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The root stock was last seen at tick 4; treat it as a lead, not a current count.",
+            "Leave the nearby commons berries for now; their observed stock fell from twenty to six."
+          ],
+          "preferences": [
+            "Keep a modest food reserve rather than exhaust a shared patch.",
+            "Use actual trial results to choose further investigations."
+          ],
+          "projects": [
+            {
+              "id": "food-security",
+              "status": "active",
+              "question": "Can I maintain a small reserve of known-safe food while finding a reliable way to assess unfamiliar foods?",
+              "evidence": [
+                "Known food properties: berries provide 8 nutrition and roots provide 14; both have zero known toxicity.",
+                "I ate two berries at tick 9 and received 16 nutrition. Four berries remain in my inventory at tick 17.",
+                "The nearby commons berry patch held six at tick 17, down from twenty observed at tick 3. The cause of the decline is unknown.",
+                "My hazelnut observation at tick 17 showed four units on a mature plant; it did not test food properties."
+              ],
+              "uncertainty": "Current root stock, replenishment rates, and hazelnut food properties are unknown.",
+              "goal": "Keep a small reserve from more than one known-safe source and find a non-ingestive way to assess unfamiliar food.",
+              "completedSteps": [
+                "Gathered and ate known-safe berries.",
+                "Observed the hazelnut plant without eating its fruit."
+              ],
+              "outputs": [
+                "Four carried berries at tick 17.",
+                "A dated hazelnut stock and growth observation."
+              ],
+              "missing": "A fresh check of the root patch and a method that gives relevant food-safety evidence.",
+              "next": "Check the remembered root patch, take a small harvest if available, and request a sample-assessment capability.",
+              "pauseReason": "",
+              "benefit": "The berry meal supplied 16 nutrition, and four berries remain available for later meals."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Check whether the remembered root patch can diversify my safe food supply, then request a way to test unfamiliar foods without eating them.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-3-0",
+              "x": 10.37,
+              "y": 13.88
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 24
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-3-0",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 16
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-8-ivo-77",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 2
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Non-ingestive food assessment",
+              "function": "Run a practical test on a small owned food sample to assess whether it is suitable to eat, without tasting it.",
+              "conditions": "I observed the hazelnut plant, but that showed its stock and growth stage, not food safety. A load test does not establish edibility either.",
+              "inputs": "A small owned sample of the food; any needed tools or comparison materials should be specified by review.",
+              "costs": "Unknown; a modest cost in time and sample material is acceptable.",
+              "effects": "Record what the test actually measures and under what conditions. If it cannot establish safety, report the result as inconclusive."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The root stock was last seen at tick 4; treat it as a lead, not a current count.",
+        "Leave the nearby commons berries for now; their observed stock fell from twenty to six."
+      ],
+      "preferences": [
+        "Keep a modest food reserve rather than exhaust a shared patch.",
+        "Use actual trial results to choose further investigations."
+      ],
+      "projects": [
+        {
+          "id": "food-security",
+          "status": "active",
+          "question": "Can I maintain a small reserve of known-safe food while finding a reliable way to assess unfamiliar foods?",
+          "evidence": [
+            "Known food properties: berries provide 8 nutrition and roots provide 14; both have zero known toxicity.",
+            "I ate two berries at tick 9 and received 16 nutrition. Four berries remain in my inventory at tick 17.",
+            "The nearby commons berry patch held six at tick 17, down from twenty observed at tick 3. The cause of the decline is unknown.",
+            "My hazelnut observation at tick 17 showed four units on a mature plant; it did not test food properties."
+          ],
+          "uncertainty": "Current root stock, replenishment rates, and hazelnut food properties are unknown.",
+          "goal": "Keep a small reserve from more than one known-safe source and find a non-ingestive way to assess unfamiliar food.",
+          "completedSteps": [
+            "Gathered and ate known-safe berries.",
+            "Observed the hazelnut plant without eating its fruit."
+          ],
+          "outputs": [
+            "Four carried berries at tick 17.",
+            "A dated hazelnut stock and growth observation."
+          ],
+          "missing": "A fresh check of the root patch and a method that gives relevant food-safety evidence.",
+          "next": "Check the remembered root patch, take a small harvest if available, and request a sample-assessment capability.",
+          "pauseReason": "",
+          "benefit": "The berry meal supplied 16 nutrition, and four berries remain available for later meals."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "06-ablated-1",
+  "unit": "melody-moss-mirrors-bram",
+  "arm": "ABLATED",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-105",
+  "actor": "moss",
+  "tick": 172,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "093ddf3b85ef95721e06f0f2315d57f76a5ca3cf9aacddc295b985d3f68c6d42",
+  "editedPaths": [
+    "packet.memory.heard: 3 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 265,
+      "startedAt": "2026-12-03T10:38:56.182Z",
+      "elapsedMs": 26831,
+      "requestSha256": "94df1e6555d03ffeac04159d1a2b1e20e714d5beeda9854296f948ec03256713",
+      "requestBytes": 42092,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish a modest berry reserve, acknowledge Tova's careful observation, and spend an unhurried stretch resting near my neighbors with a little quiet music.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-108-moss-1234\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Thanks, Tova. I appreciate distinguishing a planted apple from an established tree. I'll stay nearby for a quiet while. Kai, I've enjoyed hearing your humming; company without having to prove useful still sounds good to me.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":2,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":50},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Gather only the three berries currently observed within reach; the resulting stack identity must come from execution, not assumption.\\\",\\\"Quiet music communicates sound, not an assumed improvement in anyone's mood.\\\",\\\"Review food reserves after this resting interval; dry-brushed roots still have unknown safety.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"I care about staying healthy, knowing my neighbors, and building belonging through welcome company, stories, and useful shared activities without pressure.\\\",\\\"views\\\":{\\\"tova\\\":\\\"A neighbor whose distinction between planting an apple and establishing a food-producing tree I appreciate.\\\"}}\"}",
+      "responseId": "resp_0abda4e89bd61015016b1146c0cd1087d29063ef9f1b31569b",
+      "usage": {
+        "inputTokens": 9755,
+        "outputTokens": 808
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "9d8c50db2556c068db185d8b0f16ba0678b37307476014642df2ea05106afa44",
+      "bodyBytes": 192537,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

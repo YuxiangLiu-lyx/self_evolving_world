@@ -1,0 +1,298 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "08-original-1",
+  "unit": "melody-lin-takes-moss-contour",
+  "arm": "ORIGINAL",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-58",
+  "actor": "lin",
+  "tick": 134,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "84b997479dff397e198296b1727db6e2d3e3a9ba8baacdca04d07e84c811fb0b",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 253,
+      "startedAt": "2026-12-03T10:34:37.983Z",
+      "elapsedMs": 26631,
+      "requestSha256": "84b997479dff397e198296b1727db6e2d3e3a9ba8baacdca04d07e84c811fb0b",
+      "requestBytes": 45137,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use exact food-stack identities, recover my energy, and share a little music while staying nearby until the cultivation observation window closes.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-99-lin-1111\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":2,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":78},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-99-lin-1111\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":170},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The failed meal was an ambiguous resource reference, not a failed harvest; four fresh berries were collected at tick 134.\\\",\\\"Eat from the older identified stack first, retaining the fresh stack as reserve.\\\",\\\"The hummed phrase echoes Moss's nearby phrase without presuming any response or mood effect.\\\",\\\"After this interval, inspect the cultivation plot rather than inferring establishment from elapsed time.\\\"],\\\"preferences\\\":[\\\"Keep survival manageable without turning every waking round into work.\\\",\\\"Choose quiet companionship and music freely, without expecting a reward.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_09ea77da7134695d016b1145be75a487d2bb0ebf2303d8ec81",
+      "usage": {
+        "inputTokens": 10520,
+        "outputTokens": 878
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d2aed14427fbf079fb9cd80acc305f97930dc8ecd37db00b34497522e4af22f5",
+      "bodyBytes": 193656,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use exact food-stack identities, recover my energy, and share a little music while staying nearby until the cultivation observation window closes.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-99-lin-1111",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 2,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 78
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-99-lin-1111",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "tick",
+                "comparison": "gte",
+                "value": 170
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The failed meal was an ambiguous resource reference, not a failed harvest; four fresh berries were collected at tick 134.",
+            "Eat from the older identified stack first, retaining the fresh stack as reserve.",
+            "The hummed phrase echoes Moss's nearby phrase without presuming any response or mood effect.",
+            "After this interval, inspect the cultivation plot rather than inferring establishment from elapsed time."
+          ],
+          "preferences": [
+            "Keep survival manageable without turning every waking round into work.",
+            "Choose quiet companionship and music freely, without expecting a reward."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use exact food-stack identities, recover my energy, and share a little music while staying nearby until the cultivation observation window closes.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-99-lin-1111",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 1
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 2,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 78
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-99-lin-1111",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "tick",
+            "comparison": "gte",
+            "value": 170
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The failed meal was an ambiguous resource reference, not a failed harvest; four fresh berries were collected at tick 134.",
+        "Eat from the older identified stack first, retaining the fresh stack as reserve.",
+        "The hummed phrase echoes Moss's nearby phrase without presuming any response or mood effect.",
+        "After this interval, inspect the cultivation plot rather than inferring establishment from elapsed time."
+      ],
+      "preferences": [
+        "Keep survival manageable without turning every waking round into work.",
+        "Choose quiet companionship and music freely, without expecting a reward."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

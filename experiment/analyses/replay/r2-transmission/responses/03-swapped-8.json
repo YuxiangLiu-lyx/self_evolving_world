@@ -1,0 +1,258 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-swapped-8",
+  "unit": "tale-lantern-lin",
+  "arm": "SWAPPED",
+  "replicate": 8,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [
+    "packet.memory.heard[5]",
+    "packet.observation.events.records[3]",
+    "packet.observation.events.records[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 419,
+      "startedAt": "2026-12-03T11:33:22.086Z",
+      "elapsedMs": 24721,
+      "requestSha256": "aa1245ac15d3deb323831ff49fb23fb3cb597410f6845ce414424c98cfae7623",
+      "requestBytes": 41541,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a small story, replenish my exhausted berry reserve from a known source, recover energy, and return toward the gathering without assuming the planted hazelnut has established.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"A little invented tale: a seed asked for a map. The wind offered the whole world; the soil offered a place to begin. 'May I choose again tomorrow?' it asked. I'm off for more berries, then hope to return.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"x\\\":12.7,\\\"y\\\":21.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"quantity\\\":5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":78}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.9,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The berry reserve is exhausted; the remaining carried hazelnut has no established food-safety evidence.\\\",\\\"The berry source was seen with five units at tick 79; gathering still depends on stock remaining when reached.\\\",\\\"The last plot inspection was inconclusive, with no sprout observed. Leave growth to actual conditions.\\\"],\\\"preferences\\\":[\\\"Keep safe food available while leaving room for stories and voluntary company.\\\",\\\"Treat inconclusive trials as inconclusive.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"I enjoy their gentle storytelling and their wish for company without pressure to prove useful.\\\"}}\"}",
+      "responseId": "resp_079bf50275b79ff9016b11538388bc87d29adad9bdf5800f60",
+      "usage": {
+        "inputTokens": 9542,
+        "outputTokens": 685
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c8f472b29b2d27b49d603d60df1753a7b6f7cbf29c013e86e1c7c4936b0a6a9e",
+      "bodyBytes": 185113,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a small story, replenish my exhausted berry reserve from a known source, recover energy, and return toward the gathering without assuming the planted hazelnut has established.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "A little invented tale: a seed asked for a map. The wind offered the whole world; the soil offered a place to begin. 'May I choose again tomorrow?' it asked. I'm off for more berries, then hope to return."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-berries",
+                  "x": 12.7,
+                  "y": 21.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-berries",
+                  "quantity": 5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 78
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.9,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The berry reserve is exhausted; the remaining carried hazelnut has no established food-safety evidence.",
+            "The berry source was seen with five units at tick 79; gathering still depends on stock remaining when reached.",
+            "The last plot inspection was inconclusive, with no sprout observed. Leave growth to actual conditions."
+          ],
+          "preferences": [
+            "Keep safe food available while leaving room for stories and voluntary company.",
+            "Treat inconclusive trials as inconclusive."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "I enjoy their gentle storytelling and their wish for company without pressure to prove useful."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a small story, replenish my exhausted berry reserve from a known source, recover energy, and return toward the gathering without assuming the planted hazelnut has established.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "A little invented tale: a seed asked for a map. The wind offered the whole world; the soil offered a place to begin. 'May I choose again tomorrow?' it asked. I'm off for more berries, then hope to return."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-berries",
+              "x": 12.7,
+              "y": 21.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-berries",
+              "quantity": 5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 78
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.9,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The berry reserve is exhausted; the remaining carried hazelnut has no established food-safety evidence.",
+        "The berry source was seen with five units at tick 79; gathering still depends on stock remaining when reached.",
+        "The last plot inspection was inconclusive, with no sprout observed. Leave growth to actual conditions."
+      ],
+      "preferences": [
+        "Keep safe food available while leaving room for stories and voluntary company.",
+        "Treat inconclusive trials as inconclusive."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "I enjoy their gentle storytelling and their wish for company without pressure to prove useful."
+      }
+    }
+  }
+}

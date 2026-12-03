@@ -1,0 +1,170 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "03-old-1",
+  "unit": "3",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-87",
+  "actor": "moss",
+  "tick": 31,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 474,
+      "startedAt": "2026-12-03T11:54:46.467Z",
+      "elapsedMs": 12485,
+      "requestSha256": "cacd2ccba06488bc3816a18f14f97d87d3875b1b9b2a10cd3277cf7082338c1f",
+      "requestBytes": 45561,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Check the weathered stone source, gather just one piece if it qualifies, and inspect that actual piece before cutting any food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"x\\\":11,\\\"y\\\":20.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"cutting-edge-assessment\\\",\\\"args\\\":{\\\"mode\\\":\\\"select\\\",\\\"sourceId\\\":\\\"start-2-stone\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The source assessment informs whether to gather; it does not certify an owned piece. If selection passes, gather one unit, inspect its exact inventory ID, then study the drying trial before preparing any food.\\\",\\\"Use one root and one same-stack carried control if the edge and placement pass. Visible shrinkage is not a water measurement or a food-safety result.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"thin-slice-feasibility\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?\\\",\\\"evidence\\\":[\\\"Mastered cutting-edge-assessment at tick 31. Its contract allows source selection and carried-piece inspection, but not shaping.\\\",\\\"Weathered stone at (11,20.5) was visible with stock 7 at tick 31. I own no stone and have not assessed this source.\\\",\\\"The drying trial requires separate study and a qualifying carried edge. Its inspection reports visible shrinkage and decay, not measured water content.\\\"],\\\"uncertainty\\\":\\\"The source assessment and an inspection of a gathered piece are still pending. Ground contamination, preservation and safety would remain unverified even after a successful trial.\\\",\\\"goal\\\":\\\"Assess a real cutting edge and, if feasible, compare one sliced root with one carried whole root from the same stack.\\\",\\\"completedSteps\\\":[\\\"Mastered cutting-edge-assessment.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"Source assessment, qualifying owned piece, drying-trial mastery, and clear placement.\\\",\\\"next\\\":\\\"Reach the weathered stone and run select. If it passes, gather one unit and inspect it before studying the drying trial.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Tests whether local stone can support food preparation and whether slicing changes visible shrinkage or decay in a small comparison.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0f64618b3ac6e32a016b11588712b887d29e2a6d429ca7f7f1",
+      "usage": {
+        "inputTokens": 10390,
+        "outputTokens": 537
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "df636f8d62479dae2c5ce405139c4ded518e9ab880a7ebcd9cacf72302aef9a0",
+      "bodyBytes": 185418,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Check the weathered stone source, gather just one piece if it qualifies, and inspect that actual piece before cutting any food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-stone",
+                  "x": 11,
+                  "y": 20.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "cutting-edge-assessment",
+                "args": {
+                  "mode": "select",
+                  "sourceId": "start-2-stone"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The source assessment informs whether to gather; it does not certify an owned piece. If selection passes, gather one unit, inspect its exact inventory ID, then study the drying trial before preparing any food.",
+            "Use one root and one same-stack carried control if the edge and placement pass. Visible shrinkage is not a water measurement or a food-safety result."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "thin-slice-feasibility",
+              "status": "active",
+              "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+              "evidence": [
+                "Mastered cutting-edge-assessment at tick 31. Its contract allows source selection and carried-piece inspection, but not shaping.",
+                "Weathered stone at (11,20.5) was visible with stock 7 at tick 31. I own no stone and have not assessed this source.",
+                "The drying trial requires separate study and a qualifying carried edge. Its inspection reports visible shrinkage and decay, not measured water content."
+              ],
+              "uncertainty": "The source assessment and an inspection of a gathered piece are still pending. Ground contamination, preservation and safety would remain unverified even after a successful trial.",
+              "goal": "Assess a real cutting edge and, if feasible, compare one sliced root with one carried whole root from the same stack.",
+              "completedSteps": [
+                "Mastered cutting-edge-assessment."
+              ],
+              "outputs": [],
+              "missing": "Source assessment, qualifying owned piece, drying-trial mastery, and clear placement.",
+              "next": "Reach the weathered stone and run select. If it passes, gather one unit and inspect it before studying the drying trial.",
+              "pauseReason": "",
+              "benefit": "Tests whether local stone can support food preparation and whether slicing changes visible shrinkage or decay in a small comparison."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Check the weathered stone source, gather just one piece if it qualifies, and inspect that actual piece before cutting any food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-stone",
+              "x": 11,
+              "y": 20.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "cutting-edge-assessment",
+            "args": {
+              "mode": "select",
+              "sourceId": "start-2-stone"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The source assessment informs whether to gather; it does not certify an owned piece. If selection passes, gather one unit, inspect its exact inventory ID, then study the drying trial before preparing any food.",
+        "Use one root and one same-stack carried control if the edge and placement pass. Visible shrinkage is not a water measurement or a food-safety result."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "thin-slice-feasibility",
+          "status": "active",
+          "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+          "evidence": [
+            "Mastered cutting-edge-assessment at tick 31. Its contract allows source selection and carried-piece inspection, but not shaping.",
+            "Weathered stone at (11,20.5) was visible with stock 7 at tick 31. I own no stone and have not assessed this source.",
+            "The drying trial requires separate study and a qualifying carried edge. Its inspection reports visible shrinkage and decay, not measured water content."
+          ],
+          "uncertainty": "The source assessment and an inspection of a gathered piece are still pending. Ground contamination, preservation and safety would remain unverified even after a successful trial.",
+          "goal": "Assess a real cutting edge and, if feasible, compare one sliced root with one carried whole root from the same stack.",
+          "completedSteps": [
+            "Mastered cutting-edge-assessment."
+          ],
+          "outputs": [],
+          "missing": "Source assessment, qualifying owned piece, drying-trial mastery, and clear placement.",
+          "next": "Reach the weathered stone and run select. If it passes, gather one unit and inspect it before studying the drying trial.",
+          "pauseReason": "",
+          "benefit": "Tests whether local stone can support food preparation and whether slicing changes visible shrinkage or decay in a small comparison."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

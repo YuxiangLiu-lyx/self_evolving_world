@@ -1,0 +1,254 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-swapped-5",
+  "unit": "tale-lantern-lin",
+  "arm": "SWAPPED",
+  "replicate": 5,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [
+    "packet.memory.heard[5]",
+    "packet.observation.events.records[3]",
+    "packet.observation.events.records[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 351,
+      "startedAt": "2026-12-03T11:09:02.789Z",
+      "elapsedMs": 22417,
+      "requestSha256": "aa1245ac15d3deb323831ff49fb23fb3cb597410f6845ce414424c98cfae7623",
+      "requestBytes": 41541,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a small invented story, replenish my known-safe berries, recover energy, and return to check the hazelnut plot without assuming it has established.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"A little invented story: a seed asked the sun for a timetable. 'I can offer light, not promises,' said the sun. So the seed's friend brought berries and waited. I'm off to replenish mine, then I'll return.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"x\\\":12.7,\\\"y\\\":21.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":38}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.9,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"plant-establishment-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect-progress\\\",\\\"target\\\":\\\"plot-48-lin-564\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":35},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"No berries remain in current inventory; replenish from the recently observed source rather than rely on the exhausted stack.\\\",\\\"The last plot inspection was inconclusive; planting completion is not proof of rooting or future food.\\\"],\\\"preferences\\\":[\\\"Known-safe food, voluntary company, and patient observation without making every moment productive.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"An imaginative, welcoming companion; I appreciate their stories and their care not to confuse preparation assessments with food safety.\\\"}}\"}",
+      "responseId": "resp_07de7f2b01b9584c016b114dcf59b087d194686f2e2585213b",
+      "usage": {
+        "inputTokens": 9542,
+        "outputTokens": 750
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "17db4e091a78529e6130a4bd16ee40e8c0b336ea5ba30fe9e69e713fcef8e99f",
+      "bodyBytes": 182415,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a small invented story, replenish my known-safe berries, recover energy, and return to check the hazelnut plot without assuming it has established.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "A little invented story: a seed asked the sun for a timetable. 'I can offer light, not promises,' said the sun. So the seed's friend brought berries and waited. I'm off to replenish mine, then I'll return."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-berries",
+                  "x": 12.7,
+                  "y": 21.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-berries",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 38
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.9,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "plant-establishment-trial",
+                "args": {
+                  "mode": "inspect-progress",
+                  "target": "plot-48-lin-564"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 35
+          },
+          "interrupts": [],
+          "notes": [
+            "No berries remain in current inventory; replenish from the recently observed source rather than rely on the exhausted stack.",
+            "The last plot inspection was inconclusive; planting completion is not proof of rooting or future food."
+          ],
+          "preferences": [
+            "Known-safe food, voluntary company, and patient observation without making every moment productive."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "An imaginative, welcoming companion; I appreciate their stories and their care not to confuse preparation assessments with food safety."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a small invented story, replenish my known-safe berries, recover energy, and return to check the hazelnut plot without assuming it has established.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "A little invented story: a seed asked the sun for a timetable. 'I can offer light, not promises,' said the sun. So the seed's friend brought berries and waited. I'm off to replenish mine, then I'll return."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-berries",
+              "x": 12.7,
+              "y": 21.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-berries",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 38
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.9,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "plant-establishment-trial",
+            "args": {
+              "mode": "inspect-progress",
+              "target": "plot-48-lin-564"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": {
+        "path": "self.satiety",
+        "comparison": "lte",
+        "value": 35
+      },
+      "interrupts": [],
+      "notes": [
+        "No berries remain in current inventory; replenish from the recently observed source rather than rely on the exhausted stack.",
+        "The last plot inspection was inconclusive; planting completion is not proof of rooting or future food."
+      ],
+      "preferences": [
+        "Known-safe food, voluntary company, and patient observation without making every moment productive."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "An imaginative, welcoming companion; I appreciate their stories and their care not to confuse preparation assessments with food safety."
+      }
+    }
+  }
+}

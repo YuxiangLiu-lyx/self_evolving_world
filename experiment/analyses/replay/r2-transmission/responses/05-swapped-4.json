@@ -1,0 +1,216 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "05-swapped-4",
+  "unit": "melody-bram-copies-lin",
+  "arm": "SWAPPED",
+  "replicate": 4,
+  "archive": "ex25",
+  "call": "ordinary-62",
+  "actor": "bram",
+  "tick": 135,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+  "editedPaths": [
+    "packet.memory.heard[2]"
+  ],
+  "turns": [
+    {
+      "ledger": 329,
+      "startedAt": "2026-12-03T11:01:04.694Z",
+      "elapsedMs": 27789,
+      "requestSha256": "588a7c924b7d797efdb09c24156d408b87a3d8c0d89f6bb97698d172c2f74a98",
+      "requestBytes": 29744,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Spend a quiet stretch resting and humming a small phrase, eating my tested hazelnuts as hunger returns.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-128-bram-1488\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65}}],\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":40},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Ten unvoiced rest rounds separate bouts and allow the recent study's vocal limit to clear before the first bout.\\\",\\\"The two owned hazelnuts have personally observed nutrition of 18 each and toxicity of zero. Reassess food supplies after this stretch.\\\",\\\"Humming is an interest, not a promised improvement in mood or health.\\\"],\\\"preferences\\\":[\\\"Quiet, unhurried activity\\\",\\\"Keep enough energy and food for safe choices\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance, including a little music of my own.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_029389bf0e431b8d016b114bf12f8087d18c6ebdc4e430dd4c",
+      "usage": {
+        "inputTokens": 7048,
+        "outputTokens": 786
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "2f1f02a937e71e75cde7348affe9eaa9852a83d2b718ec71b9eb6ce1009e1428",
+      "bodyBytes": 157657,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Spend a quiet stretch resting and humming a small phrase, eating my tested hazelnuts as hunger returns.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-128-bram-1488",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              }
+            }
+          ],
+          "repeat": 4,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 40
+          },
+          "interrupts": [],
+          "notes": [
+            "Ten unvoiced rest rounds separate bouts and allow the recent study's vocal limit to clear before the first bout.",
+            "The two owned hazelnuts have personally observed nutrition of 18 each and toxicity of zero. Reassess food supplies after this stretch.",
+            "Humming is an interest, not a promised improvement in mood or health."
+          ],
+          "preferences": [
+            "Quiet, unhurried activity",
+            "Keep enough energy and food for safe choices"
+          ],
+          "projects": [],
+          "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance, including a little music of my own.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Spend a quiet stretch resting and humming a small phrase, eating my tested hazelnuts as hunger returns.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-128-bram-1488",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          }
+        }
+      ],
+      "repeat": 4,
+      "until": {
+        "path": "self.satiety",
+        "comparison": "lt",
+        "value": 40
+      },
+      "interrupts": [],
+      "notes": [
+        "Ten unvoiced rest rounds separate bouts and allow the recent study's vocal limit to clear before the first bout.",
+        "The two owned hazelnuts have personally observed nutrition of 18 each and toxicity of zero. Reassess food supplies after this stretch.",
+        "Humming is an interest, not a promised improvement in mood or health."
+      ],
+      "preferences": [
+        "Quiet, unhurried activity",
+        "Keep enough energy and food for safe choices"
+      ],
+      "projects": [],
+      "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance, including a little music of my own.",
+      "views": {}
+    }
+  }
+}

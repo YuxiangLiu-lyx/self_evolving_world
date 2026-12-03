@@ -1,0 +1,246 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-original-8",
+  "unit": "tale-lantern-lin",
+  "arm": "ORIGINAL",
+  "replicate": 8,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 428,
+      "startedAt": "2026-12-03T11:36:23.140Z",
+      "elapsedMs": 21400,
+      "requestSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+      "requestBytes": 41541,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a story, replenish my safe berry supply, and return rested to the gathering near my planting trial.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"A little invented story: a seed asked for a promise of spring. The soil said, 'No promises, but room to try.' I like a place with room to try—and to do nothing. I'll gather more berries, then come back.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"x\\\":12.7,\\\"y\\\":21.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-berries\\\",\\\"quantity\\\":5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":70}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.9,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My last berries were consumed at tick 79; replenish before a long vigil.\\\",\\\"The nearby berry source was observed with five units at tick 79; gathering still depends on actual remaining stock.\\\",\\\"The tick-78 plot inspection remained inconclusive with no sprout. Check again after returning; elapsed time alone is not establishment.\\\"],\\\"preferences\\\":[\\\"Keep a safe food reserve and enough energy for travel.\\\",\\\"Let company and stories be worthwhile without requiring productive results.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"I enjoy Kai's gentle storytelling and the invitation to belong without proving useful; a companion I'd like to know better.\\\"}}\"}",
+      "responseId": "resp_005b740bfb1c5c91016b11543797a087d2a203742ce6af2f96",
+      "usage": {
+        "inputTokens": 9542,
+        "outputTokens": 693
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c0c16920c50405facab9869171829e918bf08dc1dc33c46a994eff13ac808cea",
+      "bodyBytes": 181409,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a story, replenish my safe berry supply, and return rested to the gathering near my planting trial.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "A little invented story: a seed asked for a promise of spring. The soil said, 'No promises, but room to try.' I like a place with room to try—and to do nothing. I'll gather more berries, then come back."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-berries",
+                  "x": 12.7,
+                  "y": 21.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-berries",
+                  "quantity": 5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 70
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.9,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "My last berries were consumed at tick 79; replenish before a long vigil.",
+            "The nearby berry source was observed with five units at tick 79; gathering still depends on actual remaining stock.",
+            "The tick-78 plot inspection remained inconclusive with no sprout. Check again after returning; elapsed time alone is not establishment."
+          ],
+          "preferences": [
+            "Keep a safe food reserve and enough energy for travel.",
+            "Let company and stories be worthwhile without requiring productive results."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "I enjoy Kai's gentle storytelling and the invitation to belong without proving useful; a companion I'd like to know better."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a story, replenish my safe berry supply, and return rested to the gathering near my planting trial.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "A little invented story: a seed asked for a promise of spring. The soil said, 'No promises, but room to try.' I like a place with room to try—and to do nothing. I'll gather more berries, then come back."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-berries",
+              "x": 12.7,
+              "y": 21.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-berries",
+              "quantity": 5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 70
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.9,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "My last berries were consumed at tick 79; replenish before a long vigil.",
+        "The nearby berry source was observed with five units at tick 79; gathering still depends on actual remaining stock.",
+        "The tick-78 plot inspection remained inconclusive with no sprout. Check again after returning; elapsed time alone is not establishment."
+      ],
+      "preferences": [
+        "Keep a safe food reserve and enough energy for travel.",
+        "Let company and stories be worthwhile without requiring productive results."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "I enjoy Kai's gentle storytelling and the invitation to belong without proving useful; a companion I'd like to know better."
+      }
+    }
+  }
+}

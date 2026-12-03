@@ -1,0 +1,276 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "29-old-1",
+  "unit": "29",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex22",
+  "call": "ordinary-77",
+  "actor": "lin",
+  "tick": 34,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 480,
+      "startedAt": "2026-12-03T11:56:49.635Z",
+      "elapsedMs": 21893,
+      "requestSha256": "41c63b7df2a6d314b2fbab3998f4b2d6686f4d1866ae77587b416be2cbb5353d",
+      "requestBytes": 47210,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Compare what we chose to draw, then spend a short stretch by the meadow patch to share company if anyone comes and see how the root stock changes without harvesting it myself.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol and Kai, I noticed the little diamond shapes in both your berry drawings. In my root sketch I went for the fork and left out the small details. What did you most want your lines to show? I'll be by my sketch for a bit.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":7,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":73},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":73}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-17-lin-192\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby root patch showed 7 of 20 units at tick 34 after I gathered one. A second count can show net change, not isolate regrowth from other people's harvesting.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"root-sketch\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"Can I make a small observational drawing of the meadow roots in nearby soil?\\\",\\\"evidence\\\":[\\\"At tick 29, the test groove at (17.8,16.65) was visible at 0.01 depth and 0.1387 contrast.\\\",\\\"At tick 31, I verified four visible subject strokes with a combined length of 0.2006. The drawing was still recorded as completed at tick 34.\\\"],\\\"uncertainty\\\":\\\"Likeness and durability under changing conditions remain untested.\\\",\\\"goal\\\":\\\"Make a small drawing from direct observation using a tested soil patch.\\\",\\\"completedSteps\\\":[\\\"Learned to draw from observation.\\\",\\\"Tested a reachable meadow-soil patch.\\\",\\\"Traced and checked four strokes while looking at the meadow roots.\\\"],\\\"outputs\\\":[\\\"drawing-29-lin-371\\\"],\\\"missing\\\":\\\"\\\",\\\"next\\\":\\\"Compare with Sol and Kai which details we chose to keep.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The tested patch held a visible drawing without pigment or an implement.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0c305709c5e4b8aa016b115902255087d2bcd8c926edebb8ff",
+      "usage": {
+        "inputTokens": 11508,
+        "outputTokens": 922
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "d2a3f66986d75bb6f5b9efe497b475b6430dfcc8194539e16e1eba1fd483c00f",
+      "bodyBytes": 235139,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Compare what we chose to draw, then spend a short stretch by the meadow patch to share company if anyone comes and see how the root stock changes without harvesting it myself.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Sol and Kai, I noticed the little diamond shapes in both your berry drawings. In my root sketch I went for the fork and left out the small details. What did you most want your lines to show? I'll be by my sketch for a bit."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 7,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 73
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 73
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-17-lin-192",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 75
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The nearby root patch showed 7 of 20 units at tick 34 after I gathered one. A second count can show net change, not isolate regrowth from other people's harvesting."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "root-sketch",
+              "status": "completed",
+              "question": "Can I make a small observational drawing of the meadow roots in nearby soil?",
+              "evidence": [
+                "At tick 29, the test groove at (17.8,16.65) was visible at 0.01 depth and 0.1387 contrast.",
+                "At tick 31, I verified four visible subject strokes with a combined length of 0.2006. The drawing was still recorded as completed at tick 34."
+              ],
+              "uncertainty": "Likeness and durability under changing conditions remain untested.",
+              "goal": "Make a small drawing from direct observation using a tested soil patch.",
+              "completedSteps": [
+                "Learned to draw from observation.",
+                "Tested a reachable meadow-soil patch.",
+                "Traced and checked four strokes while looking at the meadow roots."
+              ],
+              "outputs": [
+                "drawing-29-lin-371"
+              ],
+              "missing": "",
+              "next": "Compare with Sol and Kai which details we chose to keep.",
+              "pauseReason": "",
+              "benefit": "The tested patch held a visible drawing without pigment or an implement."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Compare what we chose to draw, then spend a short stretch by the meadow patch to share company if anyone comes and see how the root stock changes without harvesting it myself.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Sol and Kai, I noticed the little diamond shapes in both your berry drawings. In my root sketch I went for the fork and left out the small details. What did you most want your lines to show? I'll be by my sketch for a bit."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 7,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 73
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 73
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-17-lin-192",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 75
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "commons-root-0-0",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The nearby root patch showed 7 of 20 units at tick 34 after I gathered one. A second count can show net change, not isolate regrowth from other people's harvesting."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "root-sketch",
+          "status": "completed",
+          "question": "Can I make a small observational drawing of the meadow roots in nearby soil?",
+          "evidence": [
+            "At tick 29, the test groove at (17.8,16.65) was visible at 0.01 depth and 0.1387 contrast.",
+            "At tick 31, I verified four visible subject strokes with a combined length of 0.2006. The drawing was still recorded as completed at tick 34."
+          ],
+          "uncertainty": "Likeness and durability under changing conditions remain untested.",
+          "goal": "Make a small drawing from direct observation using a tested soil patch.",
+          "completedSteps": [
+            "Learned to draw from observation.",
+            "Tested a reachable meadow-soil patch.",
+            "Traced and checked four strokes while looking at the meadow roots."
+          ],
+          "outputs": [
+            "drawing-29-lin-371"
+          ],
+          "missing": "",
+          "next": "Compare with Sol and Kai which details we chose to keep.",
+          "pauseReason": "",
+          "benefit": "The tested patch held a visible drawing without pigment or an implement."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

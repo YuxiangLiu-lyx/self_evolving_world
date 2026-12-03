@@ -1,0 +1,240 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "33-old-1",
+  "unit": "33",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-7",
+  "actor": "sol",
+  "tick": 120,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 469,
+      "startedAt": "2026-12-03T11:52:57.914Z",
+      "elapsedMs": 30501,
+      "requestSha256": "caa605834d9f32f87d035c6d9b009143bcfaa1bd148ed5bc3b93d5bcca56b477",
+      "requestBytes": 41825,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Recover beside the berry patch, use the older berry lot first, and leave a note about what the planting trial actually showed.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-90-sol-1020\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"mark\\\",\\\"args\\\":{\\\"subject\\\":\\\"\\\",\\\"text\\\":\\\"Berry Lantern field note: one planted berry died before sprouting. The wild patch here still bears fruit. Pick lightly.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-90-sol-1020\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Keep the freshly gathered lot in reserve rather than gathering again now.\\\",\\\"One failed plot does not show why it died or whether a fresher berry would establish. For meal variety, ask about personally tested foods when someone is nearby rather than tasting an unknown.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"berry-lantern\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can this berry-side clearing become a pleasant, dependable stopping place?\\\",\\\"evidence\\\":[\\\"Planting finished at tick 39. At tick 108 the plot was recorded dead, with no observed sprout and no visible stock.\\\",\\\"At tick 120, commons-berry-4-1 held 14 berries, and resting nearby restored about 4 energy in one round.\\\",\\\"The two-unit dry-brushed berry meal at tick 80 supplied 16 nutrition; that observation does not establish an advantage over unbrushed berries.\\\"],\\\"uncertainty\\\":\\\"The cause of the plot failure is unknown. Long-term provision reliability and safe alternatives to berries are still untested.\\\",\\\"goal\\\":\\\"Keep a pleasant stopping place with safe provisions and fewer tiring trips.\\\",\\\"completedSteps\\\":[\\\"Named the Berry Lantern.\\\",\\\"Learned planting and followed one berry plot to an observed failure.\\\",\\\"Prepared and ate a small dry-brushed berry lot.\\\"],\\\"outputs\\\":[\\\"A named stopping place.\\\",\\\"A recorded failed planting trial and a meal observation.\\\"],\\\"missing\\\":\\\"Evidence about establishment under different conditions and a confirmed option for meal variety.\\\",\\\"next\\\":\\\"Rest and use older provisions; leave the trial note, then ask others what foods they have personally tested when paths cross.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Wild berries have supplied nutrition, and resting nearby has restored energy.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_07ac55f1c6c1869d016b11581a8b2487d193772fe26271aff8",
+      "usage": {
+        "inputTokens": 9281,
+        "outputTokens": 1112
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "008fdb68972a82be852ebf9fb6d241afc40040deb8ebcc271d0b3a137a7001d9",
+      "bodyBytes": 238431,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover beside the berry patch, use the older berry lot first, and leave a note about what the planting trial actually showed.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-90-sol-1020",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "mark",
+                "args": {
+                  "subject": "",
+                  "text": "Berry Lantern field note: one planted berry died before sprouting. The wild patch here still bears fruit. Pick lightly."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-90-sol-1020",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Keep the freshly gathered lot in reserve rather than gathering again now.",
+            "One failed plot does not show why it died or whether a fresher berry would establish. For meal variety, ask about personally tested foods when someone is nearby rather than tasting an unknown."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "berry-lantern",
+              "status": "active",
+              "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+              "evidence": [
+                "Planting finished at tick 39. At tick 108 the plot was recorded dead, with no observed sprout and no visible stock.",
+                "At tick 120, commons-berry-4-1 held 14 berries, and resting nearby restored about 4 energy in one round.",
+                "The two-unit dry-brushed berry meal at tick 80 supplied 16 nutrition; that observation does not establish an advantage over unbrushed berries."
+              ],
+              "uncertainty": "The cause of the plot failure is unknown. Long-term provision reliability and safe alternatives to berries are still untested.",
+              "goal": "Keep a pleasant stopping place with safe provisions and fewer tiring trips.",
+              "completedSteps": [
+                "Named the Berry Lantern.",
+                "Learned planting and followed one berry plot to an observed failure.",
+                "Prepared and ate a small dry-brushed berry lot."
+              ],
+              "outputs": [
+                "A named stopping place.",
+                "A recorded failed planting trial and a meal observation."
+              ],
+              "missing": "Evidence about establishment under different conditions and a confirmed option for meal variety.",
+              "next": "Rest and use older provisions; leave the trial note, then ask others what foods they have personally tested when paths cross.",
+              "pauseReason": "",
+              "benefit": "Wild berries have supplied nutrition, and resting nearby has restored energy."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover beside the berry patch, use the older berry lot first, and leave a note about what the planting trial actually showed.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-90-sol-1020",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "mark",
+            "args": {
+              "subject": "",
+              "text": "Berry Lantern field note: one planted berry died before sprouting. The wild patch here still bears fruit. Pick lightly."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-90-sol-1020",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Keep the freshly gathered lot in reserve rather than gathering again now.",
+        "One failed plot does not show why it died or whether a fresher berry would establish. For meal variety, ask about personally tested foods when someone is nearby rather than tasting an unknown."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "berry-lantern",
+          "status": "active",
+          "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+          "evidence": [
+            "Planting finished at tick 39. At tick 108 the plot was recorded dead, with no observed sprout and no visible stock.",
+            "At tick 120, commons-berry-4-1 held 14 berries, and resting nearby restored about 4 energy in one round.",
+            "The two-unit dry-brushed berry meal at tick 80 supplied 16 nutrition; that observation does not establish an advantage over unbrushed berries."
+          ],
+          "uncertainty": "The cause of the plot failure is unknown. Long-term provision reliability and safe alternatives to berries are still untested.",
+          "goal": "Keep a pleasant stopping place with safe provisions and fewer tiring trips.",
+          "completedSteps": [
+            "Named the Berry Lantern.",
+            "Learned planting and followed one berry plot to an observed failure.",
+            "Prepared and ate a small dry-brushed berry lot."
+          ],
+          "outputs": [
+            "A named stopping place.",
+            "A recorded failed planting trial and a meal observation."
+          ],
+          "missing": "Evidence about establishment under different conditions and a confirmed option for meal variety.",
+          "next": "Rest and use older provisions; leave the trial note, then ask others what foods they have personally tested when paths cross.",
+          "pauseReason": "",
+          "benefit": "Wild berries have supplied nutrition, and resting nearby has restored energy."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

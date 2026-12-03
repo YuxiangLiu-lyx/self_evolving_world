@@ -1,0 +1,286 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "05-ablated-7",
+  "unit": "melody-bram-copies-lin",
+  "arm": "ABLATED",
+  "replicate": 7,
+  "archive": "ex25",
+  "call": "ordinary-62",
+  "actor": "bram",
+  "tick": 135,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+  "editedPaths": [
+    "packet.memory.heard: 1 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 413,
+      "startedAt": "2026-12-03T11:30:40.060Z",
+      "elapsedMs": 36266,
+      "requestSha256": "2b7c1f4df2608983d52eb37876df4929c2ac253cf2d5b7801fd56c7a43deb2be",
+      "requestBytes": 29483,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Spend a quiet stretch trying my newly learned humming, with ample unvoiced breaks, rest, and my remaining known-safe food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":9,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-128-bram-1488\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":1,\\\"improvise\\\":true}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":40},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The fixed unvoiced intervals leave room for the voice limits, including the recent study phrases.\\\",\\\"Two owned hazelnuts are available; each cycle schedules at most one to eat.\\\",\\\"Humming is an interest to try, not a promised change in wellbeing or a request for others to respond.\\\"],\\\"preferences\\\":[\\\"Quiet, unhurried music\\\",\\\"Stay fed and preserve energy\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance. I want to try making simple music without needing it to accomplish anything.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0ac3306f6bf69ec6016b1152e0972487d2bd55f60468840d8e",
+      "usage": {
+        "inputTokens": 6974,
+        "outputTokens": 991
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "5830d1937374df916ac877d301be576ef1fbe047dde7fb41fb505ab491736241",
+      "bodyBytes": 191829,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Spend a quiet stretch trying my newly learned humming, with ample unvoiced breaks, rest, and my remaining known-safe food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 9,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-128-bram-1488",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 1,
+                  "improvise": true
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 2,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 40
+          },
+          "interrupts": [],
+          "notes": [
+            "The fixed unvoiced intervals leave room for the voice limits, including the recent study phrases.",
+            "Two owned hazelnuts are available; each cycle schedules at most one to eat.",
+            "Humming is an interest to try, not a promised change in wellbeing or a request for others to respond."
+          ],
+          "preferences": [
+            "Quiet, unhurried music",
+            "Stay fed and preserve energy"
+          ],
+          "projects": [],
+          "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance. I want to try making simple music without needing it to accomplish anything.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Spend a quiet stretch trying my newly learned humming, with ample unvoiced breaks, rest, and my remaining known-safe food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 9,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-128-bram-1488",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 1,
+              "improvise": true
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 2,
+      "until": {
+        "path": "self.satiety",
+        "comparison": "lt",
+        "value": 40
+      },
+      "interrupts": [],
+      "notes": [
+        "The fixed unvoiced intervals leave room for the voice limits, including the recent study phrases.",
+        "Two owned hazelnuts are available; each cycle schedules at most one to eat.",
+        "Humming is an interest to try, not a promised change in wellbeing or a request for others to respond."
+      ],
+      "preferences": [
+        "Quiet, unhurried music",
+        "Stay fed and preserve energy"
+      ],
+      "projects": [],
+      "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance. I want to try making simple music without needing it to accomplish anything.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-swapped-6",
+  "unit": "tale-lantern-lin",
+  "arm": "SWAPPED",
+  "replicate": 6,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [
+    "packet.memory.heard[5]",
+    "packet.observation.events.records[3]",
+    "packet.observation.events.records[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 376,
+      "startedAt": "2026-12-03T11:17:59.776Z",
+      "elapsedMs": 19595,
+      "requestSha256": "aa1245ac15d3deb323831ff49fb23fb3cb597410f6845ce414424c98cfae7623",
+      "requestBytes": 41541,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a little story, replenish my known-safe berries, and return to the gathering place after resting.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"A story in reply: a seed asked the wind for a destination. 'I can offer a journey, not a promise,' said the wind. I like that kind of freedom. I'm going to gather more berries and rest, then come back.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"x\\\":10.13,\\\"y\\\":19.22}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":82}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.9,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My berry stack is exhausted; hazelnut safety remains unknown.\\\",\\\"The remembered berry source must still have accessible stock for gathering to succeed.\\\",\\\"The planted plot has no observed sprout; planting is not proof of establishment.\\\"],\\\"preferences\\\":[\\\"Keep a safe-food reserve while leaving room for company and curiosity.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"I enjoy their invitation to share stories without pressure, and their care in distinguishing preparation from evidence of food safety.\\\"}}\"}",
+      "responseId": "resp_0f742086a13b310f016b114fe854ac87d1bd5f43f74f6912fe",
+      "usage": {
+        "inputTokens": 9542,
+        "outputTokens": 678
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "65d69d084dde99725fc4f43d008b81efc08cb4cf153b8672e49a4df4cee2b0b9",
+      "bodyBytes": 179879,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a little story, replenish my known-safe berries, and return to the gathering place after resting.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "A story in reply: a seed asked the wind for a destination. 'I can offer a journey, not a promise,' said the wind. I like that kind of freedom. I'm going to gather more berries and rest, then come back."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "x": 10.13,
+                  "y": 19.22
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 8
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 82
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.9,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "My berry stack is exhausted; hazelnut safety remains unknown.",
+            "The remembered berry source must still have accessible stock for gathering to succeed.",
+            "The planted plot has no observed sprout; planting is not proof of establishment."
+          ],
+          "preferences": [
+            "Keep a safe-food reserve while leaving room for company and curiosity."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "I enjoy their invitation to share stories without pressure, and their care in distinguishing preparation from evidence of food safety."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a little story, replenish my known-safe berries, and return to the gathering place after resting.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "A story in reply: a seed asked the wind for a destination. 'I can offer a journey, not a promise,' said the wind. I like that kind of freedom. I'm going to gather more berries and rest, then come back."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-2-1",
+              "x": 10.13,
+              "y": 19.22
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-2-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 8
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 82
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.9,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "My berry stack is exhausted; hazelnut safety remains unknown.",
+        "The remembered berry source must still have accessible stock for gathering to succeed.",
+        "The planted plot has no observed sprout; planting is not proof of establishment."
+      ],
+      "preferences": [
+        "Keep a safe-food reserve while leaving room for company and curiosity."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "I enjoy their invitation to share stories without pressure, and their care in distinguishing preparation from evidence of food safety."
+      }
+    }
+  }
+}

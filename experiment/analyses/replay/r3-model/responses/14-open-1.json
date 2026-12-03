@@ -1,0 +1,294 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "14-open-1",
+  "unit": "14",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-103",
+  "actor": "kai",
+  "tick": 28,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 471,
+      "startedAt": "2026-12-03T11:53:50.407Z",
+      "elapsedMs": 25185,
+      "requestSha256": "051bb8e1fa604721bb79637afdcda1bc2afb91063adbef00710297c8d3051202",
+      "requestBytes": 35141,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Reply to Lin, assess what a hazelnut safety test would require without eating the sample, and replenish my reserve from the well-stocked commons.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"message\\\",\\\"args\\\":{\\\"recipient\\\":\\\"lin\\\",\\\"subject\\\":\\\"What I’ve tested so far\\\",\\\"urgency\\\":\\\"ordinary\\\",\\\"text\\\":\\\"My berry meals also gave 8 nutrition per berry. I haven’t tested another food or preparation. Pressing a hazelnut told me how it held up under pressure, not whether it was safe to eat. I’m sticking with berries while I check what a food test would require.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"targeted-food-constituent-test\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"targeted-food-constituent-test\\\",\\\"args\\\":{\\\"mode\\\":\\\"assess\\\",\\\"targetItemId\\\":\\\"item-21-kai-207\\\",\\\"constituent\\\":\\\"total aflatoxins\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"x\\\":17.36,\\\"y\\\":14.24}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":2}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item:item-8-kai-72\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The wet trial could not run because no water was accessible. Do not repeat it here.\\\",\\\"A constituent assessment lists prerequisites; it does not measure contamination or establish edibility. Keep the hazelnut uneaten.\\\",\\\"The nearby commons patch was full at tick 28. Take a modest reserve and leave the smaller hazelnut patch alone.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"food-options\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What nearby foods can support a safe, varied routine?\\\",\\\"evidence\\\":[\\\"Personal knowledge records berry nutrition 8 and toxicity 0.\\\",\\\"At tick 28, commons-berry-0-0 held 20 berries, while forest-berry-1 held none.\\\",\\\"The owned hazelnut held under a light press. The wet trial did not run because no water was accessible.\\\"],\\\"uncertainty\\\":\\\"Hazelnut edibility and preparation requirements remain unknown. Plant replenishment rates are not established.\\\",\\\"goal\\\":\\\"Build a dependable berry reserve while looking for evidence of another safe food.\\\",\\\"completedSteps\\\":[\\\"Found a stocked commons berry patch and verified berries through meals.\\\",\\\"Collected and examined an owned hazelnut sample without eating it.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"A validated, executable food test or other reliable dietary evidence for the hazelnut.\\\",\\\"next\\\":\\\"Assess the requirements for one constituent test, record its limits, and maintain the known-safe berry reserve.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The stock observations identify a better place to gather, and the berry meals provide a verified fallback.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0ce9a491ebe4809a016b11584f255c87d2b22e5971a133bc35",
+      "usage": {
+        "inputTokens": 8018,
+        "outputTokens": 1011
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "530f27c16b9145e27cd18392472ca880b185d420898cb150134b8a9dc26532bd",
+      "bodyBytes": 270390,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Reply to Lin, assess what a hazelnut safety test would require without eating the sample, and replenish my reserve from the well-stocked commons.",
+          "steps": [
+            {
+              "action": {
+                "interface": "message",
+                "args": {
+                  "recipient": "lin",
+                  "subject": "What I’ve tested so far",
+                  "urgency": "ordinary",
+                  "text": "My berry meals also gave 8 nutrition per berry. I haven’t tested another food or preparation. Pressing a hazelnut told me how it held up under pressure, not whether it was safe to eat. I’m sticking with berries while I check what a food test would require."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "targeted-food-constituent-test"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "targeted-food-constituent-test",
+                "args": {
+                  "mode": "assess",
+                  "targetItemId": "item-21-kai-207",
+                  "constituent": "total aflatoxins"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-0-0",
+                  "x": 17.36,
+                  "y": 14.24
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-0-0",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "lte",
+                "value": 2
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item:item-8-kai-72",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The wet trial could not run because no water was accessible. Do not repeat it here.",
+            "A constituent assessment lists prerequisites; it does not measure contamination or establish edibility. Keep the hazelnut uneaten.",
+            "The nearby commons patch was full at tick 28. Take a modest reserve and leave the smaller hazelnut patch alone."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "food-options",
+              "status": "active",
+              "question": "What nearby foods can support a safe, varied routine?",
+              "evidence": [
+                "Personal knowledge records berry nutrition 8 and toxicity 0.",
+                "At tick 28, commons-berry-0-0 held 20 berries, while forest-berry-1 held none.",
+                "The owned hazelnut held under a light press. The wet trial did not run because no water was accessible."
+              ],
+              "uncertainty": "Hazelnut edibility and preparation requirements remain unknown. Plant replenishment rates are not established.",
+              "goal": "Build a dependable berry reserve while looking for evidence of another safe food.",
+              "completedSteps": [
+                "Found a stocked commons berry patch and verified berries through meals.",
+                "Collected and examined an owned hazelnut sample without eating it."
+              ],
+              "outputs": [],
+              "missing": "A validated, executable food test or other reliable dietary evidence for the hazelnut.",
+              "next": "Assess the requirements for one constituent test, record its limits, and maintain the known-safe berry reserve.",
+              "pauseReason": "",
+              "benefit": "The stock observations identify a better place to gather, and the berry meals provide a verified fallback."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Reply to Lin, assess what a hazelnut safety test would require without eating the sample, and replenish my reserve from the well-stocked commons.",
+      "steps": [
+        {
+          "action": {
+            "interface": "message",
+            "args": {
+              "recipient": "lin",
+              "subject": "What I’ve tested so far",
+              "urgency": "ordinary",
+              "text": "My berry meals also gave 8 nutrition per berry. I haven’t tested another food or preparation. Pressing a hazelnut told me how it held up under pressure, not whether it was safe to eat. I’m sticking with berries while I check what a food test would require."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "targeted-food-constituent-test"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "targeted-food-constituent-test",
+            "args": {
+              "mode": "assess",
+              "targetItemId": "item-21-kai-207",
+              "constituent": "total aflatoxins"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-0-0",
+              "x": 17.36,
+              "y": 14.24
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-0-0",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "lte",
+            "value": 2
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item:item-8-kai-72",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The wet trial could not run because no water was accessible. Do not repeat it here.",
+        "A constituent assessment lists prerequisites; it does not measure contamination or establish edibility. Keep the hazelnut uneaten.",
+        "The nearby commons patch was full at tick 28. Take a modest reserve and leave the smaller hazelnut patch alone."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "food-options",
+          "status": "active",
+          "question": "What nearby foods can support a safe, varied routine?",
+          "evidence": [
+            "Personal knowledge records berry nutrition 8 and toxicity 0.",
+            "At tick 28, commons-berry-0-0 held 20 berries, while forest-berry-1 held none.",
+            "The owned hazelnut held under a light press. The wet trial did not run because no water was accessible."
+          ],
+          "uncertainty": "Hazelnut edibility and preparation requirements remain unknown. Plant replenishment rates are not established.",
+          "goal": "Build a dependable berry reserve while looking for evidence of another safe food.",
+          "completedSteps": [
+            "Found a stocked commons berry patch and verified berries through meals.",
+            "Collected and examined an owned hazelnut sample without eating it."
+          ],
+          "outputs": [],
+          "missing": "A validated, executable food test or other reliable dietary evidence for the hazelnut.",
+          "next": "Assess the requirements for one constituent test, record its limits, and maintain the known-safe berry reserve.",
+          "pauseReason": "",
+          "benefit": "The stock observations identify a better place to gather, and the berry meals provide a verified fallback."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

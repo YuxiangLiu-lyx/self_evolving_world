@@ -1,0 +1,156 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "02-ablated-7",
+  "unit": "name-berry-lantern",
+  "arm": "ABLATED",
+  "replicate": 7,
+  "archive": "ex18",
+  "call": "ordinary-35",
+  "actor": "moss",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+  "editedPaths": [
+    "packet.memory.heard: 1 removed",
+    "packet.observation.signs.records: 1 removed",
+    "packet.observation.events.records: 2 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 393,
+      "startedAt": "2026-12-03T11:23:44.342Z",
+      "elapsedMs": 12567,
+      "requestSha256": "0eb1256c74ae90ec497359cd22783fa73300aa381307782da805334493288575",
+      "requestBytes": 27594,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Follow through on my invitation to Kai by approaching the southwest fallen branches and making one careful observation before choosing a physical trial.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"x\\\":12.2,\\\"y\\\":19.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Probe was mastered at tick 12; no branch properties have yet been tested.\\\",\\\"Use the observation to choose the next useful experiment rather than assuming what branches can do.\\\"],\\\"preferences\\\":[\\\"Keep food and energy in reserve.\\\",\\\"Welcome Kai's company without assuming they have agreed or followed.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_09ad74190aba1d93016b115140d3d087d1a6705870d7534dc8",
+      "usage": {
+        "inputTokens": 6301,
+        "outputTokens": 413
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "8453345736d1d9837e40544c67082911c4fc094f5e85a6dfb87da7d6461c4345",
+      "bodyBytes": 111642,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Follow through on my invitation to Kai by approaching the southwest fallen branches and making one careful observation before choosing a physical trial.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "canopy-41",
+                  "x": 12.2,
+                  "y": 19.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "canopy-41",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Probe was mastered at tick 12; no branch properties have yet been tested.",
+            "Use the observation to choose the next useful experiment rather than assuming what branches can do."
+          ],
+          "preferences": [
+            "Keep food and energy in reserve.",
+            "Welcome Kai's company without assuming they have agreed or followed."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Follow through on my invitation to Kai by approaching the southwest fallen branches and making one careful observation before choosing a physical trial.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "canopy-41",
+              "x": 12.2,
+              "y": 19.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "canopy-41",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Probe was mastered at tick 12; no branch properties have yet been tested.",
+        "Use the observation to choose the next useful experiment rather than assuming what branches can do."
+      ],
+      "preferences": [
+        "Keep food and energy in reserve.",
+        "Welcome Kai's company without assuming they have agreed or followed."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

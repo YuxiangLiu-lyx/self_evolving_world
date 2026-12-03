@@ -1,0 +1,464 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "01-original-7",
+  "unit": "name-red-thread",
+  "arm": "ORIGINAL",
+  "replicate": 7,
+  "archive": "ex22",
+  "call": "ordinary-50",
+  "actor": "kai",
+  "tick": 20,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 404,
+      "startedAt": "2026-12-03T11:27:26.315Z",
+      "elapsedMs": 26053,
+      "requestSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+      "requestBytes": 36233,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Look at Sol's drawing, share my appreciation, and learn to make a small observational sketch while staying comfortably fed and rested.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol, I'd like to look at your drawing and try sketching a berry plant myself. I like the idea of noticing this place together. My nearby berry patch still has fruit; I'm leaving plenty for others.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"drawing-12-sol-140\\\",\\\"x\\\":13.3,\\\"y\\\":17.0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"drawing-12-sol-140\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"draw-from-observation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":50}},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"test\\\",\\\"surfaceRef\\\":\\\"ground\\\",\\\"method\\\":\\\"finger-groove\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"x\\\":13.15,\\\"y\\\":17.05,\\\"extent\\\":0.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"draw\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"strokes\\\":[{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":-0.12},{\\\"x\\\":0,\\\"y\\\":0.1}]},{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":0.02},{\\\"x\\\":-0.08,\\\"y\\\":0.06},{\\\"x\\\":-0.04,\\\"y\\\":0.09},{\\\"x\\\":0,\\\"y\\\":0.02}]},{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":-0.02},{\\\"x\\\":0.07,\\\"y\\\":0.02},{\\\"x\\\":0.09,\\\"y\\\":-0.02},{\\\"x\\\":0,\\\"y\\\":-0.02}]},{\\\"points\\\":[{\\\"x\\\":-0.03,\\\"y\\\":-0.06},{\\\"x\\\":-0.01,\\\"y\\\":-0.08},{\\\"x\\\":0.01,\\\"y\\\":-0.06},{\\\"x\\\":-0.01,\\\"y\\\":-0.04},{\\\"x\\\":-0.03,\\\"y\\\":-0.06}]}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":10}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Learning and a successful soil test must precede drawing; neither mastery nor a finished sketch is assumed.\\\",\\\"Keep the three owned berries as a food reserve for now.\\\"],\\\"preferences\\\":[\\\"Explore with company without monopolizing shared food.\\\",\\\"Judge the sketch by observation rather than assuming resemblance or enjoyment.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"kai-first-observational-sketch\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What can I notice and express by drawing a nearby berry plant?\\\",\\\"evidence\\\":[\\\"Sol's visible ground drawing records five completed finger-groove strokes.\\\",\\\"The public drawing interface requires two rounds of learning and a local soil test.\\\"],\\\"uncertainty\\\":\\\"I have not learned this skill or tested my chosen patch; any personal enjoyment or resemblance remains unknown.\\\",\\\"goal\\\":\\\"Make and inspect one small observational drawing, with room for companionship.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Personal mastery, successful local test, and performed drawing strokes.\\\",\\\"next\\\":\\\"Observe Sol's drawing, learn the interface, then test nearby soil before drawing.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A concrete opportunity to explore expression and shared attention; no benefit has yet been measured.\\\"}],\\\"cares\\\":\\\"Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_057b28d717feb4dd016b11521f03c887d19c74981ec8f66e2a",
+      "usage": {
+        "inputTokens": 8781,
+        "outputTokens": 1152
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d5567d11ff5ed0d1c05aa74a20d4678f4a32b37a56bc310803fed9e18e4db20a",
+      "bodyBytes": 315582,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Look at Sol's drawing, share my appreciation, and learn to make a small observational sketch while staying comfortably fed and rested.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Sol, I'd like to look at your drawing and try sketching a berry plant myself. I like the idea of noticing this place together. My nearby berry patch still has fruit; I'm leaving plenty for others."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "drawing-12-sol-140",
+                  "x": 13.3,
+                  "y": 17
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "drawing-12-sol-140",
+                  "mode": "observe",
+                  "intensity": 0.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "draw-from-observation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 50
+              }
+            },
+            {
+              "action": {
+                "interface": "draw-from-observation",
+                "args": {
+                  "mode": "test",
+                  "surfaceRef": "ground",
+                  "method": "finger-groove",
+                  "subjectRef": "commons-berry-2-0",
+                  "x": 13.15,
+                  "y": 17.05,
+                  "extent": 0.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "draw-from-observation",
+                "args": {
+                  "mode": "draw",
+                  "subjectRef": "commons-berry-2-0",
+                  "strokes": [
+                    {
+                      "points": [
+                        {
+                          "x": 0,
+                          "y": -0.12
+                        },
+                        {
+                          "x": 0,
+                          "y": 0.1
+                        }
+                      ]
+                    },
+                    {
+                      "points": [
+                        {
+                          "x": 0,
+                          "y": 0.02
+                        },
+                        {
+                          "x": -0.08,
+                          "y": 0.06
+                        },
+                        {
+                          "x": -0.04,
+                          "y": 0.09
+                        },
+                        {
+                          "x": 0,
+                          "y": 0.02
+                        }
+                      ]
+                    },
+                    {
+                      "points": [
+                        {
+                          "x": 0,
+                          "y": -0.02
+                        },
+                        {
+                          "x": 0.07,
+                          "y": 0.02
+                        },
+                        {
+                          "x": 0.09,
+                          "y": -0.02
+                        },
+                        {
+                          "x": 0,
+                          "y": -0.02
+                        }
+                      ]
+                    },
+                    {
+                      "points": [
+                        {
+                          "x": -0.03,
+                          "y": -0.06
+                        },
+                        {
+                          "x": -0.01,
+                          "y": -0.08
+                        },
+                        {
+                          "x": 0.01,
+                          "y": -0.06
+                        },
+                        {
+                          "x": -0.01,
+                          "y": -0.04
+                        },
+                        {
+                          "x": -0.03,
+                          "y": -0.06
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 10
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Learning and a successful soil test must precede drawing; neither mastery nor a finished sketch is assumed.",
+            "Keep the three owned berries as a food reserve for now."
+          ],
+          "preferences": [
+            "Explore with company without monopolizing shared food.",
+            "Judge the sketch by observation rather than assuming resemblance or enjoyment."
+          ],
+          "projects": [
+            {
+              "id": "kai-first-observational-sketch",
+              "status": "active",
+              "question": "What can I notice and express by drawing a nearby berry plant?",
+              "evidence": [
+                "Sol's visible ground drawing records five completed finger-groove strokes.",
+                "The public drawing interface requires two rounds of learning and a local soil test."
+              ],
+              "uncertainty": "I have not learned this skill or tested my chosen patch; any personal enjoyment or resemblance remains unknown.",
+              "goal": "Make and inspect one small observational drawing, with room for companionship.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Personal mastery, successful local test, and performed drawing strokes.",
+              "next": "Observe Sol's drawing, learn the interface, then test nearby soil before drawing.",
+              "pauseReason": "",
+              "benefit": "A concrete opportunity to explore expression and shared attention; no benefit has yet been measured."
+            }
+          ],
+          "cares": "Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Look at Sol's drawing, share my appreciation, and learn to make a small observational sketch while staying comfortably fed and rested.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Sol, I'd like to look at your drawing and try sketching a berry plant myself. I like the idea of noticing this place together. My nearby berry patch still has fruit; I'm leaving plenty for others."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "drawing-12-sol-140",
+              "x": 13.3,
+              "y": 17
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "drawing-12-sol-140",
+              "mode": "observe",
+              "intensity": 0.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "draw-from-observation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 50
+          }
+        },
+        {
+          "action": {
+            "interface": "draw-from-observation",
+            "args": {
+              "mode": "test",
+              "surfaceRef": "ground",
+              "method": "finger-groove",
+              "subjectRef": "commons-berry-2-0",
+              "x": 13.15,
+              "y": 17.05,
+              "extent": 0.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "draw-from-observation",
+            "args": {
+              "mode": "draw",
+              "subjectRef": "commons-berry-2-0",
+              "strokes": [
+                {
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": -0.12
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.1
+                    }
+                  ]
+                },
+                {
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0.02
+                    },
+                    {
+                      "x": -0.08,
+                      "y": 0.06
+                    },
+                    {
+                      "x": -0.04,
+                      "y": 0.09
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.02
+                    }
+                  ]
+                },
+                {
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": -0.02
+                    },
+                    {
+                      "x": 0.07,
+                      "y": 0.02
+                    },
+                    {
+                      "x": 0.09,
+                      "y": -0.02
+                    },
+                    {
+                      "x": 0,
+                      "y": -0.02
+                    }
+                  ]
+                },
+                {
+                  "points": [
+                    {
+                      "x": -0.03,
+                      "y": -0.06
+                    },
+                    {
+                      "x": -0.01,
+                      "y": -0.08
+                    },
+                    {
+                      "x": 0.01,
+                      "y": -0.06
+                    },
+                    {
+                      "x": -0.01,
+                      "y": -0.04
+                    },
+                    {
+                      "x": -0.03,
+                      "y": -0.06
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 10
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Learning and a successful soil test must precede drawing; neither mastery nor a finished sketch is assumed.",
+        "Keep the three owned berries as a food reserve for now."
+      ],
+      "preferences": [
+        "Explore with company without monopolizing shared food.",
+        "Judge the sketch by observation rather than assuming resemblance or enjoyment."
+      ],
+      "projects": [
+        {
+          "id": "kai-first-observational-sketch",
+          "status": "active",
+          "question": "What can I notice and express by drawing a nearby berry plant?",
+          "evidence": [
+            "Sol's visible ground drawing records five completed finger-groove strokes.",
+            "The public drawing interface requires two rounds of learning and a local soil test."
+          ],
+          "uncertainty": "I have not learned this skill or tested my chosen patch; any personal enjoyment or resemblance remains unknown.",
+          "goal": "Make and inspect one small observational drawing, with room for companionship.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Personal mastery, successful local test, and performed drawing strokes.",
+          "next": "Observe Sol's drawing, learn the interface, then test nearby soil before drawing.",
+          "pauseReason": "",
+          "benefit": "A concrete opportunity to explore expression and shared attention; no benefit has yet been measured."
+        }
+      ],
+      "cares": "Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.",
+      "views": {}
+    }
+  }
+}

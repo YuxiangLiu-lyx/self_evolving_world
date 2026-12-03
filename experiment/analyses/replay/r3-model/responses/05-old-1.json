@@ -1,0 +1,280 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "05-old-1",
+  "unit": "5",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-18",
+  "actor": "ivo",
+  "tick": 0,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 449,
+      "startedAt": "2026-12-03T11:46:33.198Z",
+      "elapsedMs": 21329,
+      "requestSha256": "5a82f020a90b18c0834845243658c6c59d0c2809dc8e9b2a064e00c28a0c3018",
+      "requestBytes": 24937,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Eat a familiar food, collect a small sample of fallen branches for a later trial, and recover energy.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-berries\\\",\\\"x\\\":16.7,\\\"y\\\":11.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-berries\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-branch-0\\\",\\\"x\\\":17.2,\\\"y\\\":13.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-branch-0\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":38}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Keep one berry in reserve if the meal goes as planned. Meadow roots are another known safe food.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"resting-place\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Could nearby fallen branches help make a more comfortable place to rest?\\\",\\\"evidence\\\":[\\\"Fallen branches were observed at (17.2, 13.3) with stock 9 at round 0.\\\",\\\"The current spot is outdoors in mild weather.\\\"],\\\"uncertainty\\\":\\\"Branch properties and any effect on resting comfort are untested.\\\",\\\"goal\\\":\\\"Find a practical local material for improving a resting place.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"A tested material property and an implemented way to put it to use.\\\",\\\"next\\\":\\\"After collecting branches, press a small owned sample and use the measured result to decide whether a resting-place proposal is worthwhile.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A more comfortable resting place could help Ivo and others; no improvement has been observed yet.\\\"}],\\\"cares\\\":\\\"Keep enough food and energy in reserve, learn by trying small things, and look for improvements others could share.\\\",\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0b2ed9693277ffb8016b115699d7e487d2ab457601416eedd5",
+      "usage": {
+        "inputTokens": 5486,
+        "outputTokens": 871
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "3d627289d312a1e417428096d2745bf11adfc10985a36c08b13be10f60792042",
+      "bodyBytes": 212813,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Eat a familiar food, collect a small sample of fallen branches for a later trial, and recover energy.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-berries",
+                  "x": 16.7,
+                  "y": 11.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-berries",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "forest-branch-0",
+                  "x": 17.2,
+                  "y": 13.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-branch-0",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 38
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Keep one berry in reserve if the meal goes as planned. Meadow roots are another known safe food."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "resting-place",
+              "status": "active",
+              "question": "Could nearby fallen branches help make a more comfortable place to rest?",
+              "evidence": [
+                "Fallen branches were observed at (17.2, 13.3) with stock 9 at round 0.",
+                "The current spot is outdoors in mild weather."
+              ],
+              "uncertainty": "Branch properties and any effect on resting comfort are untested.",
+              "goal": "Find a practical local material for improving a resting place.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "A tested material property and an implemented way to put it to use.",
+              "next": "After collecting branches, press a small owned sample and use the measured result to decide whether a resting-place proposal is worthwhile.",
+              "pauseReason": "",
+              "benefit": "A more comfortable resting place could help Ivo and others; no improvement has been observed yet."
+            }
+          ],
+          "cares": "Keep enough food and energy in reserve, learn by trying small things, and look for improvements others could share.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Eat a familiar food, collect a small sample of fallen branches for a later trial, and recover energy.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-berries",
+              "x": 16.7,
+              "y": 11.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-berries",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "forest-branch-0",
+              "x": 17.2,
+              "y": 13.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-branch-0",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 38
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Keep one berry in reserve if the meal goes as planned. Meadow roots are another known safe food."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "resting-place",
+          "status": "active",
+          "question": "Could nearby fallen branches help make a more comfortable place to rest?",
+          "evidence": [
+            "Fallen branches were observed at (17.2, 13.3) with stock 9 at round 0.",
+            "The current spot is outdoors in mild weather."
+          ],
+          "uncertainty": "Branch properties and any effect on resting comfort are untested.",
+          "goal": "Find a practical local material for improving a resting place.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "A tested material property and an implemented way to put it to use.",
+          "next": "After collecting branches, press a small owned sample and use the measured result to decide whether a resting-place proposal is worthwhile.",
+          "pauseReason": "",
+          "benefit": "A more comfortable resting place could help Ivo and others; no improvement has been observed yet."
+        }
+      ],
+      "cares": "Keep enough food and energy in reserve, learn by trying small things, and look for improvements others could share.",
+      "views": {}
+    }
+  }
+}

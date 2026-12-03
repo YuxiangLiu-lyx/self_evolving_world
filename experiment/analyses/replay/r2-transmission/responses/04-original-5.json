@@ -1,0 +1,208 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "04-original-5",
+  "unit": "tale-lantern-bram",
+  "arm": "ORIGINAL",
+  "replicate": 5,
+  "archive": "ex25",
+  "call": "ordinary-143",
+  "actor": "bram",
+  "tick": 188,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 355,
+      "startedAt": "2026-12-03T11:10:29.297Z",
+      "elapsedMs": 19964,
+      "requestSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+      "requestBytes": 33105,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Collect the nearby ripe hazelnut, share a small invented story, and keep a quiet rest-and-meal interval before reassessing food availability.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"An invented sequel: the keeper folded the map into a little boat. 'Where will it go?' asked the traveler. 'For now, nowhere,' said the keeper. 'We can sit beside it and imagine the river.'\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":20,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":56},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.hazelnut\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inventory is empty at tick 188; the earlier note about two carried nuts is obsolete.\\\",\\\"The nearby hazelnut source visibly has one unit. Gathering is an attempt, not an assumed acquisition.\\\",\\\"Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess supplies after this interval; do not assume source regeneration.\\\",\\\"The story is invented, offered without assuming a listener response or wellbeing benefit.\\\"],\\\"preferences\\\":[\\\"Quiet companionship and unhurried stories, while keeping food needs in view.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0043e36e5fd92859016b114e25dfa887d2b523aeaae89a877d",
+      "usage": {
+        "inputTokens": 7699,
+        "outputTokens": 617
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "8f179f014e0a051553cf7dd4f39bb0538fc00d837e86dc413c1179a1c1bab59b",
+      "bodyBytes": 163343,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Collect the nearby ripe hazelnut, share a small invented story, and keep a quiet rest-and-meal interval before reassessing food availability.",
+          "steps": [
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "An invented sequel: the keeper folded the map into a little boat. 'Where will it go?' asked the traveler. 'For now, nowhere,' said the keeper. 'We can sit beside it and imagine the river.'"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 20,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 56
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:hazelnut",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.hazelnut",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Inventory is empty at tick 188; the earlier note about two carried nuts is obsolete.",
+            "The nearby hazelnut source visibly has one unit. Gathering is an attempt, not an assumed acquisition.",
+            "Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess supplies after this interval; do not assume source regeneration.",
+            "The story is invented, offered without assuming a listener response or wellbeing benefit."
+          ],
+          "preferences": [
+            "Quiet companionship and unhurried stories, while keeping food needs in view."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Collect the nearby ripe hazelnut, share a small invented story, and keep a quiet rest-and-meal interval before reassessing food availability.",
+      "steps": [
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "An invented sequel: the keeper folded the map into a little boat. 'Where will it go?' asked the traveler. 'For now, nowhere,' said the keeper. 'We can sit beside it and imagine the river.'"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 20,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 56
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:hazelnut",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.hazelnut",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Inventory is empty at tick 188; the earlier note about two carried nuts is obsolete.",
+        "The nearby hazelnut source visibly has one unit. Gathering is an attempt, not an assumed acquisition.",
+        "Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess supplies after this interval; do not assume source regeneration.",
+        "The story is invented, offered without assuming a listener response or wellbeing benefit."
+      ],
+      "preferences": [
+        "Quiet companionship and unhurried stories, while keeping food needs in view."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

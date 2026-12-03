@@ -1,0 +1,246 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "01-original-6",
+  "unit": "name-red-thread",
+  "arm": "ORIGINAL",
+  "replicate": 6,
+  "archive": "ex22",
+  "call": "ordinary-50",
+  "actor": "kai",
+  "tick": 20,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 390,
+      "startedAt": "2026-12-03T11:22:54.912Z",
+      "elapsedMs": 23398,
+      "requestSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+      "requestBytes": 36233,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Try learning to sketch the nearby berry plant in soil, beginning with a real surface test rather than assuming the ground will hold a drawing.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol, your Red Thread drawing makes me want to try sketching too. I'll learn the finger-groove method and test the soil beside this berry patch. I'd enjoy comparing what each of us notices in the plants.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"draw-from-observation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"test\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"surfaceRef\\\":\\\"ground\\\",\\\"method\\\":\\\"finger-groove\\\",\\\"x\\\":12.8,\\\"y\\\":18.05,\\\"extent\\\":0.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inspect the surface-test result before choosing drawing strokes. Learning alone is not a completed drawing or an observed wellbeing benefit.\\\",\\\"Three berries are currently owned; berries are known to provide nutrition 8 with toxicity 0.\\\"],\\\"preferences\\\":[\\\"Keep a modest food reserve without stripping shared plants.\\\",\\\"Make room for companionship and creative exploration alongside basic care.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"kai-berry-sketch\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I make an observational finger-groove sketch of this berry plant?\\\",\\\"evidence\\\":[\\\"Sol's completed drawing has visible recorded grooves in nearby forest soil.\\\",\\\"The local ground is forest floor with no observed hazards.\\\",\\\"The drawing interface requires two rounds of learning and a surface test.\\\"],\\\"uncertainty\\\":\\\"My mastery and the suitability of the selected patch have not yet been established.\\\",\\\"goal\\\":\\\"Produce a small tested-ground sketch based on the visible berry plant.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Learning, a successful surface test, and executed drawing strokes.\\\",\\\"next\\\":\\\"Learn the method and test a reachable unoccupied soil patch.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"An opportunity for creative exploration and shared attention; no benefit has yet been measured.\\\"}],\\\"cares\\\":\\\"Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.\\\",\\\"views\\\":{\\\"sol\\\":\\\"A potential creative companion; I like the invitation to notice ordinary plants through drawing.\\\"}}\"}",
+      "responseId": "resp_01615de160a88cc2016b11510f7b9487d188cd352944d0edc2",
+      "usage": {
+        "inputTokens": 8781,
+        "outputTokens": 800
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "2438d8388297eb7cffa61e92f9e63279b7b4b243071e1245698b3156bc34100a",
+      "bodyBytes": 221297,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Try learning to sketch the nearby berry plant in soil, beginning with a real surface test rather than assuming the ground will hold a drawing.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Sol, your Red Thread drawing makes me want to try sketching too. I'll learn the finger-groove method and test the soil beside this berry patch. I'd enjoy comparing what each of us notices in the plants."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "draw-from-observation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "draw-from-observation",
+                "args": {
+                  "mode": "test",
+                  "subjectRef": "commons-berry-2-0",
+                  "surfaceRef": "ground",
+                  "method": "finger-groove",
+                  "x": 12.8,
+                  "y": 18.05,
+                  "extent": 0.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Inspect the surface-test result before choosing drawing strokes. Learning alone is not a completed drawing or an observed wellbeing benefit.",
+            "Three berries are currently owned; berries are known to provide nutrition 8 with toxicity 0."
+          ],
+          "preferences": [
+            "Keep a modest food reserve without stripping shared plants.",
+            "Make room for companionship and creative exploration alongside basic care."
+          ],
+          "projects": [
+            {
+              "id": "kai-berry-sketch",
+              "status": "active",
+              "question": "Can I make an observational finger-groove sketch of this berry plant?",
+              "evidence": [
+                "Sol's completed drawing has visible recorded grooves in nearby forest soil.",
+                "The local ground is forest floor with no observed hazards.",
+                "The drawing interface requires two rounds of learning and a surface test."
+              ],
+              "uncertainty": "My mastery and the suitability of the selected patch have not yet been established.",
+              "goal": "Produce a small tested-ground sketch based on the visible berry plant.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Learning, a successful surface test, and executed drawing strokes.",
+              "next": "Learn the method and test a reachable unoccupied soil patch.",
+              "pauseReason": "",
+              "benefit": "An opportunity for creative exploration and shared attention; no benefit has yet been measured."
+            }
+          ],
+          "cares": "Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.",
+          "views": {
+            "sol": "A potential creative companion; I like the invitation to notice ordinary plants through drawing."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Try learning to sketch the nearby berry plant in soil, beginning with a real surface test rather than assuming the ground will hold a drawing.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Sol, your Red Thread drawing makes me want to try sketching too. I'll learn the finger-groove method and test the soil beside this berry patch. I'd enjoy comparing what each of us notices in the plants."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "draw-from-observation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "draw-from-observation",
+            "args": {
+              "mode": "test",
+              "subjectRef": "commons-berry-2-0",
+              "surfaceRef": "ground",
+              "method": "finger-groove",
+              "x": 12.8,
+              "y": 18.05,
+              "extent": 0.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Inspect the surface-test result before choosing drawing strokes. Learning alone is not a completed drawing or an observed wellbeing benefit.",
+        "Three berries are currently owned; berries are known to provide nutrition 8 with toxicity 0."
+      ],
+      "preferences": [
+        "Keep a modest food reserve without stripping shared plants.",
+        "Make room for companionship and creative exploration alongside basic care."
+      ],
+      "projects": [
+        {
+          "id": "kai-berry-sketch",
+          "status": "active",
+          "question": "Can I make an observational finger-groove sketch of this berry plant?",
+          "evidence": [
+            "Sol's completed drawing has visible recorded grooves in nearby forest soil.",
+            "The local ground is forest floor with no observed hazards.",
+            "The drawing interface requires two rounds of learning and a surface test."
+          ],
+          "uncertainty": "My mastery and the suitability of the selected patch have not yet been established.",
+          "goal": "Produce a small tested-ground sketch based on the visible berry plant.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Learning, a successful surface test, and executed drawing strokes.",
+          "next": "Learn the method and test a reachable unoccupied soil patch.",
+          "pauseReason": "",
+          "benefit": "An opportunity for creative exploration and shared attention; no benefit has yet been measured."
+        }
+      ],
+      "cares": "Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.",
+      "views": {
+        "sol": "A potential creative companion; I like the invitation to notice ordinary plants through drawing."
+      }
+    }
+  }
+}

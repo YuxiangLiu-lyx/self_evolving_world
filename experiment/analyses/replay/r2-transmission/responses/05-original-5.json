@@ -1,0 +1,50 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "05-original-5",
+  "unit": "melody-bram-copies-lin",
+  "arm": "ORIGINAL",
+  "replicate": 5,
+  "archive": "ex25",
+  "call": "ordinary-62",
+  "actor": "bram",
+  "tick": 135,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 346,
+      "startedAt": "2026-12-03T11:07:15.751Z",
+      "elapsedMs": 30405,
+      "requestSha256": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+      "requestBytes": 29744,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Spend a quiet interval listening and trying a short hummed phrase, while keeping myself fed and rested.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":9,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":1,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-128-bram-1488\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":70}}],\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":45},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The pauses leave room between voiced rounds, including the recent study phrases.\\\",\\\"Two owned hazelnuts provide a limited food reserve; reassess after this interval.\\\",\\\"Humming is an interest to try, not an assumed source of improved mood or others' approval.\\\"],\\\"preferences\\\":[\\\"Quiet, short phrases rather than continuous performance.\\\",\\\"Keep basic maintenance proportionate and leave room for curiosity.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_03659aa4861dccf1016b114d64718487d28d763971523d3452",
+      "usage": {
+        "inputTokens": 7048,
+        "outputTokens": 849
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d5d91432f2c2833aa6477f32ccfffdd92a02d23fe7c71d0f913dd143a5b4aab9",
+      "bodyBytes": 167791,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected a bounded executable personal plan."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected a bounded executable personal plan."
+  }
+}

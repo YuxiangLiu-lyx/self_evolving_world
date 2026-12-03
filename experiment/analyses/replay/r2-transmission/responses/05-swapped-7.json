@@ -1,0 +1,262 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "05-swapped-7",
+  "unit": "melody-bram-copies-lin",
+  "arm": "SWAPPED",
+  "replicate": 7,
+  "archive": "ex25",
+  "call": "ordinary-62",
+  "actor": "bram",
+  "tick": 135,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+  "editedPaths": [
+    "packet.memory.heard[2]"
+  ],
+  "turns": [
+    {
+      "ledger": 409,
+      "startedAt": "2026-12-03T11:29:06.069Z",
+      "elapsedMs": 28518,
+      "requestSha256": "588a7c924b7d797efdb09c24156d408b87a3d8c0d89f6bb97698d172c2f74a98",
+      "requestBytes": 29744,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[{\"section\":\"abilities\",\"search\":\"\",\"ids\":[\"unheated-food-preparation\"],\"offset\":0,\"part\":0},{\"section\":\"abilities\",\"search\":\"\",\"ids\":[\"rest\"],\"offset\":0,\"part\":0}],\"result_json\":null}",
+      "responseId": "resp_08972b9c2e40f8b3016b115282ea1487d1a911289649272fd7",
+      "usage": {
+        "inputTokens": 7048,
+        "outputTokens": 606
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "0c9ea9360b0a23523402d8250601a8d73712443fd2a83c5b1667ac5ea3b3bd24",
+      "bodyBytes": 75138,
+      "parsed": {
+        "status": "queries",
+        "queries": [
+          {
+            "section": "abilities",
+            "search": "",
+            "ids": [
+              "unheated-food-preparation"
+            ],
+            "offset": 0,
+            "part": 0
+          },
+          {
+            "section": "abilities",
+            "search": "",
+            "ids": [
+              "rest"
+            ],
+            "offset": 0,
+            "part": 0
+          }
+        ]
+      }
+    },
+    {
+      "ledger": 410,
+      "startedAt": "2026-12-03T11:29:34.628Z",
+      "elapsedMs": 25717,
+      "requestSha256": "4be42e629c4d27f128b327f2ddbf03221477298c3bde06af9c80efb470968522",
+      "requestBytes": 33787,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Try my newly learned quiet humming, with generous silent rests and food when hungry.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":9,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-128-bram-1488\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":64}}],\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":40},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Nine silent resting rounds separate three-round humming bouts, respecting the voice limits.\\\",\\\"The two owned hazelnuts are tested food; reassess supplies after this bounded routine.\\\",\\\"Humming is a quiet interest, not a promised improvement in mood or a presumed response from listeners.\\\"],\\\"preferences\\\":[\\\"Quiet music and unhurried pauses\\\",\\\"Keep nourishment and safety ahead of practice\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_00e95c5affcb13f0016b11529f20b487d18bad3ef7a41e2df4",
+      "usage": {
+        "inputTokens": 7900,
+        "outputTokens": 730
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "057d4d60fb1e3aa8d50fd2a34440b9d750f638f6be6c06d6cacf3353438d5dac",
+      "bodyBytes": 148161,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Try my newly learned quiet humming, with generous silent rests and food when hungry.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 9,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-128-bram-1488",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 64
+              }
+            }
+          ],
+          "repeat": 4,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 40
+          },
+          "interrupts": [],
+          "notes": [
+            "Nine silent resting rounds separate three-round humming bouts, respecting the voice limits.",
+            "The two owned hazelnuts are tested food; reassess supplies after this bounded routine.",
+            "Humming is a quiet interest, not a promised improvement in mood or a presumed response from listeners."
+          ],
+          "preferences": [
+            "Quiet music and unhurried pauses",
+            "Keep nourishment and safety ahead of practice"
+          ],
+          "projects": [],
+          "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Try my newly learned quiet humming, with generous silent rests and food when hungry.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 9,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-128-bram-1488",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 64
+          }
+        }
+      ],
+      "repeat": 4,
+      "until": {
+        "path": "self.satiety",
+        "comparison": "lte",
+        "value": 40
+      },
+      "interrupts": [],
+      "notes": [
+        "Nine silent resting rounds separate three-round humming bouts, respecting the voice limits.",
+        "The two owned hazelnuts are tested food; reassess supplies after this bounded routine.",
+        "Humming is a quiet interest, not a promised improvement in mood or a presumed response from listeners."
+      ],
+      "preferences": [
+        "Quiet music and unhurried pauses",
+        "Keep nourishment and safety ahead of practice"
+      ],
+      "projects": [],
+      "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "05-swapped-5",
+  "unit": "melody-bram-copies-lin",
+  "arm": "SWAPPED",
+  "replicate": 5,
+  "archive": "ex25",
+  "call": "ordinary-62",
+  "actor": "bram",
+  "tick": 135,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+  "editedPaths": [
+    "packet.memory.heard[2]"
+  ],
+  "turns": [
+    {
+      "ledger": 353,
+      "startedAt": "2026-12-03T11:09:43.477Z",
+      "elapsedMs": 27495,
+      "requestSha256": "588a7c924b7d797efdb09c24156d408b87a3d8c0d89f6bb97698d172c2f74a98",
+      "requestBytes": 29744,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Spend a quiet interval resting and trying a short hummed phrase, with meals from my existing hazelnuts when hungry.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-128-bram-1488\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":72}}],\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":175},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Ten unvoiced resting rounds separate bouts and allow the recent study voice use to clear the vocal limit.\\\",\\\"There are two owned hazelnuts; this finite interval should require at most those two. Reassess food and surroundings afterward.\\\",\\\"Humming is a chosen quiet activity, not a claim of improved mood or a response from listeners.\\\"],\\\"preferences\\\":[\\\"Quiet, unhurried activity\\\",\\\"Maintain food and energy margins\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0c809c72a8568b31016b114df82f9887d2918dcd56f6c1262f",
+      "usage": {
+        "inputTokens": 7048,
+        "outputTokens": 787
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "bfd928ed086ceafecf9ac54c72b125edc7a756f0e99ba58cc96139c5e626c96e",
+      "bodyBytes": 154649,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Spend a quiet interval resting and trying a short hummed phrase, with meals from my existing hazelnuts when hungry.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-128-bram-1488",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 72
+              }
+            }
+          ],
+          "repeat": 3,
+          "until": {
+            "path": "tick",
+            "comparison": "gte",
+            "value": 175
+          },
+          "interrupts": [],
+          "notes": [
+            "Ten unvoiced resting rounds separate bouts and allow the recent study voice use to clear the vocal limit.",
+            "There are two owned hazelnuts; this finite interval should require at most those two. Reassess food and surroundings afterward.",
+            "Humming is a chosen quiet activity, not a claim of improved mood or a response from listeners."
+          ],
+          "preferences": [
+            "Quiet, unhurried activity",
+            "Maintain food and energy margins"
+          ],
+          "projects": [],
+          "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Spend a quiet interval resting and trying a short hummed phrase, with meals from my existing hazelnuts when hungry.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-128-bram-1488",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 72
+          }
+        }
+      ],
+      "repeat": 3,
+      "until": {
+        "path": "tick",
+        "comparison": "gte",
+        "value": 175
+      },
+      "interrupts": [],
+      "notes": [
+        "Ten unvoiced resting rounds separate bouts and allow the recent study voice use to clear the vocal limit.",
+        "There are two owned hazelnuts; this finite interval should require at most those two. Reassess food and surroundings afterward.",
+        "Humming is a chosen quiet activity, not a claim of improved mood or a response from listeners."
+      ],
+      "preferences": [
+        "Quiet, unhurried activity",
+        "Maintain food and energy margins"
+      ],
+      "projects": [],
+      "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "02-original-8",
+  "unit": "name-berry-lantern",
+  "arm": "ORIGINAL",
+  "replicate": 8,
+  "archive": "ex18",
+  "call": "ordinary-35",
+  "actor": "moss",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 431,
+      "startedAt": "2026-12-03T11:37:24.119Z",
+      "elapsedMs": 11557,
+      "requestSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+      "requestBytes": 29384,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Follow through on my invitation to Kai by approaching the southwest fallen branches and observing them before deciding on a physical trial.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"x\\\":12.2,\\\"y\\\":19.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The observation will determine which material trial, if any, is worth doing next. Kai's participation is welcome but not assumed.\\\",\\\"Nine roots remain available; current satiety is 83.2 and energy is 40.\\\"],\\\"preferences\\\":[\\\"Prefer low-cost observation before consuming material or attempting stronger tests.\\\",\\\"Keep shared exploration welcoming and voluntary.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"sol\\\":\\\"A neighbor who named the clearing the Berry Lantern and is exploring planting with an appropriately cautious outlook. I like having a shared name for our gathering place.\\\"}}\"}",
+      "responseId": "resp_032b6afc4f69865b016b115475e3d487d18ea76664de84a09e",
+      "usage": {
+        "inputTokens": 6719,
+        "outputTokens": 375
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "deb9d75ae7d8ea4c982f33b78a9b08af2368872a82cddeeb5d1467c396789c13",
+      "bodyBytes": 121009,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Follow through on my invitation to Kai by approaching the southwest fallen branches and observing them before deciding on a physical trial.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "canopy-41",
+                  "x": 12.2,
+                  "y": 19.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "canopy-41",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The observation will determine which material trial, if any, is worth doing next. Kai's participation is welcome but not assumed.",
+            "Nine roots remain available; current satiety is 83.2 and energy is 40."
+          ],
+          "preferences": [
+            "Prefer low-cost observation before consuming material or attempting stronger tests.",
+            "Keep shared exploration welcoming and voluntary."
+          ],
+          "projects": [],
+          "views": {
+            "sol": "A neighbor who named the clearing the Berry Lantern and is exploring planting with an appropriately cautious outlook. I like having a shared name for our gathering place."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Follow through on my invitation to Kai by approaching the southwest fallen branches and observing them before deciding on a physical trial.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "canopy-41",
+              "x": 12.2,
+              "y": 19.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "canopy-41",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The observation will determine which material trial, if any, is worth doing next. Kai's participation is welcome but not assumed.",
+        "Nine roots remain available; current satiety is 83.2 and energy is 40."
+      ],
+      "preferences": [
+        "Prefer low-cost observation before consuming material or attempting stronger tests.",
+        "Keep shared exploration welcoming and voluntary."
+      ],
+      "projects": [],
+      "views": {
+        "sol": "A neighbor who named the clearing the Berry Lantern and is exploring planting with an appropriately cautious outlook. I like having a shared name for our gathering place."
+      }
+    }
+  }
+}

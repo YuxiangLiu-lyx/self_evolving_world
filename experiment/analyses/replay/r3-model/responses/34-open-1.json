@@ -1,0 +1,278 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "34-open-1",
+  "unit": "34",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex22",
+  "call": "ordinary-117",
+  "actor": "wren",
+  "tick": 70,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "5fa6d735cd74570d7061b7c446bb57defa702a46491895bbfe55e5c90bec04c9",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 450,
+      "startedAt": "2026-12-03T11:46:54.633Z",
+      "elapsedMs": 23882,
+      "requestSha256": "a6e70165f22df066e89c62c6771a77ee190c592a02621cb5eed2d0ed72f6de18",
+      "requestBytes": 44376,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Replenish my root reserve, recover energy, then return to the weathered stone and test whether a stone press works better than my hand.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"x\\\":17.63,\\\"y\\\":16.12}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-0-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":16}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":38}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-stone\\\",\\\"x\\\":15,\\\"y\\\":10.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"prepare-shelled-food\\\",\\\"args\\\":{\\\"mode\\\":\\\"shell\\\",\\\"workId\\\":\\\"manual-27-wren-336\\\",\\\"implementRef\\\":\\\"item-34-wren-428\\\",\\\"supportRef\\\":\\\"start-1-stone\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":48}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby meadow roots were empty at tick 70; the commons patch is a better lead, but its stock was last seen at tick 31.\\\",\\\"The shelling action checks light and equipment before charging energy. Any kernels obtained are specimens, not part of my food reserve.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"food-fieldcraft\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I keep a reliable food reserve and process nearby shelled foods?\\\",\\\"evidence\\\":[\\\"A root restored 14 satiety at tick 69.\\\",\\\"One bare-hand press left the hazelnut intact; darkness later blocked resumption without an additional charge.\\\",\\\"At tick 70 I own one loose stone, and three hazelnuts are reserved in the paused work.\\\"],\\\"uncertainty\\\":\\\"Current commons root stock, the reserved nuts' condition, and the suitability of the stone setup are unverified.\\\",\\\"goal\\\":\\\"Maintain a reserve of known food and learn a reliable shelling method.\\\",\\\"completedSteps\\\":[\\\"Confirmed root nutrition.\\\",\\\"Recorded an intact shell after one hand press.\\\",\\\"Gathered a loose stone for a tool trial.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"A successful tool-assisted press and a checked kernel specimen.\\\",\\\"next\\\":\\\"Gather roots first, then resume the existing batch with the loose stone and weathered stone if the checks pass.\\\",\\\"pauseReason\\\":\\\"The shelling work was paused for insufficient light.\\\",\\\"benefit\\\":\\\"The hand trial showed that one bare-hand press did not open the tested nut.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0d9532e86540a946016b1156af245487d28dda3dc595adf1d5",
+      "usage": {
+        "inputTokens": 10283,
+        "outputTokens": 1006
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "1ee4cf4517d81047bed3b59e30a6b91886c4a00d878261580faf9016d1a3433c",
+      "bodyBytes": 244137,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish my root reserve, recover energy, then return to the weathered stone and test whether a stone press works better than my hand.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "x": 17.63,
+                  "y": 16.12
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-0-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 16
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 38
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-stone",
+                  "x": 15,
+                  "y": 10.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "prepare-shelled-food",
+                "args": {
+                  "mode": "shell",
+                  "workId": "manual-27-wren-336",
+                  "implementRef": "item-34-wren-428",
+                  "supportRef": "start-1-stone"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 48
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The nearby meadow roots were empty at tick 70; the commons patch is a better lead, but its stock was last seen at tick 31.",
+            "The shelling action checks light and equipment before charging energy. Any kernels obtained are specimens, not part of my food reserve."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "food-fieldcraft",
+              "status": "active",
+              "question": "How can I keep a reliable food reserve and process nearby shelled foods?",
+              "evidence": [
+                "A root restored 14 satiety at tick 69.",
+                "One bare-hand press left the hazelnut intact; darkness later blocked resumption without an additional charge.",
+                "At tick 70 I own one loose stone, and three hazelnuts are reserved in the paused work."
+              ],
+              "uncertainty": "Current commons root stock, the reserved nuts' condition, and the suitability of the stone setup are unverified.",
+              "goal": "Maintain a reserve of known food and learn a reliable shelling method.",
+              "completedSteps": [
+                "Confirmed root nutrition.",
+                "Recorded an intact shell after one hand press.",
+                "Gathered a loose stone for a tool trial."
+              ],
+              "outputs": [],
+              "missing": "A successful tool-assisted press and a checked kernel specimen.",
+              "next": "Gather roots first, then resume the existing batch with the loose stone and weathered stone if the checks pass.",
+              "pauseReason": "The shelling work was paused for insufficient light.",
+              "benefit": "The hand trial showed that one bare-hand press did not open the tested nut."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish my root reserve, recover energy, then return to the weathered stone and test whether a stone press works better than my hand.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-0-0",
+              "x": 17.63,
+              "y": 16.12
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-0-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 16
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 38
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-stone",
+              "x": 15,
+              "y": 10.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "prepare-shelled-food",
+            "args": {
+              "mode": "shell",
+              "workId": "manual-27-wren-336",
+              "implementRef": "item-34-wren-428",
+              "supportRef": "start-1-stone"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 48
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The nearby meadow roots were empty at tick 70; the commons patch is a better lead, but its stock was last seen at tick 31.",
+        "The shelling action checks light and equipment before charging energy. Any kernels obtained are specimens, not part of my food reserve."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "food-fieldcraft",
+          "status": "active",
+          "question": "How can I keep a reliable food reserve and process nearby shelled foods?",
+          "evidence": [
+            "A root restored 14 satiety at tick 69.",
+            "One bare-hand press left the hazelnut intact; darkness later blocked resumption without an additional charge.",
+            "At tick 70 I own one loose stone, and three hazelnuts are reserved in the paused work."
+          ],
+          "uncertainty": "Current commons root stock, the reserved nuts' condition, and the suitability of the stone setup are unverified.",
+          "goal": "Maintain a reserve of known food and learn a reliable shelling method.",
+          "completedSteps": [
+            "Confirmed root nutrition.",
+            "Recorded an intact shell after one hand press.",
+            "Gathered a loose stone for a tool trial."
+          ],
+          "outputs": [],
+          "missing": "A successful tool-assisted press and a checked kernel specimen.",
+          "next": "Gather roots first, then resume the existing batch with the loose stone and weathered stone if the checks pass.",
+          "pauseReason": "The shelling work was paused for insufficient light.",
+          "benefit": "The hand trial showed that one bare-hand press did not open the tested nut."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

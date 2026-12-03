@@ -1,0 +1,340 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "01-open-1",
+  "unit": "1",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-55",
+  "actor": "ivo",
+  "tick": 17,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "77e42e259462480a343e931b2806c22123caa41a84099bd463d6b45d9f3af314",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 447,
+      "startedAt": "2026-12-03T11:45:44.964Z",
+      "elapsedMs": 21243,
+      "requestSha256": "ebf35d9a4c6c4fc6485fb76ef3381bff59726131a409fad7a56ad35bf9dc5b3d",
+      "requestBytes": 33377,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Keep a small reserve of safe food and find out whether hazelnuts can be assessed without eating them.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"x\\\":15.4,\\\"y\\\":14.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"hazelnut\\\",\\\"mode\\\":\\\"press\\\",\\\"intensity\\\":0.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.hazelnut\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":38}},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Assess a food sample without eating it\\\",\\\"function\\\":\\\"Test an owned food sample without tasting or swallowing it. Report only food properties the method can actually establish, especially any evidence relevant to toxicity.\\\",\\\"conditions\\\":\\\"I observed mature hazelnuts, but observing the plant did not establish whether the nuts are safe to eat. A press test measures a mechanical property, not food safety.\\\",\\\"inputs\\\":\\\"A small owned food sample, such as hazelnut. Any additional materials or tools are unknown.\\\",\\\"costs\\\":\\\"Unknown. A small consumed sample and a reasonable amount of work are acceptable.\\\",\\\"effects\\\":\\\"Record evidence about the tested sample and state what remains unknown. Do not treat the absence of a finding as proof of safety.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.hazelnut\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":0}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Leave the rest of the hazelnut patch for others. Do not eat the sample.\\\"],\\\"preferences\\\":[\\\"Keep a modest food reserve rather than exhaust a shared patch.\\\",\\\"Distinguish mechanical test results from evidence about food safety.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-security\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can nearby known-safe food support a reserve while I investigate other foods?\\\",\\\"evidence\\\":[\\\"Berries provide 8 nutrition per unit and have known toxicity 0. At tick 9 a two-berry meal provided 16 nutrition.\\\",\\\"At tick 17 I had four berries, and the nearby commons berry patch held six.\\\",\\\"At tick 17 I observed four mature hazelnuts on the nearby plant. The observation did not establish their food properties.\\\"],\\\"uncertainty\\\":\\\"Shared stocks change, replenishment is untested, and hazelnut nutrition and toxicity remain unknown.\\\",\\\"goal\\\":\\\"Maintain a modest safe food reserve and investigate a second food source without risking an untested meal.\\\",\\\"completedSteps\\\":[\\\"Harvested berries and ate a known-safe meal.\\\",\\\"Observed the nearby hazelnut plant.\\\"],\\\"outputs\\\":[\\\"Four berries in reserve at tick 17.\\\"],\\\"missing\\\":\\\"A reliable way to assess hazelnut food properties without eating them.\\\",\\\"next\\\":\\\"Collect one sample, run a small mechanical test, and ask whether a non-ingestive food assessment is feasible.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The earlier berry meal supplied 16 nutrition, and the remaining berries provide a known-safe food reserve.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_081d2c2a9e9fabc1016b1156697a3887d19188cbb3decf5635",
+      "usage": {
+        "inputTokens": 7614,
+        "outputTokens": 994
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "8f37d1851b52535816a4c9b9bcb681f500493b10e2329443216e8befb293c261",
+      "bodyBytes": 295071,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Keep a small reserve of safe food and find out whether hazelnuts can be assessed without eating them.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-nuts",
+                  "x": 15.4,
+                  "y": 14.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "hazelnut",
+                  "mode": "press",
+                  "intensity": 0.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.hazelnut",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 38
+              }
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Assess a food sample without eating it",
+                  "function": "Test an owned food sample without tasting or swallowing it. Report only food properties the method can actually establish, especially any evidence relevant to toxicity.",
+                  "conditions": "I observed mature hazelnuts, but observing the plant did not establish whether the nuts are safe to eat. A press test measures a mechanical property, not food safety.",
+                  "inputs": "A small owned food sample, such as hazelnut. Any additional materials or tools are unknown.",
+                  "costs": "Unknown. A small consumed sample and a reasonable amount of work are acceptable.",
+                  "effects": "Record evidence about the tested sample and state what remains unknown. Do not treat the absence of a finding as proof of safety."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.hazelnut",
+                "comparison": "gt",
+                "value": 0
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Leave the rest of the hazelnut patch for others. Do not eat the sample."
+          ],
+          "preferences": [
+            "Keep a modest food reserve rather than exhaust a shared patch.",
+            "Distinguish mechanical test results from evidence about food safety."
+          ],
+          "projects": [
+            {
+              "id": "food-security",
+              "status": "active",
+              "question": "Can nearby known-safe food support a reserve while I investigate other foods?",
+              "evidence": [
+                "Berries provide 8 nutrition per unit and have known toxicity 0. At tick 9 a two-berry meal provided 16 nutrition.",
+                "At tick 17 I had four berries, and the nearby commons berry patch held six.",
+                "At tick 17 I observed four mature hazelnuts on the nearby plant. The observation did not establish their food properties."
+              ],
+              "uncertainty": "Shared stocks change, replenishment is untested, and hazelnut nutrition and toxicity remain unknown.",
+              "goal": "Maintain a modest safe food reserve and investigate a second food source without risking an untested meal.",
+              "completedSteps": [
+                "Harvested berries and ate a known-safe meal.",
+                "Observed the nearby hazelnut plant."
+              ],
+              "outputs": [
+                "Four berries in reserve at tick 17."
+              ],
+              "missing": "A reliable way to assess hazelnut food properties without eating them.",
+              "next": "Collect one sample, run a small mechanical test, and ask whether a non-ingestive food assessment is feasible.",
+              "pauseReason": "",
+              "benefit": "The earlier berry meal supplied 16 nutrition, and the remaining berries provide a known-safe food reserve."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Keep a small reserve of safe food and find out whether hazelnuts can be assessed without eating them.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-nuts",
+              "x": 15.4,
+              "y": 14.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "hazelnut",
+              "mode": "press",
+              "intensity": 0.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.hazelnut",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 38
+          }
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Assess a food sample without eating it",
+              "function": "Test an owned food sample without tasting or swallowing it. Report only food properties the method can actually establish, especially any evidence relevant to toxicity.",
+              "conditions": "I observed mature hazelnuts, but observing the plant did not establish whether the nuts are safe to eat. A press test measures a mechanical property, not food safety.",
+              "inputs": "A small owned food sample, such as hazelnut. Any additional materials or tools are unknown.",
+              "costs": "Unknown. A small consumed sample and a reasonable amount of work are acceptable.",
+              "effects": "Record evidence about the tested sample and state what remains unknown. Do not treat the absence of a finding as proof of safety."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.hazelnut",
+            "comparison": "gt",
+            "value": 0
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Leave the rest of the hazelnut patch for others. Do not eat the sample."
+      ],
+      "preferences": [
+        "Keep a modest food reserve rather than exhaust a shared patch.",
+        "Distinguish mechanical test results from evidence about food safety."
+      ],
+      "projects": [
+        {
+          "id": "food-security",
+          "status": "active",
+          "question": "Can nearby known-safe food support a reserve while I investigate other foods?",
+          "evidence": [
+            "Berries provide 8 nutrition per unit and have known toxicity 0. At tick 9 a two-berry meal provided 16 nutrition.",
+            "At tick 17 I had four berries, and the nearby commons berry patch held six.",
+            "At tick 17 I observed four mature hazelnuts on the nearby plant. The observation did not establish their food properties."
+          ],
+          "uncertainty": "Shared stocks change, replenishment is untested, and hazelnut nutrition and toxicity remain unknown.",
+          "goal": "Maintain a modest safe food reserve and investigate a second food source without risking an untested meal.",
+          "completedSteps": [
+            "Harvested berries and ate a known-safe meal.",
+            "Observed the nearby hazelnut plant."
+          ],
+          "outputs": [
+            "Four berries in reserve at tick 17."
+          ],
+          "missing": "A reliable way to assess hazelnut food properties without eating them.",
+          "next": "Collect one sample, run a small mechanical test, and ask whether a non-ingestive food assessment is feasible.",
+          "pauseReason": "",
+          "benefit": "The earlier berry meal supplied 16 nutrition, and the remaining berries provide a known-safe food reserve."
+        }
+      ],
+      "views": {}
+    }
+  }
+}
