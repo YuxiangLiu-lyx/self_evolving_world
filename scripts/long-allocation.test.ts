@@ -123,6 +123,7 @@ describe('genesis with an allocation', () => {
       'long-culture-v3',
       'long-culture-v3-incentives',
       'long-culture-v2-villages',
+      'long-culture-v2-showcase',
     ]);
     for (const tag of LONG_SCENARIOS)
       if (longCultureScenario(tag))

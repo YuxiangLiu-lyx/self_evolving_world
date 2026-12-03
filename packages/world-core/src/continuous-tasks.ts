@@ -21,6 +21,7 @@ import {
   v7Signature,
 } from './continuous-data.js';
 import { v7Distance, v7Reach } from './continuous-geometry.js';
+import { showcaseReaction } from './long-showcase.js';
 import {
   v7Condition,
   v7ConditionContext,
@@ -275,6 +276,10 @@ export function v7FinishTasks(
       )
     )
       cursor.reason = 'An actor-selected interrupt event occurred.';
+    // Showcase run only: words addressed to the person, a person seen after a long absence and
+    // falling satiety end an older plan, with the existing reasons; null elsewhere.
+    const reaction = showcaseReaction(before, result, actor, cursor);
+    if (reaction) cursor.reason = reaction;
   }
 }
 

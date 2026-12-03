@@ -3,6 +3,7 @@ import { v7Id, v7RoundNumber } from './continuous-data.js';
 import { v7Interior } from './continuous-geometry.js';
 import { openConditions } from './open-physical.js';
 import { longPressure } from './long-pressure.js';
+import { showcaseCold } from './long-showcase-climate.js';
 
 export function forestEvent(
   world: V7World,
@@ -62,7 +63,9 @@ export function forestClimate(
     region +
     4 * (daylight - 0.4) +
     (world.config.development?.climateOffset ?? 0) -
-    (pressure?.cold ?? 0);
+    (pressure?.cold ?? 0) -
+    // Showcase run only: local cold areas; 0 in every other world.
+    showcaseCold(world, position);
   let light = daylight * (0.65 + Math.max(-0.35, seasonal / 30));
   let moisture =
     ground === ',' || ground === '=' ? 0.9 : ground === ':' ? 0.25 : 0.65;

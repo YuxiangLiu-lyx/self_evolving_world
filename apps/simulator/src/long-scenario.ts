@@ -21,6 +21,12 @@ import {
   VILLAGES_LAYOUT,
   villagesWorld,
 } from './long-villages.js';
+import {
+  SHOWCASE,
+  SHOWCASE_LAYOUT,
+  SHOWCASE_PEOPLE,
+  showcaseWorld,
+} from './long-showcase.js';
 
 export const LONG_OBJECTIVE =
   'Observe evidence-based open development, persistent projects, capability dependencies and actual benefits under frozen recurring pressures; no particular invention or activity is required.';
@@ -39,6 +45,8 @@ export const LONG_CULTURE_V3_INCENTIVES_OBJECTIVE =
   'As the culture v3 run, with bounded, decaying satisfaction from being answered or remembered, two-way contact and noticed own work; no particular outcome, activity or invention is required.';
 export const LONG_CULTURE_V2_VILLAGES_OBJECTIVE =
   'As the culture v2 run, with the six people in two groups of three that start far apart, each with food nearby for about 80-100 rounds, and a richer regenerating food area between them; no particular outcome, activity or invention is required.';
+export const LONG_CULTURE_V2_SHOWCASE_OBJECTIVE =
+  'As the culture v2 run, with ten people who start in four places that differ in food and local cold, a cold season from about round 90, two people who arrive during the run, and decisions renewed when words reach a person, a person comes back into sight or satiety falls low; no particular outcome, activity or invention is required.';
 export const LONG_CULTURE_V2_INCENTIVES_OBJECTIVE =
   'As the culture v2 run, with bounded, decaying satisfaction from being answered or remembered, two-way contact and noticed own work; no particular outcome, activity or invention is required.';
 /** Scenario tag of a culture v2 world imported from a retained archive with newcomers
@@ -60,7 +68,8 @@ export type LongScenario =
   | 'long-culture-v2-oldgoal'
   | 'long-culture-v3'
   | 'long-culture-v3-incentives'
-  | 'long-culture-v2-villages';
+  | 'long-culture-v2-villages'
+  | 'long-culture-v2-showcase';
 export const LONG_SCENARIOS: readonly LongScenario[] = [
   'long',
   'long-fixes',
@@ -72,6 +81,7 @@ export const LONG_SCENARIOS: readonly LongScenario[] = [
   'long-culture-v3',
   'long-culture-v3-incentives',
   'long-culture-v2-villages',
+  'long-culture-v2-showcase',
 ];
 const CULTURE_SCENARIOS = {
   'long-culture': 'culture',
@@ -82,6 +92,7 @@ const CULTURE_SCENARIOS = {
   'long-culture-v3': 'culture-v3',
   'long-culture-v3-incentives': 'culture-v3-incentives',
   'long-culture-v2-villages': 'culture-v2-villages',
+  'long-culture-v2-showcase': 'culture-v2-showcase',
 } as const;
 
 /** The fix-verification run: ex13 rules and seed with the three opt-in fixes and smaller limits.
@@ -136,7 +147,9 @@ export function longObjective(
                   ? LONG_CULTURE_V3_INCENTIVES_OBJECTIVE
                   : scenario === 'long-culture-v2-villages'
                     ? LONG_CULTURE_V2_VILLAGES_OBJECTIVE
-                    : LONG_OBJECTIVE;
+                    : scenario === 'long-culture-v2-showcase'
+                      ? LONG_CULTURE_V2_SHOWCASE_OBJECTIVE
+                      : LONG_OBJECTIVE;
 }
 
 /** The default long seed, used unless a culture run's allocation overrides it. */
@@ -241,7 +254,10 @@ export function initialLongWorld(
       v2 = v3 || name.startsWith('culture-v2'),
       // The villages keep every culture v2 field and prompt; only the map, the starts,
       // the food and the frozen budgets differ.
-      villages = name === 'culture-v2-villages';
+      villages = name === 'culture-v2-villages',
+      // The showcase keeps every culture v2 field and prompt; the people, places, food,
+      // local cold, cold season, arrivals, reactions and frozen budgets differ.
+      showcase = name === 'culture-v2-showcase';
     policy.scenario = name;
     policy.exactRecordWidth = LONG_CULTURE.exactRecordWidth;
     policy.guidance = [...LONG_CULTURE.guidance];
@@ -276,6 +292,19 @@ export function initialLongWorld(
         LONG_CULTURE_VILLAGES.workPerRound;
       villagesWorld(world);
     }
+    if (showcase) {
+      policy.tokens = SHOWCASE.tokens;
+      policy.checkpoints = [...SHOWCASE.checkpoints];
+      policy.firstWindow = SHOWCASE.firstWindow;
+      // The hard token budget is the only ceiling.
+      delete policy.tokenCeilings;
+      world.config.budgets = {
+        ordinary: SHOWCASE.ordinaryCalls,
+        world: SHOWCASE.worldCalls,
+        development: SHOWCASE.developments,
+      };
+      world.config.computation.workPerRound = SHOWCASE.workPerRound;
+    }
     if (incentives) {
       policy.tokens = LONG_CULTURE_INCENTIVES.tokens;
       policy.checkpoints = [...LONG_CULTURE_INCENTIVES.checkpoints];
@@ -296,9 +325,13 @@ export function initialLongWorld(
               ? CULTURE_V2_OPTIONS
               : CULTURE_OPTIONS),
         incentives,
+        // The showcase places all twelve people at genesis; the two arrivals then leave the
+        // world for the policy (showcaseWorld).
+        ...(showcase ? { density: SHOWCASE_PEOPLE.length } : {}),
       },
-      villages ? VILLAGES_LAYOUT : undefined,
+      villages ? VILLAGES_LAYOUT : showcase ? SHOWCASE_LAYOUT : undefined,
     );
+    if (showcase) showcaseWorld(cultured);
     v7AssertWorld(cultured, continuousRegistry(cultured));
     return v7Freeze(cultured);
   }

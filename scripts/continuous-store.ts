@@ -15,12 +15,15 @@ import { FOREST_EXPERIENCE_CONFIG } from '../apps/simulator/src/forest-experienc
 import { FOREST_CONFIG } from '../apps/simulator/src/forest-scenario.js';
 import { createHash } from 'node:crypto';
 import {
+  closeSync,
   existsSync,
+  fsyncSync,
   mkdirSync,
+  openSync,
   readFileSync,
   readdirSync,
   renameSync,
-  writeFileSync,
+  writeSync,
 } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import {
@@ -37,7 +40,11 @@ import {
   v7PrepareReplayCursors,
   v7FinishTasks,
 } from '@self-evolving-world/world-core';
-import type { V7World, V7Cursor } from '@self-evolving-world/world-core';
+import type {
+  V7World,
+  V7Cursor,
+  V7Registry,
+} from '@self-evolving-world/world-core';
 import type {
   V7Execution,
   V7Sink,
@@ -53,10 +60,44 @@ export const continuousHash = (value: unknown): string =>
         : v7Signature(value),
     )
     .digest('hex');
-export function continuousAtomic(path: string, value: unknown): void {
+/** Test hook: called after the first half of a durable file is written, before the rest. */
+let durableProbe: ((path: string) => void) | null = null;
+export function setDurableProbe(probe: ((path: string) => void) | null): void {
+  durableProbe = probe;
+}
+/** Write a file so that a crash leaves either the old file or the complete new one: write a
+ * temporary file, flush it to disk, rename it over the target and flush the directory. With
+ * `exclusive`, an existing target is never replaced. */
+export function durableWrite(
+  path: string,
+  text: string,
+  exclusive = false,
+): void {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(`${path}.tmp`, JSON.stringify(value) + '\n');
-  renameSync(`${path}.tmp`, path);
+  const temporary = `${path}.${String(process.pid)}.tmp`,
+    bytes = Buffer.from(text, 'utf8'),
+    half = Math.floor(bytes.length / 2);
+  const file = openSync(temporary, 'w');
+  try {
+    writeSync(file, bytes, 0, half);
+    durableProbe?.(path);
+    writeSync(file, bytes, half, bytes.length - half);
+    fsyncSync(file);
+  } finally {
+    closeSync(file);
+  }
+  if (exclusive && existsSync(path))
+    throw new Error(`Refusing to replace an immutable file: ${path}`);
+  renameSync(temporary, path);
+  const directory = openSync(dirname(path), 'r');
+  try {
+    fsyncSync(directory);
+  } finally {
+    closeSync(directory);
+  }
+}
+export function continuousAtomic(path: string, value: unknown): void {
+  durableWrite(path, JSON.stringify(value) + '\n');
 }
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- Checkpoint and replay validators narrow this private JSON boundary.
 export function continuousRead<T>(path: string): T {
@@ -68,8 +109,7 @@ function immutable(path: string, value: unknown): void {
       throw new Error(`Immutable journal mismatch: ${path}`);
     return;
   }
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(value) + '\n', { flag: 'wx' });
+  durableWrite(path, JSON.stringify(value) + '\n', true);
 }
 export interface V7StoredRound extends V7RoundRecord {
   /** Additional canonical-precision proof for a retained pre-round shape migration; raw before remains authoritative. */
@@ -359,7 +399,12 @@ export function continuousSink(root: string, id: string): V7Sink {
           'rounds',
           `${String(record.tick).padStart(6, '0')}.json`,
         ),
-        { record: normalized, state },
+        {
+          record: normalized,
+          state,
+          // Content hash of the commit, verified when a resume replays the journal.
+          hash: continuousHash({ record: normalized, state }),
+        },
       );
       if (record.tick % 20 === 0)
         console.log(
@@ -416,7 +461,7 @@ export function continuousSink(root: string, id: string): V7Sink {
           ),
           report,
         );
-        writeFileSync(
+        durableWrite(
           resolve(
             directory,
             'stages',
@@ -598,10 +643,10 @@ export function bindRegistrationPrecision(
 }
 export function reconstructContinuousSegment(
   segment: V7ReplaySegment,
+  registry: V7Registry = continuousRegistry(segment.initial),
 ): V7World[] {
   let world = segment.initial;
-  const frames = [world],
-    registry = continuousRegistry(segment.initial);
+  const frames = [world];
   const cursors = v7Clone(segment.initialCursors ?? {});
   v7AssertWorld(world);
   for (const round of segment.rounds) {

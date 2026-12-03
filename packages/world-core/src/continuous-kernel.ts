@@ -33,6 +33,7 @@ import {
 import { foodAssessmentAfterRound } from './forest-food-assessment.js';
 import { shelterAfterRound } from './forest-shelter.js';
 import { forestPerception } from './forest-perception.js';
+import { showcaseArrivals, showcaseSight } from './long-showcase.js';
 import { forestEnvironment } from './forest-environment.js';
 import { forestLives } from './forest-lives.js';
 import type {
@@ -1024,6 +1025,9 @@ export function v7Step(
     collectiveAfterRound(world, next);
     v7Wellbeing(next);
     forestExperienceAfterRound(world, next);
+    // Showcase run only: people arrive at their round, and sight is recorded for reactions.
+    showcaseArrivals(next);
+    showcaseSight(next);
     v7Remember(next);
     v7AssertWorld(next, registry);
     for (const p of proposals)

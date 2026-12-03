@@ -648,6 +648,14 @@ vertically on ex13.
   framing only. A real wide archive is needed to see the screenshots.
 - **No run.** No model-calling run has been made with this tag.
 
+## Showcase
+
+`long-culture-v2-showcase` (scenario tag `culture-v2-showcase`) keeps the culture v2 prompt,
+switches, compaction, context and handoff limits. Ten people start in four places on the ex13
+map, two more arrive during the run, a cold season starts at round 90, a rocky basin is colder
+from round 0, and words, sight and low satiety renew decisions. Its design, cost model and
+resume safety are in the [showcase design](presentation/showcase-design.md).
+
 ## A. Voice and private memory
 
 The culture ordinary prompt is the legacy prompt with four phrases replaced

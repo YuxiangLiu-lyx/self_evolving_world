@@ -1,0 +1,277 @@
+{
+  "note": "Stub policy under the real supervisor, with one SIGKILL of the worker in mid-run and one development handoff. No model was called; behaviour is the stub’s, not an agent’s.",
+  "rounds": 120,
+  "supervisor": {
+    "result": "done (complete)",
+    "restarts": 1
+  },
+  "rebuilds": [
+    "Rebuilt round 0 (running) from checkpoint 1 and 0 journal rounds.",
+    "Rebuilt round 5 (development) from checkpoint 2 and 0 journal rounds.",
+    "Rebuilt round 12 (window-complete) from checkpoint 4 and 0 journal rounds.",
+    "Rebuilt round 37 (running) from checkpoint 6 and 17 journal rounds.",
+    "Rebuilt round 80 (window-complete) from checkpoint 9 and 0 journal rounds."
+  ],
+  "checkpoints": 12,
+  "spawns": [
+    {
+      "group": "meadow",
+      "people": [
+        {
+          "id": "lin",
+          "x": 16.9,
+          "y": 14.6,
+          "fromCenter": 2.9
+        },
+        {
+          "id": "moss",
+          "x": 13.8,
+          "y": 18,
+          "fromCenter": 3
+        },
+        {
+          "id": "sol",
+          "x": 11.2,
+          "y": 15.5,
+          "fromCenter": 2.9
+        },
+        {
+          "id": "kai",
+          "x": 13.5,
+          "y": 12.2,
+          "fromCenter": 2.9
+        }
+      ]
+    },
+    {
+      "group": "pair",
+      "people": [
+        {
+          "id": "wren",
+          "x": 33.1,
+          "y": 31.2,
+          "fromCenter": 2.2
+        },
+        {
+          "id": "ivo",
+          "x": 28.2,
+          "y": 32.5,
+          "fromCenter": 2.9
+        }
+      ]
+    },
+    {
+      "group": "solitary",
+      "people": [
+        {
+          "id": "juno",
+          "x": 6.8,
+          "y": 31.8,
+          "fromCenter": 0.8
+        }
+      ]
+    },
+    {
+      "group": "harsh",
+      "people": [
+        {
+          "id": "tarn",
+          "x": 42.2,
+          "y": 5.8,
+          "fromCenter": 2.3
+        },
+        {
+          "id": "edda",
+          "x": 38.9,
+          "y": 6.9,
+          "fromCenter": 2.2
+        },
+        {
+          "id": "rook",
+          "x": 39.7,
+          "y": 3.2,
+          "fromCenter": 1.8
+        }
+      ]
+    }
+  ],
+  "arrivals": [
+    {
+      "id": "pell",
+      "bornAt": 105
+    }
+  ],
+  "climate": [
+    {
+      "tick": 1,
+      "season": "summer",
+      "pressure": 0,
+      "ambient": {
+        "meadow": 20.5,
+        "pair": 20.5,
+        "solitary": 20.5,
+        "harsh": 7
+      },
+      "body": {
+        "meadow": 22,
+        "pair": 21.9,
+        "solitary": 21.9,
+        "harsh": 21.5
+      },
+      "foodNutrition": {
+        "meadow": 2112,
+        "pair": 352,
+        "solitary": 176,
+        "harsh": 66
+      }
+    },
+    {
+      "tick": 60,
+      "season": "autumn",
+      "pressure": 0,
+      "ambient": {
+        "meadow": 12.9,
+        "pair": 12.9,
+        "solitary": 12.9,
+        "harsh": -0.6
+      },
+      "body": {
+        "meadow": 18,
+        "pair": 17.8,
+        "solitary": 17.8,
+        "harsh": 8.7
+      },
+      "foodNutrition": {
+        "meadow": 1836,
+        "pair": 204,
+        "solitary": 112,
+        "harsh": 0
+      }
+    },
+    {
+      "tick": 120,
+      "season": "autumn",
+      "pressure": 0.5,
+      "ambient": {
+        "meadow": 10.4,
+        "pair": 10.4,
+        "solitary": 10.4,
+        "harsh": -3.1
+      },
+      "body": {
+        "meadow": 11.5,
+        "pair": 11.1,
+        "solitary": 11.8,
+        "harsh": 5.7
+      },
+      "foodNutrition": {
+        "meadow": 1636,
+        "pair": 148,
+        "solitary": 112,
+        "harsh": 0
+      }
+    }
+  ],
+  "triggers": {
+    "Initial decision for this persistent identity": 11,
+    "Navigation blocked": 58,
+    "The actor-defined task is complete": 448,
+    "existing event (injury, season, ...)": 26,
+    "words (heard or message)": 13,
+    "physiology (satiety 25 or 8, health, energy, temperature)": 17,
+    "Insufficient energy": 1,
+    "person back in sight": 1
+  },
+  "contacts": [],
+  "final": [
+    {
+      "id": "lin",
+      "group": "meadow",
+      "health": 100,
+      "satiety": 76,
+      "deaths": 0
+    },
+    {
+      "id": "moss",
+      "group": "meadow",
+      "health": 100,
+      "satiety": 70,
+      "deaths": 0
+    },
+    {
+      "id": "sol",
+      "group": "meadow",
+      "health": 100,
+      "satiety": 76,
+      "deaths": 0
+    },
+    {
+      "id": "kai",
+      "group": "meadow",
+      "health": 100,
+      "satiety": 76,
+      "deaths": 0
+    },
+    {
+      "id": "wren",
+      "group": "pair",
+      "health": 100,
+      "satiety": 70,
+      "deaths": 0
+    },
+    {
+      "id": "ivo",
+      "group": "pair",
+      "health": 100,
+      "satiety": 36,
+      "deaths": 0
+    },
+    {
+      "id": "juno",
+      "group": "solitary",
+      "health": 100,
+      "satiety": 60,
+      "deaths": 0
+    },
+    {
+      "id": "tarn",
+      "group": "harsh",
+      "health": 92,
+      "satiety": 14,
+      "deaths": 0
+    },
+    {
+      "id": "edda",
+      "group": "harsh",
+      "health": 100,
+      "satiety": 61.1,
+      "deaths": 1
+    },
+    {
+      "id": "rook",
+      "group": "harsh",
+      "health": 10,
+      "satiety": 0,
+      "deaths": 0
+    },
+    {
+      "id": "pell",
+      "group": "arrival-pell",
+      "health": 100,
+      "satiety": 80.5,
+      "deaths": 0
+    }
+  ],
+  "calls": {
+    "calls": 577,
+    "ordinary": 576,
+    "world": 1,
+    "tokens": 3127125,
+    "unresolved": 1,
+    "failed": 0
+  },
+  "ordinaryInputEstimate": {
+    "mean": 5246,
+    "max": 6637
+  }
+}
