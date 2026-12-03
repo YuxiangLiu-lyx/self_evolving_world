@@ -403,3 +403,13 @@ animals by herd (`data.group`, defaulting to the species). The runner starts the
 at `longDevelopment.firstWindow` when it is present, and the observatory frames maps more than
 twice as wide as tall through `observatory-camera.ts`. See the
 [villages design](docs/CULTURE_SCENARIO.md#villages).
+The showcase tag (`long-showcase.ts`) places ten people in four settlements through the same
+`CultureLayout` (which may now name its own people) and moves two of them into
+`longDevelopment.showcase.arrivals`. World-core reads that field in three places: the climate
+subtracts local cold (`long-showcase-climate.ts`), the round step adds arrivals and records
+who saw whom (`long-showcase.ts`), and `v7FinishTasks` ends older plans on words, sight or low
+satiety with the existing reasons. `scripts/long-showcase*.ts` run it under a supervisor:
+hashed checkpoints, a call ledger, journal replay and call reuse on resume (the controller
+reuses a recorded response for a rebuilt attempt), and durable writes in
+`continuous-store.ts`. See [ADR-0032](docs/decisions/0032-showcase-run.md) and the
+[showcase design](docs/presentation/showcase-design.md).

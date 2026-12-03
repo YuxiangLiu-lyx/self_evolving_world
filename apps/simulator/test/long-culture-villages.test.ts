@@ -139,7 +139,7 @@ it('leaves every other genesis byte-identical, including the archived ex13-ex18 
   const sha = (value: unknown) =>
     createHash('sha256').update(JSON.stringify(value)).digest('hex');
   for (const scenario of LONG_SCENARIOS.filter(
-    (s) => s !== 'long-culture-v2-villages',
+    (s) => s !== 'long-culture-v2-villages' && s !== 'long-culture-v2-showcase',
   ))
     expect(sha(initialLongWorld(SCOPE, scenario))).toBe(
       GENESIS_AT_0190CB5[scenario],

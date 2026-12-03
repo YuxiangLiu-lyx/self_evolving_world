@@ -23,8 +23,7 @@ import {
 import { renewableAccessToken } from '../apps/simulator/src/chatgpt-renewal.js';
 import { prepareContinuousWindow } from './continuous-window.js';
 import { resolve } from 'node:path';
-import { writeFileSync } from 'node:fs';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { initialOpenWorld } from '../apps/simulator/src/open-scenario.js';
 import { openPreflight } from './open-preflight.js';
 import type { V7World } from '@self-evolving-world/world-core';
@@ -38,7 +37,6 @@ import {
 import type { V7Execution } from '../apps/simulator/src/continuous-run.js';
 import {
   consecutiveRejectedOutputs,
-  rejectionReviewStop,
   repairContinuousRun,
 } from './continuous-repair.js';
 import { countedDevelopments } from '../apps/simulator/src/collective-controller.js';
@@ -47,12 +45,8 @@ import {
   continuousAtomic,
   continuousRead,
   continuousSink,
-  buildContinuousReplay,
-  reconstructContinuousSegment,
-  continuousArchivePaths,
   continuousHash,
 } from './continuous-store.js';
-import type { V7ReplaySegment } from './continuous-store.js';
 import {
   continuousCheckpoint,
   submitContinuousDevelopment,
@@ -61,15 +55,11 @@ import {
   saveContinuousSource,
   captureContinuousBaseline,
 } from './continuous-source.js';
-import {
-  measureContinuous,
-  continuousChart,
-  continuousReport,
-} from './continuous-analysis.js';
+import { finishContinuousWindow } from './continuous-finish.js';
 
 const USAGE = `Usage:
   pnpm experiment:continuous -- new open|long|long-fixes|long-culture|long-culture-incentives|long-culture-v2|long-culture-v2-incentives|long-culture-v2-oldgoal|long-culture-v3|long-culture-v3-incentives|long-culture-v2-villages|collective-a
-  pnpm experiment:continuous -- new long-culture-TAG [--seed N] [--development N] [--tokens N]
+  pnpm experiment:continuous -- new long-culture-TAG [--seed N] [--development N] [--tokens N] [--prepare]
   pnpm experiment:continuous -- new collective-b exA
   pnpm experiment:continuous -- new long-culture-v2 --import exN --newcomers file.json
   pnpm experiment:continuous -- continue exN
@@ -78,9 +68,12 @@ const USAGE = `Usage:
   pnpm experiment:continuous -- repair exN [--abandoned-pid PID]`;
 
 const root = process.cwd();
+// `--prepare`: write the genesis of a new run and stop before the first call (the showcase
+// supervisor then runs it).
+const prepare = process.argv.includes('--prepare');
 const [command, target, extra, ...rest] = process.argv
   .slice(2)
-  .filter((a) => a !== '--');
+  .filter((a) => a !== '--' && a !== '--prepare');
 try {
   let id: string, state: V7Execution, token: string | undefined;
   if (command === 'new') {
@@ -258,6 +251,7 @@ try {
     console.log(
       `Allocated ${id} (${scenario ?? ''}${source ? ` imported from ${source.proof.experiment} at round ${String(source.proof.round)}` : ''}).${note ? ` ${note}` : ''}`,
     );
+    if (prepare) process.exit(0);
   } else {
     if (!target || !/^ex[1-9]\d*$/.test(target)) throw new Error(USAGE);
     id = target;
@@ -348,62 +342,8 @@ try {
       }),
     );
   }
-  if (['paused', 'window-complete'].includes(state.phase)) {
-    const initial = continuousRead<V7World>(resolve(directory, 'initial.json')),
-      index = buildContinuousReplay(root, id, initial, state),
-      frames: V7World[] = [],
-      rounds: V7ReplaySegment['rounds'] = [];
-    for (const part of index.segments) {
-      const segment = continuousRead<V7ReplaySegment>(
-          resolve(directory, part.path),
-        ),
-        values = reconstructContinuousSegment(segment);
-      frames.push(...(frames.length ? values.slice(1) : values));
-      rounds.push(...segment.rounds);
-    }
-    const results = measureContinuous(state, frames, rounds);
-    continuousAtomic(resolve(directory, 'results.json'), results);
-    writeFileSync(
-      resolve(directory, 'report.md'),
-      continuousReport(id, state, results),
-    );
-    writeFileSync(
-      resolve(directory, 'overview.svg'),
-      continuousChart(state, frames),
-    );
-    continuousAtomic(manifestPath, {
-      ...manifest,
-      steps: state.world.tick,
-      externalModelCalls: state.attempts.length,
-      windowPhase: state.phase,
-      files: [
-        ...new Set([
-          ...continuousArchivePaths(directory),
-          'browser.json',
-          'initial.png',
-          'midpoint.png',
-          'final.png',
-          'overview.png',
-        ]),
-      ].sort(),
-    });
-    console.log(
-      `${id}: ${state.phase} at round ${String(state.world.tick)}; raw evidence retained. Capturing replay screenshots.`,
-    );
-    const stopped = rejectionReviewStop(state);
-    if (stopped !== null)
-      console.log(
-        `${id}: the run stops for review after ${String(stopped)} consecutive rejected ordinary outputs; repair will not resume it or issue a technical development handoff.`,
-      );
-    const capture = spawnSync('pnpm', ['experiment:capture', '--', id], {
-      cwd: root,
-      stdio: 'inherit',
-    });
-    if (capture.status !== 0)
-      throw new Error(
-        `Capture failed for ${id}; the simulation is preserved. Fix the failure and run pnpm experiment:capture -- ${id}.`,
-      );
-  }
+  if (['paused', 'window-complete'].includes(state.phase))
+    finishContinuousWindow(root, id, state);
 } catch (error) {
   console.error(
     error instanceof Error ? error.message : 'Continuous experiment failed.',
