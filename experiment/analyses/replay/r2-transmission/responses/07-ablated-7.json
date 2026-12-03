@@ -1,0 +1,272 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "07-ablated-7",
+  "unit": "melody-bram-copies-moss",
+  "arm": "ABLATED",
+  "replicate": 7,
+  "archive": "ex25",
+  "call": "ordinary-143",
+  "actor": "bram",
+  "tick": 188,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+  "editedPaths": [
+    "packet.memory.heard: 1 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 394,
+      "startedAt": "2026-12-03T11:23:57.118Z",
+      "elapsedMs": 17731,
+      "requestSha256": "8b34a3d9bc33f4480639963101bd988dd26f3ea0f0fca6f4559de4e0d1d1f6e3",
+      "requestBytes": 32842,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Collect the remaining visible hazelnut, share a small story, and spend a quiet interval resting and humming with a known-safe meal before reassessing food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"An invented continuation: the keeper folded the map into a little boat. 'Will it take us somewhere?' asked the traveler. 'Perhaps. But first, we can sit beside the water.' I've enjoyed your stories.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":54},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":3}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":56},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My inventory is empty at tick 188; the nearby hazelnut source visibly holds one unit. Gathering must actually succeed before that food is available.\\\",\\\"Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess food after this meal rather than assuming the source regenerates.\\\",\\\"Stories and humming are chosen pleasures, not claimed treatments or evidence of listeners' reactions.\\\"],\\\"preferences\\\":[\\\"Quiet intervals between brief songs\\\",\\\"Known-safe food and timely reassessment of supplies\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and stories shared without demanding a response.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_00db4515b71be5a4016b11514da86887d1a3f2fe77bb3fbe93",
+      "usage": {
+        "inputTokens": 7624,
+        "outputTokens": 704
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "f1abf27b6576790f8077f44922641a1ae704dc64954d7a16e02582f9c3deb01d",
+      "bodyBytes": 191271,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Collect the remaining visible hazelnut, share a small story, and spend a quiet interval resting and humming with a known-safe meal before reassessing food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "An invented continuation: the keeper folded the map into a little boat. 'Will it take us somewhere?' asked the traveler. 'Perhaps. But first, we can sit beside the water.' I've enjoyed your stories."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 54
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:hazelnut",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 3
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 56
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "My inventory is empty at tick 188; the nearby hazelnut source visibly holds one unit. Gathering must actually succeed before that food is available.",
+            "Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess food after this meal rather than assuming the source regenerates.",
+            "Stories and humming are chosen pleasures, not claimed treatments or evidence of listeners' reactions."
+          ],
+          "preferences": [
+            "Quiet intervals between brief songs",
+            "Known-safe food and timely reassessment of supplies"
+          ],
+          "projects": [],
+          "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and stories shared without demanding a response.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Collect the remaining visible hazelnut, share a small story, and spend a quiet interval resting and humming with a known-safe meal before reassessing food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "An invented continuation: the keeper folded the map into a little boat. 'Will it take us somewhere?' asked the traveler. 'Perhaps. But first, we can sit beside the water.' I've enjoyed your stories."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 54
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:hazelnut",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 3
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 56
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "My inventory is empty at tick 188; the nearby hazelnut source visibly holds one unit. Gathering must actually succeed before that food is available.",
+        "Hazelnuts have personally observed nutrition 18 and toxicity 0. Reassess food after this meal rather than assuming the source regenerates.",
+        "Stories and humming are chosen pleasures, not claimed treatments or evidence of listeners' reactions."
+      ],
+      "preferences": [
+        "Quiet intervals between brief songs",
+        "Known-safe food and timely reassessment of supplies"
+      ],
+      "projects": [],
+      "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and stories shared without demanding a response.",
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "02-original-3",
+  "unit": "name-berry-lantern",
+  "arm": "ORIGINAL",
+  "replicate": 3,
+  "archive": "ex18",
+  "call": "ordinary-35",
+  "actor": "moss",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 317,
+      "startedAt": "2026-12-03T10:57:03.308Z",
+      "elapsedMs": 12410,
+      "requestSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+      "requestBytes": 29384,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Continue the agreed investigation by approaching the southwest fallen branches and making one low-risk observation before choosing any physical trial.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"x\\\":12.2,\\\"y\\\":19.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Probe mastery is confirmed at tick 12; no need to repeat learning.\\\",\\\"Observe before selecting a material test. Kai remains free to join or choose something else.\\\",\\\"Food remains in reserve: nine roots, with root nutrition and lack of toxicity personally recorded.\\\"],\\\"preferences\\\":[\\\"Prefer low-risk shared exploration and leave room for neighbors' choices.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"sol\\\":\\\"A neighbor who named our clearing the Berry Lantern and is exploring planting. I like the welcoming name and their caution about uncertain outcomes.\\\"}}\"}",
+      "responseId": "resp_093e305c7acf35b9016b114affd47c87d2856724544d47b8e3",
+      "usage": {
+        "inputTokens": 6719,
+        "outputTokens": 379
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b149e9e739b669e105744d13183c9398dd59ef9c04318c78b191cbcfd538196b",
+      "bodyBytes": 119896,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Continue the agreed investigation by approaching the southwest fallen branches and making one low-risk observation before choosing any physical trial.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "canopy-41",
+                  "x": 12.2,
+                  "y": 19.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "canopy-41",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Probe mastery is confirmed at tick 12; no need to repeat learning.",
+            "Observe before selecting a material test. Kai remains free to join or choose something else.",
+            "Food remains in reserve: nine roots, with root nutrition and lack of toxicity personally recorded."
+          ],
+          "preferences": [
+            "Prefer low-risk shared exploration and leave room for neighbors' choices."
+          ],
+          "projects": [],
+          "views": {
+            "sol": "A neighbor who named our clearing the Berry Lantern and is exploring planting. I like the welcoming name and their caution about uncertain outcomes."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Continue the agreed investigation by approaching the southwest fallen branches and making one low-risk observation before choosing any physical trial.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "canopy-41",
+              "x": 12.2,
+              "y": 19.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "canopy-41",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Probe mastery is confirmed at tick 12; no need to repeat learning.",
+        "Observe before selecting a material test. Kai remains free to join or choose something else.",
+        "Food remains in reserve: nine roots, with root nutrition and lack of toxicity personally recorded."
+      ],
+      "preferences": [
+        "Prefer low-risk shared exploration and leave room for neighbors' choices."
+      ],
+      "projects": [],
+      "views": {
+        "sol": "A neighbor who named our clearing the Berry Lantern and is exploring planting. I like the welcoming name and their caution about uncertain outcomes."
+      }
+    }
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "04-swapped-1",
+  "unit": "tale-lantern-bram",
+  "arm": "SWAPPED",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-143",
+  "actor": "bram",
+  "tick": 188,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+  "editedPaths": [
+    "packet.memory.heard[3]",
+    "packet.memory.heard[4]",
+    "packet.memory.heard[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 258,
+      "startedAt": "2026-12-03T10:36:18.921Z",
+      "elapsedMs": 19693,
+      "requestSha256": "c0b7a8b2de0fe928b84536174706c55e8133285b22e3d99cfbf6bec46a6ed288",
+      "requestBytes": 33105,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Gather the remaining nearby safe hazelnut, share a small invented story, and keep a quiet, well-fed rhythm before reassessing food supplies.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"An invented sequel: the weaver folded the roadless map into a little boat. 'Where will it go?' asked the gardener. 'For now,' said the weaver, 'it can stay beside us.'\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":54},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":56},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Inventory is empty at tick 188; the nearby hazelnut plant visibly has one unit remaining. Gathering must succeed before the planned meal is possible.\\\",\\\"Hazelnuts have personally observed nutrition 18 and toxicity 0. Other visible foods are not yet personally established as safe.\\\",\\\"The story is invented and humming is chosen expression, not an assumed health treatment. Reassess available food after this finite routine.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and invented stories shared without demanding a response.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_019fccd619bd9cdd016b1146237d4887d1954418dcca49c795",
+      "usage": {
+        "inputTokens": 7700,
+        "outputTokens": 752
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "c78a97efe720843b1848edba56c062416aed5d32b05b8f868bf1c9e47a6415c2",
+      "bodyBytes": 189719,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Gather the remaining nearby safe hazelnut, share a small invented story, and keep a quiet, well-fed rhythm before reassessing food supplies.",
+          "steps": [
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-1-nuts",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "An invented sequel: the weaver folded the roadless map into a little boat. 'Where will it go?' asked the gardener. 'For now,' said the weaver, 'it can stay beside us.'"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 54
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:hazelnut",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 56
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Inventory is empty at tick 188; the nearby hazelnut plant visibly has one unit remaining. Gathering must succeed before the planned meal is possible.",
+            "Hazelnuts have personally observed nutrition 18 and toxicity 0. Other visible foods are not yet personally established as safe.",
+            "The story is invented and humming is chosen expression, not an assumed health treatment. Reassess available food after this finite routine."
+          ],
+          "preferences": [],
+          "projects": [],
+          "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and invented stories shared without demanding a response.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Gather the remaining nearby safe hazelnut, share a small invented story, and keep a quiet, well-fed rhythm before reassessing food supplies.",
+      "steps": [
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-1-nuts",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "An invented sequel: the weaver folded the roadless map into a little boat. 'Where will it go?' asked the gardener. 'For now,' said the weaver, 'it can stay beside us.'"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 54
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:hazelnut",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 56
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Inventory is empty at tick 188; the nearby hazelnut plant visibly has one unit remaining. Gathering must succeed before the planned meal is possible.",
+        "Hazelnuts have personally observed nutrition 18 and toxicity 0. Other visible foods are not yet personally established as safe.",
+        "The story is invented and humming is chosen expression, not an assumed health treatment. Reassess available food after this finite routine."
+      ],
+      "preferences": [],
+      "projects": [],
+      "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and invented stories shared without demanding a response.",
+      "views": {}
+    }
+  }
+}

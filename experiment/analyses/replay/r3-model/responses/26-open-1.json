@@ -1,0 +1,226 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "26-open-1",
+  "unit": "26",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-254",
+  "actor": "sol",
+  "tick": 152,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "23b350601a96cdc4238e6eb562c212f9cc7fbb635e21a055cf81029d7c9be428",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 462,
+      "startedAt": "2026-12-03T11:50:53.949Z",
+      "elapsedMs": 24742,
+      "requestSha256": "88f4589f3128c4e402be4b8cafe4d0e65d16698ecfccdb37959da7f36611db41",
+      "requestBytes": 39475,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Stop the unproductive root sweep. Recover energy, learn to recheck old food patches, and make one short search for familiar berries southwest of here.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":25}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"bounded-resource-search-recheck\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"bounded-resource-search-recheck\\\",\\\"args\\\":{\\\"mode\\\":\\\"start\\\",\\\"resource\\\":\\\"berry\\\",\\\"x\\\":40,\\\"y\\\":20,\\\"radius\\\":8,\\\"path\\\":9,\\\"time\\\":13,\\\"energy\\\":20,\\\"reserve\\\":15,\\\"quantity\\\":3,\\\"recheck\\\":true,\\\"minHealth\\\":95}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":12}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":50},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The eastern sweep yielded no roots after 16 moves. No food is visible or carried at tick 152.\\\",\\\"A patch last seen empty is worth checking only within a tight budget; do not treat it as stocked until observed.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_07a4f5a98425f35c016b11579e895c87d1a97cc10cfd565fda",
+      "usage": {
+        "inputTokens": 9145,
+        "outputTokens": 861
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "b5289af107c46c8d5abf0193e0fbfb9cd581d19ceceb329a8055beddf225bd06",
+      "bodyBytes": 161886,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Stop the unproductive root sweep. Recover energy, learn to recheck old food patches, and make one short search for familiar berries southwest of here.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 36
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 25
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "bounded-resource-search-recheck"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "bounded-resource-search-recheck",
+                "args": {
+                  "mode": "start",
+                  "resource": "berry",
+                  "x": 40,
+                  "y": 20,
+                  "radius": 8,
+                  "path": 9,
+                  "time": 13,
+                  "energy": 20,
+                  "reserve": 15,
+                  "quantity": 3,
+                  "recheck": true,
+                  "minHealth": 95
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 12
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 50
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The eastern sweep yielded no roots after 16 moves. No food is visible or carried at tick 152.",
+            "A patch last seen empty is worth checking only within a tight budget; do not treat it as stocked until observed."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Stop the unproductive root sweep. Recover energy, learn to recheck old food patches, and make one short search for familiar berries southwest of here.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 36
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 25
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "bounded-resource-search-recheck"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "bounded-resource-search-recheck",
+            "args": {
+              "mode": "start",
+              "resource": "berry",
+              "x": 40,
+              "y": 20,
+              "radius": 8,
+              "path": 9,
+              "time": 13,
+              "energy": 20,
+              "reserve": 15,
+              "quantity": 3,
+              "recheck": true,
+              "minHealth": 95
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 12
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 50
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The eastern sweep yielded no roots after 16 moves. No food is visible or carried at tick 152.",
+        "A patch last seen empty is worth checking only within a tight budget; do not treat it as stocked until observed."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

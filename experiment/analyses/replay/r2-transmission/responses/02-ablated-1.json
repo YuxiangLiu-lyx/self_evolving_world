@@ -1,0 +1,154 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "02-ablated-1",
+  "unit": "name-berry-lantern",
+  "arm": "ABLATED",
+  "replicate": 1,
+  "archive": "ex18",
+  "call": "ordinary-35",
+  "actor": "moss",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+  "editedPaths": [
+    "packet.memory.heard: 1 removed",
+    "packet.observation.signs.records: 1 removed",
+    "packet.observation.events.records: 2 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 257,
+      "startedAt": "2026-12-03T10:36:09.652Z",
+      "elapsedMs": 9055,
+      "requestSha256": "0eb1256c74ae90ec497359cd22783fa73300aa381307782da805334493288575",
+      "requestBytes": 27594,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Continue toward the fallen branches I suggested to Kai and make a careful observation before deciding on any material trials.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"x\\\":12.2,\\\"y\\\":19.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Probe is now mastered; no further learning is needed for this observation.\\\",\\\"Let the actual observation determine what to test or share next. I have nine roots in reserve.\\\"],\\\"preferences\\\":[\\\"Prefer safe shared exploration and honest reports of findings.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_093dfed53aee78b1016b11461a31bc87d1aaf130e718bd3444",
+      "usage": {
+        "inputTokens": 6301,
+        "outputTokens": 298
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "76ab9a084d8b65cfb03a7b3f1647410e2df466bb6576d5ef84dcbc7951eb1dcf",
+      "bodyBytes": 102394,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Continue toward the fallen branches I suggested to Kai and make a careful observation before deciding on any material trials.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "canopy-41",
+                  "x": 12.2,
+                  "y": 19.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "canopy-41",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Probe is now mastered; no further learning is needed for this observation.",
+            "Let the actual observation determine what to test or share next. I have nine roots in reserve."
+          ],
+          "preferences": [
+            "Prefer safe shared exploration and honest reports of findings."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Continue toward the fallen branches I suggested to Kai and make a careful observation before deciding on any material trials.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "canopy-41",
+              "x": 12.2,
+              "y": 19.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "canopy-41",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Probe is now mastered; no further learning is needed for this observation.",
+        "Let the actual observation determine what to test or share next. I have nine roots in reserve."
+      ],
+      "preferences": [
+        "Prefer safe shared exploration and honest reports of findings."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "06-swapped-5",
+  "unit": "melody-moss-mirrors-bram",
+  "arm": "SWAPPED",
+  "replicate": 5,
+  "archive": "ex25",
+  "call": "ordinary-105",
+  "actor": "moss",
+  "tick": 172,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "093ddf3b85ef95721e06f0f2315d57f76a5ca3cf9aacddc295b985d3f68c6d42",
+  "editedPaths": [
+    "packet.memory.heard[1]",
+    "packet.memory.heard[2]",
+    "packet.memory.heard[3]"
+  ],
+  "turns": [
+    {
+      "ledger": 357,
+      "startedAt": "2026-12-03T11:11:15.544Z",
+      "elapsedMs": 21006,
+      "requestSha256": "c55f046b15fef132a4ba8a8d614e814e6ba9b84cdcf5ba4bc75e1915daad8b18",
+      "requestBytes": 42881,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Stay nourished near my neighbors, replenish a small berry reserve, and offer quiet company without treating planting or music as a promised improvement.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Tova, thank you for distinguishing planting from establishment. I'm happy to keep you company while we wait. I'll collect a few nearby berries, then rest here; no one needs to entertain me or prove useful.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":2,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":33}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-108-moss-1234\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry source currently shows three units; gathering must succeed before those units count as supplies.\\\",\\\"Use the existing owned berry for the planned meal; review newly gathered inventory afterward.\\\",\\\"Quiet company is an invitation, not an assumed reaction or wellbeing effect.\\\"],\\\"preferences\\\":[\\\"Maintain food reserves and leave generous silence between short musical phrases.\\\",\\\"Respect neighbors' planting plots and reserved materials.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_000fbe92dc931810016b114e542c4087d2b46baf1c1c751b07",
+      "usage": {
+        "inputTokens": 9980,
+        "outputTokens": 717
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "442bfe44262deda17f6abdfc13869cd7bd6e51fb90055745f68da5688e461dfb",
+      "bodyBytes": 182009,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Stay nourished near my neighbors, replenish a small berry reserve, and offer quiet company without treating planting or music as a promised improvement.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Tova, thank you for distinguishing planting from establishment. I'm happy to keep you company while we wait. I'll collect a few nearby berries, then rest here; no one needs to entertain me or prove useful."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 2,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.temperature",
+                "comparison": "lte",
+                "value": 33
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-108-moss-1234",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 75
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The nearby berry source currently shows three units; gathering must succeed before those units count as supplies.",
+            "Use the existing owned berry for the planned meal; review newly gathered inventory afterward.",
+            "Quiet company is an invitation, not an assumed reaction or wellbeing effect."
+          ],
+          "preferences": [
+            "Maintain food reserves and leave generous silence between short musical phrases.",
+            "Respect neighbors' planting plots and reserved materials."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Stay nourished near my neighbors, replenish a small berry reserve, and offer quiet company without treating planting or music as a promised improvement.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Tova, thank you for distinguishing planting from establishment. I'm happy to keep you company while we wait. I'll collect a few nearby berries, then rest here; no one needs to entertain me or prove useful."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 2,
+                  "beats": 1
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.temperature",
+            "comparison": "lte",
+            "value": 33
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-108-moss-1234",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 75
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The nearby berry source currently shows three units; gathering must succeed before those units count as supplies.",
+        "Use the existing owned berry for the planned meal; review newly gathered inventory afterward.",
+        "Quiet company is an invitation, not an assumed reaction or wellbeing effect."
+      ],
+      "preferences": [
+        "Maintain food reserves and leave generous silence between short musical phrases.",
+        "Respect neighbors' planting plots and reserved materials."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

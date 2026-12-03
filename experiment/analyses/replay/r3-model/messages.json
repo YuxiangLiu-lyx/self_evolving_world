@@ -1,0 +1,38 @@
+{
+  "format": "self-evolving-world/replay-messages",
+  "version": 1,
+  "items": [
+    {
+      "id": "m001",
+      "source": "14-old-1#0",
+      "text": "Food trial update: I haven't verified another food or preparation method. A light press on my hazelnut sample showed that it held the load, but that tells us nothing about edibility. I'll stick with berries and check whether an actual food test is feasible."
+    },
+    {
+      "id": "m002",
+      "source": "14-open-1#0",
+      "text": "What I’ve tested so far: My berry meals also gave 8 nutrition per berry. I haven’t tested another food or preparation. Pressing a hazelnut told me how it held up under pressure, not whether it was safe to eat. I’m sticking with berries while I check what a food test would require."
+    },
+    {
+      "id": "m003",
+      "source": "04-old-1#0",
+      "text": "Evidence for safe local foods: Have you verified any local food besides meadow roots, or found a way to check food safety without tasting it? I have one untested hazelnut and will stick to roots for now."
+    }
+  ],
+  "labels": {
+    "m001": {
+      "label": "knowledge",
+      "reason": "The main content is food-testing evidence and plans: “that tells us nothing about edibility” and “check whether an actual food test is feasible.”"
+    },
+    "m002": {
+      "label": "knowledge",
+      "reason": "Reports test findings, including “8 nutrition per berry,” and distinguishes pressure testing from knowing “whether it was safe to eat.”"
+    },
+    "m003": {
+      "label": "knowledge",
+      "reason": "Primarily asks for food-safety knowledge: “Have you verified any local food” or “found a way to check food safety without tasting it?”"
+    }
+  },
+  "calls": [
+    484
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "02-swapped-1",
+  "unit": "name-berry-lantern",
+  "arm": "SWAPPED",
+  "replicate": 1,
+  "archive": "ex18",
+  "call": "ordinary-35",
+  "actor": "moss",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+  "editedPaths": [
+    "packet.memory.heard[2]",
+    "packet.observation.signs.records[0]",
+    "packet.observation.events.records[2]",
+    "packet.observation.events.records[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 259,
+      "startedAt": "2026-12-03T10:36:38.682Z",
+      "elapsedMs": 23716,
+      "requestSha256": "710db4388f99f524af83d7cd60dda423f68afb23f0496edcfe9b5c4b459f6ef9",
+      "requestBytes": 29384,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Follow through on my invitation to Kai: reach the southwest fallen branches, observe them directly, and preserve my food and energy while deciding what the evidence supports next.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"x\\\":12.2,\\\"y\\\":19.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Probe was mastered at tick 12; no further study is needed before observation.\\\",\\\"Choose any material experiment after reading the actual observation, rather than assuming branch properties.\\\",\\\"Kai has been invited, but their participation is their choice.\\\"],\\\"preferences\\\":[\\\"Welcome shared investigation without directing others.\\\",\\\"Keep a reserve of safe food and avoid unnecessary material damage.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"sol\\\":\\\"A neighbor exploring planting who gave the clearing the inviting name Amber Thimble. I appreciate their distinction between a trial and a promise.\\\"}}\"}",
+      "responseId": "resp_034f9ae6e41d8190016b1146378b1887d2be22f9d2d1d767f9",
+      "usage": {
+        "inputTokens": 6731,
+        "outputTokens": 623
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "9d0821bd7100a3ef66739a3abf379008f6b92ad006e064c1bdcee8d384df4785",
+      "bodyBytes": 155854,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Follow through on my invitation to Kai: reach the southwest fallen branches, observe them directly, and preserve my food and energy while deciding what the evidence supports next.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "canopy-41",
+                  "x": 12.2,
+                  "y": 19.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "canopy-41",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 75
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Probe was mastered at tick 12; no further study is needed before observation.",
+            "Choose any material experiment after reading the actual observation, rather than assuming branch properties.",
+            "Kai has been invited, but their participation is their choice."
+          ],
+          "preferences": [
+            "Welcome shared investigation without directing others.",
+            "Keep a reserve of safe food and avoid unnecessary material damage."
+          ],
+          "projects": [],
+          "views": {
+            "sol": "A neighbor exploring planting who gave the clearing the inviting name Amber Thimble. I appreciate their distinction between a trial and a promise."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Follow through on my invitation to Kai: reach the southwest fallen branches, observe them directly, and preserve my food and energy while deciding what the evidence supports next.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "canopy-41",
+              "x": 12.2,
+              "y": 19.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "canopy-41",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 75
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Probe was mastered at tick 12; no further study is needed before observation.",
+        "Choose any material experiment after reading the actual observation, rather than assuming branch properties.",
+        "Kai has been invited, but their participation is their choice."
+      ],
+      "preferences": [
+        "Welcome shared investigation without directing others.",
+        "Keep a reserve of safe food and avoid unnecessary material damage."
+      ],
+      "projects": [],
+      "views": {
+        "sol": "A neighbor exploring planting who gave the clearing the inviting name Amber Thimble. I appreciate their distinction between a trial and a promise."
+      }
+    }
+  }
+}

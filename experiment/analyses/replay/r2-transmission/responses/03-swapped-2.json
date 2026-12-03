@@ -1,0 +1,268 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-swapped-2",
+  "unit": "tale-lantern-lin",
+  "arm": "SWAPPED",
+  "replicate": 2,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [
+    "packet.memory.heard[5]",
+    "packet.observation.events.records[3]",
+    "packet.observation.events.records[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 272,
+      "startedAt": "2026-12-03T10:41:37.923Z",
+      "elapsedMs": 23279,
+      "requestSha256": "aa1245ac15d3deb323831ff49fb23fb3cb597410f6845ce414424c98cfae7623",
+      "requestBytes": 41541,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a small story, replenish my known-safe berry supply, and return to the gathering place after recovering from the walk and gathering.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"A little invented tale: a seed asked for a map. The wind offered a hundred roads; the soil offered a place to begin. 'Neither is a promise,' said the seed, 'but I can choose.' I'm taking a berry-gathering walk, then coming back.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"x\\\":10.13,\\\"y\\\":19.22}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.9,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My berry reserve is exhausted; hazelnut edibility remains unknown.\\\",\\\"The remembered berry source had 20 units when seen at tick 45; actual gathering must establish current availability.\\\",\\\"The latest plot inspection remains inconclusive, with no sprout observed. Return does not itself establish growth.\\\"],\\\"preferences\\\":[\\\"Keep a safe-food reserve without making every moment a survival chore.\\\",\\\"Enjoy voluntary company and stories; leave others free to join or decline.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying alive without making survival my whole life; freedom to explore, learn through real encounters, and choose my own commitments.\\\",\\\"views\\\":{\\\"kai\\\":\\\"I enjoy their invitation to share stories and their wish for company without anyone needing to prove useful.\\\"}}\"}",
+      "responseId": "resp_026cfb6ad1b395a5016b114762735087d181d892893b472410",
+      "usage": {
+        "inputTokens": 9542,
+        "outputTokens": 759
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "53cf48845983882ce993fcb7cc117787ae07ce6bd90e68bca972ae982a1d43ac",
+      "bodyBytes": 200485,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a small story, replenish my known-safe berry supply, and return to the gathering place after recovering from the walk and gathering.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "A little invented tale: a seed asked for a map. The wind offered a hundred roads; the soil offered a place to begin. 'Neither is a promise,' said the seed, 'but I can choose.' I'm taking a berry-gathering walk, then coming back."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "x": 10.13,
+                  "y": 19.22
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 8
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 8
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.9,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "My berry reserve is exhausted; hazelnut edibility remains unknown.",
+            "The remembered berry source had 20 units when seen at tick 45; actual gathering must establish current availability.",
+            "The latest plot inspection remains inconclusive, with no sprout observed. Return does not itself establish growth."
+          ],
+          "preferences": [
+            "Keep a safe-food reserve without making every moment a survival chore.",
+            "Enjoy voluntary company and stories; leave others free to join or decline."
+          ],
+          "projects": [],
+          "cares": "Staying alive without making survival my whole life; freedom to explore, learn through real encounters, and choose my own commitments.",
+          "views": {
+            "kai": "I enjoy their invitation to share stories and their wish for company without anyone needing to prove useful."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a small story, replenish my known-safe berry supply, and return to the gathering place after recovering from the walk and gathering.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "A little invented tale: a seed asked for a map. The wind offered a hundred roads; the soil offered a place to begin. 'Neither is a promise,' said the seed, 'but I can choose.' I'm taking a berry-gathering walk, then coming back."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-2-1",
+              "x": 10.13,
+              "y": 19.22
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-2-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 8
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 8
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.9,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "My berry reserve is exhausted; hazelnut edibility remains unknown.",
+        "The remembered berry source had 20 units when seen at tick 45; actual gathering must establish current availability.",
+        "The latest plot inspection remains inconclusive, with no sprout observed. Return does not itself establish growth."
+      ],
+      "preferences": [
+        "Keep a safe-food reserve without making every moment a survival chore.",
+        "Enjoy voluntary company and stories; leave others free to join or decline."
+      ],
+      "projects": [],
+      "cares": "Staying alive without making survival my whole life; freedom to explore, learn through real encounters, and choose my own commitments.",
+      "views": {
+        "kai": "I enjoy their invitation to share stories and their wish for company without anyone needing to prove useful."
+      }
+    }
+  }
+}

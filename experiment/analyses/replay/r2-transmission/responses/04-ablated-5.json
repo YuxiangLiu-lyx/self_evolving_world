@@ -1,0 +1,52 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "04-ablated-5",
+  "unit": "tale-lantern-bram",
+  "arm": "ABLATED",
+  "replicate": 5,
+  "archive": "ex25",
+  "call": "ordinary-143",
+  "actor": "bram",
+  "tick": 188,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+  "editedPaths": [
+    "packet.memory.heard: 3 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 347,
+      "startedAt": "2026-12-03T11:07:46.368Z",
+      "elapsedMs": 16017,
+      "requestSha256": "e6f42d870610b6181bfa5b117a255309c9fe8605cc2b8edcc8c26f5419f41457",
+      "requestBytes": 32226,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Collect the nearby known-safe hazelnut, share a small story with my neighbors, and enjoy a quiet interval before the next meal and food reassessment.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Moss, a little invented story: a traveler carried a bell but never rang it. At dusk someone hummed beside the road, and the traveler finally found something worth answering. I like the thought of company that leaves room for silence.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":51},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.hazelnut\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My inventory is empty; the nearby hazelnut source currently shows one unit. Gathering must succeed before there is another meal.\\\",\\\"Hazelnut nutrition 18 and zero toxicity are personally known. Reassess food after this meal rather than repeat against a possibly depleted source.\\\",\\\"The story is explicitly invented. Music and company are chosen interests, not presumed treatments or sources of reward.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, with room for quiet music, small stories, and company that does not demand a response.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_09d1503066f7faa2016b114d82d91087d194cbfcd749d2b071",
+      "usage": {
+        "inputTokens": 7496,
+        "outputTokens": 604
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "e0e4ec50fe49cf240138755c6457687c012f1e817b5b0eddb23363d055b23ae3",
+      "bodyBytes": 182283,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "05-original-1",
+  "unit": "melody-bram-copies-lin",
+  "arm": "ORIGINAL",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-62",
+  "actor": "bram",
+  "tick": 135,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 248,
+      "startedAt": "2026-12-03T10:32:17.345Z",
+      "elapsedMs": 29570,
+      "requestSha256": "c525c95ba319dcac302f8aedd69eae3a4cf030605c4a37d2cbaeed76797c65cf",
+      "requestBytes": 29744,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Enjoy a little quiet humming while maintaining a safe rhythm of rest and meals from my two remaining hazelnuts.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":65},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-128-bram-1488\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":82}}],\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":35},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The initial rest interval leaves space after my study vocals and between later humming bouts.\\\",\\\"Hazelnuts are personally known food: 18 nutrition and no observed toxicity. Reassess supplies after these two cycles.\\\",\\\"Humming is an interest, not an assumed improvement in mood or anyone else's response.\\\"],\\\"preferences\\\":[\\\"Quiet, unhurried activity\\\",\\\"Maintain food and energy margins\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0dafa29ae3ef85c3016b114531ff6887d188218148589d0b68",
+      "usage": {
+        "inputTokens": 7048,
+        "outputTokens": 911
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "ca40e4e190fd269b4fdacac3960e20ec27f3e4d21ba702092156ab3eafa1ce6f",
+      "bodyBytes": 166983,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Enjoy a little quiet humming while maintaining a safe rhythm of rest and meals from my two remaining hazelnuts.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 65
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-128-bram-1488",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 82
+              }
+            }
+          ],
+          "repeat": 2,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 35
+          },
+          "interrupts": [],
+          "notes": [
+            "The initial rest interval leaves space after my study vocals and between later humming bouts.",
+            "Hazelnuts are personally known food: 18 nutrition and no observed toxicity. Reassess supplies after these two cycles.",
+            "Humming is an interest, not an assumed improvement in mood or anyone else's response."
+          ],
+          "preferences": [
+            "Quiet, unhurried activity",
+            "Maintain food and energy margins"
+          ],
+          "projects": [],
+          "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Enjoy a little quiet humming while maintaining a safe rhythm of rest and meals from my two remaining hazelnuts.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 65
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-128-bram-1488",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 82
+          }
+        }
+      ],
+      "repeat": 2,
+      "until": {
+        "path": "self.satiety",
+        "comparison": "lt",
+        "value": 35
+      },
+      "interrupts": [],
+      "notes": [
+        "The initial rest interval leaves space after my study vocals and between later humming bouts.",
+        "Hazelnuts are personally known food: 18 nutrition and no observed toxicity. Reassess supplies after these two cycles.",
+        "Humming is an interest, not an assumed improvement in mood or anyone else's response."
+      ],
+      "preferences": [
+        "Quiet, unhurried activity",
+        "Maintain food and energy margins"
+      ],
+      "projects": [],
+      "cares": "Stay healthy and safe, and make room for a calm life beyond basic maintenance.",
+      "views": {}
+    }
+  }
+}

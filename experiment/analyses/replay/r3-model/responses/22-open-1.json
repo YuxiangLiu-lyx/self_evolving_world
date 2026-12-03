@@ -1,0 +1,160 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "22-open-1",
+  "unit": "22",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex26",
+  "call": "ordinary-231",
+  "actor": "kai",
+  "tick": 144,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "b8124b52d628f30cfce1d3c4b4b760c28c98dd194e3e13ca1ff4fe047b28fa82",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 472,
+      "startedAt": "2026-12-03T11:54:15.658Z",
+      "elapsedMs": 8547,
+      "requestSha256": "2eef875d0000373d203263b58e586698c650594478ba7a7c83485216b6f5616b",
+      "requestBytes": 34324,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Leave the exploratory route and go directly to the newly visible red berry plant. Gather one berry and eat it immediately to interrupt starvation.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-0\\\",\\\"x\\\":130.84,\\\"y\\\":18.71}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-0\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The plant showed one ripe berry at tick 144. Current energy should cover the trip, gathering, and eating without a rest.\\\",\\\"One berry provides only brief relief. After eating, check newly visible sources for more food rather than returning to plants last seen empty.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_027b1a226e93cc3b016b1158683b2887d2bd88552a471195fb",
+      "usage": {
+        "inputTokens": 7820,
+        "outputTokens": 360
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "e31c2d98bc874e9984a658cf60af4b2246d5ebaffcd84d25ec275e167aeb3424",
+      "bodyBytes": 115421,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Leave the exploratory route and go directly to the newly visible red berry plant. Gather one berry and eat it immediately to interrupt starvation.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-3-0",
+                  "x": 130.84,
+                  "y": 18.71
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-3-0",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The plant showed one ripe berry at tick 144. Current energy should cover the trip, gathering, and eating without a rest.",
+            "One berry provides only brief relief. After eating, check newly visible sources for more food rather than returning to plants last seen empty."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Leave the exploratory route and go directly to the newly visible red berry plant. Gather one berry and eat it immediately to interrupt starvation.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-3-0",
+              "x": 130.84,
+              "y": 18.71
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-3-0",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The plant showed one ripe berry at tick 144. Current energy should cover the trip, gathering, and eating without a rest.",
+        "One berry provides only brief relief. After eating, check newly visible sources for more food rather than returning to plants last seen empty."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

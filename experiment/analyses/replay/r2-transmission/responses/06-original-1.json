@@ -1,0 +1,288 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "06-original-1",
+  "unit": "melody-moss-mirrors-bram",
+  "arm": "ORIGINAL",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-105",
+  "actor": "moss",
+  "tick": 172,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "093ddf3b85ef95721e06f0f2315d57f76a5ca3cf9aacddc295b985d3f68c6d42",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 255,
+      "startedAt": "2026-12-03T10:35:26.239Z",
+      "elapsedMs": 20964,
+      "requestSha256": "093ddf3b85ef95721e06f0f2315d57f76a5ca3cf9aacddc295b985d3f68c6d42",
+      "requestBytes": 42881,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Replenish my berry reserve, recover from the short walk and gathering, and leave room for quiet company rather than constant music.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"I'm taking a short walk to gather berries, then resting nearby. You're welcome to join me without helping or performing. Tova, I appreciate your care in saying what the apple planting has—and hasn't—shown.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-0\\\",\\\"x\\\":13.16,\\\"y\\\":18.71}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-0\\\",\\\"quantity\\\":10}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":24}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":1,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":1,\\\"beats\\\":1},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":33}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":45},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The selected berry source visibly holds 17 units at tick 172; gathering remains contingent on its actual stock and reachability.\\\",\\\"Use the resulting inventory record to select the next meal; do not assume a new stack identifier.\\\",\\\"Music is an invitation, not evidence of improved mood or a listener's response.\\\"],\\\"preferences\\\":[\\\"Keep food and energy reserves while allowing unhurried, optional company.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"tova\\\":\\\"A neighbor whose careful distinction between planting an apple and demonstrating establishment I appreciate.\\\"}}\"}",
+      "responseId": "resp_0e10571836b95726016b1145eeb75087d1b09a79a3f8841a0b",
+      "usage": {
+        "inputTokens": 9980,
+        "outputTokens": 766
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b714adb7c485cc3f3a39c9e1e0c1669db809f6247fc415ec80e9d935778cf084",
+      "bodyBytes": 193793,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish my berry reserve, recover from the short walk and gathering, and leave room for quiet company rather than constant music.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "I'm taking a short walk to gather berries, then resting nearby. You're welcome to join me without helping or performing. Tova, I appreciate your care in saying what the apple planting has—and hasn't—shown."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-2-0",
+                  "x": 13.16,
+                  "y": 18.71
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-2-0",
+                  "quantity": 10
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 24
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 1,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.temperature",
+                "comparison": "lt",
+                "value": 33
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 45
+          },
+          "interrupts": [],
+          "notes": [
+            "The selected berry source visibly holds 17 units at tick 172; gathering remains contingent on its actual stock and reachability.",
+            "Use the resulting inventory record to select the next meal; do not assume a new stack identifier.",
+            "Music is an invitation, not evidence of improved mood or a listener's response."
+          ],
+          "preferences": [
+            "Keep food and energy reserves while allowing unhurried, optional company."
+          ],
+          "projects": [],
+          "views": {
+            "tova": "A neighbor whose careful distinction between planting an apple and demonstrating establishment I appreciate."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish my berry reserve, recover from the short walk and gathering, and leave room for quiet company rather than constant music.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "I'm taking a short walk to gather berries, then resting nearby. You're welcome to join me without helping or performing. Tova, I appreciate your care in saying what the apple planting has—and hasn't—shown."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-2-0",
+              "x": 13.16,
+              "y": 18.71
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-2-0",
+              "quantity": 10
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 24
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 1,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": 1,
+                  "beats": 1
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.temperature",
+            "comparison": "lt",
+            "value": 33
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": {
+        "path": "self.satiety",
+        "comparison": "lte",
+        "value": 45
+      },
+      "interrupts": [],
+      "notes": [
+        "The selected berry source visibly holds 17 units at tick 172; gathering remains contingent on its actual stock and reachability.",
+        "Use the resulting inventory record to select the next meal; do not assume a new stack identifier.",
+        "Music is an invitation, not evidence of improved mood or a listener's response."
+      ],
+      "preferences": [
+        "Keep food and energy reserves while allowing unhurried, optional company."
+      ],
+      "projects": [],
+      "views": {
+        "tova": "A neighbor whose careful distinction between planting an apple and demonstrating establishment I appreciate."
+      }
+    }
+  }
+}

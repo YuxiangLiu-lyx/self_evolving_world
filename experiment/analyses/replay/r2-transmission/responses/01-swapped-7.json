@@ -1,0 +1,437 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "01-swapped-7",
+  "unit": "name-red-thread",
+  "arm": "SWAPPED",
+  "replicate": 7,
+  "archive": "ex22",
+  "call": "ordinary-50",
+  "actor": "kai",
+  "tick": 20,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+  "editedPaths": [
+    "packet.memory.heard[4]",
+    "packet.observation.signs.records[0]"
+  ],
+  "turns": [
+    {
+      "ledger": 416,
+      "startedAt": "2026-12-03T11:32:00.249Z",
+      "elapsedMs": 23719,
+      "requestSha256": "c50b09e3b18df2b30a745189e31bc8a86b4fbb1f80c5828581d6c35d9f78ddbd",
+      "requestBytes": 36233,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Learn to draw from observation, test the soil beside me, and make a small berry-plant sketch while keeping fed and rested.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"draw-from-observation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"test\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"surfaceRef\\\":\\\"ground\\\",\\\"method\\\":\\\"finger-groove\\\",\\\"x\\\":13.25,\\\"y\\\":18.0,\\\"extent\\\":0.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"draw\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"strokes\\\":[{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":-0.12},{\\\"x\\\":0,\\\"y\\\":0},{\\\"x\\\":0.02,\\\"y\\\":0.1}]},{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":0},{\\\"x\\\":-0.09,\\\"y\\\":0.05},{\\\"x\\\":-0.04,\\\"y\\\":0.08},{\\\"x\\\":0,\\\"y\\\":0}]},{\\\"points\\\":[{\\\"x\\\":0.02,\\\"y\\\":0.07},{\\\"x\\\":0.06,\\\"y\\\":0.1},{\\\"x\\\":0.09,\\\"y\\\":0.07},{\\\"x\\\":0.06,\\\"y\\\":0.04},{\\\"x\\\":0.02,\\\"y\\\":0.07}]}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":90},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":50}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol, your little soil drawing inspired me to try learning too. I like the idea of looking closely at a plant together, each noticing something different. Would anyone enjoy comparing sketches or observations?\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The drawing is an intended experiment, not a completed result. Use the surface test and actual strokes as evidence.\\\",\\\"Keep a modest food reserve and leave shared plants available to others.\\\"],\\\"preferences\\\":[\\\"Combine practical self-care with shared exploration rather than only repeating food and rest.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"berry-sketch\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What can I notice and depict about a nearby berry plant using simple soil grooves?\\\",\\\"evidence\\\":[\\\"Sol's visible completed drawing records five finger-groove strokes.\\\",\\\"The nearby berry plant is visible; the local ground is forest floor with no observed hazards.\\\"],\\\"uncertainty\\\":\\\"I have not learned the drawing interface or tested my chosen patch yet.\\\",\\\"goal\\\":\\\"Make a small observed sketch and invite others to compare what they notice.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Personal learning, a successful surface test, and performed strokes.\\\",\\\"next\\\":\\\"Learn drawing, test the nearby soil, then trace three simple strokes if conditions permit.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"An opportunity for attentive exploration and companionship; no personal benefit has yet been measured.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_016d5edcc7e1ea49016b115330c6d487d29ea865597e7cc323",
+      "usage": {
+        "inputTokens": 8781,
+        "outputTokens": 955
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "b9b7d578b89d4cdff0ca1668f557313878f09c25dff16409698f09ba0456645f",
+      "bodyBytes": 285313,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Learn to draw from observation, test the soil beside me, and make a small berry-plant sketch while keeping fed and rested.",
+          "steps": [
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "draw-from-observation"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "draw-from-observation",
+                "args": {
+                  "mode": "test",
+                  "subjectRef": "commons-berry-2-0",
+                  "surfaceRef": "ground",
+                  "method": "finger-groove",
+                  "x": 13.25,
+                  "y": 18,
+                  "extent": 0.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "draw-from-observation",
+                "args": {
+                  "mode": "draw",
+                  "subjectRef": "commons-berry-2-0",
+                  "strokes": [
+                    {
+                      "points": [
+                        {
+                          "x": 0,
+                          "y": -0.12
+                        },
+                        {
+                          "x": 0,
+                          "y": 0
+                        },
+                        {
+                          "x": 0.02,
+                          "y": 0.1
+                        }
+                      ]
+                    },
+                    {
+                      "points": [
+                        {
+                          "x": 0,
+                          "y": 0
+                        },
+                        {
+                          "x": -0.09,
+                          "y": 0.05
+                        },
+                        {
+                          "x": -0.04,
+                          "y": 0.08
+                        },
+                        {
+                          "x": 0,
+                          "y": 0
+                        }
+                      ]
+                    },
+                    {
+                      "points": [
+                        {
+                          "x": 0.02,
+                          "y": 0.07
+                        },
+                        {
+                          "x": 0.06,
+                          "y": 0.1
+                        },
+                        {
+                          "x": 0.09,
+                          "y": 0.07
+                        },
+                        {
+                          "x": 0.06,
+                          "y": 0.04
+                        },
+                        {
+                          "x": 0.02,
+                          "y": 0.07
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 90
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 50
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Sol, your little soil drawing inspired me to try learning too. I like the idea of looking closely at a plant together, each noticing something different. Would anyone enjoy comparing sketches or observations?"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The drawing is an intended experiment, not a completed result. Use the surface test and actual strokes as evidence.",
+            "Keep a modest food reserve and leave shared plants available to others."
+          ],
+          "preferences": [
+            "Combine practical self-care with shared exploration rather than only repeating food and rest."
+          ],
+          "projects": [
+            {
+              "id": "berry-sketch",
+              "status": "active",
+              "question": "What can I notice and depict about a nearby berry plant using simple soil grooves?",
+              "evidence": [
+                "Sol's visible completed drawing records five finger-groove strokes.",
+                "The nearby berry plant is visible; the local ground is forest floor with no observed hazards."
+              ],
+              "uncertainty": "I have not learned the drawing interface or tested my chosen patch yet.",
+              "goal": "Make a small observed sketch and invite others to compare what they notice.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Personal learning, a successful surface test, and performed strokes.",
+              "next": "Learn drawing, test the nearby soil, then trace three simple strokes if conditions permit.",
+              "pauseReason": "",
+              "benefit": "An opportunity for attentive exploration and companionship; no personal benefit has yet been measured."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Learn to draw from observation, test the soil beside me, and make a small berry-plant sketch while keeping fed and rested.",
+      "steps": [
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "draw-from-observation"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "draw-from-observation",
+            "args": {
+              "mode": "test",
+              "subjectRef": "commons-berry-2-0",
+              "surfaceRef": "ground",
+              "method": "finger-groove",
+              "x": 13.25,
+              "y": 18,
+              "extent": 0.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "draw-from-observation",
+            "args": {
+              "mode": "draw",
+              "subjectRef": "commons-berry-2-0",
+              "strokes": [
+                {
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": -0.12
+                    },
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.02,
+                      "y": 0.1
+                    }
+                  ]
+                },
+                {
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": -0.09,
+                      "y": 0.05
+                    },
+                    {
+                      "x": -0.04,
+                      "y": 0.08
+                    },
+                    {
+                      "x": 0,
+                      "y": 0
+                    }
+                  ]
+                },
+                {
+                  "points": [
+                    {
+                      "x": 0.02,
+                      "y": 0.07
+                    },
+                    {
+                      "x": 0.06,
+                      "y": 0.1
+                    },
+                    {
+                      "x": 0.09,
+                      "y": 0.07
+                    },
+                    {
+                      "x": 0.06,
+                      "y": 0.04
+                    },
+                    {
+                      "x": 0.02,
+                      "y": 0.07
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 90
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 50
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Sol, your little soil drawing inspired me to try learning too. I like the idea of looking closely at a plant together, each noticing something different. Would anyone enjoy comparing sketches or observations?"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The drawing is an intended experiment, not a completed result. Use the surface test and actual strokes as evidence.",
+        "Keep a modest food reserve and leave shared plants available to others."
+      ],
+      "preferences": [
+        "Combine practical self-care with shared exploration rather than only repeating food and rest."
+      ],
+      "projects": [
+        {
+          "id": "berry-sketch",
+          "status": "active",
+          "question": "What can I notice and depict about a nearby berry plant using simple soil grooves?",
+          "evidence": [
+            "Sol's visible completed drawing records five finger-groove strokes.",
+            "The nearby berry plant is visible; the local ground is forest floor with no observed hazards."
+          ],
+          "uncertainty": "I have not learned the drawing interface or tested my chosen patch yet.",
+          "goal": "Make a small observed sketch and invite others to compare what they notice.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Personal learning, a successful surface test, and performed strokes.",
+          "next": "Learn drawing, test the nearby soil, then trace three simple strokes if conditions permit.",
+          "pauseReason": "",
+          "benefit": "An opportunity for attentive exploration and companionship; no personal benefit has yet been measured."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

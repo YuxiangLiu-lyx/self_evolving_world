@@ -1,0 +1,300 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "04-old-1",
+  "unit": "4",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-83",
+  "actor": "wren",
+  "tick": 24,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 470,
+      "startedAt": "2026-12-03T11:53:28.492Z",
+      "elapsedMs": 21587,
+      "requestSha256": "eb5303aaebb305484f3ba31e809d2004e41751944ae7de75ee8b661800edf094",
+      "requestBytes": 38827,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Replenish my known-safe roots and ask Lin how we might verify another food without tasting an untested sample.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"message\\\",\\\"args\\\":{\\\"recipient\\\":\\\"lin\\\",\\\"text\\\":\\\"Have you verified any local food besides meadow roots, or found a way to check food safety without tasting it? I have one untested hazelnut and will stick to roots for now.\\\",\\\"urgency\\\":\\\"ordinary\\\",\\\"subject\\\":\\\"Evidence for safe local foods\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-4-1\\\",\\\"x\\\":10.63,\\\"y\\\":10.78}},\\\"repeat\\\":8,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":18}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":85}},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-root-4-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.root\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":6},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":16}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The commons root patch had stock 20 when seen at tick 15; its current stock is unknown.\\\",\\\"The casing contract describes opening and separating the nut, not testing its safety. Keep the sample uneaten.\\\"],\\\"preferences\\\":[\\\"Prefer direct evidence or a clearly described test over appearance or reassurance when judging food safety.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-foundations\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Which nearby foods can reliably support daily life?\\\",\\\"evidence\\\":[\\\"Personal root knowledge records nutrition 14 and toxicity 0; the tick-21 root meal delivered 14 nutrition.\\\",\\\"At tick 24 I own four roots and one hazelnut harvested at tick 23 from start-1-nuts.\\\",\\\"The published casing contract says separation leaves food value and any toxicity in the kernel; it does not test either.\\\"],\\\"uncertainty\\\":\\\"Hazelnut nutrition and toxicity remain unknown. No non-ingestive safety assessment has been confirmed.\\\",\\\"goal\\\":\\\"Maintain safe provisions and develop evidence about an additional food source.\\\",\\\"completedSteps\\\":[\\\"Collected one hazelnut without eating it.\\\",\\\"Requested a non-ingestive food assessment at tick 24 and reviewed the casing ability contract.\\\"],\\\"outputs\\\":[\\\"One uneaten hazelnut with a recorded source.\\\",\\\"A personal record of root nutrition and toxicity.\\\"],\\\"missing\\\":\\\"A credible food-safety finding with a stated method and conditions.\\\",\\\"next\\\":\\\"Check the remembered commons root patch and ask Lin for tested findings. Evaluate any reply by what was actually tested.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Roots have already provided measured nutrition; hazelnut safety remains unresolved.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0f791900511ae255016b1158392fac87d181f397c317e135de",
+      "usage": {
+        "inputTokens": 8874,
+        "outputTokens": 932
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "d50fb1e41e14d3e6569b180d9c9c0cb9a33a98fcda2497c51db3a5cc7b4b1a42",
+      "bodyBytes": 257819,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Replenish my known-safe roots and ask Lin how we might verify another food without tasting an untested sample.",
+          "steps": [
+            {
+              "action": {
+                "interface": "message",
+                "args": {
+                  "recipient": "lin",
+                  "text": "Have you verified any local food besides meadow roots, or found a way to check food safety without tasting it? I have one untested hazelnut and will stick to roots for now.",
+                  "urgency": "ordinary",
+                  "subject": "Evidence for safe local foods"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-root-4-1",
+                  "x": 10.63,
+                  "y": 10.78
+                }
+              },
+              "repeat": 8,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 18
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 85
+              }
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-root-4-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.inventory.root",
+                "comparison": "gte",
+                "value": 6
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 16
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The commons root patch had stock 20 when seen at tick 15; its current stock is unknown.",
+            "The casing contract describes opening and separating the nut, not testing its safety. Keep the sample uneaten."
+          ],
+          "preferences": [
+            "Prefer direct evidence or a clearly described test over appearance or reassurance when judging food safety."
+          ],
+          "projects": [
+            {
+              "id": "food-foundations",
+              "status": "active",
+              "question": "Which nearby foods can reliably support daily life?",
+              "evidence": [
+                "Personal root knowledge records nutrition 14 and toxicity 0; the tick-21 root meal delivered 14 nutrition.",
+                "At tick 24 I own four roots and one hazelnut harvested at tick 23 from start-1-nuts.",
+                "The published casing contract says separation leaves food value and any toxicity in the kernel; it does not test either."
+              ],
+              "uncertainty": "Hazelnut nutrition and toxicity remain unknown. No non-ingestive safety assessment has been confirmed.",
+              "goal": "Maintain safe provisions and develop evidence about an additional food source.",
+              "completedSteps": [
+                "Collected one hazelnut without eating it.",
+                "Requested a non-ingestive food assessment at tick 24 and reviewed the casing ability contract."
+              ],
+              "outputs": [
+                "One uneaten hazelnut with a recorded source.",
+                "A personal record of root nutrition and toxicity."
+              ],
+              "missing": "A credible food-safety finding with a stated method and conditions.",
+              "next": "Check the remembered commons root patch and ask Lin for tested findings. Evaluate any reply by what was actually tested.",
+              "pauseReason": "",
+              "benefit": "Roots have already provided measured nutrition; hazelnut safety remains unresolved."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Replenish my known-safe roots and ask Lin how we might verify another food without tasting an untested sample.",
+      "steps": [
+        {
+          "action": {
+            "interface": "message",
+            "args": {
+              "recipient": "lin",
+              "text": "Have you verified any local food besides meadow roots, or found a way to check food safety without tasting it? I have one untested hazelnut and will stick to roots for now.",
+              "urgency": "ordinary",
+              "subject": "Evidence for safe local foods"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-root-4-1",
+              "x": 10.63,
+              "y": 10.78
+            }
+          },
+          "repeat": 8,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 18
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 85
+          }
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-root-4-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.inventory.root",
+            "comparison": "gte",
+            "value": 6
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 16
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The commons root patch had stock 20 when seen at tick 15; its current stock is unknown.",
+        "The casing contract describes opening and separating the nut, not testing its safety. Keep the sample uneaten."
+      ],
+      "preferences": [
+        "Prefer direct evidence or a clearly described test over appearance or reassurance when judging food safety."
+      ],
+      "projects": [
+        {
+          "id": "food-foundations",
+          "status": "active",
+          "question": "Which nearby foods can reliably support daily life?",
+          "evidence": [
+            "Personal root knowledge records nutrition 14 and toxicity 0; the tick-21 root meal delivered 14 nutrition.",
+            "At tick 24 I own four roots and one hazelnut harvested at tick 23 from start-1-nuts.",
+            "The published casing contract says separation leaves food value and any toxicity in the kernel; it does not test either."
+          ],
+          "uncertainty": "Hazelnut nutrition and toxicity remain unknown. No non-ingestive safety assessment has been confirmed.",
+          "goal": "Maintain safe provisions and develop evidence about an additional food source.",
+          "completedSteps": [
+            "Collected one hazelnut without eating it.",
+            "Requested a non-ingestive food assessment at tick 24 and reviewed the casing ability contract."
+          ],
+          "outputs": [
+            "One uneaten hazelnut with a recorded source.",
+            "A personal record of root nutrition and toxicity."
+          ],
+          "missing": "A credible food-safety finding with a stated method and conditions.",
+          "next": "Check the remembered commons root patch and ask Lin for tested findings. Evaluate any reply by what was actually tested.",
+          "pauseReason": "",
+          "benefit": "Roots have already provided measured nutrition; hazelnut safety remains unresolved."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "06-ablated-4",
+  "unit": "melody-moss-mirrors-bram",
+  "arm": "ABLATED",
+  "replicate": 4,
+  "archive": "ex25",
+  "call": "ordinary-105",
+  "actor": "moss",
+  "tick": 172,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "093ddf3b85ef95721e06f0f2315d57f76a5ca3cf9aacddc295b985d3f68c6d42",
+  "editedPaths": [
+    "packet.memory.heard: 3 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 343,
+      "startedAt": "2026-12-03T11:06:09.849Z",
+      "elapsedMs": 23959,
+      "requestSha256": "94df1e6555d03ffeac04159d1a2b1e20e714d5beeda9854296f948ec03256713",
+      "requestBytes": 42092,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Keep a small berry reserve, rest in my neighbors' company, and offer a quiet musical reply without assuming anyone must join in.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Thank you for the planting update, Tova. I'll leave the planted apple undisturbed. Kai, I enjoyed hearing your humming. I'm happy to sit here together, with no need to fill every silence.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"vocal-music\\\",\\\"args\\\":{\\\"mode\\\":\\\"hum\\\",\\\"rounds\\\":3,\\\"phrase\\\":[{\\\"pitch\\\":0,\\\"beats\\\":2},{\\\"pitch\\\":-1,\\\"beats\\\":1},{\\\"pitch\\\":0,\\\"beats\\\":1},{\\\"pitch\\\":2,\\\"beats\\\":2},{\\\"pitch\\\":0,\\\"beats\\\":2}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":33}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-108-moss-1234\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry plant currently has three units; gathering must actually succeed before counting them as supplies.\\\",\\\"Keep the planted apple and hazelnut reserved for their trials. Humming offers company, not a guaranteed change in wellbeing.\\\"],\\\"preferences\\\":[\\\"Quiet, voluntary companionship with ample silence.\\\",\\\"Maintain food reserves without assuming untreated roots are safe.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0022604050fc2c0a016b114d226c6887d2bf5cb7e353f9bde9",
+      "usage": {
+        "inputTokens": 9755,
+        "outputTokens": 708
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "523a68eaff3092db8ae0c8572e18b86c1e70b6b78a076240fec398bcef64f7c5",
+      "bodyBytes": 181043,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Keep a small berry reserve, rest in my neighbors' company, and offer a quiet musical reply without assuming anyone must join in.",
+          "steps": [
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Thank you for the planting update, Tova. I'll leave the planted apple undisturbed. Kai, I enjoyed hearing your humming. I'm happy to sit here together, with no need to fill every silence."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "vocal-music",
+                "args": {
+                  "mode": "hum",
+                  "rounds": 3,
+                  "phrase": [
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": -1,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 1
+                    },
+                    {
+                      "pitch": 2,
+                      "beats": 2
+                    },
+                    {
+                      "pitch": 0,
+                      "beats": 2
+                    }
+                  ]
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.temperature",
+                "comparison": "lte",
+                "value": 33
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-108-moss-1234",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The nearby berry plant currently has three units; gathering must actually succeed before counting them as supplies.",
+            "Keep the planted apple and hazelnut reserved for their trials. Humming offers company, not a guaranteed change in wellbeing."
+          ],
+          "preferences": [
+            "Quiet, voluntary companionship with ample silence.",
+            "Maintain food reserves without assuming untreated roots are safe."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Keep a small berry reserve, rest in my neighbors' company, and offer a quiet musical reply without assuming anyone must join in.",
+      "steps": [
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Thank you for the planting update, Tova. I'll leave the planted apple undisturbed. Kai, I enjoyed hearing your humming. I'm happy to sit here together, with no need to fill every silence."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "vocal-music",
+            "args": {
+              "mode": "hum",
+              "rounds": 3,
+              "phrase": [
+                {
+                  "pitch": 0,
+                  "beats": 2
+                },
+                {
+                  "pitch": -1,
+                  "beats": 1
+                },
+                {
+                  "pitch": 0,
+                  "beats": 1
+                },
+                {
+                  "pitch": 2,
+                  "beats": 2
+                },
+                {
+                  "pitch": 0,
+                  "beats": 2
+                }
+              ]
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.temperature",
+            "comparison": "lte",
+            "value": 33
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-108-moss-1234",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The nearby berry plant currently has three units; gathering must actually succeed before counting them as supplies.",
+        "Keep the planted apple and hazelnut reserved for their trials. Humming offers company, not a guaranteed change in wellbeing."
+      ],
+      "preferences": [
+        "Quiet, voluntary companionship with ample silence.",
+        "Maintain food reserves without assuming untreated roots are safe."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

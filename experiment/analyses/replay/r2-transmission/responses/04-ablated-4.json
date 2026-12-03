@@ -1,0 +1,52 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "04-ablated-4",
+  "unit": "tale-lantern-bram",
+  "arm": "ABLATED",
+  "replicate": 4,
+  "archive": "ex25",
+  "call": "ordinary-143",
+  "actor": "bram",
+  "tick": 188,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "d386dced69d22acd6ea25050fd8738ebaa1c36309d91df0993bf8d358dd5ee46",
+  "editedPaths": [
+    "packet.memory.heard: 3 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 328,
+      "startedAt": "2026-12-03T11:00:40.101Z",
+      "elapsedMs": 24366,
+      "requestSha256": "e6f42d870610b6181bfa5b117a255309c9fe8605cc2b8edcc8c26f5419f41457",
+      "requestBytes": 32226,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Gather the last visibly available nearby hazelnut, share a small story, and leave quiet time around a known-safe meal before reassessing food and weather.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"x\\\":15.6,\\\"y\\\":14.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Moss, a little invented story: a traveler carried an empty cup to hear the rain. When asked what he had collected, he said, 'Enough of a pause to notice you.' I like leaving room for a quiet answer.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":30,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":54},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:hazelnut\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":25,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":54},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":33},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"My inventory is empty at tick 188; the nearby hazelnut plant visibly has one unit remaining.\\\",\\\"Hazelnuts have personally observed nutrition 18 and toxicity zero. Reassess food after this meal rather than repeat gathering from an exhausted source.\\\",\\\"The story is invented, offered in response to Moss's invitation without expecting a reply. Stop early if body temperature reaches 33.\\\"],\\\"preferences\\\":[\\\"Prefer calm pauses and voluntary conversation.\\\",\\\"Use observed safe food; do not assume unfamiliar plants are edible.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Stay healthy and safe, and make room for a calm life beyond basic maintenance, including quiet music and stories shared without demanding a response.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0a6f2629561d50cf016b114bd89ffc87d2b070180fa29059fb",
+      "usage": {
+        "inputTokens": 7496,
+        "outputTokens": 784
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "48c5449955995a4036988817a137ce15dac74944e95757254b1b42e001d626b0",
+      "bodyBytes": 189165,
+      "parsed": {
+        "status": "invalid",
+        "error": "arguments.target is required."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "arguments.target is required."
+  }
+}

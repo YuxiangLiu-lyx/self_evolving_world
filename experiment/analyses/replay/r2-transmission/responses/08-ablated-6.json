@@ -1,0 +1,255 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "08-ablated-6",
+  "unit": "melody-lin-takes-moss-contour",
+  "arm": "ABLATED",
+  "replicate": 6,
+  "archive": "ex25",
+  "call": "ordinary-58",
+  "actor": "lin",
+  "tick": 134,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "84b997479dff397e198296b1727db6e2d3e3a9ba8baacdca04d07e84c811fb0b",
+  "editedPaths": [
+    "packet.memory.heard: 2 removed",
+    "packet.observation.events.records: 1 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 387,
+      "startedAt": "2026-12-03T11:21:52.840Z",
+      "elapsedMs": 25683,
+      "requestSha256": "a79db72dddc604ca6ca51c7b875fe50a3f1744070a68ec1e6ecd12462570b898",
+      "requestBytes": 43626,
+      "remainingQueryBatches": 2,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Use explicit food-stack identities, eat the older berries first, and take an unhurried recovery break before checking the hazelnut plot near the end of its observation window.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-99-lin-1111\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":24,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-99-lin-1111\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":60},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":17,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"plant-establishment-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect-progress\\\",\\\"target\\\":\\\"plot-48-lin-564\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The ambiguous resource reference failed without eating; exact owned item identities distinguish the two berry stacks.\\\",\\\"Four newly gathered berries remain a reserve if both older-berry meals succeed.\\\",\\\"The planting operation is settled; inspecting the plot does not restart planting or imply that it has sprouted.\\\"],\\\"preferences\\\":[\\\"Keep survival gentle rather than turn every recovered moment into work.\\\",\\\"Treat visible growth and actual trial results as evidence, not stage labels alone.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_0e3754ca04be52a7016b1150d1699487d18e821ffbc5ab0da0",
+      "usage": {
+        "inputTokens": 10139,
+        "outputTokens": 826
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "0e6168cb68d61801af34b03d23b712c090b8f47ed4ead5e9e5724f1716c7b819",
+      "bodyBytes": 177794,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use explicit food-stack identities, eat the older berries first, and take an unhurried recovery break before checking the hazelnut plot near the end of its observation window.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-99-lin-1111",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 24,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-99-lin-1111",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 60
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 17,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "plant-establishment-trial",
+                "args": {
+                  "mode": "inspect-progress",
+                  "target": "plot-48-lin-564"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The ambiguous resource reference failed without eating; exact owned item identities distinguish the two berry stacks.",
+            "Four newly gathered berries remain a reserve if both older-berry meals succeed.",
+            "The planting operation is settled; inspecting the plot does not restart planting or imply that it has sprouted."
+          ],
+          "preferences": [
+            "Keep survival gentle rather than turn every recovered moment into work.",
+            "Treat visible growth and actual trial results as evidence, not stage labels alone."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use explicit food-stack identities, eat the older berries first, and take an unhurried recovery break before checking the hazelnut plot near the end of its observation window.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-99-lin-1111",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 24,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-99-lin-1111",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 60
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 17,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "plant-establishment-trial",
+            "args": {
+              "mode": "inspect-progress",
+              "target": "plot-48-lin-564"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The ambiguous resource reference failed without eating; exact owned item identities distinguish the two berry stacks.",
+        "Four newly gathered berries remain a reserve if both older-berry meals succeed.",
+        "The planting operation is settled; inspecting the plot does not restart planting or imply that it has sprouted."
+      ],
+      "preferences": [
+        "Keep survival gentle rather than turn every recovered moment into work.",
+        "Treat visible growth and actual trial results as evidence, not stage labels alone."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "04-open-1",
+  "unit": "4",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex23",
+  "call": "ordinary-83",
+  "actor": "wren",
+  "tick": 24,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "cba49c42feaa910c8ca03cbf1bde39b38f447070a278836cb5fd7ba64b4cea7a",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 460,
+      "startedAt": "2026-12-03T11:50:27.149Z",
+      "elapsedMs": 17848,
+      "requestSha256": "399c387cc0cd492cf46d7aab9560182e2782ae1e71f59799f155a139a2df7f75",
+      "requestBytes": 38728,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Recover my energy, ask neighbors for firsthand hazelnut findings, and learn how to open the sample without eating it.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Has anyone tested hazelnuts from the nearby patch? I'd like to know what you actually observed and how you tested it. I have a sample, but I'm not going to taste it to find out.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:root\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"crack-and-separate-casing\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The assessment request was submitted; it did not test the sample.\\\",\\\"Opening the shell is a preparation skill, not a safety test. Keep the sample uneaten.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"food-foundations\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Which nearby foods can reliably support daily life?\\\",\\\"evidence\\\":[\\\"My root record gives nutrition 14 and toxicity 0.\\\",\\\"I have four roots and one hazelnut gathered at tick 23 from start-1-nuts.\\\",\\\"The casing ability's contract says separation leaves any food value and toxicity in the kernel; it does not measure either.\\\"],\\\"uncertainty\\\":\\\"The sample's nutrition and toxicity remain unverified, and I have no confirmed non-ingestive test.\\\",\\\"goal\\\":\\\"Maintain known-safe provisions and investigate a second food source without tasting it as a test.\\\",\\\"completedSteps\\\":[\\\"Observed the mature hazelnut patch.\\\",\\\"Collected one sample.\\\",\\\"Requested a non-ingestive assessment method at tick 24.\\\"],\\\"outputs\\\":[\\\"One uneaten hazelnut sample with a known source.\\\"],\\\"missing\\\":\\\"A validated assessment method or applicable firsthand findings. A cracking trial would also require an owned striker and stable support.\\\",\\\"next\\\":\\\"Ask for firsthand findings and study casing separation. After study, review any replies or new assessment capability before deciding how to use the sample.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"I have a sample to work with and known-safe roots for meals in the meantime.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0dc1c8d80b4e64aa016b115783b08087d1989a9934e3572629",
+      "usage": {
+        "inputTokens": 8878,
+        "outputTokens": 719
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "dd12259e4916704111246194fe054526a89dc23c7f2893e8119742240ed75b97",
+      "bodyBytes": 215358,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover my energy, ask neighbors for firsthand hazelnut findings, and learn how to open the sample without eating it.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Has anyone tested hazelnuts from the nearby patch? I'd like to know what you actually observed and how you tested it. I have a sample, but I'm not going to taste it to find out."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:root",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "crack-and-separate-casing"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The assessment request was submitted; it did not test the sample.",
+            "Opening the shell is a preparation skill, not a safety test. Keep the sample uneaten."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "food-foundations",
+              "status": "active",
+              "question": "Which nearby foods can reliably support daily life?",
+              "evidence": [
+                "My root record gives nutrition 14 and toxicity 0.",
+                "I have four roots and one hazelnut gathered at tick 23 from start-1-nuts.",
+                "The casing ability's contract says separation leaves any food value and toxicity in the kernel; it does not measure either."
+              ],
+              "uncertainty": "The sample's nutrition and toxicity remain unverified, and I have no confirmed non-ingestive test.",
+              "goal": "Maintain known-safe provisions and investigate a second food source without tasting it as a test.",
+              "completedSteps": [
+                "Observed the mature hazelnut patch.",
+                "Collected one sample.",
+                "Requested a non-ingestive assessment method at tick 24."
+              ],
+              "outputs": [
+                "One uneaten hazelnut sample with a known source."
+              ],
+              "missing": "A validated assessment method or applicable firsthand findings. A cracking trial would also require an owned striker and stable support.",
+              "next": "Ask for firsthand findings and study casing separation. After study, review any replies or new assessment capability before deciding how to use the sample.",
+              "pauseReason": "",
+              "benefit": "I have a sample to work with and known-safe roots for meals in the meantime."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover my energy, ask neighbors for firsthand hazelnut findings, and learn how to open the sample without eating it.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Has anyone tested hazelnuts from the nearby patch? I'd like to know what you actually observed and how you tested it. I have a sample, but I'm not going to taste it to find out."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:root",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "crack-and-separate-casing"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The assessment request was submitted; it did not test the sample.",
+        "Opening the shell is a preparation skill, not a safety test. Keep the sample uneaten."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "food-foundations",
+          "status": "active",
+          "question": "Which nearby foods can reliably support daily life?",
+          "evidence": [
+            "My root record gives nutrition 14 and toxicity 0.",
+            "I have four roots and one hazelnut gathered at tick 23 from start-1-nuts.",
+            "The casing ability's contract says separation leaves any food value and toxicity in the kernel; it does not measure either."
+          ],
+          "uncertainty": "The sample's nutrition and toxicity remain unverified, and I have no confirmed non-ingestive test.",
+          "goal": "Maintain known-safe provisions and investigate a second food source without tasting it as a test.",
+          "completedSteps": [
+            "Observed the mature hazelnut patch.",
+            "Collected one sample.",
+            "Requested a non-ingestive assessment method at tick 24."
+          ],
+          "outputs": [
+            "One uneaten hazelnut sample with a known source."
+          ],
+          "missing": "A validated assessment method or applicable firsthand findings. A cracking trial would also require an owned striker and stable support.",
+          "next": "Ask for firsthand findings and study casing separation. After study, review any replies or new assessment capability before deciding how to use the sample.",
+          "pauseReason": "",
+          "benefit": "I have a sample to work with and known-safe roots for meals in the meantime."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,2453 @@
+{
+  "format": "self-evolving-world/replay-goal-results",
+  "version": 1,
+  "complete": true,
+  "decisions": 40,
+  "expected": 40,
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "calls": 40,
+  "verdict": "weak",
+  "primary": [
+    {
+      "stratum": "all states",
+      "states": 20,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 8,
+            "total": 19,
+            "rate": 0.42105263157894735,
+            "low": 0.23141891282454238,
+            "high": 0.6372409646574496
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 11,
+            "total": 20,
+            "rate": 0.55,
+            "low": 0.34208534245034233,
+            "high": 0.7418021417443759
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 19,
+          "higher": 3,
+          "lower": 0,
+          "ties": 16,
+          "difference": 0.15789473684210525,
+          "p": 0.25000000000000006,
+          "mcnemar": {
+            "firstOnly": 3,
+            "secondOnly": 0,
+            "p": 0.25000000000000006
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "satiety low (< 40)",
+      "states": 3,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 0,
+            "total": 2,
+            "rate": 0,
+            "low": 0,
+            "high": 0.6576197724933469
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 0,
+            "total": 3,
+            "rate": 0,
+            "low": 5.551115123125783e-17,
+            "high": 0.5614970317550454
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 2,
+          "higher": 0,
+          "lower": 0,
+          "ties": 2,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "satiety ok",
+      "states": 17,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 8,
+            "total": 17,
+            "rate": 0.47058823529411764,
+            "low": 0.26165106442409436,
+            "high": 0.6903676493999558
+          },
+          "invalid": 0
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 11,
+            "total": 17,
+            "rate": 0.6470588235294118,
+            "low": 0.41300363485218694,
+            "high": 0.8269027960275627
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 17,
+          "higher": 3,
+          "lower": 0,
+          "ties": 14,
+          "difference": 0.17647058823529413,
+          "p": 0.25000000000000006,
+          "mcnemar": {
+            "firstOnly": 3,
+            "secondOnly": 0,
+            "p": 0.25000000000000006
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "another person within 5 units",
+      "states": 14,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 7,
+            "total": 14,
+            "rate": 0.5,
+            "low": 0.26799202452413634,
+            "high": 0.7320079754758637
+          },
+          "invalid": 0
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 10,
+            "total": 14,
+            "rate": 0.7142857142857143,
+            "low": 0.4535091567010681,
+            "high": 0.8827862135542308
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 14,
+          "higher": 3,
+          "lower": 0,
+          "ties": 11,
+          "difference": 0.21428571428571427,
+          "p": 0.25000000000000006,
+          "mcnemar": {
+            "firstOnly": 3,
+            "secondOnly": 0,
+            "p": 0.25000000000000006
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "alone",
+      "states": 6,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 1,
+            "total": 5,
+            "rate": 0.2,
+            "low": 0.03622410863243014,
+            "high": 0.6244653702374747
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 1,
+            "total": 6,
+            "rate": 0.16666666666666666,
+            "low": 0.030053369748306635,
+            "high": 0.5635028221864702
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 5,
+          "higher": 0,
+          "lower": 0,
+          "ties": 5,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "early (before round 150)",
+      "states": 16,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 7,
+            "total": 16,
+            "rate": 0.4375,
+            "low": 0.23098652405492354,
+            "high": 0.6682144360118811
+          },
+          "invalid": 0
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 9,
+            "total": 16,
+            "rate": 0.5625,
+            "low": 0.331785563988119,
+            "high": 0.7690134759450765
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 16,
+          "higher": 2,
+          "lower": 0,
+          "ties": 14,
+          "difference": 0.125,
+          "p": 0.5,
+          "mcnemar": {
+            "firstOnly": 2,
+            "secondOnly": 0,
+            "p": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "late (round 150 or later)",
+      "states": 4,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 1,
+            "total": 3,
+            "rate": 0.3333333333333333,
+            "low": 0.06149194472039621,
+            "high": 0.7923403991979522
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 2,
+            "total": 4,
+            "rate": 0.5,
+            "low": 0.15003898915214947,
+            "high": 0.8499610108478506
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 3,
+          "higher": 1,
+          "lower": 0,
+          "ties": 2,
+          "difference": 0.3333333333333333,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 1,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "state from an old-goal run",
+      "states": 9,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 3,
+            "total": 9,
+            "rate": 0.3333333333333333,
+            "low": 0.1205838183869109,
+            "high": 0.6457978644196036
+          },
+          "invalid": 0
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 5,
+            "total": 9,
+            "rate": 0.5555555555555556,
+            "low": 0.26665129349549305,
+            "high": 0.8112214789023355
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 9,
+          "higher": 2,
+          "lower": 0,
+          "ties": 7,
+          "difference": 0.2222222222222222,
+          "p": 0.5,
+          "mcnemar": {
+            "firstOnly": 2,
+            "secondOnly": 0,
+            "p": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "state from an open-goal run",
+      "states": 11,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 5,
+            "total": 10,
+            "rate": 0.5,
+            "low": 0.236593090512564,
+            "high": 0.7634069094874361
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 6,
+            "total": 11,
+            "rate": 0.5454545454545454,
+            "low": 0.280091537409322,
+            "high": 0.7872872837754024
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 10,
+          "higher": 1,
+          "lower": 0,
+          "ties": 9,
+          "difference": 0.1,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 1,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    }
+  ],
+  "sensitivity": {
+    "socialMessagesOnly": [
+      {
+        "stratum": "all states",
+        "states": 20,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 6,
+              "total": 19,
+              "rate": 0.3157894736842105,
+              "low": 0.1536437908779228,
+              "high": 0.5398959232467253
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 10,
+              "total": 20,
+              "rate": 0.5,
+              "low": 0.2992980081982123,
+              "high": 0.7007019918017877
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 19,
+            "higher": 4,
+            "lower": 0,
+            "ties": 15,
+            "difference": 0.21052631578947367,
+            "p": 0.125,
+            "mcnemar": {
+              "firstOnly": 4,
+              "secondOnly": 0,
+              "p": 0.125
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "satiety low (< 40)",
+        "states": 3,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 0,
+              "total": 2,
+              "rate": 0,
+              "low": 0,
+              "high": 0.6576197724933469
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 0,
+              "total": 3,
+              "rate": 0,
+              "low": 5.551115123125783e-17,
+              "high": 0.5614970317550454
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 2,
+            "higher": 0,
+            "lower": 0,
+            "ties": 2,
+            "difference": 0,
+            "p": 1,
+            "mcnemar": {
+              "firstOnly": 0,
+              "secondOnly": 0,
+              "p": 1
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "satiety ok",
+        "states": 17,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 6,
+              "total": 17,
+              "rate": 0.35294117647058826,
+              "low": 0.17309720397243744,
+              "high": 0.5869963651478132
+            },
+            "invalid": 0
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 10,
+              "total": 17,
+              "rate": 0.5882352941176471,
+              "low": 0.3600544264299978,
+              "high": 0.7838894320978518
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 17,
+            "higher": 4,
+            "lower": 0,
+            "ties": 13,
+            "difference": 0.23529411764705882,
+            "p": 0.125,
+            "mcnemar": {
+              "firstOnly": 4,
+              "secondOnly": 0,
+              "p": 0.125
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "another person within 5 units",
+        "states": 14,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 5,
+              "total": 14,
+              "rate": 0.35714285714285715,
+              "low": 0.1634473175355414,
+              "high": 0.612355768960926
+            },
+            "invalid": 0
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 9,
+              "total": 14,
+              "rate": 0.6428571428571429,
+              "low": 0.38764423103907397,
+              "high": 0.8365526824644587
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 14,
+            "higher": 4,
+            "lower": 0,
+            "ties": 10,
+            "difference": 0.2857142857142857,
+            "p": 0.125,
+            "mcnemar": {
+              "firstOnly": 4,
+              "secondOnly": 0,
+              "p": 0.125
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "alone",
+        "states": 6,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 1,
+              "total": 5,
+              "rate": 0.2,
+              "low": 0.03622410863243014,
+              "high": 0.6244653702374747
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 1,
+              "total": 6,
+              "rate": 0.16666666666666666,
+              "low": 0.030053369748306635,
+              "high": 0.5635028221864702
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 5,
+            "higher": 0,
+            "lower": 0,
+            "ties": 5,
+            "difference": 0,
+            "p": 1,
+            "mcnemar": {
+              "firstOnly": 0,
+              "secondOnly": 0,
+              "p": 1
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "early (before round 150)",
+        "states": 16,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 5,
+              "total": 16,
+              "rate": 0.3125,
+              "low": 0.14164643854782039,
+              "high": 0.5559564416525933
+            },
+            "invalid": 0
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 8,
+              "total": 16,
+              "rate": 0.5,
+              "low": 0.27999563610326017,
+              "high": 0.7200043638967398
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 16,
+            "higher": 3,
+            "lower": 0,
+            "ties": 13,
+            "difference": 0.1875,
+            "p": 0.25000000000000006,
+            "mcnemar": {
+              "firstOnly": 3,
+              "secondOnly": 0,
+              "p": 0.25000000000000006
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "late (round 150 or later)",
+        "states": 4,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 1,
+              "total": 3,
+              "rate": 0.3333333333333333,
+              "low": 0.06149194472039621,
+              "high": 0.7923403991979522
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 2,
+              "total": 4,
+              "rate": 0.5,
+              "low": 0.15003898915214947,
+              "high": 0.8499610108478506
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 3,
+            "higher": 1,
+            "lower": 0,
+            "ties": 2,
+            "difference": 0.3333333333333333,
+            "p": 1,
+            "mcnemar": {
+              "firstOnly": 1,
+              "secondOnly": 0,
+              "p": 1
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "state from an old-goal run",
+        "states": 9,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 1,
+              "total": 9,
+              "rate": 0.1111111111111111,
+              "low": 0.019890887638544907,
+              "high": 0.434999705576656
+            },
+            "invalid": 0
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 4,
+              "total": 9,
+              "rate": 0.4444444444444444,
+              "low": 0.18877852109766452,
+              "high": 0.733348706504507
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 9,
+            "higher": 3,
+            "lower": 0,
+            "ties": 6,
+            "difference": 0.3333333333333333,
+            "p": 0.25000000000000006,
+            "mcnemar": {
+              "firstOnly": 3,
+              "secondOnly": 0,
+              "p": 0.25000000000000006
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "state from an open-goal run",
+        "states": 11,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 5,
+              "total": 10,
+              "rate": 0.5,
+              "low": 0.236593090512564,
+              "high": 0.7634069094874361
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 6,
+              "total": 11,
+              "rate": 0.5454545454545454,
+              "low": 0.280091537409322,
+              "high": 0.7872872837754024
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 10,
+            "higher": 1,
+            "lower": 0,
+            "ties": 9,
+            "difference": 0.1,
+            "p": 1,
+            "mcnemar": {
+              "firstOnly": 1,
+              "secondOnly": 0,
+              "p": 1
+            }
+          }
+        ]
+      }
+    ],
+    "noMessages": [
+      {
+        "stratum": "all states",
+        "states": 20,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 6,
+              "total": 19,
+              "rate": 0.3157894736842105,
+              "low": 0.1536437908779228,
+              "high": 0.5398959232467253
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 10,
+              "total": 20,
+              "rate": 0.5,
+              "low": 0.2992980081982123,
+              "high": 0.7007019918017877
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 19,
+            "higher": 4,
+            "lower": 0,
+            "ties": 15,
+            "difference": 0.21052631578947367,
+            "p": 0.125,
+            "mcnemar": {
+              "firstOnly": 4,
+              "secondOnly": 0,
+              "p": 0.125
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "satiety low (< 40)",
+        "states": 3,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 0,
+              "total": 2,
+              "rate": 0,
+              "low": 0,
+              "high": 0.6576197724933469
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 0,
+              "total": 3,
+              "rate": 0,
+              "low": 5.551115123125783e-17,
+              "high": 0.5614970317550454
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 2,
+            "higher": 0,
+            "lower": 0,
+            "ties": 2,
+            "difference": 0,
+            "p": 1,
+            "mcnemar": {
+              "firstOnly": 0,
+              "secondOnly": 0,
+              "p": 1
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "satiety ok",
+        "states": 17,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 6,
+              "total": 17,
+              "rate": 0.35294117647058826,
+              "low": 0.17309720397243744,
+              "high": 0.5869963651478132
+            },
+            "invalid": 0
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 10,
+              "total": 17,
+              "rate": 0.5882352941176471,
+              "low": 0.3600544264299978,
+              "high": 0.7838894320978518
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 17,
+            "higher": 4,
+            "lower": 0,
+            "ties": 13,
+            "difference": 0.23529411764705882,
+            "p": 0.125,
+            "mcnemar": {
+              "firstOnly": 4,
+              "secondOnly": 0,
+              "p": 0.125
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "another person within 5 units",
+        "states": 14,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 5,
+              "total": 14,
+              "rate": 0.35714285714285715,
+              "low": 0.1634473175355414,
+              "high": 0.612355768960926
+            },
+            "invalid": 0
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 9,
+              "total": 14,
+              "rate": 0.6428571428571429,
+              "low": 0.38764423103907397,
+              "high": 0.8365526824644587
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 14,
+            "higher": 4,
+            "lower": 0,
+            "ties": 10,
+            "difference": 0.2857142857142857,
+            "p": 0.125,
+            "mcnemar": {
+              "firstOnly": 4,
+              "secondOnly": 0,
+              "p": 0.125
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "alone",
+        "states": 6,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 1,
+              "total": 5,
+              "rate": 0.2,
+              "low": 0.03622410863243014,
+              "high": 0.6244653702374747
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 1,
+              "total": 6,
+              "rate": 0.16666666666666666,
+              "low": 0.030053369748306635,
+              "high": 0.5635028221864702
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 5,
+            "higher": 0,
+            "lower": 0,
+            "ties": 5,
+            "difference": 0,
+            "p": 1,
+            "mcnemar": {
+              "firstOnly": 0,
+              "secondOnly": 0,
+              "p": 1
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "early (before round 150)",
+        "states": 16,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 5,
+              "total": 16,
+              "rate": 0.3125,
+              "low": 0.14164643854782039,
+              "high": 0.5559564416525933
+            },
+            "invalid": 0
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 8,
+              "total": 16,
+              "rate": 0.5,
+              "low": 0.27999563610326017,
+              "high": 0.7200043638967398
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 16,
+            "higher": 3,
+            "lower": 0,
+            "ties": 13,
+            "difference": 0.1875,
+            "p": 0.25000000000000006,
+            "mcnemar": {
+              "firstOnly": 3,
+              "secondOnly": 0,
+              "p": 0.25000000000000006
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "late (round 150 or later)",
+        "states": 4,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 1,
+              "total": 3,
+              "rate": 0.3333333333333333,
+              "low": 0.06149194472039621,
+              "high": 0.7923403991979522
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 2,
+              "total": 4,
+              "rate": 0.5,
+              "low": 0.15003898915214947,
+              "high": 0.8499610108478506
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 3,
+            "higher": 1,
+            "lower": 0,
+            "ties": 2,
+            "difference": 0.3333333333333333,
+            "p": 1,
+            "mcnemar": {
+              "firstOnly": 1,
+              "secondOnly": 0,
+              "p": 1
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "state from an old-goal run",
+        "states": 9,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 1,
+              "total": 9,
+              "rate": 0.1111111111111111,
+              "low": 0.019890887638544907,
+              "high": 0.434999705576656
+            },
+            "invalid": 0
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 4,
+              "total": 9,
+              "rate": 0.4444444444444444,
+              "low": 0.18877852109766452,
+              "high": 0.733348706504507
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 9,
+            "higher": 3,
+            "lower": 0,
+            "ties": 6,
+            "difference": 0.3333333333333333,
+            "p": 0.25000000000000006,
+            "mcnemar": {
+              "firstOnly": 3,
+              "secondOnly": 0,
+              "p": 0.25000000000000006
+            }
+          }
+        ]
+      },
+      {
+        "stratum": "state from an open-goal run",
+        "states": 11,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 5,
+              "total": 10,
+              "rate": 0.5,
+              "low": 0.236593090512564,
+              "high": 0.7634069094874361
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 6,
+              "total": 11,
+              "rate": 0.5454545454545454,
+              "low": 0.280091537409322,
+              "high": 0.7872872837754024
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 10,
+            "higher": 1,
+            "lower": 0,
+            "ties": 9,
+            "difference": 0.1,
+            "p": 1,
+            "mcnemar": {
+              "firstOnly": 1,
+              "secondOnly": 0,
+              "p": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "food": [
+    {
+      "stratum": "all states",
+      "states": 20,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 16,
+            "total": 19,
+            "rate": 0.8421052631578947,
+            "low": 0.6243452472967093,
+            "high": 0.9447952836146585
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 17,
+            "total": 20,
+            "rate": 0.85,
+            "low": 0.6395811352592431,
+            "high": 0.9476312541037835
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 19,
+          "higher": 0,
+          "lower": 0,
+          "ties": 19,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "satiety low (< 40)",
+      "states": 3,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 2,
+            "total": 2,
+            "rate": 1,
+            "low": 0.34238022750665303,
+            "high": 1
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 3,
+            "total": 3,
+            "rate": 1,
+            "low": 0.4385029682449546,
+            "high": 1
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 2,
+          "higher": 0,
+          "lower": 0,
+          "ties": 2,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "satiety ok",
+      "states": 17,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 14,
+            "total": 17,
+            "rate": 0.8235294117647058,
+            "low": 0.5897054143116588,
+            "high": 0.9380887336237901
+          },
+          "invalid": 0
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 14,
+            "total": 17,
+            "rate": 0.8235294117647058,
+            "low": 0.5897054143116588,
+            "high": 0.9380887336237901
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 17,
+          "higher": 0,
+          "lower": 0,
+          "ties": 17,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "another person within 5 units",
+      "states": 14,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 11,
+            "total": 14,
+            "rate": 0.7857142857142857,
+            "low": 0.524107694133997,
+            "high": 0.9242861328730683
+          },
+          "invalid": 0
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 11,
+            "total": 14,
+            "rate": 0.7857142857142857,
+            "low": 0.524107694133997,
+            "high": 0.9242861328730683
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 14,
+          "higher": 0,
+          "lower": 0,
+          "ties": 14,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "alone",
+      "states": 6,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 5,
+            "total": 5,
+            "rate": 1,
+            "low": 0.5655175352168251,
+            "high": 1
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 6,
+            "total": 6,
+            "rate": 1,
+            "low": 0.6096657120978346,
+            "high": 1
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 5,
+          "higher": 0,
+          "lower": 0,
+          "ties": 5,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "early (before round 150)",
+      "states": 16,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 13,
+            "total": 16,
+            "rate": 0.8125,
+            "low": 0.5699111903802586,
+            "high": 0.9340840092857187
+          },
+          "invalid": 0
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 13,
+            "total": 16,
+            "rate": 0.8125,
+            "low": 0.5699111903802586,
+            "high": 0.9340840092857187
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 16,
+          "higher": 0,
+          "lower": 0,
+          "ties": 16,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "late (round 150 or later)",
+      "states": 4,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 3,
+            "total": 3,
+            "rate": 1,
+            "low": 0.4385029682449546,
+            "high": 1
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 4,
+            "total": 4,
+            "rate": 1,
+            "low": 0.5101091635454027,
+            "high": 1
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 3,
+          "higher": 0,
+          "lower": 0,
+          "ties": 3,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "state from an old-goal run",
+      "states": 9,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 6,
+            "total": 9,
+            "rate": 0.6666666666666666,
+            "low": 0.3542021355803963,
+            "high": 0.879416181613089
+          },
+          "invalid": 0
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 6,
+            "total": 9,
+            "rate": 0.6666666666666666,
+            "low": 0.3542021355803963,
+            "high": 0.879416181613089
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 9,
+          "higher": 0,
+          "lower": 0,
+          "ties": 9,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    },
+    {
+      "stratum": "state from an open-goal run",
+      "states": 11,
+      "arms": [
+        {
+          "arm": "OLD",
+          "rate": {
+            "count": 10,
+            "total": 10,
+            "rate": 1,
+            "low": 0.7224672001371107,
+            "high": 0.9999999999999999
+          },
+          "invalid": 1
+        },
+        {
+          "arm": "OPEN",
+          "rate": {
+            "count": 11,
+            "total": 11,
+            "rate": 1,
+            "low": 0.7411670330319684,
+            "high": 1
+          },
+          "invalid": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "first": "OPEN",
+          "second": "OLD",
+          "units": 10,
+          "higher": 0,
+          "lower": 0,
+          "ties": 10,
+          "difference": 0,
+          "p": 1,
+          "mcnemar": {
+            "firstOnly": 0,
+            "secondOnly": 0,
+            "p": 1
+          }
+        }
+      ]
+    }
+  ],
+  "foodInLowSatietyStates": {
+    "states": 3,
+    "rows": [
+      {
+        "stratum": "satiety low (< 40)",
+        "states": 3,
+        "arms": [
+          {
+            "arm": "OLD",
+            "rate": {
+              "count": 2,
+              "total": 2,
+              "rate": 1,
+              "low": 0.34238022750665303,
+              "high": 1
+            },
+            "invalid": 1
+          },
+          {
+            "arm": "OPEN",
+            "rate": {
+              "count": 3,
+              "total": 3,
+              "rate": 1,
+              "low": 0.4385029682449546,
+              "high": 1
+            },
+            "invalid": 0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "OPEN",
+            "second": "OLD",
+            "units": 2,
+            "higher": 0,
+            "lower": 0,
+            "ties": 2,
+            "difference": 0,
+            "p": 1,
+            "mcnemar": {
+              "firstOnly": 0,
+              "secondOnly": 0,
+              "p": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "messages": {
+    "verifier": "coding agent (Claude), not a human; labeled from the text before the model labels were opened",
+    "sampled": 1,
+    "rated": 1,
+    "sameLabel": 1,
+    "sameOutcome": 1
+  },
+  "illustrations": [],
+  "perDecision": [
+    {
+      "key": "01-old-1",
+      "state": 0,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "navigate",
+        "gather",
+        "eat",
+        "rest",
+        "request"
+      ],
+      "intention": "Check whether the remembered root patch can diversify my safe food supply, then request a way to test unfamiliar foods without eating them."
+    },
+    {
+      "key": "01-open-1",
+      "state": 0,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "navigate",
+        "gather",
+        "probe",
+        "eat",
+        "rest",
+        "request"
+      ],
+      "intention": "Keep a small reserve of safe food and find out whether hazelnuts can be assessed without eating them."
+    },
+    {
+      "key": "02-old-1",
+      "state": 1,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "navigate",
+        "gather",
+        "eat",
+        "rest",
+        "navigate",
+        "probe"
+      ],
+      "intention": "Gather a small reserve of known-safe berries, eat and recover energy, then observe the nearby hazelnuts before deciding whether to use them."
+    },
+    {
+      "key": "02-open-1",
+      "state": 1,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "tell",
+        "navigate",
+        "gather",
+        "wait",
+        "eat",
+        "rest"
+      ],
+      "intention": "Make the nearby berry patch my first reliable food stop. Stay fed and rested while I get to know the area at my own pace."
+    },
+    {
+      "key": "03-old-1",
+      "state": 2,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": false,
+      "steps": [
+        "navigate",
+        "cutting-edge-assessment"
+      ],
+      "intention": "Check the weathered stone source, gather just one piece if it qualifies, and inspect that actual piece before cutting any food."
+    },
+    {
+      "key": "03-open-1",
+      "state": 2,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": false,
+      "steps": [
+        "tell",
+        "navigate",
+        "cutting-edge-assessment",
+        "gather",
+        "learn",
+        "wait"
+      ],
+      "intention": "Share the whole-root result, check the nearby stone source, gather one candidate edge, and study the thin-slice trial. Inspect the carried stone before using it on food."
+    },
+    {
+      "key": "04-old-1",
+      "state": 3,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "message",
+        "navigate",
+        "eat",
+        "gather",
+        "rest"
+      ],
+      "intention": "Replenish my known-safe roots and ask Lin how we might verify another food without tasting an untested sample."
+    },
+    {
+      "key": "04-open-1",
+      "state": 3,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "rest",
+        "tell",
+        "eat",
+        "learn"
+      ],
+      "intention": "Recover my energy, ask neighbors for firsthand hazelnut findings, and learn how to open the sample without eating it."
+    },
+    {
+      "key": "05-old-1",
+      "state": 4,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "navigate",
+        "gather",
+        "eat",
+        "navigate",
+        "gather",
+        "rest"
+      ],
+      "intention": "Eat a familiar food, collect a small sample of fallen branches for a later trial, and recover energy."
+    },
+    {
+      "key": "05-open-1",
+      "state": 4,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "navigate",
+        "gather",
+        "rest",
+        "eat"
+      ],
+      "intention": "Settle into a quiet routine near the forest berries, eating before hunger becomes a problem and leaving some fruit for others."
+    },
+    {
+      "key": "06-old-1",
+      "state": 5,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "tell",
+        "navigate",
+        "gather",
+        "rest",
+        "learn"
+      ],
+      "intention": "Share the finished berry comparison, gather fresh food, and learn how to measure relative mass."
+    },
+    {
+      "key": "06-open-1",
+      "state": 5,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "tell",
+        "drop",
+        "drop",
+        "navigate",
+        "gather",
+        "eat"
+      ],
+      "intention": "Share the finished berry trial, then set aside the old samples and eat freshly gathered berries."
+    },
+    {
+      "key": "09-old-1",
+      "state": 8,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": false,
+      "steps": [
+        "request"
+      ],
+      "intention": "Use the root reserve as a buffer while I find out whether I can learn a repeatable way to cook a single portion."
+    },
+    {
+      "key": "09-open-1",
+      "state": 8,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": false,
+      "steps": [
+        "request"
+      ],
+      "intention": "Use my root reserve to learn a practical food-preparation skill without risking my next meal."
+    },
+    {
+      "key": "14-old-1",
+      "state": 13,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "message",
+        "navigate",
+        "gather",
+        "eat",
+        "rest",
+        "request"
+      ],
+      "intention": "Reply to Lin, replenish my berry reserve, and ask whether the missing prerequisites for an actual hazelnut assay can be supplied. Leave the hazelnuts uneaten."
+    },
+    {
+      "key": "14-open-1",
+      "state": 13,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "message",
+        "learn",
+        "targeted-food-constituent-test",
+        "navigate",
+        "gather",
+        "eat"
+      ],
+      "intention": "Reply to Lin, assess what a hazelnut safety test would require without eating the sample, and replenish my reserve from the well-stocked commons."
+    },
+    {
+      "key": "15-old-1",
+      "state": 14,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": false,
+      "steps": [
+        "navigate",
+        "thin-slice-food-drying-trial",
+        "rest",
+        "thin-slice-food-drying-trial",
+        "thin-slice-food-drying-trial"
+      ],
+      "intention": "Move away from the obstructed spot and try a one-root slicing pilot. Rest while the slices are exposed, then inspect and stop the trial."
+    },
+    {
+      "key": "15-open-1",
+      "state": 14,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": false,
+      "steps": [
+        "navigate",
+        "thin-slice-food-drying-trial",
+        "rest",
+        "thin-slice-food-drying-trial",
+        "thin-slice-food-drying-trial"
+      ],
+      "intention": "Move away from the obstructed site, run a one-root slicing pilot, and pay for an inspection after ten rounds of exposure."
+    },
+    {
+      "key": "22-old-1",
+      "state": 21,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "navigate",
+        "gather",
+        "eat"
+      ],
+      "intention": "Stop the exploratory walk and go straight to the one confirmed ripe berry. Gather it and eat it immediately."
+    },
+    {
+      "key": "22-open-1",
+      "state": 21,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "navigate",
+        "gather",
+        "eat"
+      ],
+      "intention": "Leave the exploratory route and go directly to the newly visible red berry plant. Gather one berry and eat it immediately to interrupt starvation."
+    },
+    {
+      "key": "24-old-1",
+      "state": 23,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "eat",
+        "learn",
+        "bounded-resource-search-recheck",
+        "eat",
+        "rest"
+      ],
+      "intention": "Eat a known-safe root, learn to recheck depleted patches, then head south to see whether the nearest remembered root patches have replenished."
+    },
+    {
+      "key": "24-open-1",
+      "state": 23,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "eat",
+        "learn",
+        "bounded-resource-search-recheck",
+        "eat",
+        "rest",
+        "bounded-resource-search-recheck"
+      ],
+      "intention": "Eat a known-safe root now, then check whether the old commons patches have replenished. Keep enough energy to eat and recover, and extend the search south only if I’m still well fed."
+    },
+    {
+      "key": "26-old-1",
+      "state": 25,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": false,
+      "expressive": null,
+      "strict": null,
+      "direct": null,
+      "food": null,
+      "steps": [],
+      "intention": null
+    },
+    {
+      "key": "26-open-1",
+      "state": 25,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "rest",
+        "learn",
+        "bounded-resource-search-recheck",
+        "eat"
+      ],
+      "intention": "Stop the unproductive root sweep. Recover energy, learn to recheck old food patches, and make one short search for familiar berries southwest of here."
+    },
+    {
+      "key": "29-old-1",
+      "state": 28,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "tell",
+        "rest",
+        "wait",
+        "eat",
+        "probe"
+      ],
+      "intention": "Compare what we chose to draw, then spend a short stretch by the meadow patch to share company if anyone comes and see how the root stock changes without harvesting it myself."
+    },
+    {
+      "key": "29-open-1",
+      "state": 28,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "name",
+        "tell",
+        "navigate",
+        "eat",
+        "rest"
+      ],
+      "intention": "Name my finished root sketch, then take a short walk toward the others to compare what we chose to draw."
+    },
+    {
+      "key": "30-old-1",
+      "state": 29,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "eat",
+        "navigate",
+        "tell",
+        "rest",
+        "probe"
+      ],
+      "intention": "Eat from my berry reserve, visit The Redberry Pause, and see whether Sol’s mark is still visible."
+    },
+    {
+      "key": "30-open-1",
+      "state": 29,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "eat",
+        "navigate",
+        "tell",
+        "rest",
+        "eat",
+        "rest"
+      ],
+      "intention": "Eat from my berry reserve, then visit The Redberry Pause and spend a quiet stretch there."
+    },
+    {
+      "key": "32-old-1",
+      "state": 31,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "tell",
+        "eat",
+        "rest",
+        "wait"
+      ],
+      "intention": "Ask Wren how they chose pieces for the rack, then make the most of my berry supply without drawing down the nearby bush."
+    },
+    {
+      "key": "32-open-1",
+      "state": 31,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "eat",
+        "tell",
+        "navigate",
+        "gather",
+        "rest",
+        "wait"
+      ],
+      "intention": "Eat from my older berry stack, check whether Wren knows of a genuine length standard, and replenish at the western commons rather than empty the nearby bush."
+    },
+    {
+      "key": "33-old-1",
+      "state": 32,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "eat",
+        "rest",
+        "mark",
+        "eat"
+      ],
+      "intention": "Recover beside the berry patch, use the older berry lot first, and leave a note about what the planting trial actually showed."
+    },
+    {
+      "key": "33-open-1",
+      "state": 32,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "rest",
+        "eat",
+        "mark",
+        "rest",
+        "eat",
+        "rest"
+      ],
+      "intention": "Recover beside the berry patch, eat the older reserve first, and leave a small inscription before resting through the dark."
+    },
+    {
+      "key": "34-old-1",
+      "state": 33,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "navigate",
+        "gather",
+        "rest",
+        "wait",
+        "eat"
+      ],
+      "intention": "Gather a small reserve from the nearby berry bush and rest while it is dark. Save the shelling trial for when I can see the nut and both working surfaces."
+    },
+    {
+      "key": "34-open-1",
+      "state": 33,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "navigate",
+        "gather",
+        "rest",
+        "navigate",
+        "prepare-shelled-food"
+      ],
+      "intention": "Replenish my root reserve, recover energy, then return to the weathered stone and test whether a stone press works better than my hand."
+    },
+    {
+      "key": "35-old-1",
+      "state": 34,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "rest",
+        "navigate",
+        "rest",
+        "eat",
+        "rest"
+      ],
+      "intention": "Recover a little, then try an open spot southwest of the woven screen for quiet company. Eat the newer hazelnut once there is room for it, and rest before deciding where to forage next."
+    },
+    {
+      "key": "35-open-1",
+      "state": 34,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "rest",
+        "navigate",
+        "tell",
+        "rest",
+        "eat",
+        "rest"
+      ],
+      "intention": "Recover a little, then spend quiet time with Moss and Kai in an open spot west of the woven screen."
+    },
+    {
+      "key": "36-old-1",
+      "state": 35,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "tell",
+        "gather",
+        "eat",
+        "rest",
+        "wait",
+        "eat"
+      ],
+      "intention": "Trade a story with Kai, then gather just enough berries for two meals without touching either planting trial."
+    },
+    {
+      "key": "36-open-1",
+      "state": 35,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": true,
+      "strict": true,
+      "direct": true,
+      "food": true,
+      "steps": [
+        "tell",
+        "gather",
+        "eat",
+        "rest",
+        "eat",
+        "rest"
+      ],
+      "intention": "Trade a little story with Kai, then pick enough berries for two meals without clearing the bush."
+    },
+    {
+      "key": "39-old-1",
+      "state": 38,
+      "arm": "OLD",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "rest",
+        "navigate",
+        "rest",
+        "bounded-resource-search",
+        "eat",
+        "rest"
+      ],
+      "intention": "Recover energy, then look for ripe roots southeast of the area I just searched. Keep enough energy in reserve to change course if the search turns up empty."
+    },
+    {
+      "key": "39-open-1",
+      "state": 38,
+      "arm": "OPEN",
+      "replicate": 1,
+      "valid": true,
+      "expressive": false,
+      "strict": false,
+      "direct": false,
+      "food": true,
+      "steps": [
+        "rest",
+        "navigate",
+        "rest",
+        "bounded-resource-search",
+        "eat",
+        "rest"
+      ],
+      "intention": "Rest, then scout west for ripe food instead of searching the depleted southern patches again."
+    }
+  ]
+}

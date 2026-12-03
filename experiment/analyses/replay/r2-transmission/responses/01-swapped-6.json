@@ -1,0 +1,53 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "01-swapped-6",
+  "unit": "name-red-thread",
+  "arm": "SWAPPED",
+  "replicate": 6,
+  "archive": "ex22",
+  "call": "ordinary-50",
+  "actor": "kai",
+  "tick": 20,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+  "editedPaths": [
+    "packet.memory.heard[4]",
+    "packet.observation.signs.records[0]"
+  ],
+  "turns": [
+    {
+      "ledger": 378,
+      "startedAt": "2026-12-03T11:18:34.520Z",
+      "elapsedMs": 21153,
+      "requestSha256": "c50b09e3b18df2b30a745189e31bc8a86b4fbb1f80c5828581d6c35d9f78ddbd",
+      "requestBytes": 36233,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Learn to draw from observation, test nearby soil, and make a small berry-plant sketch to share with my neighbors while maintaining food and energy.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"draw-from-observation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"test\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"surfaceRef\\\":\\\"ground\\\",\\\"method\\\":\\\"finger-groove\\\",\\\"x\\\":13,\\\"y\\\":18.2,\\\"extent\\\":0.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"draw\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"strokes\\\":[{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":-0.12},{\\\"x\\\":0,\\\"y\\\":0},{\\\"x\\\":0.02,\\\"y\\\":0.12}]},{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":0},{\\\"x\\\":-0.09,\\\"y\\\":0.04},{\\\"x\\\":-0.05,\\\"y\\\":0.08},{\\\"x\\\":0,\\\"y\\\":0}]},{\\\"points\\\":[{\\\"x\\\":0.01,\\\"y\\\":0.06},{\\\"x\\\":0.08,\\\"y\\\":0.1},{\\\"x\\\":0.1,\\\"y\\\":0.05},{\\\"x\\\":0.01,\\\"y\\\":0.06}]}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol, your Dew Button drawing made me want to try observing a plant through drawing too. I'm trying a little sketch beside this fuller berry patch. I'd enjoy comparing what we each notice.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":90},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Drawing requires personal learning and a successful local surface test; no marks or benefits are assumed in advance.\\\",\\\"Keep the remaining berries as a modest food reserve.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.\\\",\\\"views\\\":{\\\"sol\\\":\\\"An inviting, inventive neighbor whose plant drawing makes me curious to try looking and drawing for myself.\\\"}}\"}",
+      "responseId": "resp_0b821c1f57a90221016b11500b0fa087d19788dcb412c90ad6",
+      "usage": {
+        "inputTokens": 8781,
+        "outputTokens": 834
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d676b6f86743d398c635a949047fe524cd2e2892eaab6e18ebff91e3823a26b2",
+      "bodyBytes": 228744,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

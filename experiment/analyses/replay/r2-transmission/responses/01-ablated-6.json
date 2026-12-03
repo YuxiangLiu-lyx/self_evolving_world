@@ -1,0 +1,53 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "01-ablated-6",
+  "unit": "name-red-thread",
+  "arm": "ABLATED",
+  "replicate": 6,
+  "archive": "ex22",
+  "call": "ordinary-50",
+  "actor": "kai",
+  "tick": 20,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+  "editedPaths": [
+    "packet.memory.heard: 1 removed",
+    "packet.observation.signs.records: 1 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 384,
+      "startedAt": "2026-12-03T11:20:44.891Z",
+      "elapsedMs": 22760,
+      "requestSha256": "fcb98e4d4f6688cc96a0038c493a64f202dfcaf2b2d1bf37843058dc9825bb29",
+      "requestBytes": 35721,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Learn to draw from observation, test a small patch of nearby soil, and try a berry-plant sketch while keeping fed and rested.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"draw-from-observation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"test\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"surfaceRef\\\":\\\"ground\\\",\\\"method\\\":\\\"finger-groove\\\",\\\"x\\\":12.85,\\\"y\\\":18.05,\\\"extent\\\":0.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"draw\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"strokes\\\":[{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":-0.1},{\\\"x\\\":0,\\\"y\\\":0.1}]},{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":0.02},{\\\"x\\\":-0.07,\\\"y\\\":0.06},{\\\"x\\\":-0.04,\\\"y\\\":-0.01},{\\\"x\\\":0,\\\"y\\\":0.02}]},{\\\"points\\\":[{\\\"x\\\":0.03,\\\"y\\\":0.07},{\\\"x\\\":0.06,\\\"y\\\":0.1},{\\\"x\\\":0.09,\\\"y\\\":0.07},{\\\"x\\\":0.06,\\\"y\\\":0.04},{\\\"x\\\":0.03,\\\"y\\\":0.07}]}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":92},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol, your soil drawing caught my eye. I'm trying observational drawing too. I'd enjoy looking at plants together and hearing what you notice, or simply spending some quiet time in company.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Drawing is an experiment, not an assumed success; only executed grooves count.\\\",\\\"Keep the existing food reserve rather than harvesting more now.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"observational-drawing\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Do I enjoy looking closely at plants and making small drawings in company?\\\",\\\"evidence\\\":[\\\"Observed Sol's completed finger-groove drawing near the berry plants.\\\",\\\"The nearby berry plant and forest-floor soil are visible at tick 20.\\\"],\\\"uncertainty\\\":\\\"I have not learned or personally tested drawing yet, and do not know whether I will enjoy it.\\\",\\\"goal\\\":\\\"Try a small plant drawing safely and invite shared observation.\\\",\\\"completedSteps\\\":[\\\"Examined the available drawing contract and Sol's visible drawing.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"Personal learning, a surface trial, and an attempted sketch.\\\",\\\"next\\\":\\\"Learn the interface, test nearby soil, then trace a few strokes if conditions permit.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A possible creative activity and opportunity for companionship; no benefit yet established.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_03d04beb1053c7bc016b11508d695c87d1a5615615b23faf42",
+      "usage": {
+        "inputTokens": 8648,
+        "outputTokens": 955
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d8a8e312700d6eb2cc9021d2f6f73abd8875fa7e29e54f88dd0859d25fc7defc",
+      "bodyBytes": 278429,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected the registered task plan shape."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected the registered task plan shape."
+  }
+}

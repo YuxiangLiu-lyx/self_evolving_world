@@ -1,0 +1,268 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "29-open-1",
+  "unit": "29",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex22",
+  "call": "ordinary-77",
+  "actor": "lin",
+  "tick": 34,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "24375f36ff7f2bb06e2cf02cd9e61448950398c918011b373f1fa6a440ffb3f2",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 477,
+      "startedAt": "2026-12-03T11:55:29.763Z",
+      "elapsedMs": 27247,
+      "requestSha256": "9b2e27b7722af8f4d820e551291a6ec428587643f4490dd0714ba8d2c9abebd7",
+      "requestBytes": 47111,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Name my finished root sketch, then take a short walk toward the others to compare what we chose to draw.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"name\\\",\\\"args\\\":{\\\"subject\\\":\\\"drawing-29-lin-371\\\",\\\"text\\\":\\\"Where the Root Forks\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Kai and Sol, I like the little closed shapes in your berry sketches. I left mine open where the root forks. I'll rest at the meadow edge near (15.6,17.35) if either of you feels like comparing notes.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.6,\\\"y\\\":17.35}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":30}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-17-lin-192\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":77}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Four subject strokes were visible when the drawing was completed; the test groove was separate.\\\",\\\"I have four roots before the walk. If hungry, use one from the older stack first.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"root-sketch\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"Can I make a small observational drawing of the meadow roots in nearby soil?\\\",\\\"evidence\\\":[\\\"At tick 29 the meadow patch at (17.8,16.65) retained a visible test groove.\\\",\\\"At tick 31 a direct look confirmed four visible subject strokes in drawing-29-lin-371.\\\"],\\\"uncertainty\\\":\\\"Likeness and durability are untested.\\\",\\\"goal\\\":\\\"Make a small drawing from direct observation using a tested soil patch.\\\",\\\"completedSteps\\\":[\\\"Learned to draw from observation.\\\",\\\"Tested the patch, traced four branching strokes while the roots were in view, and checked that the strokes were visible.\\\"],\\\"outputs\\\":[\\\"drawing-29-lin-371\\\"],\\\"missing\\\":\\\"\\\",\\\"next\\\":\\\"Compare choices with Sol and Kai if they are interested.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The meadow soil held a visible drawing without pigment or supplies.\\\"}],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"I like that Kai wants to compare what we noticed rather than make our drawings match.\\\",\\\"sol\\\":\\\"Sol makes me curious about how much a few lines can hold.\\\"}}\"\n}",
+      "responseId": "resp_054a67365738ec75016b1158b2f18087d2844fc66bdcf1348d",
+      "usage": {
+        "inputTokens": 11512,
+        "outputTokens": 995
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "105c185bf8f3b6a885612b756b57d7cc339855b977429601ab7ee82bd09c0aa6",
+      "bodyBytes": 231872,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Name my finished root sketch, then take a short walk toward the others to compare what we chose to draw.",
+          "steps": [
+            {
+              "action": {
+                "interface": "name",
+                "args": {
+                  "subject": "drawing-29-lin-371",
+                  "text": "Where the Root Forks"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Kai and Sol, I like the little closed shapes in your berry sketches. I left mine open where the root forks. I'll rest at the meadow edge near (15.6,17.35) if either of you feels like comparing notes."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.6,
+                  "y": 17.35
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 30
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-17-lin-192",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 77
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Four subject strokes were visible when the drawing was completed; the test groove was separate.",
+            "I have four roots before the walk. If hungry, use one from the older stack first."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "root-sketch",
+              "status": "completed",
+              "question": "Can I make a small observational drawing of the meadow roots in nearby soil?",
+              "evidence": [
+                "At tick 29 the meadow patch at (17.8,16.65) retained a visible test groove.",
+                "At tick 31 a direct look confirmed four visible subject strokes in drawing-29-lin-371."
+              ],
+              "uncertainty": "Likeness and durability are untested.",
+              "goal": "Make a small drawing from direct observation using a tested soil patch.",
+              "completedSteps": [
+                "Learned to draw from observation.",
+                "Tested the patch, traced four branching strokes while the roots were in view, and checked that the strokes were visible."
+              ],
+              "outputs": [
+                "drawing-29-lin-371"
+              ],
+              "missing": "",
+              "next": "Compare choices with Sol and Kai if they are interested.",
+              "pauseReason": "",
+              "benefit": "The meadow soil held a visible drawing without pigment or supplies."
+            }
+          ],
+          "views": {
+            "kai": "I like that Kai wants to compare what we noticed rather than make our drawings match.",
+            "sol": "Sol makes me curious about how much a few lines can hold."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Name my finished root sketch, then take a short walk toward the others to compare what we chose to draw.",
+      "steps": [
+        {
+          "action": {
+            "interface": "name",
+            "args": {
+              "subject": "drawing-29-lin-371",
+              "text": "Where the Root Forks"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Kai and Sol, I like the little closed shapes in your berry sketches. I left mine open where the root forks. I'll rest at the meadow edge near (15.6,17.35) if either of you feels like comparing notes."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.6,
+              "y": 17.35
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 30
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-17-lin-192",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 77
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Four subject strokes were visible when the drawing was completed; the test groove was separate.",
+        "I have four roots before the walk. If hungry, use one from the older stack first."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "root-sketch",
+          "status": "completed",
+          "question": "Can I make a small observational drawing of the meadow roots in nearby soil?",
+          "evidence": [
+            "At tick 29 the meadow patch at (17.8,16.65) retained a visible test groove.",
+            "At tick 31 a direct look confirmed four visible subject strokes in drawing-29-lin-371."
+          ],
+          "uncertainty": "Likeness and durability are untested.",
+          "goal": "Make a small drawing from direct observation using a tested soil patch.",
+          "completedSteps": [
+            "Learned to draw from observation.",
+            "Tested the patch, traced four branching strokes while the roots were in view, and checked that the strokes were visible."
+          ],
+          "outputs": [
+            "drawing-29-lin-371"
+          ],
+          "missing": "",
+          "next": "Compare choices with Sol and Kai if they are interested.",
+          "pauseReason": "",
+          "benefit": "The meadow soil held a visible drawing without pigment or supplies."
+        }
+      ],
+      "views": {
+        "kai": "I like that Kai wants to compare what we noticed rather than make our drawings match.",
+        "sol": "Sol makes me curious about how much a few lines can hold."
+      }
+    }
+  }
+}

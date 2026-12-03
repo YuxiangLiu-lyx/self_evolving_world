@@ -1,0 +1,312 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "14-old-1",
+  "unit": "14",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-103",
+  "actor": "kai",
+  "tick": 28,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "67e83fa77631abb5113306f439f75029dc1ef9cf18798f43f969da346c1f76ed",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 479,
+      "startedAt": "2026-12-03T11:56:19.940Z",
+      "elapsedMs": 29586,
+      "requestSha256": "1cd9910ced65a6c97e48861a492fdfae978ad54ca6034b24479dd95e90246ffb",
+      "requestBytes": 35238,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Reply to Lin, replenish my berry reserve, and ask whether the missing prerequisites for an actual hazelnut assay can be supplied. Leave the hazelnuts uneaten.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"message\\\",\\\"args\\\":{\\\"recipient\\\":\\\"lin\\\",\\\"text\\\":\\\"I haven't verified another food or preparation method. A light press on my hazelnut sample showed that it held the load, but that tells us nothing about edibility. I'll stick with berries and check whether an actual food test is feasible.\\\",\\\"urgency\\\":\\\"ordinary\\\",\\\"subject\\\":\\\"Food trial update\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"x\\\":17.4,\\\"y\\\":14.22}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-0-0\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":4}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item:item-8-kai-72\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":84}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Physical prerequisites for a validated hazelnut constituent assay\\\",\\\"function\\\":\\\"Review whether a real, matrix-validated total-aflatoxin measurement on an owned hazelnut sample can be supported, starting with access to the missing method and physical supplies rather than another assessment interface.\\\",\\\"conditions\\\":\\\"The existing targeted-food-constituent-test can assess prerequisites but cannot run. No validated method record, gram balance, preparation or extraction supplies, assay kit, controls, or reader are currently represented by its contract. Do not substitute a relative mass comparison or a material probe.\\\",\\\"inputs\\\":\\\"An owned, unspoiled hazelnut sample and a validated method with compatible equipment, reference controls, and consumables if these can be made available.\\\",\\\"costs\\\":\\\"Unknown until a validated method and actual supplies exist; declare required sample mass, consumables, and time before any run.\\\",\\\"effects\\\":\\\"Identify the first feasible prerequisite to make available, or explain why no physical test is feasible. Any eventual result must come from a controlled run and report its measurement limits. A result for one constituent in one sample does not establish general edibility.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Use the exact owned item ID for the hazelnut sample; no extra harvest is needed to resolve its identity.\\\",\\\"The wet trial did not run because no accessible local water was available. Do not repeat it here or treat it as dietary evidence.\\\",\\\"The nearby commons patch had 20 berries at tick 28; take only enough for a modest reserve.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"food-options\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What nearby foods can support a safe, varied routine?\\\",\\\"evidence\\\":[\\\"Personal berry knowledge records nutrition 8 and toxicity 0; the tick-25 meal supplied 16 satiety from two berries.\\\",\\\"The owned hazelnut held a light press at tick 27; the trial consumed 0.1 unit and measured only load response.\\\",\\\"The targeted constituent test contract permits an assessment but no physical run with current dependencies.\\\"],\\\"uncertainty\\\":\\\"Hazelnut nutrition, toxicity, preparation needs, and plant replenishment rates are still unknown.\\\",\\\"goal\\\":\\\"Maintain a modest reserve of verified food and establish evidence for another option without eating an unverified sample.\\\",\\\"completedSteps\\\":[\\\"Verified berries as a usable food and located a stocked commons patch.\\\",\\\"Resolved the hazelnut reference with its explicit item ID and tested its response to a light load.\\\"],\\\"outputs\\\":[\\\"Verified berry food record and a separate hazelnut load-response record.\\\"],\\\"missing\\\":\\\"An applicable validated method and physical test supplies, or another evidence-backed food option.\\\",\\\"next\\\":\\\"Restock berries and ask which assay prerequisite, if any, can be made available. If no real test is feasible, look for a different evidence-backed food option.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Known berry intake supports the current food routine; separating the press result from dietary evidence avoids an unsupported conclusion.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0dafaf1be00041b2016b1158e4a5f487d1be56422cf3752e38",
+      "usage": {
+        "inputTokens": 8014,
+        "outputTokens": 1279
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "c8de2ad9f1a9d06b17fe02796814a1b82fb35b6edfed7dfcaadb667bb3538416",
+      "bodyBytes": 351273,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Reply to Lin, replenish my berry reserve, and ask whether the missing prerequisites for an actual hazelnut assay can be supplied. Leave the hazelnuts uneaten.",
+          "steps": [
+            {
+              "action": {
+                "interface": "message",
+                "args": {
+                  "recipient": "lin",
+                  "text": "I haven't verified another food or preparation method. A light press on my hazelnut sample showed that it held the load, but that tells us nothing about edibility. I'll stick with berries and check whether an actual food test is feasible.",
+                  "urgency": "ordinary",
+                  "subject": "Food trial update"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-0-0",
+                  "x": 17.4,
+                  "y": 14.22
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-0-0",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "lt",
+                "value": 4
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item:item-8-kai-72",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 84
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Physical prerequisites for a validated hazelnut constituent assay",
+                  "function": "Review whether a real, matrix-validated total-aflatoxin measurement on an owned hazelnut sample can be supported, starting with access to the missing method and physical supplies rather than another assessment interface.",
+                  "conditions": "The existing targeted-food-constituent-test can assess prerequisites but cannot run. No validated method record, gram balance, preparation or extraction supplies, assay kit, controls, or reader are currently represented by its contract. Do not substitute a relative mass comparison or a material probe.",
+                  "inputs": "An owned, unspoiled hazelnut sample and a validated method with compatible equipment, reference controls, and consumables if these can be made available.",
+                  "costs": "Unknown until a validated method and actual supplies exist; declare required sample mass, consumables, and time before any run.",
+                  "effects": "Identify the first feasible prerequisite to make available, or explain why no physical test is feasible. Any eventual result must come from a controlled run and report its measurement limits. A result for one constituent in one sample does not establish general edibility."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Use the exact owned item ID for the hazelnut sample; no extra harvest is needed to resolve its identity.",
+            "The wet trial did not run because no accessible local water was available. Do not repeat it here or treat it as dietary evidence.",
+            "The nearby commons patch had 20 berries at tick 28; take only enough for a modest reserve."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "food-options",
+              "status": "active",
+              "question": "What nearby foods can support a safe, varied routine?",
+              "evidence": [
+                "Personal berry knowledge records nutrition 8 and toxicity 0; the tick-25 meal supplied 16 satiety from two berries.",
+                "The owned hazelnut held a light press at tick 27; the trial consumed 0.1 unit and measured only load response.",
+                "The targeted constituent test contract permits an assessment but no physical run with current dependencies."
+              ],
+              "uncertainty": "Hazelnut nutrition, toxicity, preparation needs, and plant replenishment rates are still unknown.",
+              "goal": "Maintain a modest reserve of verified food and establish evidence for another option without eating an unverified sample.",
+              "completedSteps": [
+                "Verified berries as a usable food and located a stocked commons patch.",
+                "Resolved the hazelnut reference with its explicit item ID and tested its response to a light load."
+              ],
+              "outputs": [
+                "Verified berry food record and a separate hazelnut load-response record."
+              ],
+              "missing": "An applicable validated method and physical test supplies, or another evidence-backed food option.",
+              "next": "Restock berries and ask which assay prerequisite, if any, can be made available. If no real test is feasible, look for a different evidence-backed food option.",
+              "pauseReason": "",
+              "benefit": "Known berry intake supports the current food routine; separating the press result from dietary evidence avoids an unsupported conclusion."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Reply to Lin, replenish my berry reserve, and ask whether the missing prerequisites for an actual hazelnut assay can be supplied. Leave the hazelnuts uneaten.",
+      "steps": [
+        {
+          "action": {
+            "interface": "message",
+            "args": {
+              "recipient": "lin",
+              "text": "I haven't verified another food or preparation method. A light press on my hazelnut sample showed that it held the load, but that tells us nothing about edibility. I'll stick with berries and check whether an actual food test is feasible.",
+              "urgency": "ordinary",
+              "subject": "Food trial update"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-0-0",
+              "x": 17.4,
+              "y": 14.22
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-0-0",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "lt",
+            "value": 4
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item:item-8-kai-72",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 84
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Physical prerequisites for a validated hazelnut constituent assay",
+              "function": "Review whether a real, matrix-validated total-aflatoxin measurement on an owned hazelnut sample can be supported, starting with access to the missing method and physical supplies rather than another assessment interface.",
+              "conditions": "The existing targeted-food-constituent-test can assess prerequisites but cannot run. No validated method record, gram balance, preparation or extraction supplies, assay kit, controls, or reader are currently represented by its contract. Do not substitute a relative mass comparison or a material probe.",
+              "inputs": "An owned, unspoiled hazelnut sample and a validated method with compatible equipment, reference controls, and consumables if these can be made available.",
+              "costs": "Unknown until a validated method and actual supplies exist; declare required sample mass, consumables, and time before any run.",
+              "effects": "Identify the first feasible prerequisite to make available, or explain why no physical test is feasible. Any eventual result must come from a controlled run and report its measurement limits. A result for one constituent in one sample does not establish general edibility."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Use the exact owned item ID for the hazelnut sample; no extra harvest is needed to resolve its identity.",
+        "The wet trial did not run because no accessible local water was available. Do not repeat it here or treat it as dietary evidence.",
+        "The nearby commons patch had 20 berries at tick 28; take only enough for a modest reserve."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "food-options",
+          "status": "active",
+          "question": "What nearby foods can support a safe, varied routine?",
+          "evidence": [
+            "Personal berry knowledge records nutrition 8 and toxicity 0; the tick-25 meal supplied 16 satiety from two berries.",
+            "The owned hazelnut held a light press at tick 27; the trial consumed 0.1 unit and measured only load response.",
+            "The targeted constituent test contract permits an assessment but no physical run with current dependencies."
+          ],
+          "uncertainty": "Hazelnut nutrition, toxicity, preparation needs, and plant replenishment rates are still unknown.",
+          "goal": "Maintain a modest reserve of verified food and establish evidence for another option without eating an unverified sample.",
+          "completedSteps": [
+            "Verified berries as a usable food and located a stocked commons patch.",
+            "Resolved the hazelnut reference with its explicit item ID and tested its response to a light load."
+          ],
+          "outputs": [
+            "Verified berry food record and a separate hazelnut load-response record."
+          ],
+          "missing": "An applicable validated method and physical test supplies, or another evidence-backed food option.",
+          "next": "Restock berries and ask which assay prerequisite, if any, can be made available. If no real test is feasible, look for a different evidence-backed food option.",
+          "pauseReason": "",
+          "benefit": "Known berry intake supports the current food routine; separating the press result from dietary evidence avoids an unsupported conclusion."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

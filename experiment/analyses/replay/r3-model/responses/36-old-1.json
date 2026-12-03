@@ -1,0 +1,274 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "36-old-1",
+  "unit": "36",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-117",
+  "actor": "moss",
+  "tick": 177,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "be3ef2447d42e7e1068da9830cc27876c6737d39c4440a7a0dc91a997766e310",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 448,
+      "startedAt": "2026-12-03T11:46:13.600Z",
+      "elapsedMs": 17626,
+      "requestSha256": "2dca9d3244d2d0bfe859016ac1572aa604ab8e2ab4ad849c94b055b9a4918373",
+      "requestBytes": 42260,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Trade a story with Kai, then gather just enough berries for two meals without touching either planting trial.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Kai, here's one in return. A traveler found a lantern burning by an empty bench. They sat down to keep it company. By dusk, three more travelers had come along, and nobody could agree who had welcomed whom.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-1-0\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":40},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":40}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":22,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":67},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":67}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}}],\\\"repeat\\\":1,\\\"until\\\":{\\\"path\\\":\\\"self.temperature\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":34},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Kai explicitly welcomed trading little stories. The nearby bush held four berries when observed; take only two. Gather fresh food rather than relying on the old roots.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_031eb2585019cc09016b11568643ac87d2a8b8c8d8ea7fc478",
+      "usage": {
+        "inputTokens": 9807,
+        "outputTokens": 699
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "644b5b79110f0065039d9a4cf266bd41f0f042933bbd5c6439ba2bff43a53133",
+      "bodyBytes": 174168,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Trade a story with Kai, then gather just enough berries for two meals without touching either planting trial.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Kai, here's one in return. A traveler found a lantern burning by an empty bench. They sat down to keep it company. By dusk, three more travelers had come along, and nobody could agree who had welcomed whom."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-1-0",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 40
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 40
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 22,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 67
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 67
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": {
+            "path": "self.temperature",
+            "comparison": "gte",
+            "value": 34
+          },
+          "interrupts": [],
+          "notes": [
+            "Kai explicitly welcomed trading little stories. The nearby bush held four berries when observed; take only two. Gather fresh food rather than relying on the old roots."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Trade a story with Kai, then gather just enough berries for two meals without touching either planting trial.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Kai, here's one in return. A traveler found a lantern burning by an empty bench. They sat down to keep it company. By dusk, three more travelers had come along, and nobody could agree who had welcomed whom."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-1-0",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 40
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 40
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 22,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 67
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 67
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": {
+        "path": "self.temperature",
+        "comparison": "gte",
+        "value": 34
+      },
+      "interrupts": [],
+      "notes": [
+        "Kai explicitly welcomed trading little stories. The nearby bush held four berries when observed; take only two. Gather fresh food rather than relying on the old roots."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

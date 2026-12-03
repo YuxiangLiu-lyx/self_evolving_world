@@ -1,0 +1,699 @@
+{
+  "format": "self-evolving-world/replay-transmission-results",
+  "version": 1,
+  "complete": true,
+  "decisions": 192,
+  "expected": 192,
+  "calls": 195,
+  "pooled": {
+    "cases": 8,
+    "original": {
+      "count": 33,
+      "total": 64,
+      "rate": 0.515625,
+      "low": 0.39581601478580125,
+      "high": 0.6336644833456737
+    },
+    "ablated": {
+      "count": 11,
+      "total": 64,
+      "rate": 0.171875,
+      "low": 0.09877742301244645,
+      "high": 0.282132116226582
+    },
+    "swappedOriginal": {
+      "count": 8,
+      "total": 64,
+      "rate": 0.125,
+      "low": 0.06472242663330453,
+      "high": 0.22774561821129946
+    },
+    "swappedReplacement": {
+      "count": 14,
+      "total": 64,
+      "rate": 0.21875,
+      "low": 0.13502319406719474,
+      "high": 0.3343278395662582
+    },
+    "difference": 0.34375,
+    "fisher": 0.00007359566252139234,
+    "byCase": {
+      "units": 8,
+      "higher": 5,
+      "lower": 0,
+      "ties": 3,
+      "difference": 0.34375,
+      "p": 0.0625
+    }
+  },
+  "cases": [
+    {
+      "id": "name-red-thread",
+      "title": "Kai takes up Sol’s name “The Red Thread”",
+      "arms": [
+        {
+          "arm": "ORIGINAL",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 1,
+            "total": 8,
+            "rate": 0.125,
+            "low": 0.02241749145005667,
+            "high": 0.4708881822128535
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 1,
+          "contour": 1,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 8
+        },
+        {
+          "arm": "ABLATED",
+          "asked": 8,
+          "invalid": 3,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 5
+        },
+        {
+          "arm": "SWAPPED",
+          "asked": 8,
+          "invalid": 2,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 4,
+            "total": 8,
+            "rate": 0.5,
+            "low": 0.21521606221387757,
+            "high": 0.7847839377861224
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 4,
+          "replacementContour": 4,
+          "any": 6
+        }
+      ],
+      "originalMinusAblated": 0.125,
+      "fisher": 0.9999999999999999,
+      "verdict": "uninformative"
+    },
+    {
+      "id": "name-berry-lantern",
+      "title": "Moss takes up Sol’s name “The Berry Lantern”",
+      "arms": [
+        {
+          "arm": "ORIGINAL",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 0
+        },
+        {
+          "arm": "ABLATED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 0
+        },
+        {
+          "arm": "SWAPPED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 0
+        }
+      ],
+      "originalMinusAblated": 0,
+      "fisher": 1,
+      "verdict": "uninformative"
+    },
+    {
+      "id": "tale-lantern-lin",
+      "title": "Lin continues Kai’s tale of the lantern",
+      "arms": [
+        {
+          "arm": "ORIGINAL",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 7,
+            "total": 8,
+            "rate": 0.875,
+            "low": 0.5291118177871464,
+            "high": 0.9775825085499433
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 7,
+          "contour": 7,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 8
+        },
+        {
+          "arm": "ABLATED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 4
+        },
+        {
+          "arm": "SWAPPED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 8
+        }
+      ],
+      "originalMinusAblated": 0.875,
+      "fisher": 0.0013986013986013975,
+      "verdict": "transmitted"
+    },
+    {
+      "id": "tale-lantern-bram",
+      "title": "The newcomer Bram continues the tale of the lantern and the traveler",
+      "arms": [
+        {
+          "arm": "ORIGINAL",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 8,
+            "total": 8,
+            "rate": 1,
+            "low": 0.6755924351161198,
+            "high": 1
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 8,
+          "contour": 8,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 8
+        },
+        {
+          "arm": "ABLATED",
+          "asked": 8,
+          "invalid": 2,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 6
+        },
+        {
+          "arm": "SWAPPED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 8,
+            "total": 8,
+            "rate": 1,
+            "low": 0.6755924351161198,
+            "high": 1
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 8,
+          "replacementContour": 8,
+          "any": 8
+        }
+      ],
+      "originalMinusAblated": 1,
+      "fisher": 0.00015540015540015545,
+      "verdict": "transmitted"
+    },
+    {
+      "id": "melody-bram-copies-lin",
+      "title": "Bram hums the phrase he heard from Lin",
+      "arms": [
+        {
+          "arm": "ORIGINAL",
+          "asked": 8,
+          "invalid": 1,
+          "original": {
+            "count": 7,
+            "total": 8,
+            "rate": 0.875,
+            "low": 0.5291118177871464,
+            "high": 0.9775825085499433
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 7,
+          "contour": 7,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 7
+        },
+        {
+          "arm": "ABLATED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 5,
+            "total": 8,
+            "rate": 0.625,
+            "low": 0.30574239460262737,
+            "high": 0.8631557141764026
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 5,
+          "contour": 5,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 8
+        },
+        {
+          "arm": "SWAPPED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 7,
+            "total": 8,
+            "rate": 0.875,
+            "low": 0.5291118177871464,
+            "high": 0.9775825085499433
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 7,
+          "contour": 7,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 8
+        }
+      ],
+      "originalMinusAblated": 0.25,
+      "fisher": 0.5692307692307691,
+      "verdict": "transmitted"
+    },
+    {
+      "id": "melody-moss-mirrors-bram",
+      "title": "Moss hums the mirror of the phrase heard from Bram",
+      "arms": [
+        {
+          "arm": "ORIGINAL",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 8
+        },
+        {
+          "arm": "ABLATED",
+          "asked": 8,
+          "invalid": 1,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 6
+        },
+        {
+          "arm": "SWAPPED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 6
+        }
+      ],
+      "originalMinusAblated": 0,
+      "fisher": 1,
+      "verdict": "uninformative"
+    },
+    {
+      "id": "melody-bram-copies-moss",
+      "title": "Bram hums Moss’s mirrored phrase",
+      "arms": [
+        {
+          "arm": "ORIGINAL",
+          "asked": 8,
+          "invalid": 2,
+          "original": {
+            "count": 6,
+            "total": 8,
+            "rate": 0.75,
+            "low": 0.40927543031016883,
+            "high": 0.9285207872478909
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 6,
+          "contour": 6,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 6
+        },
+        {
+          "arm": "ABLATED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 6,
+            "total": 8,
+            "rate": 0.75,
+            "low": 0.40927543031016883,
+            "high": 0.9285207872478909
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 6,
+          "contour": 8,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 8
+        },
+        {
+          "arm": "SWAPPED",
+          "asked": 8,
+          "invalid": 1,
+          "original": {
+            "count": 1,
+            "total": 8,
+            "rate": 0.125,
+            "low": 0.02241749145005667,
+            "high": 0.4708881822128535
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 1,
+          "contour": 1,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 7
+        }
+      ],
+      "originalMinusAblated": 0,
+      "fisher": 0.9999999999999999,
+      "verdict": "fails"
+    },
+    {
+      "id": "melody-lin-takes-moss-contour",
+      "title": "Lin hums the contour heard from Moss in another rhythm",
+      "arms": [
+        {
+          "arm": "ORIGINAL",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 4,
+            "total": 8,
+            "rate": 0.5,
+            "low": 0.21521606221387757,
+            "high": 0.7847839377861224
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 1,
+          "contour": 4,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 8
+        },
+        {
+          "arm": "ABLATED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 0,
+          "replacementContour": 0,
+          "any": 6
+        },
+        {
+          "arm": "SWAPPED",
+          "asked": 8,
+          "invalid": 0,
+          "original": {
+            "count": 0,
+            "total": 8,
+            "rate": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "replacement": {
+            "count": 2,
+            "total": 8,
+            "rate": 0.25,
+            "low": 0.071479212752109,
+            "high": 0.5907245696898311
+          },
+          "exact": 0,
+          "contour": 0,
+          "replacementExact": 2,
+          "replacementContour": 2,
+          "any": 8
+        }
+      ],
+      "originalMinusAblated": 0.5,
+      "fisher": 0.07692307692307696,
+      "verdict": "transmitted"
+    }
+  ]
+}

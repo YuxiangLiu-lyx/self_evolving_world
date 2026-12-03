@@ -1,0 +1,266 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "32-open-1",
+  "unit": "32",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex24",
+  "call": "ordinary-110",
+  "actor": "kai",
+  "tick": 47,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 481,
+      "startedAt": "2026-12-03T11:57:11.624Z",
+      "elapsedMs": 17765,
+      "requestSha256": "be87b6f5d779f5465a5da58d0b2ec8ce10ab42f706e4d1fb97f68af809bba02c",
+      "requestBytes": 44905,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Eat from my older berry stack, check whether Wren knows of a genuine length standard, and replenish at the western commons rather than empty the nearby bush.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-24-kai-284\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":82}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Wren, did you come across a verified length standard while building your rack? I found a stiff branch, but it has no calibration. I'm leaving the nearby berries for others and checking the western commons.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-1\\\",\\\"x\\\":8.66,\\\"y\\\":14.19}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-3-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":20}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":76},\\\"guard\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":95}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The nearby berry bush had only two units at tick 47. The western patch was well stocked when last seen, but its current stock is unknown.\\\",\\\"Keep shelter work paused. A branch may be useful for comparing pieces, but it cannot establish a metric standard by itself.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_04df24d734646af1016b11591869b087d1b7e01a379c4c927f",
+      "usage": {
+        "inputTokens": 10165,
+        "outputTokens": 715
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "41390db6f07f2eaeac6ea0a802164c836a5cc4d527f1086dcfb20111955084f8",
+      "bodyBytes": 184257,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Eat from my older berry stack, check whether Wren knows of a genuine length standard, and replenish at the western commons rather than empty the nearby bush.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-24-kai-284",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 82
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Wren, did you come across a verified length standard while building your rack? I found a stiff branch, but it has no calibration. I'm leaving the nearby berries for others and checking the western commons."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-3-1",
+                  "x": 8.66,
+                  "y": 14.19
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-3-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 5
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gt",
+                "value": 20
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 76
+              },
+              "guard": {
+                "path": "self.health",
+                "comparison": "gte",
+                "value": 95
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The nearby berry bush had only two units at tick 47. The western patch was well stocked when last seen, but its current stock is unknown.",
+            "Keep shelter work paused. A branch may be useful for comparing pieces, but it cannot establish a metric standard by itself."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Eat from my older berry stack, check whether Wren knows of a genuine length standard, and replenish at the western commons rather than empty the nearby bush.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-24-kai-284",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 82
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Wren, did you come across a verified length standard while building your rack? I found a stiff branch, but it has no calibration. I'm leaving the nearby berries for others and checking the western commons."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-3-1",
+              "x": 8.66,
+              "y": 14.19
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-3-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 5
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gt",
+            "value": 20
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 76
+          },
+          "guard": {
+            "path": "self.health",
+            "comparison": "gte",
+            "value": 95
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The nearby berry bush had only two units at tick 47. The western patch was well stocked when last seen, but its current stock is unknown.",
+        "Keep shelter work paused. A branch may be useful for comparing pieces, but it cannot establish a metric standard by itself."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

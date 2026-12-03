@@ -1,0 +1,164 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "09-old-1",
+  "unit": "9",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-26",
+  "actor": "wren",
+  "tick": 9,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "ec8dae88561bc9f2dda31da760132fe995eb04314a510e10f7ac8b87ebaf28f4",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 455,
+      "startedAt": "2026-12-03T11:48:49.489Z",
+      "elapsedMs": 20952,
+      "requestSha256": "24cd21071590303024c30a4d6d67021321e430f2d48adb379b87804741dc4080",
+      "requestBytes": 26632,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Use the root reserve as a buffer while I find out whether I can learn a repeatable way to cook a single portion.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"request\\\",\\\"args\\\":{\\\"name\\\":\\\"Cook a single portion of meadow root\\\",\\\"function\\\":\\\"Prepare one owned meadow root as a cooked portion that I can identify and later compare with the raw root I already ate.\\\",\\\"conditions\\\":\\\"I have three meadow roots and have eaten one raw with no observed harm. A search for cooking returned no matching interface. I have not established a usable heat source or tools; review should identify any actual prerequisites rather than assume them.\\\",\\\"inputs\\\":\\\"One owned meadow root for the smallest trial, plus any heat source or tools established as necessary.\\\",\\\"costs\\\":\\\"Time, effort, and fuel requirements are unknown. Prefer a single-portion trial so the rest of the reserve stays untouched.\\\",\\\"effects\\\":\\\"If feasible, produce one distinguishable cooked portion and report what was consumed. Do not automatically eat it or assume cooking improves nutrition, taste, or keeping quality.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Keep the three carried roots in reserve during review. Leave the two visible roots in the meadow patch; its renewal rate is not yet known.\\\"],\\\"preferences\\\":[\\\"Prefer small, evidence-based trials that build reusable skills.\\\",\\\"Keep a known-food reserve before committing to extended work or travel.\\\"],\\\"projects\\\":[{\\\"id\\\":\\\"food-foundation\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How can I maintain a safe food reserve while learning useful local methods?\\\",\\\"evidence\\\":[\\\"The meadow-root patch showed stock 6 at tick 4 and stock 2 at tick 9 after I gathered four.\\\",\\\"The raw root eaten at tick 6 provided 14 nutrition; personal root knowledge records toxicity 0.\\\",\\\"At tick 9 I carry three roots and have recovered to 38.1 energy.\\\",\\\"The ability search for cook returned no matches.\\\"],\\\"uncertainty\\\":\\\"Patch renewal, reserve keeping quality, and the prerequisites and results of cooking remain unknown.\\\",\\\"goal\\\":\\\"Maintain a modest food reserve and test a repeatable preparation method if one is available.\\\",\\\"completedSteps\\\":[\\\"Observed the meadow patch, gathered four roots, ate one, and rested to the planned energy threshold.\\\"],\\\"outputs\\\":[\\\"Three roots in inventory at tick 9.\\\",\\\"A measured raw-root meal for comparison.\\\"],\\\"missing\\\":\\\"A reviewed cooking method and an actual cooked portion to test.\\\",\\\"next\\\":\\\"Request review of single-portion cooking, then decide whether the prerequisites are worth pursuing.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"One root provided 14 nutrition, and three remain available without another harvest.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0f57226fedf6d49e016b1157220cac87d298da1dbd194e482a",
+      "usage": {
+        "inputTokens": 6065,
+        "outputTokens": 760
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "0d8b79c9a4bfeb34a5253dddb2e629e31e1177bd46e23765438c5abbeaf8b1ad",
+      "bodyBytes": 223969,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Use the root reserve as a buffer while I find out whether I can learn a repeatable way to cook a single portion.",
+          "steps": [
+            {
+              "action": {
+                "interface": "request",
+                "args": {
+                  "name": "Cook a single portion of meadow root",
+                  "function": "Prepare one owned meadow root as a cooked portion that I can identify and later compare with the raw root I already ate.",
+                  "conditions": "I have three meadow roots and have eaten one raw with no observed harm. A search for cooking returned no matching interface. I have not established a usable heat source or tools; review should identify any actual prerequisites rather than assume them.",
+                  "inputs": "One owned meadow root for the smallest trial, plus any heat source or tools established as necessary.",
+                  "costs": "Time, effort, and fuel requirements are unknown. Prefer a single-portion trial so the rest of the reserve stays untouched.",
+                  "effects": "If feasible, produce one distinguishable cooked portion and report what was consumed. Do not automatically eat it or assume cooking improves nutrition, taste, or keeping quality."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Keep the three carried roots in reserve during review. Leave the two visible roots in the meadow patch; its renewal rate is not yet known."
+          ],
+          "preferences": [
+            "Prefer small, evidence-based trials that build reusable skills.",
+            "Keep a known-food reserve before committing to extended work or travel."
+          ],
+          "projects": [
+            {
+              "id": "food-foundation",
+              "status": "active",
+              "question": "How can I maintain a safe food reserve while learning useful local methods?",
+              "evidence": [
+                "The meadow-root patch showed stock 6 at tick 4 and stock 2 at tick 9 after I gathered four.",
+                "The raw root eaten at tick 6 provided 14 nutrition; personal root knowledge records toxicity 0.",
+                "At tick 9 I carry three roots and have recovered to 38.1 energy.",
+                "The ability search for cook returned no matches."
+              ],
+              "uncertainty": "Patch renewal, reserve keeping quality, and the prerequisites and results of cooking remain unknown.",
+              "goal": "Maintain a modest food reserve and test a repeatable preparation method if one is available.",
+              "completedSteps": [
+                "Observed the meadow patch, gathered four roots, ate one, and rested to the planned energy threshold."
+              ],
+              "outputs": [
+                "Three roots in inventory at tick 9.",
+                "A measured raw-root meal for comparison."
+              ],
+              "missing": "A reviewed cooking method and an actual cooked portion to test.",
+              "next": "Request review of single-portion cooking, then decide whether the prerequisites are worth pursuing.",
+              "pauseReason": "",
+              "benefit": "One root provided 14 nutrition, and three remain available without another harvest."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Use the root reserve as a buffer while I find out whether I can learn a repeatable way to cook a single portion.",
+      "steps": [
+        {
+          "action": {
+            "interface": "request",
+            "args": {
+              "name": "Cook a single portion of meadow root",
+              "function": "Prepare one owned meadow root as a cooked portion that I can identify and later compare with the raw root I already ate.",
+              "conditions": "I have three meadow roots and have eaten one raw with no observed harm. A search for cooking returned no matching interface. I have not established a usable heat source or tools; review should identify any actual prerequisites rather than assume them.",
+              "inputs": "One owned meadow root for the smallest trial, plus any heat source or tools established as necessary.",
+              "costs": "Time, effort, and fuel requirements are unknown. Prefer a single-portion trial so the rest of the reserve stays untouched.",
+              "effects": "If feasible, produce one distinguishable cooked portion and report what was consumed. Do not automatically eat it or assume cooking improves nutrition, taste, or keeping quality."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Keep the three carried roots in reserve during review. Leave the two visible roots in the meadow patch; its renewal rate is not yet known."
+      ],
+      "preferences": [
+        "Prefer small, evidence-based trials that build reusable skills.",
+        "Keep a known-food reserve before committing to extended work or travel."
+      ],
+      "projects": [
+        {
+          "id": "food-foundation",
+          "status": "active",
+          "question": "How can I maintain a safe food reserve while learning useful local methods?",
+          "evidence": [
+            "The meadow-root patch showed stock 6 at tick 4 and stock 2 at tick 9 after I gathered four.",
+            "The raw root eaten at tick 6 provided 14 nutrition; personal root knowledge records toxicity 0.",
+            "At tick 9 I carry three roots and have recovered to 38.1 energy.",
+            "The ability search for cook returned no matches."
+          ],
+          "uncertainty": "Patch renewal, reserve keeping quality, and the prerequisites and results of cooking remain unknown.",
+          "goal": "Maintain a modest food reserve and test a repeatable preparation method if one is available.",
+          "completedSteps": [
+            "Observed the meadow patch, gathered four roots, ate one, and rested to the planned energy threshold."
+          ],
+          "outputs": [
+            "Three roots in inventory at tick 9.",
+            "A measured raw-root meal for comparison."
+          ],
+          "missing": "A reviewed cooking method and an actual cooked portion to test.",
+          "next": "Request review of single-portion cooking, then decide whether the prerequisites are worth pursuing.",
+          "pauseReason": "",
+          "benefit": "One root provided 14 nutrition, and three remain available without another harvest."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format": "self-evolving-world/replay-message-check",
+  "version": 1,
+  "seed": 20261210,
+  "verifier": "coding agent (Claude), not a human; labeled from the text before the model labels were opened",
+  "entries": [
+    {
+      "id": "m003",
+      "text": "Evidence for safe local foods: Have you verified any local food besides meadow roots, or found a way to check food safety without tasting it? I have one untested hazelnut and will stick to roots for now.",
+      "label": "knowledge"
+    }
+  ]
+}

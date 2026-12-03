@@ -1,0 +1,156 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "02-original-5",
+  "unit": "name-berry-lantern",
+  "arm": "ORIGINAL",
+  "replicate": 5,
+  "archive": "ex18",
+  "call": "ordinary-35",
+  "actor": "moss",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 359,
+      "startedAt": "2026-12-03T11:12:01.726Z",
+      "elapsedMs": 13249,
+      "requestSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+      "requestBytes": 29384,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Follow through on my invitation to Kai by approaching the southwest fallen branches and observing them before deciding on any material trial.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"x\\\":12.2,\\\"y\\\":19.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Probe is now mastered. Observation, not an assumed property of branches, will determine the next useful trial.\\\",\\\"I have nine roots and 83.2 satiety; this short investigation leaves food in reserve.\\\",\\\"Kai has been invited, but their participation is not assumed.\\\"],\\\"preferences\\\":[\\\"Prefer safe, useful investigations that leave room for welcome company.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"sol\\\":\\\"A neighbor exploring planting who named the clearing the Berry Lantern. I like their care in distinguishing a trial from a promised result.\\\"}}\"}",
+      "responseId": "resp_097c2ce1a753e0d3016b114e82753c87d186e262a611034a85",
+      "usage": {
+        "inputTokens": 6719,
+        "outputTokens": 374
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "35a58ce92ef29ce95a6e6f22c72dd789903ca38dc28ae0983f05cb1065681a51",
+      "bodyBytes": 120132,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Follow through on my invitation to Kai by approaching the southwest fallen branches and observing them before deciding on any material trial.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "canopy-41",
+                  "x": 12.2,
+                  "y": 19.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "canopy-41",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Probe is now mastered. Observation, not an assumed property of branches, will determine the next useful trial.",
+            "I have nine roots and 83.2 satiety; this short investigation leaves food in reserve.",
+            "Kai has been invited, but their participation is not assumed."
+          ],
+          "preferences": [
+            "Prefer safe, useful investigations that leave room for welcome company."
+          ],
+          "projects": [],
+          "views": {
+            "sol": "A neighbor exploring planting who named the clearing the Berry Lantern. I like their care in distinguishing a trial from a promised result."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Follow through on my invitation to Kai by approaching the southwest fallen branches and observing them before deciding on any material trial.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "canopy-41",
+              "x": 12.2,
+              "y": 19.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "canopy-41",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Probe is now mastered. Observation, not an assumed property of branches, will determine the next useful trial.",
+        "I have nine roots and 83.2 satiety; this short investigation leaves food in reserve.",
+        "Kai has been invited, but their participation is not assumed."
+      ],
+      "preferences": [
+        "Prefer safe, useful investigations that leave room for welcome company."
+      ],
+      "projects": [],
+      "views": {
+        "sol": "A neighbor exploring planting who named the clearing the Berry Lantern. I like their care in distinguishing a trial from a promised result."
+      }
+    }
+  }
+}

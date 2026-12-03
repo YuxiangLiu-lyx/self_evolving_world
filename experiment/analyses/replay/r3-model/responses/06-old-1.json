@@ -1,0 +1,292 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "06-old-1",
+  "unit": "6",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-160",
+  "actor": "lin",
+  "tick": 68,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9739b6066b9c69d8ee35af45571097e56d4a834537af52f64403ee42003e99bc",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 463,
+      "startedAt": "2026-12-03T11:51:18.788Z",
+      "elapsedMs": 20923,
+      "requestSha256": "353f108c45ac7567a38a3407130ed19d702a6350a0a9d1131d254212b4055076",
+      "requestBytes": 52425,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Share the finished berry comparison, gather fresh food, and learn how to measure relative mass.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My 11-round berry trial: slices gained 9.389 model decay vs 13.623 for the carried whole control. Slices shrivelled; no rain. Form and handling differed. Mass and water unmeasured; ground contamination, safety and preservation unverified.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-5-1\\\",\\\"x\\\":17.37,\\\"y\\\":10.78}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-5-1\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":10}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"lever-mass-comparator\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Use an exact fresh stack ID for the next meal so the older trial berries are not selected by mistake.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"slice-drying\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"How does thin-sliced berry exposure compare with a carried same-stack control under current conditions?\\\",\\\"evidence\\\":[\\\"Trial manual-57-lin-684 stopped at tick 68 after 11 rounds. Model decay increased by 9.3893 in slices and 13.6231 in the carried whole control, a difference of -4.2338.\\\",\\\"Slices were visibly shrivelled, with no visible wetness or spoilage and zero rain rounds.\\\",\\\"The carried stone successfully cut the sample; the tool record reported no added wear.\\\"],\\\"uncertainty\\\":\\\"Form, placement and handling differed. Neither mass nor water was measured. Ground contamination, safety and preservation were not verified.\\\",\\\"goal\\\":\\\"Record a paired pilot without treating model decay as evidence that the food is safe.\\\",\\\"completedSteps\\\":[\\\"Learned the trial method, obtained a usable edge, ran the paired exposure, and stopped and recorded it.\\\"],\\\"outputs\\\":[\\\"item-57-lin-686:thin-slice-drying\\\"],\\\"missing\\\":\\\"No before-and-after mass readings or matched-placement comparison.\\\",\\\"next\\\":\\\"Use a new sample with a measured baseline in a follow-up rather than reusing the aged slices.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Recorded how the two samples differed in this run and identified what the comparison could not establish.\\\"},{\\\"id\\\":\\\"relative-mass\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I obtain repeatable relative-mass readings before and after berry exposure?\\\",\\\"evidence\\\":[\\\"The lever comparator contract specifies test and comparison readings in both directions.\\\",\\\"A carried stone, a nearby stone outcrop and a fallen-branch source are known; their suitability for a comparator has not been assessed.\\\"],\\\"uncertainty\\\":\\\"Whether the available materials will pass assessment and produce a narrow enough interval is unknown. Mass change alone cannot identify water loss.\\\",\\\"goal\\\":\\\"Develop a reusable method for measuring relative mass change without treating it as a food-safety test.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Personal mastery, assessed components and site, a passing repeatability test, and paired endpoints.\\\",\\\"next\\\":\\\"Study the method, then assess a branch beam, a firm fulcrum and a dry reference before assembling.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"No measurement benefit observed yet.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_04eabded2d911285016b1157b7c90887d284221480cf8960f9",
+      "usage": {
+        "inputTokens": 12166,
+        "outputTokens": 961
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "c1ef1e6e7ff86a3d02df6803bff076050be009069462346b9b9fd38f029b6c7b",
+      "bodyBytes": 295909,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share the finished berry comparison, gather fresh food, and learn how to measure relative mass.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My 11-round berry trial: slices gained 9.389 model decay vs 13.623 for the carried whole control. Slices shrivelled; no rain. Form and handling differed. Mass and water unmeasured; ground contamination, safety and preservation unverified."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-5-1",
+                  "x": 17.37,
+                  "y": 10.78
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-5-1",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 10
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "lever-mass-comparator"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 45
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Use an exact fresh stack ID for the next meal so the older trial berries are not selected by mistake."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "slice-drying",
+              "status": "completed",
+              "question": "How does thin-sliced berry exposure compare with a carried same-stack control under current conditions?",
+              "evidence": [
+                "Trial manual-57-lin-684 stopped at tick 68 after 11 rounds. Model decay increased by 9.3893 in slices and 13.6231 in the carried whole control, a difference of -4.2338.",
+                "Slices were visibly shrivelled, with no visible wetness or spoilage and zero rain rounds.",
+                "The carried stone successfully cut the sample; the tool record reported no added wear."
+              ],
+              "uncertainty": "Form, placement and handling differed. Neither mass nor water was measured. Ground contamination, safety and preservation were not verified.",
+              "goal": "Record a paired pilot without treating model decay as evidence that the food is safe.",
+              "completedSteps": [
+                "Learned the trial method, obtained a usable edge, ran the paired exposure, and stopped and recorded it."
+              ],
+              "outputs": [
+                "item-57-lin-686:thin-slice-drying"
+              ],
+              "missing": "No before-and-after mass readings or matched-placement comparison.",
+              "next": "Use a new sample with a measured baseline in a follow-up rather than reusing the aged slices.",
+              "pauseReason": "",
+              "benefit": "Recorded how the two samples differed in this run and identified what the comparison could not establish."
+            },
+            {
+              "id": "relative-mass",
+              "status": "active",
+              "question": "Can I obtain repeatable relative-mass readings before and after berry exposure?",
+              "evidence": [
+                "The lever comparator contract specifies test and comparison readings in both directions.",
+                "A carried stone, a nearby stone outcrop and a fallen-branch source are known; their suitability for a comparator has not been assessed."
+              ],
+              "uncertainty": "Whether the available materials will pass assessment and produce a narrow enough interval is unknown. Mass change alone cannot identify water loss.",
+              "goal": "Develop a reusable method for measuring relative mass change without treating it as a food-safety test.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Personal mastery, assessed components and site, a passing repeatability test, and paired endpoints.",
+              "next": "Study the method, then assess a branch beam, a firm fulcrum and a dry reference before assembling.",
+              "pauseReason": "",
+              "benefit": "No measurement benefit observed yet."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share the finished berry comparison, gather fresh food, and learn how to measure relative mass.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My 11-round berry trial: slices gained 9.389 model decay vs 13.623 for the carried whole control. Slices shrivelled; no rain. Form and handling differed. Mass and water unmeasured; ground contamination, safety and preservation unverified."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-5-1",
+              "x": 17.37,
+              "y": 10.78
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-5-1",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 10
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "lever-mass-comparator"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 45
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Use an exact fresh stack ID for the next meal so the older trial berries are not selected by mistake."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "slice-drying",
+          "status": "completed",
+          "question": "How does thin-sliced berry exposure compare with a carried same-stack control under current conditions?",
+          "evidence": [
+            "Trial manual-57-lin-684 stopped at tick 68 after 11 rounds. Model decay increased by 9.3893 in slices and 13.6231 in the carried whole control, a difference of -4.2338.",
+            "Slices were visibly shrivelled, with no visible wetness or spoilage and zero rain rounds.",
+            "The carried stone successfully cut the sample; the tool record reported no added wear."
+          ],
+          "uncertainty": "Form, placement and handling differed. Neither mass nor water was measured. Ground contamination, safety and preservation were not verified.",
+          "goal": "Record a paired pilot without treating model decay as evidence that the food is safe.",
+          "completedSteps": [
+            "Learned the trial method, obtained a usable edge, ran the paired exposure, and stopped and recorded it."
+          ],
+          "outputs": [
+            "item-57-lin-686:thin-slice-drying"
+          ],
+          "missing": "No before-and-after mass readings or matched-placement comparison.",
+          "next": "Use a new sample with a measured baseline in a follow-up rather than reusing the aged slices.",
+          "pauseReason": "",
+          "benefit": "Recorded how the two samples differed in this run and identified what the comparison could not establish."
+        },
+        {
+          "id": "relative-mass",
+          "status": "active",
+          "question": "Can I obtain repeatable relative-mass readings before and after berry exposure?",
+          "evidence": [
+            "The lever comparator contract specifies test and comparison readings in both directions.",
+            "A carried stone, a nearby stone outcrop and a fallen-branch source are known; their suitability for a comparator has not been assessed."
+          ],
+          "uncertainty": "Whether the available materials will pass assessment and produce a narrow enough interval is unknown. Mass change alone cannot identify water loss.",
+          "goal": "Develop a reusable method for measuring relative mass change without treating it as a food-safety test.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Personal mastery, assessed components and site, a passing repeatability test, and paired endpoints.",
+          "next": "Study the method, then assess a branch beam, a firm fulcrum and a dry reference before assembling.",
+          "pauseReason": "",
+          "benefit": "No measurement benefit observed yet."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

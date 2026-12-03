@@ -1,0 +1,266 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-swapped-3",
+  "unit": "tale-lantern-lin",
+  "arm": "SWAPPED",
+  "replicate": 3,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [
+    "packet.memory.heard[5]",
+    "packet.observation.events.records[3]",
+    "packet.observation.events.records[5]"
+  ],
+  "turns": [
+    {
+      "ledger": 298,
+      "startedAt": "2026-12-03T10:50:30.038Z",
+      "elapsedMs": 25663,
+      "requestSha256": "aa1245ac15d3deb323831ff49fb23fb3cb597410f6845ce414424c98cfae7623",
+      "requestBytes": 41541,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a story, replenish my safe-food reserve, rest, and return to the gathering near my plot.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"A small invented sequel: the seed asked for a timetable. 'I can offer a place, not a promise,' said the soil. I like company without deadlines. I'm going to gather more berries and rest, then come back.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"x\\\":10.13,\\\"y\\\":19.22}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":6},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":8}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.9,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The last berries were consumed; replenish rather than reuse the exhausted stack identifier.\\\",\\\"The plot inspection at tick 78 was inconclusive, with no sprout observed. Returning does not itself inspect it.\\\",\\\"Gathering depends on actual remaining stock; do not infer food safety for roots or hazelnuts.\\\"],\\\"preferences\\\":[\\\"Keep room for companionship and stories alongside practical self-care.\\\",\\\"Space cultivation checks rather than repeatedly inspecting unchanged ground.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"I enjoy their playful storytelling and their wish for company without pressure to prove useful.\\\"}}\"}",
+      "responseId": "resp_09fa486e9b8baa08016b114976915487d28fb24c6a9fb51e09",
+      "usage": {
+        "inputTokens": 9542,
+        "outputTokens": 781
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "76eb82bbfb908dde9df1dd764e54e839c748a09f6c94668988d321e44be6ec64",
+      "bodyBytes": 188355,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a story, replenish my safe-food reserve, rest, and return to the gathering near my plot.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "A small invented sequel: the seed asked for a timetable. 'I can offer a place, not a promise,' said the soil. I like company without deadlines. I'm going to gather more berries and rest, then come back."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "x": 10.13,
+                  "y": 19.22
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 6
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 8
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 75
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.9,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The last berries were consumed; replenish rather than reuse the exhausted stack identifier.",
+            "The plot inspection at tick 78 was inconclusive, with no sprout observed. Returning does not itself inspect it.",
+            "Gathering depends on actual remaining stock; do not infer food safety for roots or hazelnuts."
+          ],
+          "preferences": [
+            "Keep room for companionship and stories alongside practical self-care.",
+            "Space cultivation checks rather than repeatedly inspecting unchanged ground."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "I enjoy their playful storytelling and their wish for company without pressure to prove useful."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a story, replenish my safe-food reserve, rest, and return to the gathering near my plot.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "A small invented sequel: the seed asked for a timetable. 'I can offer a place, not a promise,' said the soil. I like company without deadlines. I'm going to gather more berries and rest, then come back."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-2-1",
+              "x": 10.13,
+              "y": 19.22
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-2-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 6
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 8
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 75
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.9,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The last berries were consumed; replenish rather than reuse the exhausted stack identifier.",
+        "The plot inspection at tick 78 was inconclusive, with no sprout observed. Returning does not itself inspect it.",
+        "Gathering depends on actual remaining stock; do not infer food safety for roots or hazelnuts."
+      ],
+      "preferences": [
+        "Keep room for companionship and stories alongside practical self-care.",
+        "Space cultivation checks rather than repeatedly inspecting unchanged ground."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "I enjoy their playful storytelling and their wish for company without pressure to prove useful."
+      }
+    }
+  }
+}

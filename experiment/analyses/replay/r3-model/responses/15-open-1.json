@@ -1,0 +1,212 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "15-open-1",
+  "unit": "15",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-134",
+  "actor": "wren",
+  "tick": 50,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "1e4eb3e55048da1f26206f25956ad81fdb461ec14b7b141b809d042a7fbad300",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 452,
+      "startedAt": "2026-12-03T11:47:35.595Z",
+      "elapsedMs": 19505,
+      "requestSha256": "4645d8cec311f53fda2697a0c16e9418a8cb9074258e823e596b520a244663d0",
+      "requestBytes": 42306,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Move away from the obstructed site, run a one-root slicing pilot, and pay for an inspection after ten rounds of exposure.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":12.3,\\\"y\\\":12.8}},\\\"repeat\\\":4,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"prepare\\\",\\\"inputStackId\\\":\\\"item-22-wren-250\\\",\\\"quantity\\\":1,\\\"controlQuantity\\\":0,\\\"toolId\\\":\\\"item-35-wren-416\\\",\\\"x\\\":12.3,\\\"y\\\":12.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":10,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"inspect\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"thin-slice-food-drying-trial\\\",\\\"args\\\":{\\\"mode\\\":\\\"stop\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The first site was rejected as obstructed; no resources were spent. The new site has not been checked.\\\",\\\"Keep the second root out of the trial. Do not eat the exposed slices or treat visible shrinkage as proof of preservation or safety.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_03529d0373116261016b1156d93a2087d2b54477dd4b909f4f",
+      "usage": {
+        "inputTokens": 9957,
+        "outputTokens": 706
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "9048a610d65100b63a951bdbdfe585722f38e06dd7393f632aa17c07f7682bf5",
+      "bodyBytes": 151493,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Move away from the obstructed site, run a one-root slicing pilot, and pay for an inspection after ten rounds of exposure.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 12.3,
+                  "y": 12.8
+                }
+              },
+              "repeat": 4,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "thin-slice-food-drying-trial",
+                "args": {
+                  "mode": "prepare",
+                  "inputStackId": "item-22-wren-250",
+                  "quantity": 1,
+                  "controlQuantity": 0,
+                  "toolId": "item-35-wren-416",
+                  "x": 12.3,
+                  "y": 12.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 10,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "thin-slice-food-drying-trial",
+                "args": {
+                  "mode": "inspect"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "thin-slice-food-drying-trial",
+                "args": {
+                  "mode": "stop"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The first site was rejected as obstructed; no resources were spent. The new site has not been checked.",
+            "Keep the second root out of the trial. Do not eat the exposed slices or treat visible shrinkage as proof of preservation or safety."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Move away from the obstructed site, run a one-root slicing pilot, and pay for an inspection after ten rounds of exposure.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 12.3,
+              "y": 12.8
+            }
+          },
+          "repeat": 4,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "thin-slice-food-drying-trial",
+            "args": {
+              "mode": "prepare",
+              "inputStackId": "item-22-wren-250",
+              "quantity": 1,
+              "controlQuantity": 0,
+              "toolId": "item-35-wren-416",
+              "x": 12.3,
+              "y": 12.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 10,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "thin-slice-food-drying-trial",
+            "args": {
+              "mode": "inspect"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "thin-slice-food-drying-trial",
+            "args": {
+              "mode": "stop"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The first site was rejected as obstructed; no resources were spent. The new site has not been checked.",
+        "Keep the second root out of the trial. Do not eat the exposed slices or treat visible shrinkage as proof of preservation or safety."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

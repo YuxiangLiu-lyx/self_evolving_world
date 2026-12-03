@@ -1,0 +1,150 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "02-original-7",
+  "unit": "name-berry-lantern",
+  "arm": "ORIGINAL",
+  "replicate": 7,
+  "archive": "ex18",
+  "call": "ordinary-35",
+  "actor": "moss",
+  "tick": 12,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 405,
+      "startedAt": "2026-12-03T11:27:52.561Z",
+      "elapsedMs": 11580,
+      "requestSha256": "72df5e37e46b1be0051f1485be4b8424f5219d48dbb8c88780d5b02b569fb2a9",
+      "requestBytes": 29384,
+      "remainingQueryBatches": 1,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Follow through on the proposed investigation with Kai: approach the southwest fallen branches and observe them before choosing any material experiment.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"x\\\":12.2,\\\"y\\\":19.2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":15}},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"canopy-41\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Kai has been invited, but their participation is not assumed.\\\",\\\"The observation result will determine whether a material trial is useful; do not infer properties from the branches' appearance.\\\"],\\\"preferences\\\":[\\\"Prefer low-cost shared investigations while retaining food and energy reserves.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"}",
+      "responseId": "resp_046afec9e15d7a27016b1152393f9c87d194c570454d77e108",
+      "usage": {
+        "inputTokens": 6719,
+        "outputTokens": 364
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "d270fa2fda25b154def572b2c5cf2bc3d1c6b83e506f4405579b70bba19f1a10",
+      "bodyBytes": 107372,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Follow through on the proposed investigation with Kai: approach the southwest fallen branches and observe them before choosing any material experiment.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "canopy-41",
+                  "x": 12.2,
+                  "y": 19.2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 15
+              }
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "canopy-41",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 5
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Kai has been invited, but their participation is not assumed.",
+            "The observation result will determine whether a material trial is useful; do not infer properties from the branches' appearance."
+          ],
+          "preferences": [
+            "Prefer low-cost shared investigations while retaining food and energy reserves."
+          ],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Follow through on the proposed investigation with Kai: approach the southwest fallen branches and observe them before choosing any material experiment.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "canopy-41",
+              "x": 12.2,
+              "y": 19.2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 15
+          }
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "canopy-41",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 5
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Kai has been invited, but their participation is not assumed.",
+        "The observation result will determine whether a material trial is useful; do not infer properties from the branches' appearance."
+      ],
+      "preferences": [
+        "Prefer low-cost shared investigations while retaining food and energy reserves."
+      ],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

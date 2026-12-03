@@ -1,0 +1,244 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "35-old-1",
+  "unit": "35",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex16",
+  "call": "ordinary-257",
+  "actor": "sol",
+  "tick": 181,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "af2cc489484491618b714873a9e5a06b917e48827ac973dab5a86f30181eb204",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 466,
+      "startedAt": "2026-12-03T11:52:12.921Z",
+      "elapsedMs": 13303,
+      "requestSha256": "44b06d1155fb7567788c9c2e9ed2d99af631a8719ff2ab89a088f563a580d6de",
+      "requestBytes": 46665,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Recover a little, then try an open spot southwest of the woven screen for quiet company. Eat the newer hazelnut once there is room for it, and rest before deciding where to forage next.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":38},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":14.55,\\\"y\\\":18.9}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":30}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":14,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":70},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":70}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-171-sol-1912\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":82}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":26,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":63},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":63}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The last approach resolved to a blocked point close to Kai. Try a separate coordinate rather than targeting the screen or assuming the path is clear.\\\",\\\"The screen has no roof; don't count on it for rain protection or better rest.\\\",\\\"The western hazelnut plant had 11 units at tick 181, a fallback when it's time to forage. Don't rely on the older carried lot.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_06a88f09a3a5dbf6016b1157ed70e087d2be0aaa67ab6fd121",
+      "usage": {
+        "inputTokens": 10971,
+        "outputTokens": 582
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "dc75ef17043158e2ecaab04b8d64844ddfb0e1341248d0ab35968c9e19d287e7",
+      "bodyBytes": 164723,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover a little, then try an open spot southwest of the woven screen for quiet company. Eat the newer hazelnut once there is room for it, and rest before deciding where to forage next.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 38
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 14.55,
+                  "y": 18.9
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 30
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 14,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 70
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 70
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-171-sol-1912",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 82
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 26,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 63
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 63
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The last approach resolved to a blocked point close to Kai. Try a separate coordinate rather than targeting the screen or assuming the path is clear.",
+            "The screen has no roof; don't count on it for rain protection or better rest.",
+            "The western hazelnut plant had 11 units at tick 181, a fallback when it's time to forage. Don't rely on the older carried lot."
+          ],
+          "preferences": [],
+          "projects": [],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover a little, then try an open spot southwest of the woven screen for quiet company. Eat the newer hazelnut once there is room for it, and rest before deciding where to forage next.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 38
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 14.55,
+              "y": 18.9
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 30
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 14,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 70
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 70
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-171-sol-1912",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 82
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 26,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 63
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 63
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The last approach resolved to a blocked point close to Kai. Try a separate coordinate rather than targeting the screen or assuming the path is clear.",
+        "The screen has no roof; don't count on it for rain protection or better rest.",
+        "The western hazelnut plant had 11 units at tick 181, a fallback when it's time to forage. Don't rely on the older carried lot."
+      ],
+      "preferences": [],
+      "projects": [],
+      "views": {}
+    }
+  }
+}

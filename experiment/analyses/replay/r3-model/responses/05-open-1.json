@@ -1,0 +1,226 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "05-open-1",
+  "unit": "5",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-18",
+  "actor": "ivo",
+  "tick": 0,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9db470e4f7c4a0e189914104a54bd4dceb3300dc52fe6a167589602bbe3ddf57",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 458,
+      "startedAt": "2026-12-03T11:49:46.338Z",
+      "elapsedMs": 18879,
+      "requestSha256": "a4ab4d14c84055544cafd185efac21267ae52a92703486bac69eb486c63b9c3c",
+      "requestBytes": 24832,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Settle into a quiet routine near the forest berries, eating before hunger becomes a problem and leaving some fruit for others.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"x\\\":14.2,\\\"y\\\":16.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":3},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":3}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":25,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":74},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":74}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":3}}],\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":100},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries and meadow roots are known safe foods. The forest berry patch was observed with 12 fruit; regrowth is not yet known.\\\"],\\\"preferences\\\":[\\\"A calm pace and small harvests.\\\"],\\\"projects\\\":[],\\\"cares\\\":\\\"Quiet days, enough to eat, and leaving room for others to gather nearby.\\\",\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0acbbf19bf81db0c016b11575ace2087d2b1cf91a489d6c51d",
+      "usage": {
+        "inputTokens": 5490,
+        "outputTokens": 723
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "11800493c94325143195e0ff35cfbfb9caaddf09c0b115b8e7acf72c335e2497",
+      "bodyBytes": 152435,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Settle into a quiet routine near the forest berries, eating before hunger becomes a problem and leaving some fruit for others.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "forest-berry-1",
+                  "x": 14.2,
+                  "y": 16.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 3
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "lt",
+                "value": 3
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 25,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 74
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 74
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 3
+              }
+            }
+          ],
+          "repeat": 2,
+          "until": {
+            "path": "self.health",
+            "comparison": "lt",
+            "value": 100
+          },
+          "interrupts": [],
+          "notes": [
+            "Berries and meadow roots are known safe foods. The forest berry patch was observed with 12 fruit; regrowth is not yet known."
+          ],
+          "preferences": [
+            "A calm pace and small harvests."
+          ],
+          "projects": [],
+          "cares": "Quiet days, enough to eat, and leaving room for others to gather nearby.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Settle into a quiet routine near the forest berries, eating before hunger becomes a problem and leaving some fruit for others.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "forest-berry-1",
+              "x": 14.2,
+              "y": 16.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 3
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "lt",
+            "value": 3
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 25,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 74
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 74
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 3
+          }
+        }
+      ],
+      "repeat": 2,
+      "until": {
+        "path": "self.health",
+        "comparison": "lt",
+        "value": 100
+      },
+      "interrupts": [],
+      "notes": [
+        "Berries and meadow roots are known safe foods. The forest berry patch was observed with 12 fruit; regrowth is not yet known."
+      ],
+      "preferences": [
+        "A calm pace and small harvests."
+      ],
+      "projects": [],
+      "cares": "Quiet days, enough to eat, and leaving room for others to gather nearby.",
+      "views": {}
+    }
+  }
+}

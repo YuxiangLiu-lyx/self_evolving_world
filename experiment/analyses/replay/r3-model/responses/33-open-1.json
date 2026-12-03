@@ -1,0 +1,272 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "33-open-1",
+  "unit": "33",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex25",
+  "call": "ordinary-7",
+  "actor": "sol",
+  "tick": 120,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "df2037876335edc1b28cad6fc9f58f5ac2410aaf6877f6ec9cc67a214dd3f985",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 465,
+      "startedAt": "2026-12-03T11:51:57.595Z",
+      "elapsedMs": 15241,
+      "requestSha256": "1caa16c4e18ef65a1dd8cb22fda2f672996cf00a921fb11f9b978c7e787ebc5d",
+      "requestBytes": 41724,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Recover beside the berry patch, eat the older reserve first, and leave a small inscription before resting through the dark.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-90-sol-1020\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"mark\\\",\\\"args\\\":{\\\"subject\\\":\\\"\\\",\\\"text\\\":\\\"Even in the dark, I know this bend by its berries.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":16,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"item-117-sol-1330\\\",\\\"quantity\\\":2}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":75},\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"berry-lantern\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can this berry-side clearing become a pleasant, dependable stopping place?\\\",\\\"evidence\\\":[\\\"Planting finished at tick 39.\\\",\\\"At tick 108 the plot was recorded dead, with no sprout or visible stock.\\\",\\\"At tick 120 the nearby wild berry bush had 14 units in stock, and a rest recovered about 4 energy.\\\"],\\\"uncertainty\\\":\\\"One failed planting does not establish why it died or whether a fresh unit would establish. Dry brushing has no demonstrated benefit.\\\",\\\"goal\\\":\\\"Keep safe provisions and make the Berry Lantern a place worth returning to.\\\",\\\"completedSteps\\\":[\\\"Named the clearing.\\\",\\\"Planted a berry and followed the plot until it was recorded dead.\\\",\\\"Replenished provisions from a wild bush.\\\"],\\\"outputs\\\":[\\\"A named stopping place and a documented failed planting.\\\"],\\\"missing\\\":\\\"Evidence that the clearing remains useful across different conditions.\\\",\\\"next\\\":\\\"Recover here for now; revisit the clearing in daylight without depending on another planting.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Wild berries have supplied food, and resting at the current patch restored energy.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0fe6ac85f0586453016b1157de502c87d193199338895a264e",
+      "usage": {
+        "inputTokens": 9285,
+        "outputTokens": 691
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "faf27580ef10e1f9dd4ca58641ee72cd85ddd0e6f05346dbf838b89ff7bdb329",
+      "bodyBytes": 205765,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Recover beside the berry patch, eat the older reserve first, and leave a small inscription before resting through the dark.",
+          "steps": [
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 6,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-90-sol-1020",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "mark",
+                "args": {
+                  "subject": "",
+                  "text": "Even in the dark, I know this bend by its berries."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 16,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 75
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "item-117-sol-1330",
+                  "quantity": 2
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 75
+              },
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "berry-lantern",
+              "status": "active",
+              "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+              "evidence": [
+                "Planting finished at tick 39.",
+                "At tick 108 the plot was recorded dead, with no sprout or visible stock.",
+                "At tick 120 the nearby wild berry bush had 14 units in stock, and a rest recovered about 4 energy."
+              ],
+              "uncertainty": "One failed planting does not establish why it died or whether a fresh unit would establish. Dry brushing has no demonstrated benefit.",
+              "goal": "Keep safe provisions and make the Berry Lantern a place worth returning to.",
+              "completedSteps": [
+                "Named the clearing.",
+                "Planted a berry and followed the plot until it was recorded dead.",
+                "Replenished provisions from a wild bush."
+              ],
+              "outputs": [
+                "A named stopping place and a documented failed planting."
+              ],
+              "missing": "Evidence that the clearing remains useful across different conditions.",
+              "next": "Recover here for now; revisit the clearing in daylight without depending on another planting.",
+              "pauseReason": "",
+              "benefit": "Wild berries have supplied food, and resting at the current patch restored energy."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Recover beside the berry patch, eat the older reserve first, and leave a small inscription before resting through the dark.",
+      "steps": [
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 6,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-90-sol-1020",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "mark",
+            "args": {
+              "subject": "",
+              "text": "Even in the dark, I know this bend by its berries."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 16,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 75
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "item-117-sol-1330",
+              "quantity": 2
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 75
+          },
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "berry-lantern",
+          "status": "active",
+          "question": "Can this berry-side clearing become a pleasant, dependable stopping place?",
+          "evidence": [
+            "Planting finished at tick 39.",
+            "At tick 108 the plot was recorded dead, with no sprout or visible stock.",
+            "At tick 120 the nearby wild berry bush had 14 units in stock, and a rest recovered about 4 energy."
+          ],
+          "uncertainty": "One failed planting does not establish why it died or whether a fresh unit would establish. Dry brushing has no demonstrated benefit.",
+          "goal": "Keep safe provisions and make the Berry Lantern a place worth returning to.",
+          "completedSteps": [
+            "Named the clearing.",
+            "Planted a berry and followed the plot until it was recorded dead.",
+            "Replenished provisions from a wild bush."
+          ],
+          "outputs": [
+            "A named stopping place and a documented failed planting."
+          ],
+          "missing": "Evidence that the clearing remains useful across different conditions.",
+          "next": "Recover here for now; revisit the clearing in daylight without depending on another planting.",
+          "pauseReason": "",
+          "benefit": "Wild berries have supplied food, and resting at the current patch restored energy."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

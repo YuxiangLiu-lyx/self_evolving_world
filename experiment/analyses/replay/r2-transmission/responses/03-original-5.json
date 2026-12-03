@@ -1,0 +1,244 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "03-original-5",
+  "unit": "tale-lantern-lin",
+  "arm": "ORIGINAL",
+  "replicate": 5,
+  "archive": "ex18",
+  "call": "ordinary-163",
+  "actor": "lin",
+  "tick": 79,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 361,
+      "startedAt": "2026-12-03T11:12:32.004Z",
+      "elapsedMs": 20695,
+      "requestSha256": "e835404c700fbe9bd2f91921b5e84dc6ad0916dcb390853e2ad178e79f0fb460",
+      "requestBytes": 41541,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Share a small story, then replenish known-safe berries and recover energy before returning to the hazelnut plot and company.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"An invented tale: a seed asked a lantern to hurry spring. 'I can keep you company,' said the lantern, 'but growing is yours.' I like a place with company and no demands. I'm going to gather more berries, then return.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"x\\\":10.13,\\\"y\\\":19.22}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-2-1\\\",\\\"quantity\\\":10}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":12,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":36},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":74}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"\\\",\\\"x\\\":15.9,\\\"y\\\":18.8}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"No berries remain in my current inventory. The destination berry source was previously observed with 20 units; its current stock is not guaranteed.\\\",\\\"Return to the previously occupied clear coordinate, not another person's coordinate. Inspect the plot on a later decision; planting and elapsed time do not establish success.\\\"],\\\"preferences\\\":[\\\"Keep a safe-food reserve and rest before exhaustion.\\\",\\\"Enjoy stories and company without making usefulness a condition of belonging.\\\"],\\\"projects\\\":[],\\\"cares\\\":null,\\\"views\\\":{\\\"kai\\\":\\\"I enjoy their gentle stories and their wish for company without demands; their caution about what food inspection can establish resonates with me.\\\"}}\"}",
+      "responseId": "resp_060a90b8a42d043a016b114ea0a3d087d18b721a439722527b",
+      "usage": {
+        "inputTokens": 9542,
+        "outputTokens": 660
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "731d9981ca38937f8ba978d9f037aba1fcefb4786bf39cacbc00952ec67ccaad",
+      "bodyBytes": 180279,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share a small story, then replenish known-safe berries and recover energy before returning to the hazelnut plot and company.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "An invented tale: a seed asked a lantern to hurry spring. 'I can keep you company,' said the lantern, 'but growing is yours.' I like a place with company and no demands. I'm going to gather more berries, then return."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "x": 10.13,
+                  "y": 19.22
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-2-1",
+                  "quantity": 10
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 12,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 36
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 74
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "",
+                  "x": 15.9,
+                  "y": 18.8
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "No berries remain in my current inventory. The destination berry source was previously observed with 20 units; its current stock is not guaranteed.",
+            "Return to the previously occupied clear coordinate, not another person's coordinate. Inspect the plot on a later decision; planting and elapsed time do not establish success."
+          ],
+          "preferences": [
+            "Keep a safe-food reserve and rest before exhaustion.",
+            "Enjoy stories and company without making usefulness a condition of belonging."
+          ],
+          "projects": [],
+          "views": {
+            "kai": "I enjoy their gentle stories and their wish for company without demands; their caution about what food inspection can establish resonates with me."
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share a small story, then replenish known-safe berries and recover energy before returning to the hazelnut plot and company.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "An invented tale: a seed asked a lantern to hurry spring. 'I can keep you company,' said the lantern, 'but growing is yours.' I like a place with company and no demands. I'm going to gather more berries, then return."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-2-1",
+              "x": 10.13,
+              "y": 19.22
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-2-1",
+              "quantity": 10
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 12,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 36
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 74
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "",
+              "x": 15.9,
+              "y": 18.8
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "No berries remain in my current inventory. The destination berry source was previously observed with 20 units; its current stock is not guaranteed.",
+        "Return to the previously occupied clear coordinate, not another person's coordinate. Inspect the plot on a later decision; planting and elapsed time do not establish success."
+      ],
+      "preferences": [
+        "Keep a safe-food reserve and rest before exhaustion.",
+        "Enjoy stories and company without making usefulness a condition of belonging."
+      ],
+      "projects": [],
+      "views": {
+        "kai": "I enjoy their gentle stories and their wish for company without demands; their caution about what food inspection can establish resonates with me."
+      }
+    }
+  }
+}

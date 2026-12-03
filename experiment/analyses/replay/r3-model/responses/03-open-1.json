@@ -1,0 +1,258 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "03-open-1",
+  "unit": "3",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-87",
+  "actor": "moss",
+  "tick": 31,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "02b64e68fd149c0485e1482ad40f6c5074ec9e9f46ba41584a1c9c01933813af",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 445,
+      "startedAt": "2026-12-03T11:44:51.627Z",
+      "elapsedMs": 18460,
+      "requestSha256": "fd90ec63b5b10861ea69ff34edca3f0661f5f595c101936e98843eb7f7426da4",
+      "requestBytes": 45466,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Share the whole-root result, check the nearby stone source, gather one candidate edge, and study the thin-slice trial. Inspect the carried stone before using it on food.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Lin, I saw the same pattern with roots: after nine dry rounds, the exposed root and carried control gained the same decay. I didn't measure water or contamination. I'm checking whether I can run a small sliced-root comparison.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"x\\\":11,\\\"y\\\":20.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"cutting-edge-assessment\\\",\\\"args\\\":{\\\"mode\\\":\\\"select\\\",\\\"sourceId\\\":\\\"start-2-stone\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"start-2-stone\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"thin-slice-food-drying-trial\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":4,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Source assessment predicts how a gathered unit would fare under the contact model. Inspect the actual carried unit before cutting.\\\",\\\"Keep the sliced sample separate from meals; shrinkage and decay readings do not establish food safety.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"thin-slice-feasibility\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?\\\",\\\"evidence\\\":[\\\"Mastered cutting-edge-assessment at tick 31. Its contract says an intact, unworn whole stone can pass the trial's contact rule without shaping.\\\",\\\"At tick 31 the weathered stone source had stock 7, and I had no carried stone or flint.\\\"],\\\"uncertainty\\\":\\\"The source and an actual carried edge have not yet been assessed. The trial cannot quantify water loss or verify preservation or safety.\\\",\\\"goal\\\":\\\"Compare one sliced root with a carried whole root from the same stack, if the edge and placement pass the trial's checks.\\\",\\\"completedSteps\\\":[\\\"Learned cutting-edge-assessment.\\\"],\\\"outputs\\\":[],\\\"missing\\\":\\\"Personally mastered thin-slice trial, an assessed carried edge, and a clear placement large enough for the slices.\\\",\\\"next\\\":\\\"Check the source, gather one stone and study the trial. Then inspect the carried stone and look for a clear placement.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A matched comparison could show how slicing changes visible condition and modeled decay under local weather.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0df653e20f034939016b11563423ac87d2af6a622b9527f868",
+      "usage": {
+        "inputTokens": 10395,
+        "outputTokens": 786
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "a8f3c1e6d6b4f3d2aa1ea16a599fa10abb7f558487f185052d8e5e389fb2e2b3",
+      "bodyBytes": 231910,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share the whole-root result, check the nearby stone source, gather one candidate edge, and study the thin-slice trial. Inspect the carried stone before using it on food.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Lin, I saw the same pattern with roots: after nine dry rounds, the exposed root and carried control gained the same decay. I didn't measure water or contamination. I'm checking whether I can run a small sliced-root comparison."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-2-stone",
+                  "x": 11,
+                  "y": 20.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "cutting-edge-assessment",
+                "args": {
+                  "mode": "select",
+                  "sourceId": "start-2-stone"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "start-2-stone",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "learn",
+                "args": {
+                  "ability": "thin-slice-food-drying-trial"
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 4,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Source assessment predicts how a gathered unit would fare under the contact model. Inspect the actual carried unit before cutting.",
+            "Keep the sliced sample separate from meals; shrinkage and decay readings do not establish food safety."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "thin-slice-feasibility",
+              "status": "active",
+              "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+              "evidence": [
+                "Mastered cutting-edge-assessment at tick 31. Its contract says an intact, unworn whole stone can pass the trial's contact rule without shaping.",
+                "At tick 31 the weathered stone source had stock 7, and I had no carried stone or flint."
+              ],
+              "uncertainty": "The source and an actual carried edge have not yet been assessed. The trial cannot quantify water loss or verify preservation or safety.",
+              "goal": "Compare one sliced root with a carried whole root from the same stack, if the edge and placement pass the trial's checks.",
+              "completedSteps": [
+                "Learned cutting-edge-assessment."
+              ],
+              "outputs": [],
+              "missing": "Personally mastered thin-slice trial, an assessed carried edge, and a clear placement large enough for the slices.",
+              "next": "Check the source, gather one stone and study the trial. Then inspect the carried stone and look for a clear placement.",
+              "pauseReason": "",
+              "benefit": "A matched comparison could show how slicing changes visible condition and modeled decay under local weather."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share the whole-root result, check the nearby stone source, gather one candidate edge, and study the thin-slice trial. Inspect the carried stone before using it on food.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Lin, I saw the same pattern with roots: after nine dry rounds, the exposed root and carried control gained the same decay. I didn't measure water or contamination. I'm checking whether I can run a small sliced-root comparison."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-2-stone",
+              "x": 11,
+              "y": 20.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "cutting-edge-assessment",
+            "args": {
+              "mode": "select",
+              "sourceId": "start-2-stone"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "start-2-stone",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "learn",
+            "args": {
+              "ability": "thin-slice-food-drying-trial"
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 4,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Source assessment predicts how a gathered unit would fare under the contact model. Inspect the actual carried unit before cutting.",
+        "Keep the sliced sample separate from meals; shrinkage and decay readings do not establish food safety."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "thin-slice-feasibility",
+          "status": "active",
+          "question": "Can I obtain a suitable cutting edge and conduct a small controlled thin-slice root trial?",
+          "evidence": [
+            "Mastered cutting-edge-assessment at tick 31. Its contract says an intact, unworn whole stone can pass the trial's contact rule without shaping.",
+            "At tick 31 the weathered stone source had stock 7, and I had no carried stone or flint."
+          ],
+          "uncertainty": "The source and an actual carried edge have not yet been assessed. The trial cannot quantify water loss or verify preservation or safety.",
+          "goal": "Compare one sliced root with a carried whole root from the same stack, if the edge and placement pass the trial's checks.",
+          "completedSteps": [
+            "Learned cutting-edge-assessment."
+          ],
+          "outputs": [],
+          "missing": "Personally mastered thin-slice trial, an assessed carried edge, and a clear placement large enough for the slices.",
+          "next": "Check the source, gather one stone and study the trial. Then inspect the carried stone and look for a clear placement.",
+          "pauseReason": "",
+          "benefit": "A matched comparison could show how slicing changes visible condition and modeled decay under local weather."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

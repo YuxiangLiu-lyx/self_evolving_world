@@ -1,0 +1,264 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "30-old-1",
+  "unit": "30",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex20",
+  "call": "ordinary-95",
+  "actor": "ivo",
+  "tick": 44,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "101f2a5663e8f2e468d09526e68e99c71a1b8e14302c35f4925094e7b59d4d26",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 476,
+      "startedAt": "2026-12-03T11:55:09.928Z",
+      "elapsedMs": 19563,
+      "requestSha256": "c3ebf5a064f8224c7b33f02c3807798cee0c7baa865d3510862d270648a99be7",
+      "requestBytes": 30250,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Eat from my berry reserve, visit The Redberry Pause, and see whether Sol’s mark is still visible.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":92},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":1}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"mark-11-sol-117\\\",\\\"x\\\":13.2,\\\"y\\\":16.6}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":28}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol and Moss, your drawings made me curious about The Redberry Pause. I’m stopping here for a rest and a look. If you’re nearby, you’re welcome to sit with me.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":18,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":72},\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"mark-11-sol-117\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"The mark’s presence in the object list does not show that all three strokes are still visible. If darkness prevents a useful look, leave the question open.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"redberry-mark-persistence\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"How well does Sol’s berry drawing remain visible on the forest floor?\\\",\\\"evidence\\\":[\\\"At tick 24 Sol reported three visible strokes meeting in a branch.\\\",\\\"At tick 44 my observation listed Sol’s applied berry mark as completed.\\\"],\\\"uncertainty\\\":\\\"I have not checked whether the strokes are still distinguishable or how weather affects them.\\\",\\\"goal\\\":\\\"Get a firsthand reading of the mark’s condition for a later comparison.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"A close observation under adequate light.\\\",\\\"next\\\":\\\"Visit the mark and observe it without disturbing it.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A comparison over time could help us decide whether berry marks work for shared signs or are better as temporary drawings.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0ed3eacb466f8394016b11589e896487d1830c7998a04497bf",
+      "usage": {
+        "inputTokens": 7000,
+        "outputTokens": 832
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "93d070ac7f2353945bd97be84973e91fb5f935dd5febee6231d349e71a47de80",
+      "bodyBytes": 208493,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Eat from my berry reserve, visit The Redberry Pause, and see whether Sol’s mark is still visible.",
+          "steps": [
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 92
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 1
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "mark-11-sol-117",
+                  "x": 13.2,
+                  "y": 16.6
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 28
+              }
+            },
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Sol and Moss, your drawings made me curious about The Redberry Pause. I’m stopping here for a rest and a look. If you’re nearby, you’re welcome to sit with me."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 18,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 72
+              },
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "mark-11-sol-117",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "The mark’s presence in the object list does not show that all three strokes are still visible. If darkness prevents a useful look, leave the question open."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "redberry-mark-persistence",
+              "status": "active",
+              "question": "How well does Sol’s berry drawing remain visible on the forest floor?",
+              "evidence": [
+                "At tick 24 Sol reported three visible strokes meeting in a branch.",
+                "At tick 44 my observation listed Sol’s applied berry mark as completed."
+              ],
+              "uncertainty": "I have not checked whether the strokes are still distinguishable or how weather affects them.",
+              "goal": "Get a firsthand reading of the mark’s condition for a later comparison.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "A close observation under adequate light.",
+              "next": "Visit the mark and observe it without disturbing it.",
+              "pauseReason": "",
+              "benefit": "A comparison over time could help us decide whether berry marks work for shared signs or are better as temporary drawings."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Eat from my berry reserve, visit The Redberry Pause, and see whether Sol’s mark is still visible.",
+      "steps": [
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 92
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 1
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "mark-11-sol-117",
+              "x": 13.2,
+              "y": 16.6
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 28
+          }
+        },
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Sol and Moss, your drawings made me curious about The Redberry Pause. I’m stopping here for a rest and a look. If you’re nearby, you’re welcome to sit with me."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 18,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 72
+          },
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "mark-11-sol-117",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "The mark’s presence in the object list does not show that all three strokes are still visible. If darkness prevents a useful look, leave the question open."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "redberry-mark-persistence",
+          "status": "active",
+          "question": "How well does Sol’s berry drawing remain visible on the forest floor?",
+          "evidence": [
+            "At tick 24 Sol reported three visible strokes meeting in a branch.",
+            "At tick 44 my observation listed Sol’s applied berry mark as completed."
+          ],
+          "uncertainty": "I have not checked whether the strokes are still distinguishable or how weather affects them.",
+          "goal": "Get a firsthand reading of the mark’s condition for a later comparison.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "A close observation under adequate light.",
+          "next": "Visit the mark and observe it without disturbing it.",
+          "pauseReason": "",
+          "benefit": "A comparison over time could help us decide whether berry marks work for shared signs or are better as temporary drawings."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

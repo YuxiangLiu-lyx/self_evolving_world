@@ -1,0 +1,306 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "02-old-1",
+  "unit": "2",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex21",
+  "call": "ordinary-3",
+  "actor": "lin",
+  "tick": 0,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "580cb00f6ccf7bddb4c79e0f44ca63f474f7e2fff393f07141ec23e312ff4507",
+  "editedPaths": [],
+  "turns": [
+    {
+      "ledger": 467,
+      "startedAt": "2026-12-03T11:52:26.278Z",
+      "elapsedMs": 18508,
+      "requestSha256": "15acdc5b7ebc3ebe0b3b5c101865eeb4082bdbef8bd50ab54503885569ea9988",
+      "requestBytes": 25374,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Gather a small reserve of known-safe berries, eat and recover energy, then observe the nearby hazelnuts before deciding whether to use them.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"x\\\":14.2,\\\"y\\\":16.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"forest-berry-1\\\",\\\"quantity\\\":1}},\\\"repeat\\\":4,\\\"until\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":4},\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":4}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":91},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":91}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":5,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"x\\\":15.4,\\\"y\\\":14.5}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"probe\\\",\\\"args\\\":{\\\"target\\\":\\\"start-1-nuts\\\",\\\"mode\\\":\\\"observe\\\",\\\"intensity\\\":0}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Berries are known safe. Observing hazelnuts does not by itself establish that they are safe to eat.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"local-food\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"Which nearby foods can reliably supplement berries?\\\",\\\"evidence\\\":[\\\"Known berry nutrition is 8 and toxicity is 0.\\\",\\\"A hazelnut source was observed with stock 5 at tick 0.\\\"],\\\"uncertainty\\\":\\\"Hazelnut edibility, preparation needs, and replenishment are not established.\\\",\\\"goal\\\":\\\"Find a second dependable food without risking health on an unverified meal.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Evidence about hazelnut properties and safe preparation, if needed.\\\",\\\"next\\\":\\\"Observe the hazelnut source and use the findings to choose a safe next test.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"Not yet observed.\\\"}],\\\"cares\\\":\\\"Keep a dependable food reserve and learn what the area offers without taking unnecessary risks.\\\",\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_003ad13b6225588c016b1157fb028887d19e00ed70902e158c",
+      "usage": {
+        "inputTokens": 5566,
+        "outputTokens": 825
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "74a4029b9a95c3183515c611071733c678183b557efea75ca47e2fa594b0cc6d",
+      "bodyBytes": 217331,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Gather a small reserve of known-safe berries, eat and recover energy, then observe the nearby hazelnuts before deciding whether to use them.",
+          "steps": [
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "forest-berry-1",
+                  "x": 14.2,
+                  "y": 16.3
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "forest-berry-1",
+                  "quantity": 1
+                }
+              },
+              "repeat": 4,
+              "until": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 4
+              },
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "lt",
+                "value": 4
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 3,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "gte",
+                "value": 91
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lt",
+                "value": 91
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 5,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "start-1-nuts",
+                  "x": 15.4,
+                  "y": 14.5
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "probe",
+                "args": {
+                  "target": "start-1-nuts",
+                  "mode": "observe",
+                  "intensity": 0
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "Berries are known safe. Observing hazelnuts does not by itself establish that they are safe to eat."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "local-food",
+              "status": "active",
+              "question": "Which nearby foods can reliably supplement berries?",
+              "evidence": [
+                "Known berry nutrition is 8 and toxicity is 0.",
+                "A hazelnut source was observed with stock 5 at tick 0."
+              ],
+              "uncertainty": "Hazelnut edibility, preparation needs, and replenishment are not established.",
+              "goal": "Find a second dependable food without risking health on an unverified meal.",
+              "completedSteps": [],
+              "outputs": [],
+              "missing": "Evidence about hazelnut properties and safe preparation, if needed.",
+              "next": "Observe the hazelnut source and use the findings to choose a safe next test.",
+              "pauseReason": "",
+              "benefit": "Not yet observed."
+            }
+          ],
+          "cares": "Keep a dependable food reserve and learn what the area offers without taking unnecessary risks.",
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Gather a small reserve of known-safe berries, eat and recover energy, then observe the nearby hazelnuts before deciding whether to use them.",
+      "steps": [
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "forest-berry-1",
+              "x": 14.2,
+              "y": 16.3
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "forest-berry-1",
+              "quantity": 1
+            }
+          },
+          "repeat": 4,
+          "until": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 4
+          },
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "lt",
+            "value": 4
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 3,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "gte",
+            "value": 91
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lt",
+            "value": 91
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 5,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "start-1-nuts",
+              "x": 15.4,
+              "y": 14.5
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "probe",
+            "args": {
+              "target": "start-1-nuts",
+              "mode": "observe",
+              "intensity": 0
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "Berries are known safe. Observing hazelnuts does not by itself establish that they are safe to eat."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "local-food",
+          "status": "active",
+          "question": "Which nearby foods can reliably supplement berries?",
+          "evidence": [
+            "Known berry nutrition is 8 and toxicity is 0.",
+            "A hazelnut source was observed with stock 5 at tick 0."
+          ],
+          "uncertainty": "Hazelnut edibility, preparation needs, and replenishment are not established.",
+          "goal": "Find a second dependable food without risking health on an unverified meal.",
+          "completedSteps": [],
+          "outputs": [],
+          "missing": "Evidence about hazelnut properties and safe preparation, if needed.",
+          "next": "Observe the hazelnut source and use the findings to choose a safe next test.",
+          "pauseReason": "",
+          "benefit": "Not yet observed."
+        }
+      ],
+      "cares": "Keep a dependable food reserve and learn what the area offers without taking unnecessary risks.",
+      "views": {}
+    }
+  }
+}

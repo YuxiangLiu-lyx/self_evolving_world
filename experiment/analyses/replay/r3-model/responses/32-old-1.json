@@ -1,0 +1,274 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "32-old-1",
+  "unit": "32",
+  "arm": "OLD",
+  "replicate": 1,
+  "archive": "ex24",
+  "call": "ordinary-110",
+  "actor": "kai",
+  "tick": 47,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "eb39f053a029df8c6f5c4f1e75dc789ed3fe3e470822d15009944ca308dc4f2d",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 453,
+      "startedAt": "2026-12-03T11:47:58.158Z",
+      "elapsedMs": 25467,
+      "requestSha256": "058fcb6709b2c64aff663459454fdf9f2ed2077d5b03a76b2ef5b80d902da88f",
+      "requestBytes": 45002,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Ask Wren how they chose pieces for the rack, then make the most of my berry supply without drawing down the nearby bush.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Wren, I see you finished the branch rack. How did you tell which branches would fit? My shelter plan needs measured pieces, and I haven't found a verified length standard.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"tick\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":48}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":80}},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":39}},{\\\"action\\\":{\\\"interface\\\":\\\"wait\\\",\\\"args\\\":{}},\\\"repeat\\\":8,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":76},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":76}}],\\\"repeat\\\":3,\\\"until\\\":{\\\"path\\\":\\\"self.health\\\",\\\"comparison\\\":\\\"lt\\\",\\\"value\\\":95},\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Reassess berry supply after three cycles; the nearby bush had only two units at tick 47.\\\",\\\"Wren's completed rack is evidence that the rack was built, not that it preserves food or that its pieces meet the shelter recipe.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"weather-shelter\\\",\\\"status\\\":\\\"paused\\\",\\\"question\\\":\\\"Can I build the learned shelter with materials available nearby?\\\",\\\"evidence\\\":[\\\"Completed shelter study at tick 16.\\\",\\\"The first site inspection found footprint or entrance overlaps and no suitable materials named.\\\",\\\"The canopy-69 candidate had no calibration record; the branch in place could not serve even as a separated comparison span.\\\",\\\"Wren's completed branch rack was visible at tick 47; its presence does not establish a length standard.\\\"],\\\"uncertainty\\\":\\\"Whether a verified physical standard can become available and whether local materials will satisfy the recipe.\\\",\\\"goal\\\":\\\"Build a weather shelter at a clear site with verified materials.\\\",\\\"completedSteps\\\":[\\\"Learned shelter construction\\\",\\\"Inspected one site\\\",\\\"Investigated one branch as a reference candidate\\\"],\\\"outputs\\\":[\\\"Site inspection record\\\",\\\"Qualitative branch and reference investigation records\\\"],\\\"missing\\\":\\\"A verified length standard, qualified materials and a clear site.\\\",\\\"next\\\":\\\"Ask Wren how they selected rack pieces. Treat visual or relative fit as useful for comparison, not as metric calibration.\\\",\\\"pauseReason\\\":\\\"No verified length standard is established and the inspected site was obstructed.\\\",\\\"benefit\\\":\\\"Identified the site conflicts and measurement blocker before committing materials.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_0ad6ada1d6ea0c13016b1156eefe8887d29511cf77a1c409bd",
+      "usage": {
+        "inputTokens": 10161,
+        "outputTokens": 1044
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "74976dcd96e18d309c8fa24bba83ce17b0253d0010dcc8c1697072e71506f5c4",
+      "bodyBytes": 242252,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Ask Wren how they chose pieces for the rack, then make the most of my berry supply without drawing down the nearby bush.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "Wren, I see you finished the branch rack. How did you tell which branches would fit? My shelter plan needs measured pieces, and I haven't found a verified length standard."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "tick",
+                "comparison": "lte",
+                "value": 48
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 80
+              }
+            },
+            {
+              "action": {
+                "interface": "rest",
+                "args": {}
+              },
+              "repeat": 2,
+              "until": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 39
+              },
+              "guard": {
+                "path": "self.energy",
+                "comparison": "lt",
+                "value": 39
+              }
+            },
+            {
+              "action": {
+                "interface": "wait",
+                "args": {}
+              },
+              "repeat": 8,
+              "until": {
+                "path": "self.satiety",
+                "comparison": "lte",
+                "value": 76
+              },
+              "guard": {
+                "path": "self.satiety",
+                "comparison": "gt",
+                "value": 76
+              }
+            }
+          ],
+          "repeat": 3,
+          "until": {
+            "path": "self.health",
+            "comparison": "lt",
+            "value": 95
+          },
+          "interrupts": [],
+          "notes": [
+            "Reassess berry supply after three cycles; the nearby bush had only two units at tick 47.",
+            "Wren's completed rack is evidence that the rack was built, not that it preserves food or that its pieces meet the shelter recipe."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "weather-shelter",
+              "status": "paused",
+              "question": "Can I build the learned shelter with materials available nearby?",
+              "evidence": [
+                "Completed shelter study at tick 16.",
+                "The first site inspection found footprint or entrance overlaps and no suitable materials named.",
+                "The canopy-69 candidate had no calibration record; the branch in place could not serve even as a separated comparison span.",
+                "Wren's completed branch rack was visible at tick 47; its presence does not establish a length standard."
+              ],
+              "uncertainty": "Whether a verified physical standard can become available and whether local materials will satisfy the recipe.",
+              "goal": "Build a weather shelter at a clear site with verified materials.",
+              "completedSteps": [
+                "Learned shelter construction",
+                "Inspected one site",
+                "Investigated one branch as a reference candidate"
+              ],
+              "outputs": [
+                "Site inspection record",
+                "Qualitative branch and reference investigation records"
+              ],
+              "missing": "A verified length standard, qualified materials and a clear site.",
+              "next": "Ask Wren how they selected rack pieces. Treat visual or relative fit as useful for comparison, not as metric calibration.",
+              "pauseReason": "No verified length standard is established and the inspected site was obstructed.",
+              "benefit": "Identified the site conflicts and measurement blocker before committing materials."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Ask Wren how they chose pieces for the rack, then make the most of my berry supply without drawing down the nearby bush.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "Wren, I see you finished the branch rack. How did you tell which branches would fit? My shelter plan needs measured pieces, and I haven't found a verified length standard."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "tick",
+            "comparison": "lte",
+            "value": 48
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 80
+          }
+        },
+        {
+          "action": {
+            "interface": "rest",
+            "args": {}
+          },
+          "repeat": 2,
+          "until": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 39
+          },
+          "guard": {
+            "path": "self.energy",
+            "comparison": "lt",
+            "value": 39
+          }
+        },
+        {
+          "action": {
+            "interface": "wait",
+            "args": {}
+          },
+          "repeat": 8,
+          "until": {
+            "path": "self.satiety",
+            "comparison": "lte",
+            "value": 76
+          },
+          "guard": {
+            "path": "self.satiety",
+            "comparison": "gt",
+            "value": 76
+          }
+        }
+      ],
+      "repeat": 3,
+      "until": {
+        "path": "self.health",
+        "comparison": "lt",
+        "value": 95
+      },
+      "interrupts": [],
+      "notes": [
+        "Reassess berry supply after three cycles; the nearby bush had only two units at tick 47.",
+        "Wren's completed rack is evidence that the rack was built, not that it preserves food or that its pieces meet the shelter recipe."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "weather-shelter",
+          "status": "paused",
+          "question": "Can I build the learned shelter with materials available nearby?",
+          "evidence": [
+            "Completed shelter study at tick 16.",
+            "The first site inspection found footprint or entrance overlaps and no suitable materials named.",
+            "The canopy-69 candidate had no calibration record; the branch in place could not serve even as a separated comparison span.",
+            "Wren's completed branch rack was visible at tick 47; its presence does not establish a length standard."
+          ],
+          "uncertainty": "Whether a verified physical standard can become available and whether local materials will satisfy the recipe.",
+          "goal": "Build a weather shelter at a clear site with verified materials.",
+          "completedSteps": [
+            "Learned shelter construction",
+            "Inspected one site",
+            "Investigated one branch as a reference candidate"
+          ],
+          "outputs": [
+            "Site inspection record",
+            "Qualitative branch and reference investigation records"
+          ],
+          "missing": "A verified length standard, qualified materials and a clear site.",
+          "next": "Ask Wren how they selected rack pieces. Treat visual or relative fit as useful for comparison, not as metric calibration.",
+          "pauseReason": "No verified length standard is established and the inspected site was obstructed.",
+          "benefit": "Identified the site conflicts and measurement blocker before committing materials."
+        }
+      ],
+      "views": {}
+    }
+  }
+}

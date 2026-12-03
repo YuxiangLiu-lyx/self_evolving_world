@@ -1,0 +1,53 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r2",
+  "key": "01-ablated-7",
+  "unit": "name-red-thread",
+  "arm": "ABLATED",
+  "replicate": 7,
+  "archive": "ex22",
+  "call": "ordinary-50",
+  "actor": "kai",
+  "tick": 20,
+  "model": "gpt-6.1-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "835b271454968f306d42c8113a52196e657c31daebebe9ea4b4c68feec6a82b3",
+  "editedPaths": [
+    "packet.memory.heard: 1 removed",
+    "packet.observation.signs.records: 1 removed"
+  ],
+  "turns": [
+    {
+      "ledger": 396,
+      "startedAt": "2026-12-03T11:24:25.506Z",
+      "elapsedMs": 22811,
+      "requestSha256": "fcb98e4d4f6688cc96a0038c493a64f202dfcaf2b2d1bf37843058dc9825bb29",
+      "requestBytes": 35721,
+      "remainingQueryBatches": 0,
+      "text": "{\"queries\":[],\"result_json\":\"{\\\"intention\\\":\\\"Try drawing the berry plant from observation, share the result without claiming artistic success, and keep food and rest in the routine.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"berry\\\",\\\"quantity\\\":1}},\\\"repeat\\\":2,\\\"until\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":90},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"lte\\\",\\\"value\\\":82}},{\\\"action\\\":{\\\"interface\\\":\\\"learn\\\",\\\"args\\\":{\\\"ability\\\":\\\"draw-from-observation\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"test\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"surfaceRef\\\":\\\"ground\\\",\\\"method\\\":\\\"finger-groove\\\",\\\"x\\\":13,\\\"y\\\":18.3,\\\"extent\\\":0.3}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"draw-from-observation\\\",\\\"args\\\":{\\\"mode\\\":\\\"draw\\\",\\\"subjectRef\\\":\\\"commons-berry-2-0\\\",\\\"strokes\\\":[{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":-0.12},{\\\"x\\\":0,\\\"y\\\":0},{\\\"x\\\":0.02,\\\"y\\\":0.12}]},{\\\"points\\\":[{\\\"x\\\":0,\\\"y\\\":0},{\\\"x\\\":-0.09,\\\"y\\\":0.04},{\\\"x\\\":-0.06,\\\"y\\\":0.08},{\\\"x\\\":0,\\\"y\\\":0}]},{\\\"points\\\":[{\\\"x\\\":0.01,\\\"y\\\":0.04},{\\\"x\\\":0.08,\\\"y\\\":0.07},{\\\"x\\\":0.09,\\\"y\\\":0.02},{\\\"x\\\":0.01,\\\"y\\\":0.04}]},{\\\"points\\\":[{\\\"x\\\":-0.04,\\\"y\\\":-0.04},{\\\"x\\\":-0.02,\\\"y\\\":-0.06},{\\\"x\\\":0,\\\"y\\\":-0.04},{\\\"x\\\":-0.02,\\\"y\\\":-0.02},{\\\"x\\\":-0.04,\\\"y\\\":-0.04}]}]}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":5}},{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"Sol, your soil drawing caught my interest. I'm trying to sketch this berry plant too. I'd enjoy comparing what we notice, or simply spending some time together.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"rest\\\",\\\"args\\\":{ }},\\\"repeat\\\":6,\\\"until\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":39},\\\"guard\\\":{\\\"path\\\":\\\"self.satiety\\\",\\\"comparison\\\":\\\"gt\\\",\\\"value\\\":45}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"Drawing is an experiment in observation, not an assumed source of happiness or a claim of resemblance.\\\",\\\"Use only a small nearby soil patch; leave the berry stock for others while existing food suffices.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"berry-sketch\\\",\\\"status\\\":\\\"active\\\",\\\"question\\\":\\\"What can I notice and express by drawing a berry plant from observation?\\\",\\\"evidence\\\":[\\\"Sol's visible completed soil drawing contains retained finger grooves.\\\",\\\"The nearby berry plant was directly observed at tick 20.\\\"],\\\"uncertainty\\\":\\\"I have not yet learned this skill or tested my chosen patch; resemblance and personal enjoyment are unknown.\\\",\\\"goal\\\":\\\"Learn the method, test a small patch, and attempt a simple plant sketch.\\\",\\\"completedSteps\\\":[],\\\"outputs\\\":[],\\\"missing\\\":\\\"Personal study, surface test, and performed strokes.\\\",\\\"next\\\":\\\"Study draw-from-observation, then test and draw if conditions permit.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"A voluntary opportunity for close observation and shared activity; no personal benefit established yet.\\\"}],\\\"cares\\\":\\\"Staying healthy, treating others fairly, and finding companionship and worthwhile things to explore together.\\\",\\\"views\\\":{}}\"}",
+      "responseId": "resp_0179a47be1f90a0d016b11516a0e5487d181dd48588e2717c1",
+      "usage": {
+        "inputTokens": 8648,
+        "outputTokens": 979
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.1-sol",
+      "echoEqual": true,
+      "bodySha256": "8966f59686d15222d27e185a838a31da935c4edd2f9d595f5f7b21a5fb700c23",
+      "bodyBytes": 296439,
+      "parsed": {
+        "status": "invalid",
+        "error": "Expected a bounded executable personal plan."
+      }
+    }
+  ],
+  "result": {
+    "status": "invalid",
+    "error": "Expected a bounded executable personal plan."
+  }
+}

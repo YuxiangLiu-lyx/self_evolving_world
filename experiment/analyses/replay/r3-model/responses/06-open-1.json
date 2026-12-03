@@ -1,0 +1,286 @@
+{
+  "format": "self-evolving-world/replayed-decision",
+  "version": 1,
+  "experiment": "r3",
+  "key": "06-open-1",
+  "unit": "6",
+  "arm": "OPEN",
+  "replicate": 1,
+  "archive": "ex19",
+  "call": "ordinary-160",
+  "actor": "lin",
+  "tick": 68,
+  "model": "gpt-6.2-sol",
+  "preregistration": "bfc196ac2b9804370884c92740909ef85fbf49969b498684779851cec9f83fac",
+  "recordedSha256": "9739b6066b9c69d8ee35af45571097e56d4a834537af52f64403ee42003e99bc",
+  "editedPaths": [
+    "instructions: goal",
+    "longContext.goal/leaning",
+    "packet.goal"
+  ],
+  "turns": [
+    {
+      "ledger": 459,
+      "startedAt": "2026-12-03T11:50:05.511Z",
+      "elapsedMs": 21330,
+      "requestSha256": "d0aa468c5fef5cb9cc2751cfbca4c37f0a3dbcc14cdf8437d3aa98f22120ea2a",
+      "requestBytes": 52326,
+      "remainingQueryBatches": 0,
+      "text": "{\n  \"queries\": [],\n  \"result_json\": \"{\\\"intention\\\":\\\"Share the finished berry trial, then set aside the old samples and eat freshly gathered berries.\\\",\\\"steps\\\":[{\\\"action\\\":{\\\"interface\\\":\\\"tell\\\",\\\"args\\\":{\\\"text\\\":\\\"My 11-round berry trial: model decay rose 9.389 in ground slices vs 13.623 in a carried whole control. Slices shrivelled; no rain. Form and placement differed. Mass and water unmeasured; contamination, safety and preservation unverified.\\\"}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"drop\\\",\\\"args\\\":{\\\"target\\\":\\\"item-19-lin-202\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"drop\\\",\\\"args\\\":{\\\"target\\\":\\\"item-57-lin-687\\\",\\\"quantity\\\":1}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"navigate\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-5-1\\\",\\\"x\\\":17.37,\\\"y\\\":10.78}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":null},{\\\"action\\\":{\\\"interface\\\":\\\"gather\\\",\\\"args\\\":{\\\"target\\\":\\\"commons-berry-5-1\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.energy\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":16}},{\\\"action\\\":{\\\"interface\\\":\\\"eat\\\",\\\"args\\\":{\\\"target\\\":\\\"resource:berry\\\",\\\"quantity\\\":4}},\\\"repeat\\\":1,\\\"until\\\":null,\\\"guard\\\":{\\\"path\\\":\\\"self.inventory.berry\\\",\\\"comparison\\\":\\\"gte\\\",\\\"value\\\":4}}],\\\"repeat\\\":1,\\\"until\\\":null,\\\"interrupts\\\":[],\\\"notes\\\":[\\\"After eating, recover energy before starting another experiment. Leave the ground slices out of meals.\\\"],\\\"preferences\\\":[],\\\"projects\\\":[{\\\"id\\\":\\\"slice-drying\\\",\\\"status\\\":\\\"completed\\\",\\\"question\\\":\\\"How does model decay in ground-exposed berry slices compare with a carried whole berry from the same stack?\\\",\\\"evidence\\\":[\\\"At tick 68, after 11 rounds without rain, the slices gained 9.3893 model decay and the control gained 13.6231, a difference of -4.2338.\\\",\\\"The slices looked shrivelled. No weighing or water measurement was performed.\\\"],\\\"uncertainty\\\":\\\"Form, placement and handling differed. Ground contamination was not assessed; safety and preservation remain unverified.\\\",\\\"goal\\\":\\\"Complete and record one paired exposure trial.\\\",\\\"completedSteps\\\":[\\\"Cut one berry unit and retain a whole same-stack control.\\\",\\\"Inspect and stop the trial.\\\"],\\\"outputs\\\":[\\\"item-57-lin-686:thin-slice-drying\\\"],\\\"missing\\\":\\\"Before-and-after mass readings and a control kept in the same exposure conditions.\\\",\\\"next\\\":\\\"For a separate trial, talk with Wren about learning to use the lever comparator and measuring a fresh sample before and after exposure.\\\",\\\"pauseReason\\\":\\\"\\\",\\\"benefit\\\":\\\"The paired record shows that the samples differed in model decay under these conditions, without establishing why or whether either was safe to eat.\\\"}],\\\"cares\\\":null,\\\"views\\\":{}}\"\n}",
+      "responseId": "resp_088a8150d326ca9d016b11576e292487d2a0f0237aa43d36b2",
+      "usage": {
+        "inputTokens": 12170,
+        "outputTokens": 961
+      },
+      "http": {
+        "status": 200,
+        "requestId": null,
+        "contentType": null
+      },
+      "serverModel": "gpt-6.2-sol",
+      "echoEqual": true,
+      "bodySha256": "5da588d9976b7fbfeee79e60bc0d6eb521d280cc5a726421c57cb59b4dbe877f",
+      "bodyBytes": 243460,
+      "parsed": {
+        "status": "plan",
+        "plan": {
+          "intention": "Share the finished berry trial, then set aside the old samples and eat freshly gathered berries.",
+          "steps": [
+            {
+              "action": {
+                "interface": "tell",
+                "args": {
+                  "text": "My 11-round berry trial: model decay rose 9.389 in ground slices vs 13.623 in a carried whole control. Slices shrivelled; no rain. Form and placement differed. Mass and water unmeasured; contamination, safety and preservation unverified."
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "drop",
+                "args": {
+                  "target": "item-19-lin-202",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "drop",
+                "args": {
+                  "target": "item-57-lin-687",
+                  "quantity": 1
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "navigate",
+                "args": {
+                  "target": "commons-berry-5-1",
+                  "x": 17.37,
+                  "y": 10.78
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": null
+            },
+            {
+              "action": {
+                "interface": "gather",
+                "args": {
+                  "target": "commons-berry-5-1",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.energy",
+                "comparison": "gte",
+                "value": 16
+              }
+            },
+            {
+              "action": {
+                "interface": "eat",
+                "args": {
+                  "target": "resource:berry",
+                  "quantity": 4
+                }
+              },
+              "repeat": 1,
+              "until": null,
+              "guard": {
+                "path": "self.inventory.berry",
+                "comparison": "gte",
+                "value": 4
+              }
+            }
+          ],
+          "repeat": 1,
+          "until": null,
+          "interrupts": [],
+          "notes": [
+            "After eating, recover energy before starting another experiment. Leave the ground slices out of meals."
+          ],
+          "preferences": [],
+          "projects": [
+            {
+              "id": "slice-drying",
+              "status": "completed",
+              "question": "How does model decay in ground-exposed berry slices compare with a carried whole berry from the same stack?",
+              "evidence": [
+                "At tick 68, after 11 rounds without rain, the slices gained 9.3893 model decay and the control gained 13.6231, a difference of -4.2338.",
+                "The slices looked shrivelled. No weighing or water measurement was performed."
+              ],
+              "uncertainty": "Form, placement and handling differed. Ground contamination was not assessed; safety and preservation remain unverified.",
+              "goal": "Complete and record one paired exposure trial.",
+              "completedSteps": [
+                "Cut one berry unit and retain a whole same-stack control.",
+                "Inspect and stop the trial."
+              ],
+              "outputs": [
+                "item-57-lin-686:thin-slice-drying"
+              ],
+              "missing": "Before-and-after mass readings and a control kept in the same exposure conditions.",
+              "next": "For a separate trial, talk with Wren about learning to use the lever comparator and measuring a fresh sample before and after exposure.",
+              "pauseReason": "",
+              "benefit": "The paired record shows that the samples differed in model decay under these conditions, without establishing why or whether either was safe to eat."
+            }
+          ],
+          "views": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "plan",
+    "plan": {
+      "intention": "Share the finished berry trial, then set aside the old samples and eat freshly gathered berries.",
+      "steps": [
+        {
+          "action": {
+            "interface": "tell",
+            "args": {
+              "text": "My 11-round berry trial: model decay rose 9.389 in ground slices vs 13.623 in a carried whole control. Slices shrivelled; no rain. Form and placement differed. Mass and water unmeasured; contamination, safety and preservation unverified."
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "drop",
+            "args": {
+              "target": "item-19-lin-202",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "drop",
+            "args": {
+              "target": "item-57-lin-687",
+              "quantity": 1
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "navigate",
+            "args": {
+              "target": "commons-berry-5-1",
+              "x": 17.37,
+              "y": 10.78
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": null
+        },
+        {
+          "action": {
+            "interface": "gather",
+            "args": {
+              "target": "commons-berry-5-1",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.energy",
+            "comparison": "gte",
+            "value": 16
+          }
+        },
+        {
+          "action": {
+            "interface": "eat",
+            "args": {
+              "target": "resource:berry",
+              "quantity": 4
+            }
+          },
+          "repeat": 1,
+          "until": null,
+          "guard": {
+            "path": "self.inventory.berry",
+            "comparison": "gte",
+            "value": 4
+          }
+        }
+      ],
+      "repeat": 1,
+      "until": null,
+      "interrupts": [],
+      "notes": [
+        "After eating, recover energy before starting another experiment. Leave the ground slices out of meals."
+      ],
+      "preferences": [],
+      "projects": [
+        {
+          "id": "slice-drying",
+          "status": "completed",
+          "question": "How does model decay in ground-exposed berry slices compare with a carried whole berry from the same stack?",
+          "evidence": [
+            "At tick 68, after 11 rounds without rain, the slices gained 9.3893 model decay and the control gained 13.6231, a difference of -4.2338.",
+            "The slices looked shrivelled. No weighing or water measurement was performed."
+          ],
+          "uncertainty": "Form, placement and handling differed. Ground contamination was not assessed; safety and preservation remain unverified.",
+          "goal": "Complete and record one paired exposure trial.",
+          "completedSteps": [
+            "Cut one berry unit and retain a whole same-stack control.",
+            "Inspect and stop the trial."
+          ],
+          "outputs": [
+            "item-57-lin-686:thin-slice-drying"
+          ],
+          "missing": "Before-and-after mass readings and a control kept in the same exposure conditions.",
+          "next": "For a separate trial, talk with Wren about learning to use the lever comparator and measuring a fresh sample before and after exposure.",
+          "pauseReason": "",
+          "benefit": "The paired record shows that the samples differed in model decay under these conditions, without establishing why or whether either was safe to eat."
+        }
+      ],
+      "views": {}
+    }
+  }
+}
