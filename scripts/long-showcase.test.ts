@@ -336,51 +336,56 @@ async function supervised(
   };
 }
 
-describe('showcase resume after SIGKILL', { timeout: 600_000 }, () => {
-  const ROUNDS = 22;
-  let baseline: Awaited<ReturnType<typeof supervised>> | undefined;
-  const reference = async () =>
-    (baseline ??= await supervised(fresh(), ROUNDS));
+// The runs are separate processes in separate directories, so they run concurrently; they
+// share one uninterrupted reference run.
+describe.concurrent(
+  'showcase resume after SIGKILL',
+  { timeout: 600_000 },
+  () => {
+    const ROUNDS = 22;
+    let baseline: ReturnType<typeof supervised> | undefined;
+    const reference = () => (baseline ??= supervised(fresh(), ROUNDS));
 
-  it('runs a stub world with a development handoff and a stage to the end', async () => {
-    const run = await reference();
-    expect(run.reason).toBe('done (complete)');
-    expect(run.restarts).toBe(0);
-    const state = JSON.parse(run.execution) as V7Execution;
-    expect(state.world.tick).toBe(ROUNDS);
-    expect(state.developments.map((d) => d.status)).toEqual(['accepted']);
-    expect(state.world.revisions).toContain('fixture-signal@1');
-  });
-  for (const failpoint of [
-    'dispatch:ordinary-40',
-    'response:ordinary-41',
-    'checkpoint:4',
-    'develop',
-  ])
-    it(`ends byte-identical after a SIGKILL at ${failpoint}`, async () => {
-      const expected = await reference();
-      const run = await supervised(fresh(), ROUNDS, [failpoint]);
+    it('runs a stub world with a development handoff and a stage to the end', async () => {
+      const run = await reference();
       expect(run.reason).toBe('done (complete)');
-      expect(run.restarts).toBe(1);
-      expect(run.execution).toBe(expected.execution);
-      expect(run.journal).toEqual(expected.journal);
+      expect(run.restarts).toBe(0);
+      const state = JSON.parse(run.execution) as V7Execution;
+      expect(state.world.tick).toBe(ROUNDS);
+      expect(state.developments.map((d) => d.status)).toEqual(['accepted']);
+      expect(state.world.revisions).toContain('fixture-signal@1');
     });
-  it('resumes from the previous checkpoint when the newest is corrupt', async () => {
-    const expected = await reference();
-    const directory = fresh();
-    // Finish once, corrupt the newest checkpoint, and resume.
-    const first = await supervised(directory, ROUNDS);
-    expect(first.reason).toBe('done (complete)');
-    const checkpoints = resolve(first.paths.run, 'checkpoints');
-    const newest = readdirSync(checkpoints)
-      .filter((n) => n.endsWith('.json'))
-      .sort()
-      .at(-1);
-    if (!newest) throw new Error('No checkpoint.');
-    writeFileSync(resolve(checkpoints, newest), 'corrupt');
-    rmSync(resolve(first.paths.run, 'supervisor.json'));
-    const again = await supervised(directory, ROUNDS);
-    expect(again.log).toContain('falling back to the previous one');
-    expect(again.execution).toBe(expected.execution);
-  });
-});
+    for (const failpoint of [
+      'dispatch:ordinary-40',
+      'response:ordinary-41',
+      'checkpoint:4',
+      'develop',
+    ])
+      it(`ends byte-identical after a SIGKILL at ${failpoint}`, async () => {
+        const expected = await reference();
+        const run = await supervised(fresh(), ROUNDS, [failpoint]);
+        expect(run.reason).toBe('done (complete)');
+        expect(run.restarts).toBe(1);
+        expect(run.execution).toBe(expected.execution);
+        expect(run.journal).toEqual(expected.journal);
+      });
+    it('resumes from the previous checkpoint when the newest is corrupt', async () => {
+      const expected = await reference();
+      const directory = fresh();
+      // Finish once, corrupt the newest checkpoint, and resume.
+      const first = await supervised(directory, ROUNDS);
+      expect(first.reason).toBe('done (complete)');
+      const checkpoints = resolve(first.paths.run, 'checkpoints');
+      const newest = readdirSync(checkpoints)
+        .filter((n) => n.endsWith('.json'))
+        .sort()
+        .at(-1);
+      if (!newest) throw new Error('No checkpoint.');
+      writeFileSync(resolve(checkpoints, newest), 'corrupt');
+      rmSync(resolve(first.paths.run, 'supervisor.json'));
+      const again = await supervised(directory, ROUNDS);
+      expect(again.log).toContain('falling back to the previous one');
+      expect(again.execution).toBe(expected.execution);
+    });
+  },
+);
