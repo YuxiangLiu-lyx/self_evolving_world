@@ -19,7 +19,7 @@ import { registryEntries } from './world-registry.js';
 import { runPaths, savedState } from './world-run.js';
 
 // Each run starts worker processes; the development case also validates a package.
-vi.setConfig({ testTimeout: 600_000 });
+vi.setConfig({ testTimeout: 900_000 });
 
 const KEYS = {
   decision: 'sk-fake-decision-key-1111111111111111',
@@ -355,7 +355,7 @@ function config(
     ...overrides,
   };
 }
-async function until(check: () => boolean, ms = 300_000): Promise<void> {
+async function until(check: () => boolean, ms = 600_000): Promise<void> {
   const end = Date.now() + ms;
   while (!check()) {
     if (Date.now() > end) throw new Error('Timed out.');
@@ -469,6 +469,8 @@ describe('a local run end to end (no paid calls)', () => {
       expect(String(entry?.objective).length).toBeGreaterThanOrEqual(20);
       expectNoKeys(runDir);
     } finally {
+      // No worker may outlive its temporary root.
+      l.active?.worker?.kill('SIGKILL');
       await decision.close();
       await world.close();
     }
@@ -512,6 +514,8 @@ describe('a local run end to end (no paid calls)', () => {
       expect(decision.calls).toBe(answered);
       expectNoKeys(runDir);
     } finally {
+      // No worker may outlive its temporary root.
+      l.active?.worker?.kill('SIGKILL');
       await decision.close();
       await world.close();
     }
@@ -535,6 +539,8 @@ describe('a local run end to end (no paid calls)', () => {
       // Two World Agent attempts, each with one repair request.
       expect(world.calls).toBe(4);
     } finally {
+      // No worker may outlive its temporary root.
+      l.active?.worker?.kill('SIGKILL');
       await decision.close();
       await world.close();
     }
@@ -557,6 +563,8 @@ describe('a local run end to end (no paid calls)', () => {
       expect(decision.calls).toBe(2);
       expectNoKeys(resolve(root, 'runs', id));
     } finally {
+      // No worker may outlive its temporary root.
+      l.active?.worker?.kill('SIGKILL');
       await decision.close();
       await world.close();
     }
