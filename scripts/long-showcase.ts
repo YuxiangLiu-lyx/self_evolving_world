@@ -88,9 +88,16 @@ function assertPinned(paths: ShowcasePaths): Pinned {
     );
   return pinned;
 }
+/** tsx from this checkout, with this checkout's tsconfig (which maps the core to its source),
+ * whatever the working directory of the child. */
 const tsx = (script: string, args: string[]) => ({
   command: resolve(root, 'node_modules/.bin/tsx'),
-  args: [resolve(root, script), ...args],
+  args: [
+    '--tsconfig',
+    resolve(root, 'tsconfig.json'),
+    resolve(root, script),
+    ...args,
+  ],
 });
 
 /** The environment of a real worker. */
