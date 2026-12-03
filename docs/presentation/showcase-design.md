@@ -390,6 +390,30 @@ the stub's, not an agent's. It confirmed:
 - **Request size:** the mean ordinary input estimate was 5,246 tokens and the largest 6,637,
   below the 24,000 limit.
 
+### Offline preflight
+
+`new` runs two offline oracles before allocating a run. Both are scripted policies, not
+agents.
+
+**Feasibility baseline.** It normally fails when anyone dies. For this tag it runs the planned
+300 rounds and reports deaths instead, because the cold basin is meant to kill a person who
+stays. Its people never leave home, and it recorded these first deaths:
+
+| Person | Group      | First death (round) |
+| ------ | ---------- | ------------------: |
+| Rook   | Cold basin |                  98 |
+| Tarn   | Cold basin |                 138 |
+| Edda   | Cold basin |                 155 |
+| Pell   | arrival    |                 204 |
+| Nia    | arrival    |                 280 |
+| Ivo    | Pair       |                 282 |
+| Wren   | Pair       |                 292 |
+
+**Single-source subsistence.** It is the stationary check of every long run: each person keeps
+to one food source. Everyone dies by round 280, the basin group first, at rounds 98–120.
+
+Both results are recorded in the run's `preflight.json`.
+
 ## Observation questions
 
 These are descriptions, not hypothesis tests. Every claim used in the presentation is verified
