@@ -117,6 +117,18 @@ validation command run in a child process with `world-developer.vitest.config.ts
 `world-registry.ts` copies validated packages with file hashes to `runs/<run>/registry/` and
 loads them from there only. Repository packages and the world core never change.
 
+### Local launcher
+
+`pnpm world` ([ADR-0042](docs/decisions/0042-local-launcher.md), [guide](docs/try.md)) serves
+`apps/viewer/world.html` (`world-launcher.ts`, built by `vite.world.config.ts`, drawing the live
+world with `continuous-scene.ts`) from `scripts/world-server.ts` on 127.0.0.1. The simulator's
+`long-launcher.ts` builds the culture v2 genesis with the page's people, leanings, layout and
+rounds and edits the goal text of ordinary requests. `scripts/world-config.ts` validates key-free
+settings; `scripts/world-run.ts` creates `runs/<time>/` and runs a worker under the showcase
+run's `runShowcase` with `pipelineProvider`, the run registry and per-role call budgets; the
+server supervises workers, runs the built-in developer between them and serves a run's archive to
+the observatory.
+
 ## Survival programs
 
 The optional [survival extension](docs/SURVIVAL_EXPERIMENT.md) uses core survival.ts for immutable vital transitions and program.ts for finite behavior parsing, scheduling and deterministic reconstruction. Base skills remain in world.ts; its internal round resolver can retain idle/dead occupancy without generating synthetic base actions. Public APIs expose createSurvivalWorld, stepSurvivalRound and bounded program-run operations. No core module imports Node, networking, clocks or external AI.
