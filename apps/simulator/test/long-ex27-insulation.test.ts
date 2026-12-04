@@ -227,8 +227,10 @@ describe('placing loose thermal insulation in ex27', () => {
     const pkg = layerPackage();
     const ability = pkg.abilities[0];
     if (!ability) throw new Error('Missing ability.');
-    expect(V7_PACKAGES.at(-1)).toBe(pkg);
-    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')).toEqual([
+    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')[4]).toBe(pkg);
+    expect(
+      V7_PACKAGES.filter((p) => p.scope === 'long-ex27').slice(0, 5),
+    ).toEqual([
       V7_PACKAGES.find((p) => p.id === 'prepare-food-portions'),
       V7_PACKAGES.find((p) => p.id === 'assemble-weather-shelter'),
       V7_PACKAGES.find((p) => p.id === 'controlled-exertion'),

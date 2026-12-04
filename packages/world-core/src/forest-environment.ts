@@ -32,6 +32,10 @@ import type { V7Actor, V7World } from './continuous-types.js';
 import { v7RoundNumber } from './continuous-data.js';
 import { insulationLayerExchange } from './long-ex27-insulation-physics.js';
 import {
+  warmingFireBurn,
+  warmingFireExposure,
+} from './long-ex27-fire-physics.js';
+import {
   v7Distance,
   v7Inside,
   v7Interior,
@@ -469,6 +473,15 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
     actor,
     actor.vitals.temperature,
   );
+  // ex27 tend-small-warming-fire@1: returns its input unchanged unless that revision is installed
+  // and one of its beds burns or the person asked for a measurement this round; then the ex21 heat
+  // law acts on that operation's burning beds alone.
+  actor.vitals.temperature = warmingFireExposure(
+    world,
+    actor,
+    before.temperature,
+    actor.vitals.temperature,
+  );
   // ex27 controlled-exertion@1: returns its input unchanged unless that revision is installed and
   // the person paid an effort round of it this round. Its heat enters after this round's exchange,
   // insulation and fire heat, so the input is the same-round value at rest.
@@ -485,6 +498,8 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
     Math.max(0, before.health - starvation - thermal),
   );
   smallFireBurn(world, actor);
+  // ex27 tend-small-warming-fire@1: burns on its burning beds, only where that revision is installed.
+  warmingFireBurn(world, actor);
   actor.vitals.satiety = v7RoundNumber(
     Math.max(0, before.satiety - world.config.hunger * world.config.dt),
   );
