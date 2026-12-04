@@ -1,0 +1,56 @@
+# PR-63: showcase run ex27, stage archives and presentation material
+
+## Requirement summary
+
+The user asked for one showcase run of 24–48 hours under the design of
+[PR-62](../completed/pr-62-showcase-design.md), plus presentation material from it. The run
+`ex27` started on 2026-12-03 at 19:06 America/New_York. It is pinned to its own worktree (branch
+`exp/showcase-run`, start commit `16f8550`) and driven by the supervisor. This plan covers:
+
+- the stage archives at rounds 80, 160 and 240;
+- the final archive;
+- the material built from them.
+
+## Requirements
+
+- R1: Run ex27 under the frozen design until round 300, the hard budget (1,375 calls, 12.6M tokens) or the freeze deadline of 2026-12-06 18:00 America/New_York, whichever comes first, without changing its configuration.
+- R2: Open a stage-archive PR at each sealed window (80, 160, 240) and at the end. Each committed stage archive is never changed. Development packages of the run merge with their stage.
+- R3: Fix a code bug that causes a restart in its own PR. Resume from the latest checkpoint and record the fix as a deviation in the next stage.
+- R4: Each stage PR carries a companion behavioral analysis and lists restarts, handoffs, budget and first contacts.
+- R5: Evidence: the existing blinded annotation on the archive. Every positive used in the presentation is verified against the archive and added to `human-check.md` as unchecked.
+- R6: Observatory and story pages for the run, including a settlement map with movement trails over time and first-contact markers.
+- R7: Three to five new cinema shots, added to the talk cut and recorded at 1080p:
+  - the four settlements at the start;
+  - the cold-basin group's struggle and what grew from it;
+  - the solitary agent's work;
+  - the first meeting and any cross-group transmission;
+  - a closing stats card.
+- R8: `highlights.md` and `demo-script.md` updated; null results are reported plainly.
+
+## Scope and exclusions
+
+- No change to the run's configuration or to any earlier archive.
+- Material is built in the main checkout; the run's worktree only runs the run, its handoffs and its stage commits.
+
+## Acceptance criteria
+
+- Each stage PR passes `pnpm validate` and CI on a branch from main that contains the stage commit.
+- The final report answers questions a–f of the design with evidence ids.
+
+## Progress
+
+### Stage 1: rounds 1–80 (sealed 2026-12-04 05:54 UTC)
+
+- **Commits:** the stage commit is `a3fdf72` on `exp/showcase-run`. The run's worktree was pinned at `16f8550` when the run started.
+- **Development handoffs:** four, each accepted and installed at the round shown:
+  - round 21, Ivo: `prepare-food-portions@1`;
+  - round 45, Ivo: `assemble-weather-shelter@1`;
+  - round 46, Edda: `controlled-exertion@1`;
+  - round 76, Lin: `separate-accessible-bark@1`.
+- **Archive check:** before each submission, archives ex15, ex16, ex22, ex24, ex25 and ex26 were replayed with the new code; all were unchanged.
+- **Restarts:** none. Two transport failures without a response, each recovered after the required wait. One technical pause at round 21, after two rejected outputs in a row from Ivo, recovered without a model call (`technical-pauses/round-21`).
+- **Analysis:** [stage 1 behavioral analysis](../../../experiment/analyses/ex27/pr-63-showcase-run-80.md).
+- **Budget:** 441 calls and 3,056,469 tokens of the hard budget (1,375 calls, 12.6M tokens).
+  - Ordinary calls run at about 5.5 per round. At that rate the cap of 1,260 ordinary calls binds near round 230, before round 300. The budget is frozen, so the run will stop there if the rate holds.
+- **First contacts between groups:** none through round 80.
+- **Deviations:** the open preflight became a report instead of a gate ([PR #61](https://github.com/YuxiangLiu-lyx/self_evolving_world/pull/61)). This was merged before the first model call, so the run's configuration is unchanged.
