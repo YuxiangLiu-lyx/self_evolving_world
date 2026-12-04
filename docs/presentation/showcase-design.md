@@ -145,6 +145,11 @@ leanings. Nobody's prompt mentions a role or a group.
 
 ![Start layout](showcase-layout.png)
 
+The settlement map of the run, with trails over time and first-contact markers, is the
+observatory's settlement map panel (`observatory.html?experiment=ex27#settlement-map`, drawn
+from the verified replay through the shown round). For slides, [showcase-map.png](showcase-map.png)
+shows rounds 0–80 (stage 1); `pnpm showcase:map` regenerates it from the latest archive.
+
 The map is the ex13 world (48 × 36): forest in the west and south, a river with two fords,
 grassland and the rocky north-east. Settlements are positions only.
 

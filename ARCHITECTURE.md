@@ -375,6 +375,13 @@ The `observatory-story.html` entry (`continuous-story.ts`) shows the declared st
 the build assembles from verified narrative labels (`STORY_THREADS`), with each part linked
 to its replay round and to its call file in the repository at an immutable tag; call files
 are not copied into the build.
+For a showcase run (its configuration's scenario is `culture-v2-showcase`) the build also
+reconstructs every round of the verified replay and publishes `presentation/map/exN.json`
+(`scripts/showcase-map.ts`): each person's position per round, the settlements, the local
+cold and the first round in which two starting groups saw each other, as the run's status
+reports it. The presentation index lists these maps. `settlement-map.ts` draws the map as an
+SVG string, shared by the observatory panel (`observatory-map.ts`, trails through the
+replay's round) and `pnpm showcase:map`, which also writes the slide image.
 The `cinema.html` entry (`continuous-cinema.ts` with its `-data`, `-art` and `-scene`
 modules) plays the shots authored in `docs/presentation/cinema.json`, which hold archive
 references only. `scripts/presentation-cinema.ts` resolves each beat at build time: words
