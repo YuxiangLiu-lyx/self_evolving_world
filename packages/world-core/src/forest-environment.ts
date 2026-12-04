@@ -30,7 +30,7 @@ import { openPlants, openAnimals } from './open-ecology.js';
 import { fireExposure } from './forest-fire-exposure.js';
 import type { V7Actor, V7World } from './continuous-types.js';
 import { v7RoundNumber } from './continuous-data.js';
-import { shelterTemperature } from './forest-thermal.js';
+import { insulationLayerExchange } from './long-ex27-insulation-physics.js';
 import {
   v7Distance,
   v7Inside,
@@ -352,7 +352,13 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // ex24 construct-weather-shelter@1 and ex27 assemble-weather-shelter@1: each returns its
   // input unchanged unless its revision is installed and the person is the admitted occupant of
   // its shelter; neither stacks.
-  const exposure = shelterTemperature(
+  // ex27 place-thermal-insulation@1: the exchange is exactly shelterTemperature of these
+  // arguments unless that revision is installed and a placed loose layer lies on this person (or
+  // a measurement was asked this round); then each layer's resistance joins the insulation in
+  // series on its own share of the body path.
+  const exposure = insulationLayerExchange(
+    world,
+    actor,
     before.temperature,
     leanToPhysiology(
       world,

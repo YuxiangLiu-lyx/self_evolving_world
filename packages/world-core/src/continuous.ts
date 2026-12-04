@@ -154,6 +154,7 @@ import { LONG_EX27_FOOD_PORTIONS } from './long-ex27-food-portions.js';
 import { LONG_EX27_LEAN_TO } from './long-ex27-lean-to.js';
 import { LONG_EX27_EXERTION } from './long-ex27-exertion.js';
 import { LONG_EX27_BARK } from './long-ex27-bark.js';
+import { LONG_EX27_INSULATION } from './long-ex27-insulation.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -303,6 +304,7 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_LEAN_TO,
   LONG_EX27_EXERTION,
   LONG_EX27_BARK,
+  LONG_EX27_INSULATION,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(
