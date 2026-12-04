@@ -1825,3 +1825,15 @@ export const LONG_EX27_FIRE: V7Package = {
       settle(w, a, j, 'ended by death', 'death');
   },
 };
+
+/** Checks this operation runs, exported unchanged for percussion-fire-start@1 (ex27), which
+ * reuses them for its beds and test sites. This package and its behaviour are unchanged. */
+export {
+  massOf as warmingMassOf,
+  peopleWithin as warmingPeopleWithin,
+  retreat as warmingRetreat,
+  siteProblems as warmingSiteProblems,
+  units as warmingUnits,
+  unsuitable as warmingUnsuitable,
+  weatherFailure as warmingWeatherFailure,
+};

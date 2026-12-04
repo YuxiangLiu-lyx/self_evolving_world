@@ -223,8 +223,10 @@ describe('passive thermal contact in ex27', () => {
     const pkg = contactPackage();
     const ability = pkg.abilities[0];
     if (!ability) throw new Error('Missing ability.');
-    expect(V7_PACKAGES.at(-1)).toBe(pkg);
-    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')).toEqual([
+    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')[6]).toBe(pkg);
+    expect(
+      V7_PACKAGES.filter((p) => p.scope === 'long-ex27').slice(0, 7),
+    ).toEqual([
       ...EARLIER.map((r) => V7_PACKAGES.find((p) => `${p.id}@1` === r)),
       pkg,
     ]);

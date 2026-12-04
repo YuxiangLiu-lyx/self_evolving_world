@@ -157,6 +157,7 @@ import { LONG_EX27_BARK } from './long-ex27-bark.js';
 import { LONG_EX27_INSULATION } from './long-ex27-insulation.js';
 import { LONG_EX27_FIRE } from './long-ex27-fire.js';
 import { LONG_EX27_CONTACT } from './long-ex27-contact.js';
+import { LONG_EX27_PERCUSSION } from './long-ex27-percussion.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -309,6 +310,7 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_INSULATION,
   LONG_EX27_FIRE,
   LONG_EX27_CONTACT,
+  LONG_EX27_PERCUSSION,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(
