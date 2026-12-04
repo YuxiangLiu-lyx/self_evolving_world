@@ -17,7 +17,11 @@ export function openPreflight(
   rounds = 1600,
   genesis = initialOpenWorld(),
   onStage?: (tick: number) => void,
+  /** Report deaths and the optional share instead of failing on them: for a world whose harsh
+   * places are meant to kill a person who stays (the showcase run). */
+  options: { report?: boolean } = {},
 ) {
+  const deaths: Record<string, number[]> = {};
   let world = genesis;
   const registry = continuousRegistry(world),
     initial = world;
@@ -209,7 +213,12 @@ export function openPreflight(
         health: Math.min(prior.health, actor.vitals.health),
         satiety: Math.min(prior.satiety, actor.vitals.satiety),
       };
-      if ((actor.life?.deaths ?? 0) > 0)
+      if (
+        options.report &&
+        (actor.life?.deaths ?? 0) > (deaths[actor.id]?.length ?? 0)
+      )
+        (deaths[actor.id] ??= []).push(world.tick);
+      else if (!options.report && (actor.life?.deaths ?? 0) > 0)
         throw new Error(
           `Isolated baseline lost a life: ${actor.id} at ${String(world.tick)}; ${JSON.stringify({ minima, actions, failures })}`,
         );
@@ -220,7 +229,7 @@ export function openPreflight(
   const spare = world.config.collective
     ? optionalActivityRounds
     : (actions.wait ?? 0);
-  if (spare < rounds * initial.actors.length * 0.15)
+  if (!options.report && spare < rounds * initial.actors.length * 0.15)
     throw new Error('Baseline leaves less than 15% optional activity time.');
   return {
     version: 1,
@@ -246,6 +255,7 @@ export function openPreflight(
     minima,
     actions,
     failures,
+    ...(options.report ? { report: true, deaths } : {}),
     optionalRounds: spare,
     optionalShare: spare / (rounds * initial.actors.length),
     final: world.actors.map((a) => ({
