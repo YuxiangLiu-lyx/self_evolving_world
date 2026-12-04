@@ -17,6 +17,7 @@ import { sharedShelterPhysiology } from './long-shared-shelter-exposure.js';
 import { branchScreenPhysiology } from './long-branch-screen-exposure.js';
 import { ventilatedRackDecay } from './long-ex24-ventilated-storage-physics.js';
 import { weatherShelterPhysiology } from './long-ex24-weather-shelter-physics.js';
+import { leanToPhysiology } from './long-ex27-lean-to-physics.js';
 import {
   smallFireBurn,
   smallFireExposure,
@@ -347,26 +348,31 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
             v7Interior(actor.position, o.spatial),
         )
       : undefined;
-  // ex24 construct-weather-shelter@1: returns its input unchanged unless that revision is
-  // installed and the person is the admitted occupant of a shelter; it never stacks.
+  // ex24 construct-weather-shelter@1 and ex27 assemble-weather-shelter@1: each returns its
+  // input unchanged unless its revision is installed and the person is the admitted occupant of
+  // its shelter; neither stacks.
   const exposure = shelterTemperature(
     before.temperature,
-    weatherShelterPhysiology(
+    leanToPhysiology(
       world,
       actor,
-      branchScreenPhysiology(
+      weatherShelterPhysiology(
         world,
         actor,
-        sharedShelterPhysiology(
+        branchScreenPhysiology(
           world,
           actor,
-          simpleShelterPhysiology(
+          sharedShelterPhysiology(
             world,
             actor,
-            leanPhysiology(
+            simpleShelterPhysiology(
               world,
               actor,
-              refugePhysiology(world, actor, climate.temperature),
+              leanPhysiology(
+                world,
+                actor,
+                refugePhysiology(world, actor, climate.temperature),
+              ),
             ),
           ),
         ),
