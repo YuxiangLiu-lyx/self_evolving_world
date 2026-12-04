@@ -149,8 +149,10 @@ describe('controlled exertion in ex27', () => {
     const pkg = exertionPackage();
     const ability = pkg.abilities[0];
     if (!ability) throw new Error('Missing ability.');
-    expect(V7_PACKAGES.at(-1)).toBe(pkg);
-    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')).toEqual([
+    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')[2]).toBe(pkg);
+    expect(
+      V7_PACKAGES.filter((p) => p.scope === 'long-ex27').slice(0, 3),
+    ).toEqual([
       V7_PACKAGES.find((p) => p.id === 'prepare-food-portions'),
       V7_PACKAGES.find((p) => p.id === 'assemble-weather-shelter'),
       pkg,

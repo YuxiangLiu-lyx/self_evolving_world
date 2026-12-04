@@ -846,3 +846,25 @@ export const LONG_BARK_SEPARATION: V7Package = {
     }
   },
 };
+
+/** The stated fallen-branch bark model of this package (the bark-extraction@1 share, the bark
+ * unit basis and 2 m pieces) for reuse by later packages. An addition only: nothing above uses
+ * it, so this package behaves exactly as before. */
+export function fallenBranchBarkModel(w: V7World) {
+  const b = basis(w),
+    r = untreated(w),
+    g = geometry(w, r);
+  return {
+    model: MODEL,
+    barkShare: BARK_SHARE,
+    areaPerBarkUnit: AREA_PER_BARK_UNIT,
+    arealMass: b.density,
+    branchMass: b.branchMass,
+    water: b.water,
+    woodPerUnit: r.woodPerUnit,
+    barkPerUnit: r.attachedPerUnit,
+    pieceLength: g.lengthPerUnit,
+    circumference: g.circumference,
+    barkAreaPerUnit: g.barkAreaPerUnit,
+  };
+}
