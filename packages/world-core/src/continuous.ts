@@ -150,6 +150,10 @@ import { LONG_EX26_FOOD_ASSESSMENT } from './long-ex26-food-assessment.js';
 import { LONG_EX26_SEARCH_RECHECK } from './long-ex26-search-recheck.js';
 import { LONG_EX26_SEARCH_LOW_HEALTH } from './long-ex26-search-low-health.js';
 import { LONG_EX26_FOOD_FORAGING } from './long-ex26-food-foraging.js';
+import { LONG_EX27_FOOD_PORTIONS } from './long-ex27-food-portions.js';
+import { LONG_EX27_LEAN_TO } from './long-ex27-lean-to.js';
+import { LONG_EX27_EXERTION } from './long-ex27-exertion.js';
+import { LONG_EX27_BARK } from './long-ex27-bark.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -295,6 +299,10 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX26_SEARCH_RECHECK,
   LONG_EX26_SEARCH_LOW_HEALTH,
   LONG_EX26_FOOD_FORAGING,
+  LONG_EX27_FOOD_PORTIONS,
+  LONG_EX27_LEAN_TO,
+  LONG_EX27_EXERTION,
+  LONG_EX27_BARK,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(

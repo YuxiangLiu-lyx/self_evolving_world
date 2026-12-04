@@ -4,6 +4,7 @@ import type { V7Package, V7Resource } from './continuous-types.js';
 import { v7Number, v7String } from './continuous-data.js';
 import { V7_BASE, v7FoodEffect } from './continuous-base.js';
 import { FOREST_EVENTS } from './forest-environment.js';
+import { foodPortionDiscoveries } from './long-ex27-food-portions-physics.js';
 
 /** Genesis catalogue for forest-v1. Hidden physical properties are never a public recipe list. */
 const definitions: [
@@ -227,6 +228,10 @@ export const FOREST_BASE: V7Package = {
             stack.harvestedAt = context.world.tick;
         if (context.action.interface === 'eat') {
           const event = context.world.events.find((e) => e.type === 'ate');
+          // ex27 prepare-food-portions@1: false unless that revision is installed and a raw food
+          // portion was eaten; then each eaten constituent was recorded as eating it alone does.
+          if (foodPortionDiscoveries(context.world, context.actor, event))
+            return result;
           const consumed = context.world.stacks.find(
             (s) => s.id === event?.target,
           );

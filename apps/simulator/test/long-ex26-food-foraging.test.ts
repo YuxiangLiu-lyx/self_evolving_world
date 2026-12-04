@@ -280,7 +280,7 @@ describe('bounded food foraging in ex26', () => {
     const pkg = pkgOf(id);
     const ability = pkg.abilities[0];
     if (!ability) throw new Error('Missing ability.');
-    expect(V7_PACKAGES.at(-1)).toBe(pkg);
+    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex26').at(-1)).toBe(pkg);
     expect(
       V7_PACKAGES.filter((p) => p.scope === 'long-ex26').map((p) => p.id),
     ).toEqual([
