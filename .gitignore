@@ -11,3 +11,6 @@ test-results/
 playwright-report/
 validation-results/
 experiment-results/
+# Local launcher runs (`pnpm world`) and its page build.
+runs/
+apps/viewer/dist-world/

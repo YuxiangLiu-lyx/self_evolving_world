@@ -315,8 +315,8 @@ export function providerTransport(
     {
       key,
       ...(config.effort ? { effort: config.effort } : {}),
-      ...(options.anthropicBaseUrl
-        ? { baseUrl: options.anthropicBaseUrl }
+      ...((config.baseUrl ?? options.anthropicBaseUrl)
+        ? { baseUrl: config.baseUrl ?? options.anthropicBaseUrl }
         : {}),
     },
     options.fetch,
