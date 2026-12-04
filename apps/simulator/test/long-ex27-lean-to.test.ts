@@ -219,11 +219,10 @@ describe('assembling a simple weather shelter in ex27', () => {
     const pkg = leanPackage();
     const ability = pkg.abilities[0];
     if (!ability) throw new Error('Missing ability.');
-    expect(V7_PACKAGES.at(-1)).toBe(pkg);
-    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')).toEqual([
-      V7_PACKAGES.find((p) => p.id === 'prepare-food-portions'),
-      pkg,
-    ]);
+    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')[1]).toBe(pkg);
+    expect(
+      V7_PACKAGES.filter((p) => p.scope === 'long-ex27').slice(0, 2),
+    ).toEqual([V7_PACKAGES.find((p) => p.id === 'prepare-food-portions'), pkg]);
     expect(pkg).toMatchObject({
       id,
       version: 1,

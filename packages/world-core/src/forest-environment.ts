@@ -18,6 +18,7 @@ import { branchScreenPhysiology } from './long-branch-screen-exposure.js';
 import { ventilatedRackDecay } from './long-ex24-ventilated-storage-physics.js';
 import { weatherShelterPhysiology } from './long-ex24-weather-shelter-physics.js';
 import { leanToPhysiology } from './long-ex27-lean-to-physics.js';
+import { exertionHeat } from './long-ex27-exertion-physics.js';
 import {
   smallFireBurn,
   smallFireExposure,
@@ -458,6 +459,14 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   );
   // ex21 small-combustion-source@1: heat from burning beds, only where that revision is installed.
   actor.vitals.temperature = smallFireExposure(
+    world,
+    actor,
+    actor.vitals.temperature,
+  );
+  // ex27 controlled-exertion@1: returns its input unchanged unless that revision is installed and
+  // the person paid an effort round of it this round. Its heat enters after this round's exchange,
+  // insulation and fire heat, so the input is the same-round value at rest.
+  actor.vitals.temperature = exertionHeat(
     world,
     actor,
     actor.vitals.temperature,
