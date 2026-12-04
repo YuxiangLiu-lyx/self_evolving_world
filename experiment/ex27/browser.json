@@ -1,11 +1,11 @@
 {
   "id": "ex27",
   "status": "passed",
-  "replayHash": "28265a73e1a8050e9c3e6451158f7d24face472babc5fd60e90ee89ee337f076",
+  "replayHash": "6fcaddbac173f0c0c00be585767b9c9fa75aff5fe1e707444d72b97b45de58b9",
   "frameTicks": [
     0,
-    40,
-    80
+    43,
+    86
   ],
   "assertions": [
     "segment-integrity-and-deterministic-reconstruction",
