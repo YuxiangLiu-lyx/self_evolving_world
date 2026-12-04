@@ -9,6 +9,7 @@ import { foodUnitMass } from './forest-food-accounting.js';
 import { forestResolveReference } from './forest-references.js';
 import { forestMeal, forestRestFactor } from './forest-experience.js';
 import { foodTenths, foodSetQuantity } from './forest-food-accounting.js';
+import { foodPortionMeal } from './long-ex27-food-portions-physics.js';
 import type {
   V7Ability,
   V7ActionContext,
@@ -407,7 +408,12 @@ export const V7_BASE: V7Package = {
           world.state.foodPreservation === 1 ? 0.1 : 1,
         );
       if (world.state.foodPreservation === 1) foodTenths(n);
-      const resource = collectiveFoodProfile(world, stack);
+      // ex27 prepare-food-portions@1: null unless that revision is installed and this is a raw
+      // food portion; then its exact first n units of constituents are this one meal.
+      const portion = foodPortionMeal(world, stack, n, (lot) =>
+        collectiveFoodProfile(world, lot),
+      );
+      const resource = portion?.resource ?? collectiveFoodProfile(world, stack);
       if (!resource || resource.nutrition <= 0 || stack.quantity < n)
         throw new Error(
           'Requested owned food quantity is unavailable or inedible.',
@@ -426,6 +432,7 @@ export const V7_BASE: V7Package = {
           nutrition: n * resource.nutrition,
           realized: actor.vitals.satiety - before,
           origin: stack.origin,
+          ...(portion ? { constituents: portion.constituents } : {}),
         },
         stack.id,
       );

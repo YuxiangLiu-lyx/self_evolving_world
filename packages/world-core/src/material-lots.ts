@@ -62,14 +62,16 @@ export function materialPortion(s: V7Stack, count: number): V7Stack {
   if (p.componentLots) materialRefresh(p);
   return p;
 }
-export function materialValidate(s: V7Stack) {
+/** `mixed` (ex27 prepare-food-portions@1) is true only for a raw food portion of a world with
+ * that revision: its lots keep their own foods. Every other caller keeps one shared resource. */
+export function materialValidate(s: V7Stack, mixed = false) {
   if (!s.componentLots) return;
   if (
     !s.componentLots.length ||
     s.componentLots.some(
       (lot) =>
         lot.componentLots ||
-        lot.resource !== s.resource ||
+        (mixed ? lot.resource === s.resource : lot.resource !== s.resource) ||
         lot.quantity <= 0 ||
         !Number.isSafeInteger(lot.quantity * 10) ||
         lot.quantityTenths !== tenths(lot),

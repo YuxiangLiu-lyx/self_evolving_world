@@ -34,6 +34,7 @@ import { foodAssessmentAfterRound } from './forest-food-assessment.js';
 import { shelterAfterRound } from './forest-shelter.js';
 import { forestPerception } from './forest-perception.js';
 import { showcaseArrivals, showcaseSight } from './long-showcase.js';
+import { foodPortionMixed } from './long-ex27-food-portions-physics.js';
 import { forestEnvironment } from './forest-environment.js';
 import { forestLives } from './forest-lives.js';
 import type {
@@ -408,7 +409,8 @@ export function v7AssertWorld(world: V7World, registry?: V7Registry): void {
         throw new Error('Solid object footprints overlap.');
     }
   for (const stack of world.stacks) {
-    materialValidate(stack);
+    // ex27 prepare-food-portions@1: false for every stack unless that revision is installed.
+    materialValidate(stack, foodPortionMixed(world, stack));
     if (
       (world.state.foodAssessment === 1 || !!world.config.development
         ? stack.quantity <= 0 ||
