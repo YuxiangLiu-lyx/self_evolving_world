@@ -45,7 +45,8 @@
     "submission:build": "tsx scripts/submission-build.ts",
     "cinema:record": "tsx scripts/cinema-record.ts",
     "experiment:replay": "tsx scripts/decision-replay.ts",
-    "experiment:showcase": "tsx scripts/long-showcase.ts"
+    "experiment:showcase": "tsx scripts/long-showcase.ts",
+    "world": "pnpm --filter @self-evolving-world/world-core build && tsx scripts/world.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -17,7 +17,8 @@ export type Effort = (typeof EFFORTS)[number];
 export interface ProviderConfig {
   kind: ProviderKind;
   model: string;
-  /** openai-compatible only, for example `https://api.openai.com/v1`. */
+  /** Required for openai-compatible (for example `https://api.openai.com/v1`); optional for
+   * anthropic (a gateway or proxy; `https://api.anthropic.com` otherwise). */
   baseUrl?: string;
   effort?: Effort;
 }
@@ -56,8 +57,8 @@ export function parseProviderConfig(
     model: raw.model,
   };
   if (raw.baseUrl !== undefined && raw.baseUrl !== '') {
-    if (config.kind !== 'openai-compatible')
-      throw new Error(`Only an openai-compatible provider takes a base URL.`);
+    if (config.kind === 'chatgpt-signin')
+      throw new Error('The ChatGPT sign-in provider takes no base URL.');
     config.baseUrl = parseBaseUrl(raw.baseUrl, role);
   } else if (config.kind === 'openai-compatible')
     throw new Error(`The ${role} openai-compatible provider needs a base URL.`);
