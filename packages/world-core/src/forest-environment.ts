@@ -36,6 +36,10 @@ import {
   warmingFireExposure,
 } from './long-ex27-fire-physics.js';
 import {
+  contactAfterPhysiology,
+  contactShielding,
+} from './long-ex27-contact-physics.js';
+import {
   v7Distance,
   v7Inside,
   v7Interior,
@@ -449,6 +453,16 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
       shelter.id,
     );
   }
+  // ex27 passive-thermal-contact@1: returns its input unchanged unless that revision is installed
+  // and the person paid a trial round of a contact this round. Touching participants then shield
+  // part of this round's outward loss (the exchange after enclosure and insulation above), before
+  // any fire or exertion heat below; inward gain is never changed.
+  actor.vitals.temperature = contactShielding(
+    world,
+    actor,
+    before.temperature,
+    actor.vitals.temperature,
+  );
   actor.vitals.temperature = fireExposure(
     world,
     actor,
@@ -520,5 +534,8 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
       },
     );
   leanAfterPhysiology(world, actor);
+  // ex27 passive-thermal-contact@1: settles the measurement of a contact round with this round's
+  // final body temperature and health; nothing unless that revision is installed and it acted above.
+  contactAfterPhysiology(world, actor, before);
 }
 import { insulationExposure } from './forest-insulation-exposure.js';
