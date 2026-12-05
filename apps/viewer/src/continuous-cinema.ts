@@ -407,12 +407,35 @@ function targetView(p: Pane, pane: number, at = index): CinemaView {
   }
   // Keep the camera over the recorded world.
   const world = worldAt(p, beat?.round ?? clock);
-  const halfW = W / 2 / view.scale,
-    halfH = H / 2 / view.scale;
   const clamp = (v: number, half: number, size: number) =>
     half * 2 >= size ? size / 2 : Math.min(size - half, Math.max(half, v));
-  view.x = clamp(view.x, halfW, world.config.width);
-  view.y = clamp(view.y, halfH, world.config.height);
+  const over = (v: CinemaView): CinemaView => ({
+    x: clamp(v.x, W / 2 / v.scale, world.config.width),
+    y: clamp(v.y, H / 2 / v.scale, world.config.height),
+    scale: v.scale,
+  });
+  const kept = over(view);
+  const west = kept.x > view.x + 1e-6;
+  view = kept;
+  // The title covers the left half of the screen. Near the world's west edge the camera
+  // cannot move the framed person clear of it, so it steps in on the pixel grid, up to
+  // twice as close, until they stand whole between the centre and the right edge.
+  const subject = beat?.focus
+    .map((id) => world.actors.find((a) => a.id === id)?.position)
+    .find((q) => q !== undefined);
+  const clear = (v: CinemaView) =>
+    !subject ||
+    ((subject.x - v.x - 0.7) * v.scale >= 0 &&
+      (subject.x - v.x + 0.7) * v.scale <= W / 2);
+  const step = ART_PIXELS / ratio();
+  if (beat?.kind === 'open' && panes.length === 1 && west && !clear(view))
+    for (let s = view.scale + step; s <= view.scale * 2 + 1e-6; s += step) {
+      const closer = over(frameFor(p, pane, at, W, H, s));
+      if (clear(closer)) {
+        view = closer;
+        break;
+      }
+    }
   framed.set(key, view);
   return { ...view };
 }
