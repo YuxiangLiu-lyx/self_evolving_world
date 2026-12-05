@@ -1,4 +1,10 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -12,6 +18,7 @@ import {
   pendingRejectionStop,
   readRejectionReviews,
   recordRejectionReview,
+  reopenSealedArchive,
   runShowcase,
   SHOWCASE_EXIT,
   unreviewedRejectedOutputs,
@@ -34,6 +41,25 @@ const fresh = () => {
     recursive: true,
   });
   return directory;
+};
+
+/** A sealed archive manifest, as a stop's final seal leaves it. */
+const seal = (directory: string) => {
+  const archive = resolve(directory, 'experiment/ex1');
+  mkdirSync(archive, { recursive: true });
+  writeFileSync(
+    resolve(archive, 'manifest.json'),
+    JSON.stringify({
+      id: 'ex1',
+      status: 'completed',
+      steps: 86,
+      targetWindow: 160,
+      windowPhase: 'paused',
+      files: ['report.md'],
+      artifacts: { 'report.md': 'hash' },
+    }),
+  );
+  return resolve(archive, 'manifest.json');
 };
 
 type Status = 'accepted' | 'rejected' | 'failed';
@@ -210,8 +236,14 @@ describe('reviewed rejection stops', () => {
       false,
     );
 
+    const manifest = seal(directory);
     recordRejectionReview(env.paths, stopped, '2026-12-04T00:00:00.000Z');
     await expect(runShowcase(env)).rejects.toBeInstanceOf(Recovered);
+    expect(readJson<Record<string, unknown>>(manifest)).toMatchObject({
+      status: 'running',
+      windowPhase: 'running',
+      files: [],
+    });
     const record = readJson<Record<string, unknown>>(
       resolve(env.paths.archive, 'technical-pauses/round-86/recovery.json'),
     );
@@ -224,6 +256,39 @@ describe('reviewed rejection stops', () => {
       stopAfter: 3,
       reviewedStop: { attempt: 'ordinary-4', consecutiveRejectedOutputs: 3 },
       developmentHandoff: false,
+    });
+  });
+
+  it('reopens a sealed archive only for a run that goes on, keeping its metadata', async () => {
+    const directory = fresh();
+    const paths = showcasePaths(directory, 'ex1');
+    expect(reopenSealedArchive(paths, pausedAfter([]))).toBe(false);
+    const manifest = seal(directory);
+    expect(reopenSealedArchive(paths, pausedAfter([]))).toBe(true);
+    const reopened = readJson<Record<string, unknown>>(manifest);
+    expect(reopened).toEqual({
+      id: 'ex1',
+      status: 'running',
+      steps: 86,
+      targetWindow: 160,
+      windowPhase: 'running',
+      files: [],
+    });
+    expect(reopenSealedArchive(paths, pausedAfter([]))).toBe(false);
+    expect(readJson<Record<string, unknown>>(manifest)).toEqual(reopened);
+
+    // A worker that starts on a continuing run behind a sealed archive (resumed before this fix).
+    const env = environment(directory);
+    seal(directory);
+    const running = {
+      ...pausedAfter(['accepted']),
+      phase: 'running',
+      reason: null,
+    };
+    writeCheckpoint(env.paths, running as V7Execution, 'Recovered.');
+    await expect(runShowcase(env)).rejects.toBeInstanceOf(Recovered);
+    expect(readJson<Record<string, unknown>>(manifest)).toMatchObject({
+      status: 'running',
     });
   });
 });
