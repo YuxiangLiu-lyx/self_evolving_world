@@ -34,6 +34,7 @@ import {
   TRANSPORT_RETRY_MARGIN_SECONDS,
 } from './continuous-repair.js';
 import {
+  continuousAtomic,
   continuousHash,
   continuousRead,
   continuousSink,
@@ -105,6 +106,8 @@ export interface ShowcaseEnvironment {
   handoff: (state: V7Execution) => void;
   /** Called with every saved state (the stub policy reads it). */
   observe?: (state: V7Execution) => void;
+  /** Reviewed rejection stops (production reads `reviewed-rejections.json`; none by default). */
+  reviews?: () => RejectionReview[];
 }
 
 /** Rebuild the run: the newest valid checkpoint, then every journal round after it, each
@@ -464,6 +467,12 @@ export async function runShowcase(
     `Rebuilt round ${String(state.world.tick)} (${state.phase}) from checkpoint ${String(rebuilt.checkpoint)} and ${String(rebuilt.replayed)} journal rounds.`,
   );
   env.checkRuntime(state);
+  // A run that goes on after a sealed stop (a reviewed rejection stop) captures again.
+  if (
+    (state.phase === 'running' || state.phase === 'development') &&
+    reopenSealedArchive(env.paths, state)
+  )
+    env.log('Reopened the archive sealed at the stop for the continuing run.');
   let latest = state;
   const sink = showcaseSink(env, (s) => {
     latest = s;
@@ -553,10 +562,15 @@ export async function runShowcase(
             ['failed', 'rejected'].includes(a.status),
         )
         .at(-1);
-      const stopAfter =
-        state.world.config.longDevelopment?.rejectionRecovery?.stopAfter ?? 3;
+      const stopAfter = rejectionStopAfter(state);
       if (state.reason === LONG_CALL_PAUSE && rejected) {
-        if (consecutiveRejectedOutputs(state) >= stopAfter) {
+        const reviews = env.reviews?.() ?? [];
+        if (
+          unreviewedRejectedOutputs(
+            state,
+            reviews.map((r) => r.attempt),
+          ) >= stopAfter
+        ) {
           settle(env, state, 'Rejection stop.');
           env.status(
             state,
@@ -565,12 +579,21 @@ export async function runShowcase(
           await env.seal(state, 'final');
           return env.exit(SHOWCASE_EXIT.stop, 'rejections');
         }
-        // As the uncounted rejection recovery of culture v2: the person decides again.
-        recoveryRecord(env, state, rejected.status);
+        // As the uncounted rejection recovery of culture v2: the person decides again. A
+        // reviewed rejection stop recovers the same way once `resume` has recorded its review.
+        const review = reviews.find((r) => r.attempt === rejected.id);
+        recoveryRecord(env, state, rejected.status, review);
         state.phase = 'running';
         state.reason = null;
+        if (review) reopenSealedArchive(env.paths, state);
         await sink.save(state);
-        settle(env, state, `Recovered from a ${rejected.status} decision.`);
+        settle(
+          env,
+          state,
+          review
+            ? `Recovered after the reviewed stop at ${review.attempt}.`
+            : `Recovered from a ${rejected.status} decision.`,
+        );
         continue;
       }
       if (state.reason?.includes('budget') || state.reason?.includes('token'))
@@ -588,11 +611,125 @@ export async function runShowcase(
     );
   }
 }
+/** The run file of reviewed rejection stops, written by `resume` and read by every worker. */
+export const REVIEWED_REJECTIONS = 'reviewed-rejections.json';
+
+/** One reviewed rejection stop: the last rejected attempt it stopped at. */
+export interface RejectionReview {
+  attempt: string;
+  tick: number;
+  consecutiveRejectedOutputs: number;
+  reviewedAt: string;
+}
+
+/** The configured rejection stop rule (`rejectionRecovery.stopAfter`, 3 by default). */
+export function rejectionStopAfter(state: V7Execution): number {
+  return state.world.config.longDevelopment?.rejectionRecovery?.stopAfter ?? 3;
+}
+
+/**
+ * Consecutive rejected ordinary outputs since the last accepted ordinary output or the last
+ * reviewed rejection stop, whichever is later. Without reviews this equals
+ * `consecutiveRejectedOutputs`, so the stop rule is unchanged until a stop is reviewed.
+ */
+export function unreviewedRejectedOutputs(
+  state: V7Execution,
+  reviewed: readonly string[],
+): number {
+  let run = 0;
+  for (const attempt of [...state.attempts].reverse()) {
+    if (attempt.role !== 'ordinary') continue;
+    if (attempt.status === 'accepted' || reviewed.includes(attempt.id)) break;
+    if (attempt.status === 'rejected') run += 1;
+  }
+  return run;
+}
+
+/** The rejection stop a state waits in (its last rejected attempt), or null. */
+export function pendingRejectionStop(
+  state: V7Execution,
+  reviewed: readonly string[],
+): { attempt: string; count: number } | null {
+  if (state.phase !== 'paused' || state.reason !== LONG_CALL_PAUSE) return null;
+  const last = state.attempts
+    .filter(
+      (a) =>
+        a.tick === state.world.tick &&
+        a.role === 'ordinary' &&
+        ['failed', 'rejected'].includes(a.status),
+    )
+    .at(-1);
+  if (last?.status !== 'rejected') return null;
+  const count = unreviewedRejectedOutputs(state, reviewed);
+  return count >= rejectionStopAfter(state)
+    ? { attempt: last.id, count }
+    : null;
+}
+
+export function readRejectionReviews(paths: ShowcasePaths): RejectionReview[] {
+  const path = resolve(paths.run, REVIEWED_REJECTIONS);
+  return existsSync(path) ? readJson<RejectionReview[]>(path) : [];
+}
+
+/**
+ * Record the review of the rejection stop the newest checkpoint waits in, so that the next
+ * worker recovers from it as from a rejection below the stop rule: the actor decides again,
+ * with no model call for the recovery itself. The stop rule then counts rejected outputs from
+ * this review on. Returns null, and writes nothing, when the run is not in a rejection stop.
+ */
+export function recordRejectionReview(
+  paths: ShowcasePaths,
+  state: V7Execution,
+  reviewedAt: string,
+): RejectionReview | null {
+  const reviews = readRejectionReviews(paths);
+  const stop = pendingRejectionStop(
+    state,
+    reviews.map((r) => r.attempt),
+  );
+  if (!stop) return null;
+  const review: RejectionReview = {
+    attempt: stop.attempt,
+    tick: state.world.tick,
+    consecutiveRejectedOutputs: stop.count,
+    reviewedAt,
+  };
+  durableJson(resolve(paths.run, REVIEWED_REJECTIONS), [...reviews, review]);
+  return review;
+}
+
+/**
+ * Reopen an archive that a stop sealed while the run goes on (a reviewed rejection stop). As
+ * extending a window does, the manifest returns to a running capture without an artifact
+ * inventory; the next seal rewrites the sealed files. Returns false, and writes nothing, for
+ * a missing or running manifest.
+ */
+export function reopenSealedArchive(
+  paths: ShowcasePaths,
+  state: V7Execution,
+): boolean {
+  const manifestPath = resolve(paths.archive, 'manifest.json');
+  if (!existsSync(manifestPath)) return false;
+  const manifest = continuousRead<Record<string, unknown>>(manifestPath);
+  if (manifest.status !== 'completed') return false;
+  const metadata = { ...manifest };
+  delete metadata.artifacts;
+  continuousAtomic(manifestPath, {
+    ...metadata,
+    status: 'running',
+    targetWindow: state.windowTarget,
+    windowPhase: 'running',
+    files: [],
+  });
+  return true;
+}
+
 /** The archive record of an uncounted recovery, as `repair` writes for culture v2. */
 function recoveryRecord(
   env: ShowcaseEnvironment,
   state: V7Execution,
   status: string,
+  review?: RejectionReview,
 ): void {
   const base = resolve(
     env.paths.archive,
@@ -610,8 +747,9 @@ function recoveryRecord(
     worldHash: continuousHash(state.world),
     attemptsHash: continuousHash(state.attempts),
     target: state.windowTarget,
-    basis:
-      status === 'rejected'
+    basis: review
+      ? 'Resume after a reviewed rejection stop; the rejected outputs never become actions and keep their charge, and the actor decides again with the retained validation errors. The stop rule counts rejected outputs from this review on.'
+      : status === 'rejected'
         ? 'Resume after rejected model output; the rejected output never becomes an action and keeps its charge, and the actor decides again with the retained validation error.'
         : 'Resume after a provider transport failure; the failed call is never resent and keeps its charge.',
     actorRequest: false,
@@ -622,6 +760,7 @@ function recoveryRecord(
           consecutiveRejectedOutputs: consecutiveRejectedOutputs(state),
           stopAfter:
             state.world.config.longDevelopment?.rejectionRecovery?.stopAfter,
+          ...(review ? { reviewedStop: review } : {}),
         }
       : { transportRecovery: true }),
     developmentHandoff: false,
