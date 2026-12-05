@@ -53,6 +53,7 @@ The user asked for one showcase run of 24–48 hours under the design of
 - **Budget:** 441 calls and 3,056,469 tokens of the hard budget (1,375 calls, 12.6M tokens).
   - Ordinary calls run at about 5.5 per round. At that rate the cap of 1,260 ordinary calls binds near round 230, before round 300. The budget is frozen, so the run will stop there if the rate holds.
 - **First contacts between groups:** none through round 80.
+- **Settlement map (R6):** the observatory's settlement map panel (`observatory.html?experiment=ex27#settlement-map`) draws trails and first contacts from the verified replay through the shown round, and the story page links to it. For slides, [showcase-map.png](../../presentation/showcase-map.png) shows rounds 0–80; `pnpm showcase:map` regenerates it after each stage.
 - **Deviations:** the open preflight became a report instead of a gate ([PR #61](https://github.com/YuxiangLiu-lyx/self_evolving_world/pull/61)). This was merged before the first model call, so the run's configuration is unchanged.
 
 ### Stage 2: rounds 81–160 (in progress)
