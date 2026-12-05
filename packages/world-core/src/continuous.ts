@@ -173,6 +173,7 @@ import { LONG_EX27_BASAL_FUEL } from './long-ex27-basal-fuel.js';
 import { LONG_EX27_BOUNDED_EXERTION } from './long-ex27-bounded-exertion.js';
 import { LONG_EX27_PLANT_TISSUE } from './long-ex27-plant-tissue.js';
 import { LONG_EX27_VOCAL_SIGNAL } from './long-ex27-vocal-signal.js';
+import { LONG_EX27_METABOLIC_REWARMING } from './long-ex27-metabolic-rewarming.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -341,6 +342,7 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_BOUNDED_EXERTION,
   LONG_EX27_PLANT_TISSUE,
   LONG_EX27_VOCAL_SIGNAL,
+  LONG_EX27_METABOLIC_REWARMING,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(

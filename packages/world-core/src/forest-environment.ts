@@ -23,6 +23,7 @@ import {
   boundedExertionAfterPhysiology,
   boundedExertionHeat,
 } from './long-ex27-bounded-exertion-physics.js';
+import { rewarmingAfterPhysiology } from './long-ex27-metabolic-rewarming-physics.js';
 import {
   smallFireBurn,
   smallFireExposure,
@@ -561,5 +562,9 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // ex27 bounded-measured-exertion@1: measures a trial round with this round's final body and ends
   // it; nothing unless that revision is installed and its heat hook acted above this round.
   boundedExertionAfterPhysiology(world, actor);
+  // ex27 bounded-metabolic-rewarming@1: settles the execution record of a step committed this
+  // round from the underlying operation's own measurement and this round's final body; changes no
+  // vital, and does nothing unless that revision is installed and a step of it was committed.
+  rewarmingAfterPhysiology(world, actor);
 }
 import { insulationExposure } from './forest-insulation-exposure.js';
