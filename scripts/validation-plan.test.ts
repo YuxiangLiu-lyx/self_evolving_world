@@ -112,13 +112,36 @@ describe('dependency-scoped acceptance plans', () => {
     }
   });
   it('binds published presentation data to the continuous viewer only', () => {
-    const selected = plan(['scripts/presentation-assets.ts']);
-    expect(selected.experiments).toEqual(['ex7']);
-    expect(selected.browserGroups).toEqual(['continuous']);
-    expect(selected.browserArchives).toEqual(['ex7']);
+    for (const file of [
+      'scripts/presentation-assets.ts',
+      'scripts/showcase-map.ts',
+    ]) {
+      const selected = plan([file]);
+      expect(selected.experiments).toEqual(['ex7']);
+      expect(selected.browserGroups).toEqual(['continuous']);
+      expect(selected.browserArchives).toEqual(['ex7']);
+    }
     expect(plan(['scripts/presentation-assets.test.ts']).experiments).toEqual(
       [],
     );
+  });
+  it('renews browser evidence when the settlement map inputs change', () => {
+    const root = mkdtempSync(join(tmpdir(), 'map-dependencies-'));
+    try {
+      mkdirSync(join(root, 'scripts'));
+      const selected = selectChecks(['scripts/showcase-map.ts'], {}, 'base');
+      for (const name of [
+        'showcase-map.ts',
+        'long-showcase-run.ts',
+        'long-showcase-status.ts',
+      ]) {
+        const before = browserInput(root, selected);
+        writeFileSync(join(root, 'scripts', name), `// ${name}`);
+        expect(browserInput(root, selected)).not.toBe(before);
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
   it('keeps isolated continuous runtime changes separate from grid protocols', () => {
     const selected = plan(['packages/world-core/src/continuous-nature.ts']);

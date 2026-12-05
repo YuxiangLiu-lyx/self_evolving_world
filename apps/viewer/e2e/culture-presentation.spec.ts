@@ -367,6 +367,8 @@ test('clicking a timeline mark moves the replay to its round and person', async 
   expect(await entry.locator('.ct-entry-text').textContent()).toBe(
     event?.data.text,
   );
+  // Only showcase runs have a settlement map.
+  await expect(page.locator('#settlement-map')).toBeHidden();
 });
 
 interface AuthoredBookmark {
@@ -974,5 +976,82 @@ test('the 3-minute cut shows its key moments on the first screen of a 1280 × 72
     page.locator('#bookmark-card .bookmark-quote').nth(1),
   ).toHaveText(
     'The frapped 2-turn lashing held 10 N (separate) for 60 s between both hands.',
+  );
+});
+
+/* The settlement map of a showcase run: positions are compared with the verified scene. */
+test('a showcase run shows its settlement map through the replay round', async ({
+  page,
+}, info) => {
+  test.setTimeout(240_000);
+  const config = json('experiment/ex27/configuration.json') as {
+    longDevelopment: { scenario: string };
+  };
+  expect(config.longDevelopment.scenario).toBe('culture-v2-showcase');
+  const observed = (json('experiment/ex27/replay.json') as { observed: number })
+    .observed;
+  await openRound(page, 'ex27', 40, 'lin');
+  const panel = page.locator('#settlement-map');
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.map-round')).toHaveText(
+    `EX27 · rounds 0–40 of ${String(observed)}`,
+  );
+  const positions = (selector: string, id: string) =>
+    page
+      .locator(selector)
+      .evaluateAll(
+        (nodes, attribute) =>
+          nodes
+            .map((n): [string, number, number] => [
+              n.getAttribute(attribute) ?? '',
+              Number(n.getAttribute('data-x')),
+              Number(n.getAttribute('data-y')),
+            ])
+            .sort((a, b) => (a[0] < b[0] ? -1 : 1)),
+        id,
+      );
+  const scene = await positions(
+    '#scene [data-scene-actor]',
+    'data-scene-actor',
+  );
+  const marks = await positions(
+    '#settlement-map [data-mark="now"]',
+    'data-person',
+  );
+  expect(marks.map((m) => m[0])).toEqual(scene.map((s) => s[0]));
+  for (const [i, [, x, y]] of marks.entries()) {
+    expect(Math.abs(x - (scene[i]?.[1] ?? NaN))).toBeLessThan(0.006);
+    expect(Math.abs(y - (scene[i]?.[2] ?? NaN))).toBeLessThan(0.006);
+  }
+  // The stage-1 record of ex27 reports no first contact through round 80.
+  await expect(panel.locator('[data-mark="contact"]')).toHaveCount(0);
+  await expect(panel.locator('.map-none')).toHaveText(
+    'No first contact between groups through round 40',
+  );
+  const shot = async (name: string): Promise<void> => {
+    const path = info.outputPath(`${name}.png`);
+    await panel.screenshot({ path, animations: 'disabled' });
+    await info.attach(`review:${name}`, { path, contentType: 'image/png' });
+  };
+  await shot('showcase-map-1440');
+  await panel.locator('.map-go').click();
+  await expect(page.locator('#round')).toHaveText(
+    `${String(observed)} / ${String(observed)}`,
+    { timeout: 120_000 },
+  );
+  await expect(panel.locator('.map-round')).toHaveText(
+    `EX27 · rounds 0–${String(observed)}`,
+  );
+  await page.setViewportSize({ width: 1280, height: 720 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
+    ),
+  ).toBe(true);
+  await shot('showcase-map-1280');
+  await page.goto('/observatory-story.html?thread=lantern');
+  await expect(page.locator('#map-link')).toHaveAttribute(
+    'href',
+    `./observatory.html?experiment=ex27&round=${String(observed)}#settlement-map`,
   );
 });
