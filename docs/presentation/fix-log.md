@@ -650,6 +650,21 @@ Experiment D ran two separated groups as ex26 until a rejection stop at round 16
 - **Fix (applied as a rule)**: on a refusal, note the path, time and message, skip the step and continue unaffected work. The final summary lists every refusal.
 - **Metrics**: refused tool calls per experiment (2 during D).
 
+## 14. Showcase run: newly exposed problems
+
+The showcase run ex27 ([PR-63 plan](../exec-plans/active/pr-63-showcase-run.md)) is in progress. 14a was fixed during the run.
+
+### 14a. The CI quality job outgrew its 45-minute limit
+
+- **Problem**: once the showcase archive reached main, the `quality` job's `pnpm validate` replays every archive, runs the unfiltered unit suite and the browser checks. It came within minutes of the 45-minute limit, and then crossed it.
+- **Evidence**:
+  - PR #63 (ex27 stage 1, a 203 MB archive and four run-scoped packages): passed in 42 min 10 s.
+  - PR #64 (settlement map): cancelled at the limit twice in a row, with no reported failure. Each time `pnpm validate` ran 44 minutes (07:59–08:44 and, on a rerun, 08:46–09:31 UTC on 2026-12-04).
+  - Locally the same validation takes about 15 minutes, of which the unit suite is 6.5.
+  - Three more stage archives will add replay segments, packages and tests.
+- **Fix (applied in this PR)**: `timeout-minutes` of the `quality` job in `.github/workflows/ci.yml` is raised from 45 to 90. No check is removed, skipped or narrowed. This follows the rule of 12f: rerun first, compare the durations, then raise the limit.
+- **Metrics**: `quality` job duration per PR, and cancellations at the limit.
+
 ## Limitations
 
 - Fixes 2–4 are turned on together in E1, so one run cannot separate their effects causally; section 5 attributes them by mechanism only. Each switch can be turned on alone; a short run with only `plan-horizon` would show its effect on decision frequency.
