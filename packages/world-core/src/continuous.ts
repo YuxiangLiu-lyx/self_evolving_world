@@ -176,6 +176,7 @@ import { LONG_EX27_VOCAL_SIGNAL } from './long-ex27-vocal-signal.js';
 import { LONG_EX27_METABOLIC_REWARMING } from './long-ex27-metabolic-rewarming.js';
 import { LONG_EX27_RESERVE_HEAT_CONTROL } from './long-ex27-reserve-heat-control.js';
 import { LONG_EX27_STATIONARY_EXERTION } from './long-ex27-stationary-exertion.js';
+import { LONG_EX27_CAPACITY_EXERTION } from './long-ex27-capacity-exertion.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -347,6 +348,7 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_METABOLIC_REWARMING,
   LONG_EX27_RESERVE_HEAT_CONTROL,
   LONG_EX27_STATIONARY_EXERTION,
+  LONG_EX27_CAPACITY_EXERTION,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(

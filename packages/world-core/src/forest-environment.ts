@@ -26,6 +26,10 @@ import {
 import { rewarmingAfterPhysiology } from './long-ex27-metabolic-rewarming-physics.js';
 import { stationaryAfterPhysiology } from './long-ex27-stationary-exertion-physics.js';
 import {
+  capacityAfterPhysiology,
+  capacityExertionHeat,
+} from './long-ex27-capacity-exertion-physics.js';
+import {
   smallFireBurn,
   smallFireExposure,
 } from './long-ex21-small-combustion-physics.js';
@@ -520,6 +524,14 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
     actor,
     actor.vitals.temperature,
   );
+  // ex27 capacity-checked-stationary-exertion@1: returns its input unchanged unless that revision
+  // is installed and the person committed an effort round of it this round; the same placement as
+  // above. It is the only conversion of that round's debit.
+  actor.vitals.temperature = capacityExertionHeat(
+    world,
+    actor,
+    actor.vitals.temperature,
+  );
   const starvation = before.satiety <= 0 ? world.config.starvation : 0;
   const thermal =
     Math.max(0, 7 - actor.vitals.temperature, actor.vitals.temperature - 34) *
@@ -576,5 +588,10 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // with this round's final body; changes no vital, and does nothing unless that revision is
   // installed and a round of it was committed this round.
   stationaryAfterPhysiology(world, actor);
+  // ex27 capacity-checked-stationary-exertion@1: lowers this person's own fatigue by its recovery
+  // rule in a round without vigorous bouts and settles a round of it committed this round with
+  // this round's final body; changes no vital, and does nothing unless that revision is installed
+  // and the person has a record of it.
+  capacityAfterPhysiology(world, actor);
 }
 import { insulationExposure } from './forest-insulation-exposure.js';
