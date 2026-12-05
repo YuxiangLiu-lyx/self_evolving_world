@@ -1190,3 +1190,8 @@ export {
   REVISION as TACTILE_EXAMINATION_REVISION,
   EVENTS as TACTILE_EXAMINATION_EVENTS,
 };
+
+/** Pure helpers exported unchanged for search-surfaces-by-touch@1, which shares this hand reach,
+ * hand path and known-geometry key and reads the hand paths a tactile-assess established. */
+export { sense as tactileExaminationSense, PATHS as TACTILE_EXAMINATION_PATHS };
+export type { Touch as TactileExaminationTouch };
