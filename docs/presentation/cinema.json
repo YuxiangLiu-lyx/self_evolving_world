@@ -303,6 +303,111 @@
           "focus": ["kai", "sol", "moss"]
         }
       ]
+    },
+    {
+      "id": "four-settlements",
+      "title": "Four settlements",
+      "summary": "Ten people start in four places: four in a meadow, a pair, one person alone and three in a cold basin.",
+      "panes": [
+        {
+          "run": "ex27",
+          "label": "Showcase run"
+        }
+      ],
+      "beats": [
+        {
+          "open": 0,
+          "focus": ["lin", "moss", "sol", "kai"]
+        },
+        {
+          "card": "event-15-sol-234",
+          "heading": "Name"
+        },
+        {
+          "speech": "event-31-kai-509",
+          "camera": "group"
+        },
+        {
+          "speech": "event-35-tarn-565",
+          "camera": "group",
+          "cut": true
+        },
+        {
+          "card": "event-59-world-1004",
+          "heading": "Juno, inside the cave",
+          "cut": true
+        },
+        {
+          "card": "event-64-ivo-1104",
+          "heading": "Message to Wren",
+          "cut": true
+        },
+        {
+          "card": "event-65-wren-1125",
+          "heading": "Message to Ivo"
+        }
+      ],
+      "talk": {
+        "seconds": 60,
+        "beats": [
+          {
+            "open": 0,
+            "focus": ["lin", "moss", "sol", "kai"]
+          },
+          {
+            "card": "event-15-sol-234",
+            "heading": "Name"
+          },
+          {
+            "speech": "event-31-kai-509",
+            "camera": "group"
+          },
+          {
+            "speech": "event-35-tarn-565",
+            "camera": "group",
+            "cut": true,
+            "sentences": [2, 3]
+          },
+          {
+            "card": "event-59-world-1004",
+            "heading": "Juno, inside the cave",
+            "cut": true
+          },
+          {
+            "card": "event-64-ivo-1104",
+            "heading": "Message to Wren",
+            "cut": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "showcase-in-numbers",
+      "title": "The showcase in numbers",
+      "summary": "Who lived, what grew and what it cost, computed from the archive when this page was built.",
+      "panes": [
+        {
+          "run": "ex27",
+          "label": "Showcase run"
+        }
+      ],
+      "beats": [
+        {
+          "stats": {
+            "baselines": ["ex15", "ex16"]
+          }
+        }
+      ],
+      "talk": {
+        "seconds": 34,
+        "beats": [
+          {
+            "stats": {
+              "baselines": ["ex15", "ex16"]
+            }
+          }
+        ]
+      }
     }
   ]
 }

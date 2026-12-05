@@ -409,6 +409,162 @@ body {
   opacity: 0.75;
 }
 
+/* The closing statistics card: figures above, capabilities and cost side by side. */
+.cinema-stats {
+  top: 13vh;
+  left: 50%;
+  width: min(88vw, 1560px);
+  max-height: 84vh;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  padding: 3vh 2.6vw 2.6vh;
+  overflow: hidden;
+  background: rgba(5, 8, 13, 0.86);
+  border: 1px solid rgba(234, 223, 186, 0.2);
+  border-top: 3px solid var(--gold);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1.4vh 5vh rgba(0, 0, 0, 0.45);
+  animation-name: cinema-stats-in;
+}
+@keyframes cinema-stats-in {
+  from {
+    opacity: 0;
+  }
+}
+.cinema-stats h2 {
+  margin: 0.8vh 0 2.4vh;
+  font-family: var(--serif);
+  font-size: max(26px, 4.6vh);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.cinema-stats h3 {
+  margin: 0 0 1.2vh;
+  font-size: max(12px, 1.6vh);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.cinema-stats .tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4vw;
+  margin-bottom: 2.8vh;
+}
+.cinema-stats .tile {
+  padding-top: 1.2vh;
+  border-top: 1px solid rgba(243, 239, 228, 0.22);
+}
+.cinema-stats .tile .label {
+  font-size: max(13px, 1.75vh);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+.cinema-stats .tile .value {
+  margin: 0.4vh 0 0.5vh;
+  font-size: max(36px, 7vh);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.cinema-stats .tile .note,
+.cinema-stats .detail,
+.cinema-stats .more,
+.cinema-stats .cost .note,
+.cinema-stats .none {
+  font-size: max(13px, 1.7vh);
+  line-height: 1.4;
+  opacity: 0.78;
+}
+.cinema-stats .panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 3vw;
+}
+.cinema-stats .capabilities {
+  display: grid;
+  gap: 1.1vh 2vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cinema-stats .capabilities.two {
+  grid-template-columns: 1fr 1fr;
+}
+.cinema-stats .capabilities li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1vh 1.2vw;
+  align-items: baseline;
+}
+.cinema-stats .capabilities .name {
+  font-family: var(--serif);
+  font-size: max(18px, 2.7vh);
+  line-height: 1.25;
+}
+.cinema-stats .capabilities .use {
+  grid-row: span 2;
+  font-size: max(14px, 1.95vh);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cinema-stats .capabilities .detail {
+  grid-column: 1;
+}
+.cinema-stats .more,
+.cinema-stats .none {
+  margin: 1.2vh 0 0;
+}
+.cinema-stats .bars {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1.3vh 1vw;
+  align-items: center;
+}
+.cinema-stats .bar {
+  display: contents;
+}
+.cinema-stats .bar .run {
+  display: flex;
+  flex-direction: column;
+  font-size: max(14px, 2vh);
+  line-height: 1.25;
+}
+.cinema-stats .bar .run strong {
+  letter-spacing: 0.08em;
+}
+.cinema-stats .bar .window {
+  font-size: max(12px, 1.55vh);
+  opacity: 0.72;
+}
+.cinema-stats .track {
+  height: max(8px, 1.1vh);
+}
+.cinema-stats .fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: rgba(243, 239, 228, 0.5);
+}
+.cinema-stats .bar.current .fill {
+  background: var(--gold);
+}
+.cinema-stats .bar .value {
+  font-size: max(20px, 3.2vh);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cinema-stats .cost .note {
+  margin: 1.8vh 0 0;
+}
+.cinema-stats .footer {
+  margin: 2.4vh 0 0;
+  font-family: var(--mono);
+  font-size: max(11px, 1.4vh);
+  opacity: 0.6;
+}
+
 /* Sources at the end of each shot. */
 .cinema-sources {
   top: 50%;

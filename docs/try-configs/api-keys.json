@@ -1,0 +1,49 @@
+{
+  "people": [
+    {
+      "name": "Lin",
+      "leaning": "freedom"
+    },
+    {
+      "name": "Moss",
+      "leaning": "belonging"
+    },
+    {
+      "name": "Sol",
+      "leaning": "beauty"
+    }
+  ],
+  "goal": "Keep yourself healthy and safe; that is required. Beyond that, how you live, what you do and what you care about is up to you.",
+  "layout": {
+    "kind": "ring"
+  },
+  "rounds": 20,
+  "budget": {
+    "decision": 120,
+    "world": 20,
+    "developer": 60
+  },
+  "roles": {
+    "decision": {
+      "kind": "anthropic",
+      "model": "claude-haiku-5-5",
+      "effort": "low"
+    },
+    "world": {
+      "kind": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "effort": "low"
+    },
+    "developer": {
+      "mode": "built-in",
+      "provider": {
+        "kind": "anthropic",
+        "model": "claude-opus-5-5",
+        "effort": "high"
+      },
+      "turns": 12,
+      "validations": 4,
+      "minutes": 30
+    }
+  }
+}

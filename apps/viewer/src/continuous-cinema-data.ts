@@ -6,16 +6,71 @@
 export const CINEMA_PATH = 'presentation/cinema/shots.json';
 export const CINEMA_VERSION = 1;
 
-/** Where a beat's words or event come from. `kind` names the archive record. */
+/** Where a beat's words or event come from. `kind` names the archive record; an `archive`
+ * source is a whole archive file, named by its path in the run's directory. */
 export interface CinemaSource {
   run: string;
   round: number;
-  kind: 'event' | 'call' | 'world' | 'development' | 'memory';
+  kind: 'event' | 'call' | 'world' | 'development' | 'memory' | 'archive';
   id: string;
 }
 export type CinemaCamera = 'wide' | 'group' | 'close';
 export type CinemaBeatKind =
-  'open' | 'speech' | 'request' | 'card' | 'view' | 'goals' | 'source';
+  | 'open'
+  | 'speech'
+  | 'request'
+  | 'card'
+  | 'view'
+  | 'goals'
+  | 'stats'
+  | 'source';
+/**
+ * Tokens per actor-round of one run's recorded rounds `from`+1 … `through`: an actor-round
+ * is one living person in one round; each call counts its measured usage, or its
+ * reservation where usage is unknown (`reserved` such calls).
+ */
+export interface CinemaCost {
+  run: string;
+  from: number;
+  through: number;
+  actorRounds: number;
+  calls: number;
+  reserved: number;
+  tokens: number;
+  perActorRound: number;
+}
+/** One accepted development package, with the rounds in which people used it successfully. */
+export interface CinemaCapability {
+  package: string;
+  name: string;
+  /** The development handoff that installed it, and its round. */
+  development: string;
+  round: number;
+  /** People whose request the World Agent sent to development in that round. */
+  askedBy: string[];
+  /** Actor-rounds in which a person's action with it succeeded. */
+  uses: number;
+  /** Distinct people with at least one such round. */
+  people: number;
+}
+/** A closing statistics card, computed at build time from one published archive. */
+export interface CinemaStats {
+  run: string;
+  /** The last recorded round. */
+  through: number;
+  rounds: number;
+  genesis: number;
+  /** Scheduled arrivals; `arrived` when their round is within the record. */
+  arrivals: { actor: string; name: string; round: number; arrived: boolean }[];
+  alive: number;
+  dead: number;
+  /** Every recorded death, including those followed by a return. */
+  deaths: number;
+  capabilities: CinemaCapability[];
+  cost: CinemaCost;
+  /** The same measure for earlier runs, over their whole records. */
+  baselines: CinemaCost[];
+}
 /** One column of the goal-sentence card: a pane's goal sentence and recorded context. */
 export interface CinemaGoal {
   pane: number;
@@ -49,6 +104,8 @@ export interface CinemaBeat {
   /** Verbatim archive values shown beside the text, as [label, value]. */
   fields: [string, string][];
   goals: CinemaGoal[];
+  /** The computed statistics of a `stats` beat; null for every other kind. */
+  stats: CinemaStats | null;
   sources: CinemaSource[];
 }
 export interface CinemaPane {
@@ -111,6 +168,7 @@ const KINDS: readonly CinemaBeatKind[] = [
   'card',
   'view',
   'goals',
+  'stats',
   'source',
 ];
 const SOURCE_KINDS: readonly CinemaSource['kind'][] = [
@@ -119,12 +177,67 @@ const SOURCE_KINDS: readonly CinemaSource['kind'][] = [
   'world',
   'development',
   'memory',
+  'archive',
 ];
 function source(value: unknown): CinemaSource {
   const s = record(value);
   const kind = SOURCE_KINDS.find((k) => k === s.kind);
   if (!kind) throw new Error('Invalid cinema source.');
   return { run: string(s.run), round: round(s.round), kind, id: string(s.id) };
+}
+const amount = (value: unknown): number => {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0)
+    throw new Error('Invalid cinema statistic.');
+  return value;
+};
+function cost(value: unknown): CinemaCost {
+  const c = record(value);
+  return {
+    run: string(c.run),
+    from: round(c.from),
+    through: round(c.through),
+    actorRounds: round(c.actorRounds),
+    calls: round(c.calls),
+    reserved: round(c.reserved),
+    tokens: round(c.tokens),
+    perActorRound: amount(c.perActorRound),
+  };
+}
+function stats(value: unknown): CinemaStats | null {
+  if (value === null || value === undefined) return null;
+  const s = record(value);
+  return {
+    run: string(s.run),
+    through: round(s.through),
+    rounds: round(s.rounds),
+    genesis: round(s.genesis),
+    arrivals: list(s.arrivals).map((a) => {
+      const arrival = record(a);
+      return {
+        actor: string(arrival.actor),
+        name: string(arrival.name),
+        round: round(arrival.round),
+        arrived: arrival.arrived === true,
+      };
+    }),
+    alive: round(s.alive),
+    dead: round(s.dead),
+    deaths: round(s.deaths),
+    capabilities: list(s.capabilities).map((c) => {
+      const capability = record(c);
+      return {
+        package: string(capability.package),
+        name: string(capability.name),
+        development: string(capability.development),
+        round: round(capability.round),
+        askedBy: list(capability.askedBy).map(string),
+        uses: round(capability.uses),
+        people: round(capability.people),
+      };
+    }),
+    cost: cost(s.cost),
+    baselines: list(s.baselines).map(cost),
+  };
 }
 
 function beat(value: unknown): CinemaBeat {
@@ -158,6 +271,7 @@ function beat(value: unknown): CinemaBeat {
         source: source(goal.source),
       };
     }),
+    stats: stats(b.stats),
     sources: list(b.sources).map(source),
   };
 }
@@ -194,6 +308,125 @@ export function parseCinema(value: unknown): CinemaData {
       };
     }),
   };
+}
+
+/** The text of a statistics card. Every number comes from the computed statistics. */
+export interface CinemaStatsCard {
+  tiles: { label: string; value: string; note: string }[];
+  capabilities: { name: string; detail: string; use: string }[];
+  /** A line for capabilities beyond the listed ones, or ''. */
+  more: string;
+  costs: {
+    run: string;
+    window: string;
+    value: string;
+    /** The value over the largest value shown, for the bar length. */
+    share: number;
+    current: boolean;
+  }[];
+  costNote: string;
+  footer: string;
+}
+/** Rows of capabilities the card lists at most; beyond this the most used are listed and
+ * one row summarises the rest. The page lowers it until the card fits its window. */
+export const STATS_CAPABILITIES = 12;
+const count = (n: number): string => n.toLocaleString('en-US');
+const plural = (n: number, one: string, many: string): string =>
+  `${count(n)} ${n === 1 ? one : many}`;
+
+/**
+ * The lines of a statistics card; `name` turns a person id into a display name. At most
+ * `rows` rows of capabilities: all of them when they fit, else the `rows - 1` most used and
+ * a row that summarises the rest.
+ */
+export function statsCard(
+  s: CinemaStats,
+  name: (id: string) => string,
+  rows = STATS_CAPABILITIES,
+): CinemaStatsCard {
+  const arrived = s.arrivals.filter((a) => a.arrived);
+  const returns = s.deaths - s.dead;
+  const used = s.capabilities.filter((c) => c.uses > 0).length;
+  const listed =
+    s.capabilities.length <= rows
+      ? s.capabilities
+      : [...s.capabilities]
+          .sort((a, b) => b.uses - a.uses || a.round - b.round)
+          .slice(0, Math.max(0, rows - 1))
+          .sort((a, b) => a.round - b.round);
+  const rest = s.capabilities.filter((c) => !listed.includes(c));
+  const all = [s.cost, ...s.baselines];
+  const top = Math.max(...all.map((c) => c.perActorRound), 1);
+  return {
+    tiles: [
+      {
+        label: 'People',
+        value: count(s.genesis + arrived.length),
+        note: [
+          `${count(s.genesis)} from the start`,
+          ...s.arrivals.map((a) =>
+            a.arrived
+              ? `${a.name} joined at round ${String(a.round)}`
+              : `${a.name} due at round ${String(a.round)}`,
+          ),
+        ].join(' · '),
+      },
+      {
+        label: `Alive at round ${String(s.through)}`,
+        value: count(s.alive),
+        note: `${count(s.dead)} dead · ${
+          s.deaths
+            ? `${plural(s.deaths, 'death', 'deaths')}, ${count(returns)} followed by a return`
+            : 'no deaths'
+        }`,
+      },
+      {
+        label: 'Rounds observed',
+        value: count(s.rounds),
+        note: `rounds ${String(s.cost.from)}–${String(s.through)}`,
+      },
+      {
+        label: 'Capabilities grown',
+        value: count(s.capabilities.length),
+        note: `${count(used)} of ${count(s.capabilities.length)} used successfully`,
+      },
+    ],
+    capabilities: listed.map((c) => ({
+      name: c.name,
+      detail: `round ${String(c.round)}${
+        c.askedBy.length ? ` · asked by ${c.askedBy.map(name).join(', ')}` : ''
+      }`,
+      use: c.uses
+        ? `used in ${plural(c.uses, 'round', 'rounds')} by ${plural(c.people, 'person', 'people')}`
+        : 'no successful use yet',
+    })),
+    more: rest.length
+      ? `${plural(rest.length, 'more capability', 'more capabilities')}, used in ${plural(
+          rest.reduce((a, c) => a + c.uses, 0),
+          'round',
+          'rounds',
+        )}`
+      : '',
+    costs: all.map((c, i) => ({
+      run: c.run.toUpperCase(),
+      window: `rounds ${String(c.from)}–${String(c.through)}`,
+      value: count(Math.round(c.perActorRound)),
+      share: c.perActorRound / top,
+      current: i === 0,
+    })),
+    costNote: `${s.run.toUpperCase()}: ${count(s.cost.tokens)} tokens over ${count(s.cost.actorRounds)} actor-rounds. An actor-round is one living person in one round; tokens are measured usage, or the reservation where usage is unknown.`,
+    footer: `Computed when this page was built from ${[s.run, ...s.baselines.map((b) => b.run)].map((r) => `experiment/${r}/`).join(', ')}: execution.json, replay segments and development records.`,
+  };
+}
+
+/** Characters a viewer reads on a statistics card: the figures and names, not the notes. */
+export function statsReading(card: CinemaStatsCard): number {
+  return (
+    card.tiles.reduce((a, t) => a + t.label.length + t.value.length, 0) +
+    card.capabilities.reduce((a, c) => a + c.name.length + c.use.length, 0) +
+    card.more.length +
+    card.costs.reduce((a, c) => a + c.run.length + c.value.length, 0)
+  );
 }
 
 /**
