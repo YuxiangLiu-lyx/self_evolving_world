@@ -34,6 +34,7 @@ import {
   TRANSPORT_RETRY_MARGIN_SECONDS,
 } from './continuous-repair.js';
 import {
+  continuousAtomic,
   continuousHash,
   continuousRead,
   continuousSink,
@@ -466,6 +467,12 @@ export async function runShowcase(
     `Rebuilt round ${String(state.world.tick)} (${state.phase}) from checkpoint ${String(rebuilt.checkpoint)} and ${String(rebuilt.replayed)} journal rounds.`,
   );
   env.checkRuntime(state);
+  // A run that goes on after a sealed stop (a reviewed rejection stop) captures again.
+  if (
+    (state.phase === 'running' || state.phase === 'development') &&
+    reopenSealedArchive(env.paths, state)
+  )
+    env.log('Reopened the archive sealed at the stop for the continuing run.');
   let latest = state;
   const sink = showcaseSink(env, (s) => {
     latest = s;
@@ -578,6 +585,7 @@ export async function runShowcase(
         recoveryRecord(env, state, rejected.status, review);
         state.phase = 'running';
         state.reason = null;
+        if (review) reopenSealedArchive(env.paths, state);
         await sink.save(state);
         settle(
           env,
@@ -688,6 +696,32 @@ export function recordRejectionReview(
   };
   durableJson(resolve(paths.run, REVIEWED_REJECTIONS), [...reviews, review]);
   return review;
+}
+
+/**
+ * Reopen an archive that a stop sealed while the run goes on (a reviewed rejection stop). As
+ * extending a window does, the manifest returns to a running capture without an artifact
+ * inventory; the next seal rewrites the sealed files. Returns false, and writes nothing, for
+ * a missing or running manifest.
+ */
+export function reopenSealedArchive(
+  paths: ShowcasePaths,
+  state: V7Execution,
+): boolean {
+  const manifestPath = resolve(paths.archive, 'manifest.json');
+  if (!existsSync(manifestPath)) return false;
+  const manifest = continuousRead<Record<string, unknown>>(manifestPath);
+  if (manifest.status !== 'completed') return false;
+  const metadata = { ...manifest };
+  delete metadata.artifacts;
+  continuousAtomic(manifestPath, {
+    ...metadata,
+    status: 'running',
+    targetWindow: state.windowTarget,
+    windowPhase: 'running',
+    files: [],
+  });
+  return true;
 }
 
 /** The archive record of an uncounted recovery, as `repair` writes for culture v2. */
