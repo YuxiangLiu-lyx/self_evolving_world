@@ -52,6 +52,7 @@ import {
 import { coldResponseAfterPhysiology } from './long-ex27-cold-response-physics.js';
 import { thermoregulationAfterPhysiology } from './long-ex27-thermoregulation-physics.js';
 import { reserveHeatAfterPhysiology } from './long-ex27-reserve-heat-control-physics.js';
+import { localProtectionAfterPhysiology } from './long-ex27-local-protection-physics.js';
 import {
   v7Distance,
   v7Inside,
@@ -593,5 +594,9 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // this round's final body; changes no vital, and does nothing unless that revision is installed
   // and the person has a record of it.
   capacityAfterPhysiology(world, actor);
+  // ex27 bounded-local-thermal-protection@1: settles a measurement this person asked this round
+  // from the handlers' own same-round records and this round's final body; changes no vital, and
+  // does nothing unless that revision is installed and the person asked one this round.
+  localProtectionAfterPhysiology(world, actor);
 }
 import { insulationExposure } from './forest-insulation-exposure.js';

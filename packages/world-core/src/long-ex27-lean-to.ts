@@ -2025,3 +2025,7 @@ export const LONG_EX27_LEAN_TO: V7Package = {
     }
   },
 };
+
+/** Pure added exports for bounded-local-thermal-protection@1, which quotes this handler's own
+ * round costs and stages; nothing above changed. */
+export { COST as LEAN_TO_COST, STAGES as LEAN_TO_STAGES };
