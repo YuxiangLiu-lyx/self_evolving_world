@@ -9,6 +9,7 @@ import {
   parseCinema,
   screenSeconds,
   snapScale,
+  STATS_CAPABILITIES,
   statsCard,
   statsReading,
   subtitleScreens,
@@ -21,6 +22,7 @@ import type {
   CinemaShot,
   CinemaSource,
   CinemaStats,
+  CinemaStatsCard,
 } from './continuous-cinema-data.js';
 import { drawCinema } from './continuous-cinema-scene.js';
 import type { CinemaPerson, CinemaView } from './continuous-cinema-scene.js';
@@ -894,10 +896,20 @@ function present(): void {
 }
 
 /** The closing statistics card: figures, grown capabilities and the cost comparison, all
- * computed at build time from the published archives. */
+ * computed at build time from the published archives. A long list of capabilities gives
+ * up rows, least used first, to a summary row until the card fits its window. */
 function presentStats(stats: CinemaStats): void {
   const o = overlays.stats;
-  const card = statsCard(stats, nameOf);
+  o.hidden = false;
+  for (let rows = STATS_CAPABILITIES; rows >= 2; rows--) {
+    renderStats(stats, statsCard(stats, nameOf, rows));
+    o.dataset.rows = String(rows);
+    if (o.scrollHeight <= o.clientHeight + 1) return;
+  }
+}
+
+function renderStats(stats: CinemaStats, card: CinemaStatsCard): void {
+  const o = overlays.stats;
   const pane = shot?.panes.find((p) => p.run === stats.run);
   o.dataset.through = String(stats.through);
   const tiles = node('div', 'tiles');
@@ -964,7 +976,6 @@ function presentStats(stats: CinemaStats): void {
     panels,
     node('p', 'footer', card.footer),
   );
-  o.hidden = false;
 }
 
 /** In a split talk cut, how many lines a side spoke and how many are quoted: a side that is
@@ -1379,7 +1390,12 @@ window.addEventListener('keydown', (event) => {
   }
 });
 window.addEventListener('mousemove', showHud);
-window.addEventListener('resize', resize);
+window.addEventListener('resize', () => {
+  resize();
+  const beat = shot?.beats[steps[index]?.beat ?? -1];
+  if (beat?.kind === 'stats' && beat.stats && !overlays.stats.hidden)
+    presentStats(beat.stats);
+});
 playButton.addEventListener('click', () => {
   playing = !playing;
   updateHud();

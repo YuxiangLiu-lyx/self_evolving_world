@@ -327,26 +327,32 @@ export interface CinemaStatsCard {
   costNote: string;
   footer: string;
 }
-/** Capabilities listed by name on the card; beyond this the most used are listed. */
+/** Rows of capabilities the card lists at most; beyond this the most used are listed and
+ * one row summarises the rest. The page lowers it until the card fits its window. */
 export const STATS_CAPABILITIES = 12;
 const count = (n: number): string => n.toLocaleString('en-US');
 const plural = (n: number, one: string, many: string): string =>
   `${count(n)} ${n === 1 ? one : many}`;
 
-/** The lines of a statistics card; `name` turns a person id into a display name. */
+/**
+ * The lines of a statistics card; `name` turns a person id into a display name. At most
+ * `rows` rows of capabilities: all of them when they fit, else the `rows - 1` most used and
+ * a row that summarises the rest.
+ */
 export function statsCard(
   s: CinemaStats,
   name: (id: string) => string,
+  rows = STATS_CAPABILITIES,
 ): CinemaStatsCard {
   const arrived = s.arrivals.filter((a) => a.arrived);
   const returns = s.deaths - s.dead;
   const used = s.capabilities.filter((c) => c.uses > 0).length;
   const listed =
-    s.capabilities.length <= STATS_CAPABILITIES
+    s.capabilities.length <= rows
       ? s.capabilities
       : [...s.capabilities]
           .sort((a, b) => b.uses - a.uses || a.round - b.round)
-          .slice(0, STATS_CAPABILITIES - 1)
+          .slice(0, Math.max(0, rows - 1))
           .sort((a, b) => a.round - b.round);
   const rest = s.capabilities.filter((c) => !listed.includes(c));
   const all = [s.cost, ...s.baselines];
