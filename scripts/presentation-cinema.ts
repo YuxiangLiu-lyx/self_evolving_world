@@ -11,6 +11,12 @@ import type {
   CinemaTalk,
 } from '../apps/viewer/src/continuous-cinema-data.js';
 import type { GrowthEntry } from '../apps/viewer/src/observatory-presentation.js';
+import {
+  actorRoundCost,
+  archiveFacts,
+  runStatistics,
+} from './cinema-statistics.js';
+import type { RunFacts } from './cinema-statistics.js';
 
 /** Authored cinema shots; every text is resolved against the archives at build time. */
 export const CINEMA_SOURCE = 'docs/presentation/cinema.json';
@@ -98,10 +104,26 @@ function strings(value: unknown): string[] {
   return [];
 }
 
+/** The baseline runs of a `stats` beat. */
+function baselinesOf(beat: unknown): string[] {
+  const stats = object(object(beat).stats);
+  return Array.isArray(stats.baselines) ? stats.baselines.map(text) : [];
+}
+
+/** Every run a shot needs: its panes' and its statistics baselines'. */
+function shotRuns(s: Record<string, unknown>): string[] {
+  const list = (value: unknown): unknown[] =>
+    Array.isArray(value) ? (value as unknown[]) : [];
+  return [
+    ...list(s.panes).map((p) => text(object(p).run)),
+    ...[...list(s.beats), ...list(object(s.talk).beats)].flatMap(baselinesOf),
+  ];
+}
+
 /**
  * Resolves the authored shots against the published runs. An unknown event, a wrong
- * speaker, a missing call, view or growth record fails the build. Shots whose runs are
- * not all published are left out.
+ * speaker, a missing call, view or growth record fails the build. Shots whose runs,
+ * statistics baselines included, are not all published are left out.
  */
 export function resolveCinema(
   authored: unknown,
@@ -110,20 +132,18 @@ export function resolveCinema(
   const data = object(authored);
   if (data.version !== CINEMA_VERSION || !Array.isArray(data.shots))
     throw new Error('Invalid cinema shots.');
+  const facts = new Map<string, RunFacts>();
   const shots = data.shots
     .map(object)
-    .filter((s) =>
-      (Array.isArray(s.panes) ? s.panes : []).every((p) =>
-        runs.has(text(object(p).run)),
-      ),
-    )
-    .map((s) => resolveShot(s, runs));
+    .filter((s) => shotRuns(s).every((run) => runs.has(run)))
+    .map((s) => resolveShot(s, runs, facts));
   return { version: CINEMA_VERSION, shots };
 }
 
 function resolveShot(
   s: Record<string, unknown>,
   runs: ReadonlyMap<string, CinemaRun>,
+  facts: Map<string, RunFacts>,
 ): CinemaShot {
   const id = text(s.id);
   const fail = (message: string): never => {
@@ -168,8 +188,16 @@ function resolveShot(
     excerpt: false,
     fields: [],
     goals: [],
+    stats: null,
     sources: [],
   });
+  /** A published archive's statistics facts, read once per build. */
+  const factsOf = (id: string): RunFacts => {
+    const run = runs.get(id) ?? fail(`${id} is not published.`);
+    const known = facts.get(id) ?? archiveFacts(run.directory, id);
+    facts.set(id, known);
+    return known;
+  };
   const resolveBeats = (authored: unknown): CinemaBeat[] =>
     (Array.isArray(authored) ? authored : []).map((value): CinemaBeat => {
       const b = object(value);
@@ -410,8 +438,40 @@ function resolveShot(
           goals,
         };
       }
+      if (b.stats !== undefined) {
+        const baselines = baselinesOf(b).map((id) =>
+          actorRoundCost(factsOf(id)),
+        );
+        const stats = runStatistics(factsOf(runId), run.growth, baselines);
+        return {
+          ...base(pane, stats.through),
+          kind: 'stats',
+          camera: 'wide',
+          focus: focus ?? [],
+          heading: text(s.title),
+          stats,
+          sources: [
+            ...stats.capabilities.map((c) =>
+              source('development', c.round, c.development),
+            ),
+            ...[stats.cost, ...baselines].map((c): CinemaSource => ({
+              run: c.run,
+              round: c.through,
+              kind: 'archive',
+              id: 'execution.json',
+            })),
+          ],
+        };
+      }
       return fail('has an unknown beat.');
     });
+  /** Any beat may start with an authored hard cut, as between two places. */
+  const cuts = (list: CinemaBeat[], authored: unknown): CinemaBeat[] =>
+    list.map((b, i) =>
+      Array.isArray(authored) && object(authored[i]).cut === true
+        ? { ...b, cut: true }
+        : b,
+    );
   /** Checks the order, cuts across jumps in time and lists every round shown. */
   const order = (list: CinemaBeat[]): number[] => {
     if (!list.length) fail('has no beats.');
@@ -426,7 +486,7 @@ function resolveShot(
     });
     return [...rounds].sort((a, b) => a - b);
   };
-  const beats = resolveBeats(s.beats);
+  const beats = cuts(resolveBeats(s.beats), s.beats);
   const rounds = order(beats);
   const last = beats.at(-1) ?? fail('has no beats.');
   const seen = new Set<string>();
@@ -449,7 +509,7 @@ function resolveShot(
   const cut = object(s.talk);
   let talk: CinemaTalk | null = null;
   if (Array.isArray(cut.beats)) {
-    const chosen = resolveBeats(cut.beats);
+    const chosen = cuts(resolveBeats(cut.beats), cut.beats);
     const shown = order(chosen);
     talk = {
       seconds: Number(cut.seconds),
