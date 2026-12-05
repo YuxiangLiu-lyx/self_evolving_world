@@ -162,6 +162,7 @@ import { LONG_EX27_FRICTION_ASSESSMENT } from './long-ex27-friction-assessment.j
 import { LONG_EX27_COLD_RESPONSE } from './long-ex27-cold-response.js';
 import { LONG_EX27_THERMOREGULATION } from './long-ex27-thermoregulation.js';
 import { LONG_EX27_LOCAL_SCAN } from './long-ex27-local-scan.js';
+import { LONG_EX27_FOOD_ASSESSMENT } from './long-ex27-food-assessment.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -319,6 +320,7 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_COLD_RESPONSE,
   LONG_EX27_THERMOREGULATION,
   LONG_EX27_LOCAL_SCAN,
+  LONG_EX27_FOOD_ASSESSMENT,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(

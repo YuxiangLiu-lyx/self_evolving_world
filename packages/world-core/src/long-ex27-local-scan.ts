@@ -835,3 +835,14 @@ export {
   REVISION as LOCAL_SCAN_REVISION,
   EVENTS as LOCAL_SCAN_EVENTS,
 };
+
+/** Pure helpers exported unchanged for assess-food-acquisition@1, which reads the stored scan
+ * reports and repeats the same coverage and sight checks without scanning. */
+export {
+  footprint as localScanFootprint,
+  candidates as localScanCandidates,
+  unsafe as localScanUnsafe,
+  REPORTS as LOCAL_SCAN_REPORTS,
+  SCAN as LOCAL_SCAN,
+};
+export type { Area as LocalScanArea, Footprint as LocalScanCoverage };
