@@ -20,6 +20,16 @@ import { weatherShelterPhysiology } from './long-ex24-weather-shelter-physics.js
 import { leanToPhysiology } from './long-ex27-lean-to-physics.js';
 import { exertionHeat } from './long-ex27-exertion-physics.js';
 import {
+  boundedExertionAfterPhysiology,
+  boundedExertionHeat,
+} from './long-ex27-bounded-exertion-physics.js';
+import { rewarmingAfterPhysiology } from './long-ex27-metabolic-rewarming-physics.js';
+import { stationaryAfterPhysiology } from './long-ex27-stationary-exertion-physics.js';
+import {
+  capacityAfterPhysiology,
+  capacityExertionHeat,
+} from './long-ex27-capacity-exertion-physics.js';
+import {
   smallFireBurn,
   smallFireExposure,
 } from './long-ex21-small-combustion-physics.js';
@@ -30,7 +40,19 @@ import { openPlants, openAnimals } from './open-ecology.js';
 import { fireExposure } from './forest-fire-exposure.js';
 import type { V7Actor, V7World } from './continuous-types.js';
 import { v7RoundNumber } from './continuous-data.js';
-import { shelterTemperature } from './forest-thermal.js';
+import { insulationLayerExchange } from './long-ex27-insulation-physics.js';
+import {
+  warmingFireBurn,
+  warmingFireExposure,
+} from './long-ex27-fire-physics.js';
+import {
+  contactAfterPhysiology,
+  contactShielding,
+} from './long-ex27-contact-physics.js';
+import { coldResponseAfterPhysiology } from './long-ex27-cold-response-physics.js';
+import { thermoregulationAfterPhysiology } from './long-ex27-thermoregulation-physics.js';
+import { reserveHeatAfterPhysiology } from './long-ex27-reserve-heat-control-physics.js';
+import { localProtectionAfterPhysiology } from './long-ex27-local-protection-physics.js';
 import {
   v7Distance,
   v7Inside,
@@ -352,7 +374,13 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // ex24 construct-weather-shelter@1 and ex27 assemble-weather-shelter@1: each returns its
   // input unchanged unless its revision is installed and the person is the admitted occupant of
   // its shelter; neither stacks.
-  const exposure = shelterTemperature(
+  // ex27 place-thermal-insulation@1: the exchange is exactly shelterTemperature of these
+  // arguments unless that revision is installed and a placed loose layer lies on this person (or
+  // a measurement was asked this round); then each layer's resistance joins the insulation in
+  // series on its own share of the body path.
+  const exposure = insulationLayerExchange(
+    world,
+    actor,
     before.temperature,
     leanToPhysiology(
       world,
@@ -439,6 +467,16 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
       shelter.id,
     );
   }
+  // ex27 passive-thermal-contact@1: returns its input unchanged unless that revision is installed
+  // and the person paid a trial round of a contact this round. Touching participants then shield
+  // part of this round's outward loss (the exchange after enclosure and insulation above), before
+  // any fire or exertion heat below; inward gain is never changed.
+  actor.vitals.temperature = contactShielding(
+    world,
+    actor,
+    before.temperature,
+    actor.vitals.temperature,
+  );
   actor.vitals.temperature = fireExposure(
     world,
     actor,
@@ -463,10 +501,34 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
     actor,
     actor.vitals.temperature,
   );
+  // ex27 tend-small-warming-fire@1: returns its input unchanged unless that revision is installed
+  // and one of its beds burns or the person asked for a measurement this round; then the ex21 heat
+  // law acts on that operation's burning beds alone.
+  actor.vitals.temperature = warmingFireExposure(
+    world,
+    actor,
+    before.temperature,
+    actor.vitals.temperature,
+  );
   // ex27 controlled-exertion@1: returns its input unchanged unless that revision is installed and
   // the person paid an effort round of it this round. Its heat enters after this round's exchange,
   // insulation and fire heat, so the input is the same-round value at rest.
   actor.vitals.temperature = exertionHeat(
+    world,
+    actor,
+    actor.vitals.temperature,
+  );
+  // ex27 bounded-measured-exertion@1: returns its input unchanged unless that revision is installed
+  // and the person committed a trial round of it this round; the same placement as above.
+  actor.vitals.temperature = boundedExertionHeat(
+    world,
+    actor,
+    actor.vitals.temperature,
+  );
+  // ex27 capacity-checked-stationary-exertion@1: returns its input unchanged unless that revision
+  // is installed and the person committed an effort round of it this round; the same placement as
+  // above. It is the only conversion of that round's debit.
+  actor.vitals.temperature = capacityExertionHeat(
     world,
     actor,
     actor.vitals.temperature,
@@ -479,6 +541,8 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
     Math.max(0, before.health - starvation - thermal),
   );
   smallFireBurn(world, actor);
+  // ex27 tend-small-warming-fire@1: burns on its burning beds, only where that revision is installed.
+  warmingFireBurn(world, actor);
   actor.vitals.satiety = v7RoundNumber(
     Math.max(0, before.satiety - world.config.hunger * world.config.dt),
   );
@@ -499,5 +563,40 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
       },
     );
   leanAfterPhysiology(world, actor);
+  // ex27 passive-thermal-contact@1: settles the measurement of a contact round with this round's
+  // final body temperature and health; nothing unless that revision is installed and it acted above.
+  contactAfterPhysiology(world, actor, before);
+  // ex27 assess-cold-response@1: reads the body after this round's update to complete a paid
+  // monitoring round; changes no vital, and does nothing unless that revision is installed and
+  // the person paid a monitoring round this round.
+  coldResponseAfterPhysiology(world, actor);
+  // ex27 reserve-thermoregulation@1: does nothing unless that revision is installed and this person
+  // has learned it. Then, once a round, after the ordinary update above (which it never changes),
+  // it may release a bounded share of the energy reserve as body heat while the body is below 7.
+  thermoregulationAfterPhysiology(world, actor, before);
+  // ex27 bounded-reserve-heat-control@1: does nothing unless that revision is installed and the
+  // person has a manual round of it pending this round. Then, after the step above and sharing its
+  // per-round ledger, it rechecks and commits that round's reserve debit and heat once, or nothing.
+  reserveHeatAfterPhysiology(world, actor, before);
+  // ex27 bounded-measured-exertion@1: measures a trial round with this round's final body and ends
+  // it; nothing unless that revision is installed and its heat hook acted above this round.
+  boundedExertionAfterPhysiology(world, actor);
+  // ex27 bounded-metabolic-rewarming@1: settles the execution record of a step committed this
+  // round from the underlying operation's own measurement and this round's final body; changes no
+  // vital, and does nothing unless that revision is installed and a step of it was committed.
+  rewarmingAfterPhysiology(world, actor);
+  // ex27 bounded-stationary-exertion@1: settles the record of a rest round committed this round
+  // with this round's final body; changes no vital, and does nothing unless that revision is
+  // installed and a round of it was committed this round.
+  stationaryAfterPhysiology(world, actor);
+  // ex27 capacity-checked-stationary-exertion@1: lowers this person's own fatigue by its recovery
+  // rule in a round without vigorous bouts and settles a round of it committed this round with
+  // this round's final body; changes no vital, and does nothing unless that revision is installed
+  // and the person has a record of it.
+  capacityAfterPhysiology(world, actor);
+  // ex27 bounded-local-thermal-protection@1: settles a measurement this person asked this round
+  // from the handlers' own same-round records and this round's final body; changes no vital, and
+  // does nothing unless that revision is installed and the person asked one this round.
+  localProtectionAfterPhysiology(world, actor);
 }
 import { insulationExposure } from './forest-insulation-exposure.js';

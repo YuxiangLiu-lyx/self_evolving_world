@@ -154,6 +154,31 @@ import { LONG_EX27_FOOD_PORTIONS } from './long-ex27-food-portions.js';
 import { LONG_EX27_LEAN_TO } from './long-ex27-lean-to.js';
 import { LONG_EX27_EXERTION } from './long-ex27-exertion.js';
 import { LONG_EX27_BARK } from './long-ex27-bark.js';
+import { LONG_EX27_INSULATION } from './long-ex27-insulation.js';
+import { LONG_EX27_FIRE } from './long-ex27-fire.js';
+import { LONG_EX27_CONTACT } from './long-ex27-contact.js';
+import { LONG_EX27_PERCUSSION } from './long-ex27-percussion.js';
+import { LONG_EX27_FRICTION_ASSESSMENT } from './long-ex27-friction-assessment.js';
+import { LONG_EX27_COLD_RESPONSE } from './long-ex27-cold-response.js';
+import { LONG_EX27_THERMOREGULATION } from './long-ex27-thermoregulation.js';
+import { LONG_EX27_LOCAL_SCAN } from './long-ex27-local-scan.js';
+import { LONG_EX27_FOOD_ASSESSMENT } from './long-ex27-food-assessment.js';
+import { LONG_EX27_HAND_EXAMINATION } from './long-ex27-hand-examination.js';
+import { LONG_EX27_TACTILE_EXAMINATION } from './long-ex27-tactile-examination.js';
+import { LONG_EX27_FASTING_ASSESSMENT } from './long-ex27-fasting-assessment.js';
+import { LONG_EX27_RESERVE_MOBILIZATION } from './long-ex27-reserve-mobilization.js';
+import { LONG_EX27_INSULATION_PREPARATION } from './long-ex27-insulation-preparation.js';
+import { LONG_EX27_TACTILE_SEARCH } from './long-ex27-tactile-search.js';
+import { LONG_EX27_BASAL_FUEL } from './long-ex27-basal-fuel.js';
+import { LONG_EX27_BOUNDED_EXERTION } from './long-ex27-bounded-exertion.js';
+import { LONG_EX27_PLANT_TISSUE } from './long-ex27-plant-tissue.js';
+import { LONG_EX27_VOCAL_SIGNAL } from './long-ex27-vocal-signal.js';
+import { LONG_EX27_METABOLIC_REWARMING } from './long-ex27-metabolic-rewarming.js';
+import { LONG_EX27_RESERVE_HEAT_CONTROL } from './long-ex27-reserve-heat-control.js';
+import { LONG_EX27_STATIONARY_EXERTION } from './long-ex27-stationary-exertion.js';
+import { LONG_EX27_CAPACITY_EXERTION } from './long-ex27-capacity-exertion.js';
+import { LONG_EX27_LOCAL_PROTECTION } from './long-ex27-local-protection.js';
+import { LONG_EX27_FRICTION_IGNITION } from './long-ex27-friction-ignition.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -303,6 +328,31 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_LEAN_TO,
   LONG_EX27_EXERTION,
   LONG_EX27_BARK,
+  LONG_EX27_INSULATION,
+  LONG_EX27_FIRE,
+  LONG_EX27_CONTACT,
+  LONG_EX27_PERCUSSION,
+  LONG_EX27_FRICTION_ASSESSMENT,
+  LONG_EX27_COLD_RESPONSE,
+  LONG_EX27_THERMOREGULATION,
+  LONG_EX27_LOCAL_SCAN,
+  LONG_EX27_FOOD_ASSESSMENT,
+  LONG_EX27_HAND_EXAMINATION,
+  LONG_EX27_TACTILE_EXAMINATION,
+  LONG_EX27_FASTING_ASSESSMENT,
+  LONG_EX27_RESERVE_MOBILIZATION,
+  LONG_EX27_INSULATION_PREPARATION,
+  LONG_EX27_TACTILE_SEARCH,
+  LONG_EX27_BASAL_FUEL,
+  LONG_EX27_BOUNDED_EXERTION,
+  LONG_EX27_PLANT_TISSUE,
+  LONG_EX27_VOCAL_SIGNAL,
+  LONG_EX27_METABOLIC_REWARMING,
+  LONG_EX27_RESERVE_HEAT_CONTROL,
+  LONG_EX27_STATIONARY_EXERTION,
+  LONG_EX27_CAPACITY_EXERTION,
+  LONG_EX27_LOCAL_PROTECTION,
+  LONG_EX27_FRICTION_IGNITION,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(

@@ -1,0 +1,22 @@
+{
+ "kind": "technical-computation-recovery",
+ "reason": "A long-development decision failed; its complete request, response or uncertainty and token charge are retained for current-conversation review.",
+ "tick": 137,
+ "worldHash": "0b528b7227e499071ce10cbf9a581f3552e7232af55489ebdd59ced0f340f114",
+ "attemptsHash": "22509999621dd9bac143bf2e92041cce7e91dd83a1249b25b813adb5109b0e8f",
+ "target": 160,
+ "basis": "Resume after a reviewed rejection stop; the rejected outputs never become actions and keep their charge, and the actor decides again with the retained validation errors. The stop rule counts rejected outputs from this review on.",
+ "actorRequest": false,
+ "modelCalls": 0,
+ "rejectionRecovery": true,
+ "consecutiveRejectedOutputs": 3,
+ "stopAfter": 3,
+ "reviewedStop": {
+  "attempt": "ordinary-855",
+  "tick": 137,
+  "consecutiveRejectedOutputs": 3,
+  "reviewedAt": "2026-12-05T11:04:14.786Z"
+ },
+ "developmentHandoff": false,
+ "recoveredBy": "showcase worker"
+}

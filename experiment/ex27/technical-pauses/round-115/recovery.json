@@ -1,0 +1,16 @@
+{
+ "kind": "technical-computation-recovery",
+ "reason": "A long-development decision failed; its complete request, response or uncertainty and token charge are retained for current-conversation review.",
+ "tick": 115,
+ "worldHash": "39e4bd58e901d9affd8dc8729f2462759a15a36281e77fdab91f1794c67d5f30",
+ "attemptsHash": "0874bcf9a049c686f35f35837f2c752133abfe2bc0c8d04f69723c8088299695",
+ "target": 160,
+ "basis": "Resume after rejected model output; the rejected output never becomes an action and keeps its charge, and the actor decides again with the retained validation error.",
+ "actorRequest": false,
+ "modelCalls": 0,
+ "rejectionRecovery": true,
+ "consecutiveRejectedOutputs": 2,
+ "stopAfter": 3,
+ "developmentHandoff": false,
+ "recoveredBy": "showcase worker"
+}
