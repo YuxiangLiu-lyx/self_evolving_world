@@ -217,6 +217,39 @@ describe('run statistics', () => {
     ]);
   });
 
+  it('lists the most used capabilities and summarises the rest when rows run out', () => {
+    const base = runStatistics(facts, growth, []);
+    const one = base.capabilities[0];
+    if (!one) throw new Error('The fixture grows one capability.');
+    const stats = {
+      ...base,
+      capabilities: [0, 3, 1, 0, 2].map((uses, i) => ({
+        ...one,
+        package: `p${String(i)}@1`,
+        name: `C${String(i)}`,
+        round: i + 1,
+        uses,
+        people: uses ? 1 : 0,
+      })),
+    };
+    const name = (id: string) => id;
+    const all = statsCard(stats, name);
+    expect(all.capabilities.map((c) => c.name)).toEqual([
+      'C0',
+      'C1',
+      'C2',
+      'C3',
+      'C4',
+    ]);
+    expect(all.more).toBe('');
+    expect(statsCard(stats, name, 5).more).toBe('');
+    // Three rows: the two most used, in the order they grew, and one summary row.
+    const three = statsCard(stats, name, 3);
+    expect(three.capabilities.map((c) => c.name)).toEqual(['C1', 'C4']);
+    expect(three.more).toBe('3 more capabilities, used in 1 round');
+    expect(three.tiles).toEqual(all.tiles);
+  });
+
   it('computes the ex27 card from its archive', () => {
     const ex27 = archive('ex27');
     const stats = runStatistics(ex27, [], []);
