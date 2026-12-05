@@ -137,7 +137,7 @@ export const thermoRuns = (w: V7World, a: V7Actor): boolean =>
 
 /** Energy restored by rest this round (forest.rest's rested event); it never counts toward the
  * reserve check of the same round. */
-function restedThisRound(w: V7World, a: V7Actor): number {
+export function restedThisRound(w: V7World, a: V7Actor): number {
   return round(
     w.events
       .filter((e) => e.actor === a.id && e.type === 'rested')
@@ -273,7 +273,11 @@ function settleStatus(w: V7World, a: V7Actor, r: ThermoRecord, s: ThermoStep) {
 
 /** The first reason no step may be committed now, or null. Fresh state, read just before commit;
  * this round's rest recovery is excluded from the energy check. */
-function blocked(v: V7Vital, rested: number, debit: number): string | null {
+export function blocked(
+  v: V7Vital,
+  rested: number,
+  debit: number,
+): string | null {
   if (v.health < P.collapse)
     return `health ${fixed(v.health)} is below 20: the body has collapsed`;
   if (round(v.energy - rested - debit) < P.energyFloor)

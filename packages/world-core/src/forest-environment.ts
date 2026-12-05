@@ -24,6 +24,7 @@ import {
   boundedExertionHeat,
 } from './long-ex27-bounded-exertion-physics.js';
 import { rewarmingAfterPhysiology } from './long-ex27-metabolic-rewarming-physics.js';
+import { stationaryAfterPhysiology } from './long-ex27-stationary-exertion-physics.js';
 import {
   smallFireBurn,
   smallFireExposure,
@@ -46,6 +47,7 @@ import {
 } from './long-ex27-contact-physics.js';
 import { coldResponseAfterPhysiology } from './long-ex27-cold-response-physics.js';
 import { thermoregulationAfterPhysiology } from './long-ex27-thermoregulation-physics.js';
+import { reserveHeatAfterPhysiology } from './long-ex27-reserve-heat-control-physics.js';
 import {
   v7Distance,
   v7Inside,
@@ -559,6 +561,10 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // has learned it. Then, once a round, after the ordinary update above (which it never changes),
   // it may release a bounded share of the energy reserve as body heat while the body is below 7.
   thermoregulationAfterPhysiology(world, actor, before);
+  // ex27 bounded-reserve-heat-control@1: does nothing unless that revision is installed and the
+  // person has a manual round of it pending this round. Then, after the step above and sharing its
+  // per-round ledger, it rechecks and commits that round's reserve debit and heat once, or nothing.
+  reserveHeatAfterPhysiology(world, actor, before);
   // ex27 bounded-measured-exertion@1: measures a trial round with this round's final body and ends
   // it; nothing unless that revision is installed and its heat hook acted above this round.
   boundedExertionAfterPhysiology(world, actor);
@@ -566,5 +572,9 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // round from the underlying operation's own measurement and this round's final body; changes no
   // vital, and does nothing unless that revision is installed and a step of it was committed.
   rewarmingAfterPhysiology(world, actor);
+  // ex27 bounded-stationary-exertion@1: settles the record of a rest round committed this round
+  // with this round's final body; changes no vital, and does nothing unless that revision is
+  // installed and a round of it was committed this round.
+  stationaryAfterPhysiology(world, actor);
 }
 import { insulationExposure } from './forest-insulation-exposure.js';

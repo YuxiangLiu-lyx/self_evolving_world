@@ -850,3 +850,7 @@ export const LONG_EX27_METABOLIC_REWARMING: V7Package = {
     rewarmingClose(w, a, r, 'stopped', 'ended by death', 'death');
   },
 };
+
+/** Pure added exports for reuse by bounded-stationary-exertion@1; nothing above changed. */
+export { preview as rewarmingPreview, previewData as rewarmingPreviewData };
+export type { Preview as RewarmingPreview };
