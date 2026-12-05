@@ -15,6 +15,11 @@ import {
   isWarmingFire,
   warmingStage,
 } from './long-ex27-fire-physics.js';
+import {
+  THERMO_REVISION,
+  thermoRecord,
+  thermoRuns,
+} from './long-ex27-thermoregulation-physics.js';
 
 /** ex27: assess physiological cold response. The constants, the person's record, the readings
  * and report of an evidence-only assessment of the acting body, and the hook that completes a
@@ -71,6 +76,34 @@ export const COLD_RESPONSE_MISSING = [
   "an auditable conversion of actual reserves to heat that separates heat already in the body's basal update from additional heat, debits each source once, is bounded by its energy equivalent and the body's heat capacity, and accounts for losses",
   'any satiety coupling, implemented explicitly and conserved',
 ] as const;
+/** The items reserve-thermoregulation@1 implements, removed from the list only in a report for a
+ * person for whom that revision runs. */
+const THERMO_IMPLEMENTS: readonly string[] = [
+  COLD_RESPONSE_MISSING[3],
+  COLD_RESPONSE_MISSING[4],
+  COLD_RESPONSE_MISSING[5],
+];
+/** reserve-thermoregulation@1, gated: null unless that revision is installed and this person has
+ * learned it, so every report without it is unchanged. */
+function thermoNote(w: V7World, a: V7Actor): V7Data | null {
+  if (!thermoRuns(w, a)) return null;
+  const last = thermoRecord(a)?.lastStep ?? null;
+  return {
+    revision: THERMO_REVISION,
+    status: 'implemented for you',
+    implements: [...THERMO_IMPLEMENTS],
+    mechanism:
+      "after each round's ordinary body update, below 7: at most 0.5 energy of your reserve released as heat at 0.1167 per energy, never above 7, with fresh health, energy and satiety checks; no satiety coupling",
+    lastStep: last
+      ? {
+          tick: last.tick,
+          state: last.state,
+          reserveDebit: last.reserveDebit,
+          generatedHeat: last.generatedHeat,
+        }
+      : null,
+  };
+}
 const UNKNOWN = {
   presence: 'unknown',
   onset: 'unknown',
@@ -274,7 +307,8 @@ export function coldResponseReport(
         };
       })()
     : null;
-  const status: ColdResponseStatus = 'unresolved';
+  const status: ColdResponseStatus = 'unresolved',
+    controller = thermoNote(w, a);
   return {
     report: actionId,
     actor: a.id,
@@ -285,8 +319,9 @@ export function coldResponseReport(
       coldExposure: cold
         ? `supported: your body ${fixed(t)} is below ${String(P.cold)}, where this world's cold damage applies`
         : `not shown by your body: ${fixed(t)} is at or above ${String(P.cold)}`,
-      rewarming:
-        'unresolved: whether an involuntary response can safely add heat is not represented in this world',
+      rewarming: controller
+        ? `represented for you by ${THERMO_REVISION}, a separate controller; this report adds no heat`
+        : 'unresolved: whether an involuntary response can safely add heat is not represented in this world',
       support:
         'unavailable in this release: nothing induces, amplifies or supports a response, and there is no fallback to controlled-exertion',
       exertion: `controlled-exertion refuses below ${String(P.cold)} and is unchanged; its 0.1167 per energy rate is not evidence for this response`,
@@ -306,8 +341,9 @@ export function coldResponseReport(
       thermalDamageRule: `health falls ${String(P.damage)} a round per degree below ${String(P.cold)} or above ${String(P.hot)}`,
       hungerPerRound: round(w.config.hunger * w.config.dt),
       additionalHeat: P.additionalHeat,
-      additionalHeatBasis:
-        'no physiological heat source is implemented, so none is added',
+      additionalHeatBasis: controller
+        ? `this assessment adds none; ${THERMO_REVISION} reports its own heat in its events`
+        : 'no physiological heat source is implemented, so none is added',
     },
     signals: {
       represented: ['body temperature', 'health', 'energy', 'satiety'],
@@ -323,7 +359,10 @@ export function coldResponseReport(
         : "readings are taken at the start of the round and after this round's ordinary body update",
       "this world's temperature scale is its own, not a clinical scale",
     ],
-    missingMechanism: [...COLD_RESPONSE_MISSING],
+    missingMechanism: controller
+      ? COLD_RESPONSE_MISSING.filter((m) => !THERMO_IMPLEMENTS.includes(m))
+      : [...COLD_RESPONSE_MISSING],
+    ...(controller ? { controller } : {}),
     sources: sources(w, a, now),
     paid: { energy: P.observe, rounds: 1, completion: 'completed' },
   };

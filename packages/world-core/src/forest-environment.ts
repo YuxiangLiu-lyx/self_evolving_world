@@ -40,6 +40,7 @@ import {
   contactShielding,
 } from './long-ex27-contact-physics.js';
 import { coldResponseAfterPhysiology } from './long-ex27-cold-response-physics.js';
+import { thermoregulationAfterPhysiology } from './long-ex27-thermoregulation-physics.js';
 import {
   v7Distance,
   v7Inside,
@@ -542,5 +543,9 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // monitoring round; changes no vital, and does nothing unless that revision is installed and
   // the person paid a monitoring round this round.
   coldResponseAfterPhysiology(world, actor);
+  // ex27 reserve-thermoregulation@1: does nothing unless that revision is installed and this person
+  // has learned it. Then, once a round, after the ordinary update above (which it never changes),
+  // it may release a bounded share of the energy reserve as body heat while the body is below 7.
+  thermoregulationAfterPhysiology(world, actor, before);
 }
 import { insulationExposure } from './forest-insulation-exposure.js';
