@@ -666,7 +666,7 @@ function present(): void {
       node(
         'div',
         'eyebrow',
-        `Shot ${String(shotAt + 1)} of ${String(playable().length)}`,
+        `Shot ${String(cutPosition() + 1)} of ${String(playable().length)}`,
       ),
       node('h1', '', shot.title),
       node('p', 'summary', shot.summary),
@@ -1225,14 +1225,22 @@ function renderShotButtons(): void {
   );
 }
 
+/** The current shot's place among the shots of this cut, or among all shots when this cut
+ * does not hold it. */
+function cutPosition(): number {
+  const at = playable().findIndex((s) => s.id === shot?.id);
+  return at >= 0 ? at : shotAt;
+}
+
+/** Opens the shot at this place among the shots of this cut. */
 async function openShot(position: number): Promise<void> {
-  if (!data?.shots[position] || position >= playable().length) return;
-  const id = data.shots[position].id;
+  const target = playable()[position];
+  if (!data || !target) return;
   const url = new URL(location.href);
-  url.searchParams.set('shot', id);
+  url.searchParams.set('shot', target.id);
   url.searchParams.delete('beat');
   history.replaceState(null, '', url);
-  await open(position).catch(fail);
+  await open(data.shots.indexOf(target)).catch(fail);
 }
 
 function fail(error: unknown): void {
@@ -1364,7 +1372,7 @@ window.addEventListener('keydown', (event) => {
     event.preventDefault();
     // A clicker has no digits: at the end of a talk cut the next press opens the next shot.
     if (talking && arrivedAt && index === steps.length - 1) {
-      void openShot(shotAt + 1);
+      void openShot(cutPosition() + 1);
       return;
     }
     playing = false;

@@ -449,6 +449,28 @@ test('presenter keys step, play, switch shots and show the note', async ({
   );
 });
 
+test('the talk cut numbers and opens only its own shots', async ({ page }) => {
+  test.setTimeout(240_000);
+  const talks = spec.shots.filter((s) => s.talk).map((s) => s.id);
+  const at = talks.indexOf('the-cold-basin');
+  // From the last screen of one talk shot, a clicker press opens the next talk shot.
+  await page.goto(
+    './cinema.html?shot=the-cold-basin&cut=talk&autoplay=0&beat=99',
+  );
+  await expect(cinema(page)).toHaveAttribute('data-steps', /^[1-9]\d*$/);
+  const steps = Number(await cinema(page).getAttribute('data-steps'));
+  await arrived(page, steps - 1);
+  await page.keyboard.press('ArrowRight');
+  await expect(cinema(page)).toHaveAttribute('data-shot', talks[at + 1] ?? '');
+  await arrived(page, 0);
+  await expect(page.locator('#title .eyebrow')).toHaveText(
+    `Shot ${String(at + 2)} of ${String(talks.length)}`,
+  );
+  // A digit picks a talk shot by its place in the talk cut.
+  await page.keyboard.press(String(talks.length));
+  await expect(cinema(page)).toHaveAttribute('data-shot', talks.at(-1) ?? '');
+});
+
 test('autoplay plays a shot through to its sources', async ({ page }) => {
   test.setTimeout(240_000);
   await page.goto('./cinema.html?shot=a-name-spreads&autoplay=1');
