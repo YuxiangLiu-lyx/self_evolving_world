@@ -402,7 +402,8 @@ describe('bounded local thermal protection in ex27', () => {
       );
     expect(V7_PACKAGES[168]?.id).toBe('capacity-checked-stationary-exertion');
     expect(V7_PACKAGES[169]).toBe(pkg);
-    expect(V7_PACKAGES).toHaveLength(170);
+    // Later developments register after it; the earlier 170 stay fixed.
+    expect(V7_PACKAGES.length).toBeGreaterThanOrEqual(170);
     expect(digest(169)).toBe(EXISTING_DIGEST);
     expect(digest(168)).toBe(CAPACITY_DIGEST);
   });
