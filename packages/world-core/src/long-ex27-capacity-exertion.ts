@@ -794,3 +794,12 @@ export const LONG_EX27_CAPACITY_EXERTION: V7Package = {
     capacityClose(w, a, r, 'stopped', 'ended by death', 'death');
   },
 };
+
+// Pure added exports for capacity-bounded-sustained-work@1, which runs its rounds in this ledger.
+export {
+  recover as capacityRecover,
+  evaluate as capacityEvaluate,
+  stop as capacityStop,
+  safety as capacitySafety,
+  settleStale as capacitySettleStale,
+};
