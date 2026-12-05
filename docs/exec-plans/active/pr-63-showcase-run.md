@@ -54,3 +54,11 @@ The user asked for one showcase run of 24–48 hours under the design of
   - Ordinary calls run at about 5.5 per round. At that rate the cap of 1,260 ordinary calls binds near round 230, before round 300. The budget is frozen, so the run will stop there if the rate holds.
 - **First contacts between groups:** none through round 80.
 - **Deviations:** the open preflight became a report instead of a gate ([PR #61](https://github.com/YuxiangLiu-lyx/self_evolving_world/pull/61)). This was merged before the first model call, so the run's configuration is unchanged.
+
+### Stage 2: rounds 81–160 (in progress)
+
+- **Rejection stop at round 86** (2026-12-04 09:22 UTC): three rejected outputs in a row from Edda. The run recovered without a model call after the second (`technical-pauses/round-86`) and stopped at the third.
+  - `ordinary-493`: a `tell` text of 249 characters; the interface allows 240.
+  - `ordinary-494` and `ordinary-495`: the plan omitted `preferences`, which the request lists as required, so validation answered "Expected the registered task plan shape."
+  - The cause was the model's output. Validation behaved as specified: all 15 plan-shape rejections in ex27 through round 86 are the same omission of `preferences`.
+- **Deviations:** the documented `resume` could not pass a rejection stop, because the rebuilt state met the stop rule again at once and stopped without a call. The fix (branch `fix/showcase-rejection-review`) lets `resume` record the review in `reviewed-rejections.json`. The next worker then recovers as from a rejection below the rule, with no model call: the actor decides again, and the stop rule counts rejected outputs from the review on. The recovery is kept in `technical-pauses/round-86-2`. The fix touches only `scripts/long-showcase*.ts`, which are outside the run's runtime identity; the prompts, configuration and budget are unchanged. The run resumes from its newest checkpoint (26, at round 86).

@@ -445,3 +445,6 @@ against the archive and listed in [human-check.md](human-check.md) as unchecked.
 3. A restart caused by a code bug gets its fix in its own PR. The run then resumes from the
    latest checkpoint, and the fix is recorded as a deviation in the next stage. The run never
    restarts from round 0 with a changed configuration.
+4. A stop after three consecutive rejected outputs waits for review of the retained calls. If
+   the cause is the model's output, `resume` records the review and the actor decides again;
+   the stop rule then counts from the review.

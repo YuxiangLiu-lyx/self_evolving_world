@@ -22,7 +22,13 @@ import {
   acceptShowcaseDevelopment,
   issueShowcaseHandoff,
 } from './long-showcase-develop.js';
-import { runShowcase, setAsidePartialWindow } from './long-showcase-run.js';
+import {
+  readRejectionReviews,
+  recordRejectionReview,
+  rejectionStopAfter,
+  runShowcase,
+  setAsidePartialWindow,
+} from './long-showcase-run.js';
 import type {
   ShowcaseEnvironment,
   ShowcaseStopKind,
@@ -49,7 +55,8 @@ export const SHOWCASE_HARD = {
 };
 const USAGE = `Usage:
   pnpm experiment:showcase -- start                  allocate the run (no model call) and start the supervisor
-  pnpm experiment:showcase -- resume [exN]           start the supervisor again (also --resume)
+  pnpm experiment:showcase -- resume [exN]           start the supervisor again (also --resume); after a
+                                                     rejection stop it records the review first
   pnpm experiment:showcase -- status [exN]           print the status file
   pnpm experiment:showcase -- stop [exN]             stop at the next round boundary
   pnpm experiment:showcase -- develop exN file.json  hand a development declaration to the supervisor
@@ -171,6 +178,7 @@ function production(paths: ShowcasePaths, model: string): ShowcaseEnvironment {
     handoff: (state) => {
       issueShowcaseHandoff(paths, state);
     },
+    reviews: () => readRejectionReviews(paths),
   };
 }
 
@@ -212,6 +220,9 @@ worktree only.
   limit (wait for the reset, then \`resume\`), the hard budget, the deadline
   (${SHOWCASE_DEADLINE}) or five crashes within 60 minutes. The reason is in
   \`supervisor.json\` and the status file.
+- **Rejection stop:** after three consecutive rejected outputs the run stops for review. Read
+  the retained calls (\`experiment/${id}/calls/\`) and \`technical-pauses/\`. A harness bug gets
+  its fix first; then \`resume\` records the review, and the actor decides again.
 - **Design:** \`docs/presentation/showcase-design.md\`.
 `;
 }
@@ -338,6 +349,18 @@ async function main(): Promise<void> {
   if (command === 'resume') {
     const paths = showcasePaths(root, currentRun(args[1]));
     assertPinned(paths);
+    // A rejection stop waits for review; resuming records that review (see RESUME.md).
+    const { state } = latestCheckpoint(paths, () => undefined);
+    const review = recordRejectionReview(
+      paths,
+      state,
+      new Date().toISOString(),
+    );
+    if (review) {
+      const message = `Resume records the review of the rejection stop at ${review.attempt} (round ${String(review.tick)}, ${String(review.consecutiveRejectedOutputs)} consecutive rejected outputs); the actor decides again, and the stop rule (${String(rejectionStopAfter(state))}) counts from here.`;
+      logLine(paths, message);
+      console.log(`${paths.id}: ${message}`);
+    }
     console.log(
       `${paths.id}: supervisor started (pid ${String(startSupervisor(paths))}).`,
     );
