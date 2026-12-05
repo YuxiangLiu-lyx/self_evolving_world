@@ -66,7 +66,7 @@ const open = (j: CollectiveWork) => ['active', 'paused'].includes(j.status);
 
 /** Why there is no free room for this movement here, or null. Only the body's immediate
  * surroundings, within sight, are read. */
-function room(
+export function room(
   w: V7World,
   a: V7Actor,
   movement: ExertionMovement,

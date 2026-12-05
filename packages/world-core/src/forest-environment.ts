@@ -20,6 +20,10 @@ import { weatherShelterPhysiology } from './long-ex24-weather-shelter-physics.js
 import { leanToPhysiology } from './long-ex27-lean-to-physics.js';
 import { exertionHeat } from './long-ex27-exertion-physics.js';
 import {
+  boundedExertionAfterPhysiology,
+  boundedExertionHeat,
+} from './long-ex27-bounded-exertion-physics.js';
+import {
   smallFireBurn,
   smallFireExposure,
 } from './long-ex21-small-combustion-physics.js';
@@ -506,6 +510,13 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
     actor,
     actor.vitals.temperature,
   );
+  // ex27 bounded-measured-exertion@1: returns its input unchanged unless that revision is installed
+  // and the person committed a trial round of it this round; the same placement as above.
+  actor.vitals.temperature = boundedExertionHeat(
+    world,
+    actor,
+    actor.vitals.temperature,
+  );
   const starvation = before.satiety <= 0 ? world.config.starvation : 0;
   const thermal =
     Math.max(0, 7 - actor.vitals.temperature, actor.vitals.temperature - 34) *
@@ -547,5 +558,8 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // has learned it. Then, once a round, after the ordinary update above (which it never changes),
   // it may release a bounded share of the energy reserve as body heat while the body is below 7.
   thermoregulationAfterPhysiology(world, actor, before);
+  // ex27 bounded-measured-exertion@1: measures a trial round with this round's final body and ends
+  // it; nothing unless that revision is installed and its heat hook acted above this round.
+  boundedExertionAfterPhysiology(world, actor);
 }
 import { insulationExposure } from './forest-insulation-exposure.js';

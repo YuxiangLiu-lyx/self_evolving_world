@@ -170,6 +170,8 @@ import { LONG_EX27_RESERVE_MOBILIZATION } from './long-ex27-reserve-mobilization
 import { LONG_EX27_INSULATION_PREPARATION } from './long-ex27-insulation-preparation.js';
 import { LONG_EX27_TACTILE_SEARCH } from './long-ex27-tactile-search.js';
 import { LONG_EX27_BASAL_FUEL } from './long-ex27-basal-fuel.js';
+import { LONG_EX27_BOUNDED_EXERTION } from './long-ex27-bounded-exertion.js';
+import { LONG_EX27_PLANT_TISSUE } from './long-ex27-plant-tissue.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -335,6 +337,8 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_INSULATION_PREPARATION,
   LONG_EX27_TACTILE_SEARCH,
   LONG_EX27_BASAL_FUEL,
+  LONG_EX27_BOUNDED_EXERTION,
+  LONG_EX27_PLANT_TISSUE,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(

@@ -1152,3 +1152,7 @@ export { rehearse as foodAssessmentRehearse };
 /** Pure helper exported unchanged for examine-material-by-touch@1, which reports the same
  * modelled cold exposure for a one-round step. */
 export { exposure as foodAssessmentExposure };
+
+/** Pure helper exported unchanged for inspect-plant-tissue@1, which previews the navigate
+ * distance, rounds and energy to a plant out of reach without moving anyone. */
+export { travel as foodAssessmentTravel };
