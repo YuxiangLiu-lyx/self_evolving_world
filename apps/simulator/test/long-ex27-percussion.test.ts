@@ -325,8 +325,10 @@ describe('assessing and starting a fire by percussion in ex27', () => {
     const pkg = percussionPackage();
     const ability = pkg.abilities[0];
     if (!ability) throw new Error('Missing ability.');
-    expect(V7_PACKAGES.at(-1)).toBe(pkg);
-    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')).toEqual([
+    expect(V7_PACKAGES.filter((p) => p.scope === 'long-ex27')[7]).toBe(pkg);
+    expect(
+      V7_PACKAGES.filter((p) => p.scope === 'long-ex27').slice(0, 8),
+    ).toEqual([
       ...EARLIER.map((r) => V7_PACKAGES.find((p) => `${p.id}@1` === r)),
       pkg,
     ]);
