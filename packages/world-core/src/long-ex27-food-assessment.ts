@@ -1148,3 +1148,7 @@ export {
 /** Pure helper exported unchanged for examine-material-by-hand@1, which previews pickup and
  * gather checks on a discarded copy of the world without performing them. */
 export { rehearse as foodAssessmentRehearse };
+
+/** Pure helper exported unchanged for examine-material-by-touch@1, which reports the same
+ * modelled cold exposure for a one-round step. */
+export { exposure as foodAssessmentExposure };

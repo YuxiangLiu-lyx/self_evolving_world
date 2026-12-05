@@ -1022,3 +1022,16 @@ export {
   REVISION as HAND_EXAMINATION_REVISION,
   EVENTS as HAND_EXAMINATION_EVENTS,
 };
+
+/** Pure helpers exported unchanged for examine-material-by-touch@1, which shares this patch
+ * square, survey signature, sheltered-place rule, next-round preview and entity report. */
+export { survey as handExaminationSurvey };
+export { preview as handExaminationPreview };
+export { sheltered as handExaminationSheltered };
+export { entity as handExaminationEntity };
+export { square as handExaminationSquare };
+export type {
+  Patch as HandExaminationPatch,
+  Survey as HandExaminationSurvey,
+  Reason as HandExaminationReason,
+};
