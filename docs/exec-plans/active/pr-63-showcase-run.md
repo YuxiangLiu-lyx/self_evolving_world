@@ -11,6 +11,8 @@ The user asked for one showcase run of 24–48 hours under the design of
 - the final archive;
 - the material built from them.
 
+- Experiment reuse: ex27 — the user asked for this one showcase run with a stage-archive PR at rounds 80, 160 and 240 and at the end (R2); each later stage extends the ex27 archive, and the run preserves every earlier window's bytes under `windows/through-N/`.
+
 ## Requirements
 
 - R1: Run ex27 under the frozen design until round 300, the hard budget (1,375 calls, 12.6M tokens) or the freeze deadline of 2026-12-06 18:00 America/New_York, whichever comes first, without changing its configuration.
@@ -57,10 +59,56 @@ The user asked for one showcase run of 24–48 hours under the design of
 - **Cinema shots (R7):** two of the planned shots are in the cinema and its talk cut. "Four settlements" (shot 6, rounds 0–65) opens on the meadow four and cuts to Sol's name, Kai's invitation, Tarn in the cold basin, Juno alone inside the cave and Ivo's and Wren's messages. "The showcase in numbers" (shot 7) is the closing card; the build computes it from the archive through the last recorded round. Through round 80 it shows 10 people (Pell due at round 105, Nia at 180), 10 alive, 4 capabilities grown and 3,737 tokens per actor-round, against ex15's 3,143 and ex16's 2,062 by the same measure. The card counts the 439 calls archived in `execution.json` (2,989,233 tokens); the budget line above is the run's ledger. The shots are not yet recorded at 1080p, and `demo-script.md` does not mention them yet (R8).
 - **Deviations:** the open preflight became a report instead of a gate ([PR #61](https://github.com/YuxiangLiu-lyx/self_evolving_world/pull/61)). This was merged before the first model call, so the run's configuration is unchanged.
 
-### Stage 2: rounds 81–160 (in progress)
+### Stage 2: rounds 81–160 (sealed 2026-12-05 18:26 UTC)
 
+- **Commits:** the stage commit is `b72df07` on `exp/showcase-run`. Before it come one code commit per accepted development, from `1dd4615` (development-5) to `f67db38` (development-27), the round-86 archive commit `f7b6ac9` and the two resume-fix commits `16182a3` and `58fba66` (see Deviations). The run continued past round 160 at 18:28 UTC with `continue`.
+- **Development handoffs:** twenty-three attempts, development-5 to development-27. Development-9 failed the viewer build after the round-86 stop (see Deviations). The other twenty-two were accepted and installed 25 run-scoped packages:
+  - round 80, Rook: `place-thermal-insulation@1`;
+  - round 81, Rook: `tend-small-warming-fire@1`;
+  - round 83, Rook: `passive-thermal-contact@1`;
+  - round 84, Edda: `percussion-fire-start@1`;
+  - round 87, Edda: `assess-friction-ignition@1`;
+  - round 88, Tarn: `assess-cold-response@1`;
+  - round 91, Edda: `reserve-thermoregulation@1`;
+  - round 125, Rook: `scan-local-surroundings@1`;
+  - round 128, Rook: `assess-food-acquisition@1`;
+  - round 130, Rook: `examine-material-by-hand@1`;
+  - round 135, Tarn: `examine-material-by-touch@1` (and a kernel `reuse` of `tend-small-warming-fire` for Ivo);
+  - round 136, Tarn: `assess-fasting-metabolism@1` (and a kernel `reuse` of `scan-local-surroundings` for Edda);
+  - round 137, Rook: `mobilize-physiological-reserves@1`;
+  - round 138, Wren and Rook: `prepare-insulating-material@1`, `search-surfaces-by-touch@1`;
+  - round 139, Rook: `apply-basal-fuel-support@1`;
+  - round 140, Wren and Tarn: `bounded-measured-exertion@1`, `inspect-plant-tissue@1`;
+  - round 143, Edda: `audible-vocal-signal@1`;
+  - round 145, Ivo: `bounded-metabolic-rewarming@1`;
+  - round 147, Wren and Ivo: `bounded-reserve-heat-control@1`, `bounded-stationary-exertion@1`;
+  - round 149, Kai: `capacity-checked-stationary-exertion@1`;
+  - round 150, Wren: `bounded-local-thermal-protection@1`;
+  - round 152, Wren: `bounded-friction-ignition@1`.
+  - Most packages assess or bound a cold or hunger response and refuse what the world does not represent, before any cost. Each declaration review states what was grounded, what stayed unresolved and what the person gets now.
+- **Archive check:** before each submission, archives ex13, ex15, ex16, ex21, ex22, ex24, ex25 and ex26 were replayed with the new code; all were unchanged. `pnpm build` and the full `pnpm test` passed for every declaration.
+- **Stops, restarts and pauses:**
+  - Three rejection stops, at rounds 86, 115 and 137, each from three plan outputs in a row without the required `preferences` field. Each was reviewed and resumed from its checkpoint (below and Deviations).
+  - No supervisor restarts. One transport failure without a response in this window (2026-12-05 06:36 UTC), recovered after the required wait.
+  - Technical pauses, each recovered without a model call: rounds 83, 86 (two), 102, 115 (two), 129, 132, 134, 137 (three) and 140.
+- **Analysis:** [stage 2 behavioral analysis](../../../experiment/analyses/ex27/pr-63-showcase-run-160.md).
+- **Budget:** the run's ledger counts 1,095 calls and 9,054,254 tokens of the hard budget (1,375 calls, 12.6M tokens), including the reservations of three transport failures without a response. `execution.json` archives 1,092 calls and 8,949,648 tokens.
+  - Rounds 140–160 used about 9.7 calls a round, with many development handoffs. At that rate the call cap binds near round 190, before the round-240 window and before the freeze deadline. The budget is frozen, so the run will stop there if the rate holds.
+- **First contacts between groups:** one. Moss and Sol of the meadow saw Pell when Pell arrived at round 105; Lin first saw Pell at round 121 (`event-121-world-2459`). The four original settlements never came into sight of each other through round 160.
+- **Deaths:** three, all from starvation, each followed by a return to the spawn point: Rook at round 141 (`event-141-world-3007`), Tarn at round 143 (`event-143-world-3057`) and Edda at round 148 (`event-148-world-3163`). All 11 people were alive at round 160.
 - **Rejection stop at round 86** (2026-12-04 09:22 UTC): three rejected outputs in a row from Edda. The run recovered without a model call after the second (`technical-pauses/round-86`) and stopped at the third.
   - `ordinary-493`: a `tell` text of 249 characters; the interface allows 240.
   - `ordinary-494` and `ordinary-495`: the plan omitted `preferences`, which the request lists as required, so validation answered "Expected the registered task plan shape."
   - The cause was the model's output. Validation behaved as specified: all 15 plan-shape rejections in ex27 through round 86 are the same omission of `preferences`.
-- **Deviations:** the documented `resume` could not pass a rejection stop, because the rebuilt state met the stop rule again at once and stopped without a call. The fix (branch `fix/showcase-rejection-review`) lets `resume` record the review in `reviewed-rejections.json`. The next worker then recovers as from a rejection below the rule, with no model call: the actor decides again, and the stop rule counts rejected outputs from the review on. The recovery is kept in `technical-pauses/round-86-2`. The stop had also sealed the archive as final, and the first resume did not reopen it, so the first submission of `development-9` failed the viewer build ("Unexpected experiment artifacts: ex27") and counts as a failed development attempt. The fix now reopens such a sealed archive, as extending a window does, when a worker continues the run or recovers from a reviewed stop. The fix touches only `scripts/long-showcase*.ts`, which are outside the run's runtime identity; the prompts, configuration and budget are unchanged. The run resumes from its newest checkpoint (26, at round 86).
+- **Rejection stop at round 115** (2026-12-05 07:47 UTC): Tarn, `ordinary-687` to `ordinary-689`, each "Expected the registered task plan shape." with only `preferences` missing. Through round 115 ex27 had 30 rejected outputs: 26 plan-shape rejections, all the same omission, and 4 `tell` texts over 240 characters. No harness change. Resumed at 07:49 UTC; Tarn decided again and `ordinary-690` was accepted (`technical-pauses/round-115-2`).
+- **Rejection stop at round 137** (2026-12-05 11:03 UTC): Rook, `ordinary-853` to `ordinary-855`, the same omission. Through round 137 ex27 had 45 rejected outputs: 41 plan-shape rejections, all the same omission, and 4 `tell` texts over 240 characters. No harness change. Resumed at 11:04 UTC; `ordinary-856` was rejected again for the same omission, then `ordinary-857` was accepted (`technical-pauses/round-137-2`, `-3`).
+- **Development decisions recorded in the declarations:**
+  - development-21: `inspect-plant-tissue@1` charges 2 energy for an extraction, not the proposed 1, because the committed transfer is the real `forest.gather` handler at 2 energy a unit; a 1-energy extraction would be a cheaper copy of gather.
+  - development-22: the event the specification calls `vocal-attempt` is `speech-attempt`, because `long-ex25-vocal-music.test.ts` reserves the `vocal-` prefix for that package.
+  - development-24: the two developers disagreed on whether the experience system can express the reviewed information award. Wren's package implements it as a package satisfaction rule (0.04, decaying 0.002 a round, once per distinct result), which shows that it can. The reviewer reworded Ivo's declaration review to its accurate reason: no verified new personal finding exists while that trial is unavailable.
+  - development-27: `long-ex27-local-protection.test.ts` asserted exactly 170 packages, which any later registration breaks; it now asserts at least 170 and keeps its position and digest checks.
+- **Deviations:**
+  - **The round-86 resume fix.** The documented `resume` could not pass a rejection stop, because the rebuilt state met the stop rule again at once and stopped without a call. The fix ([PR #66](https://github.com/YuxiangLiu-lyx/self_evolving_world/pull/66)) lets `resume` record the review in `reviewed-rejections.json`. The next worker then recovers as from a rejection below the rule, with no model call: the actor decides again, and the stop rule counts rejected outputs from the review on. The recovery is kept in `technical-pauses/round-86-2`. The stop had also sealed the archive as final, and the first resume did not reopen it, so the first submission of `development-9` failed the viewer build ("Unexpected experiment artifacts: ex27") and counts as a failed development attempt. The fix now reopens such a sealed archive, as extending a window does, when a worker continues the run or recovers from a reviewed stop. The fix touches only `scripts/long-showcase*.ts`, which are outside the run's runtime identity; the prompts, configuration and budget are unchanged. The run resumes from its newest checkpoint (26, at round 86).
+  - **Authorization of the resumes after rejection stops.** The user's request after the round-86 stop (2026-12-05) said: "Resume from the latest valid checkpoint with the documented resume command. Then confirm that rounds advance past 86 and that supervisor.json shows "stopped": null." For the rest of the run it said: "React immediately to any stop, any development handoff waiting more than 90 minutes, or any login or usage-limit error." The explicit resume instruction named only the stop at round 86.
+    - The resume after the stop at round 115 rested on the second instruction and on the procedure in `docs/presentation/showcase-design.md` (Run procedure, item 4: "If the cause is the model's output, `resume` records the review and the actor decides again"), after the same review found the model's output as the cause. It was not separately authorized by the user.
+    - After that resume the user was asked whether later stops caused only by model output should be resumed or should wait, with the stated default of reviewing and resuming. No answer had arrived when the stop at round 137 came, so it was resumed under that default after the same review. It was not separately authorized by the user either.
