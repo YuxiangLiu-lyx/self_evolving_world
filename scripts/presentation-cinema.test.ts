@@ -40,6 +40,8 @@ function run(id: string): CinemaRun {
 const published = (ids: string[]) => new Map(ids.map((id) => [id, run(id)]));
 const authored = json(CINEMA_SOURCE);
 const ALL = ['ex15', 'ex16', 'ex22', 'ex23', 'ex24', 'ex25', 'ex27'];
+/** Event types that carry a person's words to someone else. */
+const SPOKEN_OR_SENT: readonly string[] = ['told', 'invited', 'message'];
 
 describe('cinema shots', () => {
   it('resolves every authored beat to archived words, calls and records', () => {
@@ -51,9 +53,12 @@ describe('cinema shots', () => {
       'quiet-camp',
       'a-name-spreads',
       'four-settlements',
+      'the-cold-basin',
+      'juno-alone',
       'showcase-in-numbers',
     ]);
-    const [apart, tale, rope, camp, name, settlements, numbers] = data.shots;
+    const [apart, tale, rope, camp, name, settlements, basin, juno, numbers] =
+      data.shots;
     // Moss's lantern tale: words, listeners and call as recorded.
     const moss = apart?.beats[1];
     expect(moss).toMatchObject({
@@ -160,6 +165,119 @@ describe('cinema shots', () => {
     );
     expect(settlements?.beats[3]?.listeners).toEqual(['edda', 'rook']);
     expect(settlements?.beats[4]?.focus).toEqual(['juno']);
+    // The cold basin: every heat capability shown is a new package the World Agent decided
+    // to develop, and each is followed by what it did or could not do.
+    expect(
+      basin?.beats
+        .filter((b) => b.heading === 'New capability')
+        .map((b) => [b.round, b.text, b.fields[0]?.[1], b.focus]),
+    ).toEqual([
+      [84, 'passive-thermal-contact@1', 'develop', ['rook']],
+      [85, 'percussion-fire-start@1', 'develop', ['edda']],
+      [92, 'reserve-thermoregulation@1', 'develop', ['edda']],
+    ]);
+    // Three deaths from starvation: world records, framed on the person they reach. The
+    // recorded round already shows that person back where they began, so each death cuts
+    // to it rather than walking them there.
+    expect(
+      basin?.beats
+        .filter((b) => b.heading === 'Starved')
+        .map((b) => [b.round, b.cut, b.speaker, b.focus, b.text]),
+    ).toEqual(
+      (
+        [
+          [141, 'rook', 'Rook'],
+          [143, 'tarn', 'Tarn'],
+          [148, 'edda', 'Edda'],
+        ] as const
+      ).map(([round, id, name]) => [
+        round,
+        true,
+        null,
+        [id],
+        `${name} died. 2 lives remain. Physiological damage: starvation.`,
+      ]),
+    );
+    // No one speaks in a round they starve: the replay would show them away from their words.
+    expect(
+      basin?.beats
+        .filter((b) => b.kind === 'speech')
+        .map((b) => [b.round, b.speaker]),
+    ).toEqual([
+      [62, 'rook'],
+      [85, 'rook'],
+      [87, 'edda'],
+      [103, 'tarn'],
+      [144, 'tarn'],
+      [145, 'edda'],
+    ]);
+    // It closes with a cut to Lin in the meadow, whose body runs the capability grown from
+    // Edda's request.
+    expect(basin?.beats.at(-2)).toMatchObject({
+      kind: 'card',
+      round: 157,
+      cut: true,
+      focus: ['lin'],
+      sources: [{ kind: 'event', id: 'event-157-world-3344' }],
+    });
+    expect(basin?.rounds.slice(-2)).toEqual([148, 157]);
+    // The summary's claims: people in every other group learned that capability, and none
+    // of them had come into sight of the basin three through round 160.
+    const ex27 = [...run('ex27').events]
+      .filter(([tick]) => tick <= 160)
+      .flatMap(([, list]) => list);
+    const three = ['tarn', 'edda', 'rook'];
+    expect(
+      ex27
+        .filter(
+          (e) =>
+            e.type === 'mastered' &&
+            e.data.ability === 'reserve-thermoregulation' &&
+            !three.includes(e.actor ?? ''),
+        )
+        .map((e) => [e.actor, e.tick]),
+    ).toEqual([
+      ['moss', 105],
+      ['kai', 106],
+      ['lin', 107],
+      ['ivo', 110],
+      ['wren', 118],
+      ['juno', 135],
+      ['pell', 146],
+    ]);
+    expect(
+      ex27.filter(
+        (e) =>
+          e.type === 'actor-seen' &&
+          three.includes(e.actor ?? '') !==
+            three.includes(String(e.data.observedActor)),
+      ),
+    ).toEqual([]);
+    // Juno alone: no words, the World Agent reuses probe, and the cold arrives at round 160.
+    expect(
+      juno?.beats.map((b) => [
+        b.kind,
+        b.round,
+        b.speaker,
+        b.cut,
+        b.sources[0]?.id,
+      ]),
+    ).toEqual([
+      ['open', 12, null, false, undefined],
+      ['card', 30, 'juno', false, 'event-30-juno-492'],
+      ['card', 32, 'juno', false, 'event-32-juno-530'],
+      ['request', 63, 'juno', false, 'ordinary-308'],
+      ['card', 63, null, false, 'world-355'],
+      ['card', 66, 'juno', false, 'event-66-juno-1145'],
+      ['card', 66, null, false, 'event-66-world-1162'],
+      ['card', 135, 'juno', true, 'event-135-juno-2819'],
+      ['card', 160, null, true, 'event-160-world-3430'],
+      ['source', 160, null, false, 'event-30-juno-492'],
+    ]);
+    expect(juno?.beats[4]?.fields).toEqual([['decision', 'reuse']]);
+    expect(
+      ex27.filter((e) => e.actor === 'juno' && SPOKEN_OR_SENT.includes(e.type)),
+    ).toEqual([]);
     // The closing card: every number computed from the archives, none authored.
     const card = numbers?.beats[0];
     expect(card?.kind).toBe('stats');
@@ -207,7 +325,13 @@ describe('cinema shots', () => {
       resolveCinema(authored, published(['ex16', 'ex27'])).shots.map(
         (s) => s.id,
       ),
-    ).toEqual(['the-world-grows-a-rope', 'quiet-camp', 'four-settlements']);
+    ).toEqual([
+      'the-world-grows-a-rope',
+      'quiet-camp',
+      'four-settlements',
+      'the-cold-basin',
+      'juno-alone',
+    ]);
   });
 
   it('fails on an unknown event, words that were not spoken and a missing view', () => {
@@ -273,9 +397,11 @@ describe('talk cut', () => {
       null,
       null,
       60,
+      60,
+      60,
       34,
     ]);
-    const [apart, tale, rope, , , settlements, numbers] = talks;
+    const [apart, tale, rope, , , settlements, basin, juno, numbers] = talks;
     expect(apart?.beats.map((b) => [b.kind, b.speaker, b.excerpt])).toEqual([
       ['open', null, false],
       ['speech', 'moss', true],
@@ -329,6 +455,39 @@ describe('talk cut', () => {
     );
     expect(settlements?.beats[3]?.text).toBe(
       "I'm cold and tired, so I'm resting here first. I still have the safe root you welcomed; I'd like to share it with you.",
+    );
+    // The cold basin in seven screens: a capability that cannot light a fire, the one that
+    // warms a little, then starvation and a return; each quote is its first sentence.
+    expect(
+      basin?.beats.map((b) => [b.kind, b.round, b.cut, b.excerpt]),
+    ).toEqual([
+      ['open', 62, false, false],
+      ['card', 85, false, false],
+      ['speech', 87, false, true],
+      ['card', 92, false, false],
+      ['speech', 103, false, true],
+      ['card', 141, true, false],
+      ['speech', 144, true, true],
+    ]);
+    expect(basin?.beats.map((b) => b.text).slice(1)).toEqual([
+      'percussion-fire-start@1',
+      'Tarn, the percussion contract rules out sparks from the represented materials, so it cannot light a fire.',
+      'reserve-thermoregulation@1',
+      'Edda, resting raised my temperature to 6.36, but satiety is now 29.6.',
+      'Rook died. 2 lives remain. Physiological damage: starvation.',
+      'Rook, I died of starvation and returned here with no food, but renewed reserves.',
+    ]);
+    // Juno's cut has no words of Juno's: a request, the World Agent's reuse of probe, a
+    // trial and two records.
+    expect(juno?.beats.map((b) => [b.kind, b.round, b.heading, b.cut])).toEqual(
+      [
+        ['open', 12, 'Juno alone', false],
+        ['request', 63, 'Request to the World Agent', true],
+        ['card', 63, 'World Agent', false],
+        ['card', 66, 'Press trial on the root', false],
+        ['card', 135, "From the world's registry", true],
+        ['card', 160, 'First cold damage', true],
+      ],
     );
     expect(numbers?.beats.map((b) => b.kind)).toEqual(['stats']);
   });

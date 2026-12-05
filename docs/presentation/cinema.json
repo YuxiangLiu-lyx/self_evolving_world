@@ -382,6 +382,212 @@
       }
     },
     {
+      "id": "the-cold-basin",
+      "title": "The cold basin",
+      "summary": "Tarn, Edda and Rook start in a cold basin and shelter in its cave. They ask the World Agent for heat, and it grows new capabilities for them; most cannot warm them, and reserve thermoregulation warms them only a little. Then the food runs out. By round 148 all three have starved and returned to where they began. People in every other group later learn reserve thermoregulation from the world's registry; none of them had met the three.",
+      "panes": [
+        {
+          "run": "ex27",
+          "label": "Showcase run"
+        }
+      ],
+      "beats": [
+        {
+          "open": 62,
+          "focus": ["rook", "tarn", "edda"],
+          "camera": "group"
+        },
+        {
+          "speech": "event-62-rook-1063"
+        },
+        {
+          "ability": 83,
+          "actor": "rook"
+        },
+        {
+          "speech": "event-85-rook-1559"
+        },
+        {
+          "ability": 84,
+          "actor": "edda"
+        },
+        {
+          "speech": "event-87-edda-1602"
+        },
+        {
+          "request": 91,
+          "actor": "edda"
+        },
+        {
+          "ability": 91,
+          "actor": "edda"
+        },
+        {
+          "card": "event-93-world-1742",
+          "heading": "Measured on Edda"
+        },
+        {
+          "speech": "event-103-tarn-1972"
+        },
+        {
+          "request": 128,
+          "actor": "rook"
+        },
+        {
+          "card": "event-130-rook-2695",
+          "heading": "Food assessment"
+        },
+        {
+          "card": "event-141-world-3007",
+          "heading": "Starved",
+          "cut": true
+        },
+        {
+          "card": "event-143-world-3057",
+          "heading": "Starved",
+          "cut": true
+        },
+        {
+          "speech": "event-144-tarn-3077"
+        },
+        {
+          "speech": "event-145-edda-3094"
+        },
+        {
+          "card": "event-148-world-3163",
+          "heading": "Starved",
+          "cut": true
+        },
+        {
+          "card": "event-157-world-3344",
+          "heading": "Lin, from the world's registry",
+          "cut": true
+        }
+      ],
+      "talk": {
+        "seconds": 60,
+        "summary": "Tarn, Edda and Rook ask the World Agent for heat in a cold basin. It grows new capabilities; only one warms them, a little. Then the food runs out, and by round 148 all three have starved and returned to where they began. People in every other group later learn that warming capability from the world's registry.",
+        "beats": [
+          {
+            "open": 62,
+            "focus": ["rook", "tarn", "edda"],
+            "camera": "group"
+          },
+          {
+            "ability": 84,
+            "actor": "edda"
+          },
+          {
+            "speech": "event-87-edda-1602",
+            "sentences": [1, 1]
+          },
+          {
+            "ability": 91,
+            "actor": "edda"
+          },
+          {
+            "speech": "event-103-tarn-1972",
+            "sentences": [1, 1]
+          },
+          {
+            "card": "event-141-world-3007",
+            "heading": "Starved",
+            "cut": true
+          },
+          {
+            "speech": "event-144-tarn-3077",
+            "sentences": [1, 1],
+            "cut": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "juno-alone",
+      "title": "Juno alone",
+      "summary": "Juno starts alone beside a cave in the west and, through round 160, says nothing to anyone. Juno learns food portions from the world's registry and makes one raw portion, then asks how to test an unfamiliar root without eating it. The World Agent points to the existing probe, and a press trial confirms a physical property, not whether the root is food. Juno looks at a red fungus and a mushroom without eating them, learns reserve thermoregulation and, at round 160, takes a first, slight cold damage.",
+      "panes": [
+        {
+          "run": "ex27",
+          "label": "Showcase run"
+        }
+      ],
+      "beats": [
+        {
+          "open": 12,
+          "focus": ["juno"],
+          "camera": "group"
+        },
+        {
+          "card": "event-30-juno-492",
+          "heading": "From the world's registry"
+        },
+        {
+          "card": "event-32-juno-530",
+          "heading": "One raw food portion"
+        },
+        {
+          "request": 63,
+          "actor": "juno"
+        },
+        {
+          "decision": 63,
+          "actor": "juno"
+        },
+        {
+          "card": "event-66-juno-1145",
+          "heading": "Press trial on the root"
+        },
+        {
+          "card": "event-66-world-1162",
+          "heading": "Grounded satisfaction"
+        },
+        {
+          "card": "event-135-juno-2819",
+          "heading": "From the world's registry",
+          "cut": true
+        },
+        {
+          "card": "event-160-world-3430",
+          "heading": "First cold damage",
+          "cut": true
+        }
+      ],
+      "talk": {
+        "seconds": 60,
+        "summary": "Juno lives alone and, through round 160, says nothing to anyone. Juno makes a food portion, tests a root without eating it, looks at fungi without tasting them and learns reserve thermoregulation from the world's registry.",
+        "beats": [
+          {
+            "open": 12,
+            "focus": ["juno"],
+            "camera": "group"
+          },
+          {
+            "request": 63,
+            "actor": "juno"
+          },
+          {
+            "decision": 63,
+            "actor": "juno"
+          },
+          {
+            "card": "event-66-juno-1145",
+            "heading": "Press trial on the root"
+          },
+          {
+            "card": "event-135-juno-2819",
+            "heading": "From the world's registry",
+            "cut": true
+          },
+          {
+            "card": "event-160-world-3430",
+            "heading": "First cold damage",
+            "cut": true
+          }
+        ]
+      }
+    },
+    {
       "id": "showcase-in-numbers",
       "title": "The showcase in numbers",
       "summary": "Who lived, what grew and what it cost, computed from the archive when this page was built.",
