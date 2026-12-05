@@ -169,6 +169,7 @@ import { LONG_EX27_FASTING_ASSESSMENT } from './long-ex27-fasting-assessment.js'
 import { LONG_EX27_RESERVE_MOBILIZATION } from './long-ex27-reserve-mobilization.js';
 import { LONG_EX27_INSULATION_PREPARATION } from './long-ex27-insulation-preparation.js';
 import { LONG_EX27_TACTILE_SEARCH } from './long-ex27-tactile-search.js';
+import { LONG_EX27_BASAL_FUEL } from './long-ex27-basal-fuel.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -333,6 +334,7 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_RESERVE_MOBILIZATION,
   LONG_EX27_INSULATION_PREPARATION,
   LONG_EX27_TACTILE_SEARCH,
+  LONG_EX27_BASAL_FUEL,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(

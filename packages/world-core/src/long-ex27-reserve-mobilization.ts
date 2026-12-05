@@ -705,3 +705,47 @@ export const LONG_EX27_RESERVE_MOBILIZATION: V7Package = {
 };
 
 export { ID as MOBILIZE_ID, REVISION as MOBILIZE_REVISION };
+
+/** Pure additions shared with apply-basal-fuel-support@1; the package above is unchanged. */
+
+/** The step arguments of this operation's trial and continue: maxDebit above 0 and at most 0.5
+ * energy (default 0.5) and a duration of 1 or 2 rounds (default 1). `invalid` names the failure. */
+export function mobilizationStepArgs(args: V7Data): {
+  maxDebit: number;
+  duration: number;
+  invalid: string | null;
+} {
+  const raw = args.maxDebit,
+    maxDebit = typeof raw === 'number' ? raw : P.maxDebit,
+    dur = args.duration,
+    duration = typeof dur === 'number' ? dur : 1;
+  const invalid =
+    !(maxDebit > 0) || maxDebit > P.maxDebit
+      ? 'the debit ceiling must be above 0 and at most 0.5 energy'
+      : !P.durations.some((d) => d === duration)
+        ? 'the duration is 1 or 2 rounds'
+        : null;
+  return { maxDebit, duration, invalid };
+}
+
+/** The body guards of a support step that need no assessment record, worded as in this
+ * operation's guards: health at least 20, satiety 0 and 10 energy kept after the ceiling. */
+export function mobilizationBodyGuards(a: V7Actor, maxDebit: number): string[] {
+  const v = a.vitals,
+    failed: string[] = [];
+  if (v.health < P.collapse)
+    failed.push(`health at least 20 (now ${shown(v.health)})`);
+  if (v.satiety > 0) failed.push(`satiety 0 (now ${shown(v.satiety)})`);
+  if (v.energy - maxDebit + 1e-8 < P.reserve)
+    failed.push(
+      `energy at least 10 after the step (now ${shown(v.energy)}, ceiling ${shown(maxDebit)})`,
+    );
+  return failed;
+}
+
+export {
+  vitalsNow as mobilizationVitals,
+  units as mobilizationUnits,
+  BODY_REVISION as MOBILIZATION_BODY_REVISION,
+  REST_HANDLER as MOBILIZATION_REST_HANDLER,
+};
