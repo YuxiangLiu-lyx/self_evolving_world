@@ -2,8 +2,10 @@ import type { V7Cursor } from '@self-evolving-world/world-core';
 import type { SceneFrame } from './continuous-scene.js';
 import { bookmarksView } from './observatory-bookmarks.js';
 import { growthView } from './observatory-growth.js';
+import { settlementMapView } from './observatory-map.js';
 import { presentationLoader } from './observatory-presentation.js';
 import type { Bookmark, RunPresentation } from './observatory-presentation.js';
+import type { SettlementMap } from './settlement-map.js';
 import { speechView } from './observatory-speech.js';
 import { timelineView } from './observatory-timeline.js';
 import './observatory-culture.css';
@@ -74,6 +76,13 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
       host.navigate(id, round, person);
     },
   });
+  // Created after world growth, so that it sits between the timeline and world growth.
+  const settlements = settlementMapView({
+    after: html('#culture-timeline'),
+    navigate: (round) => {
+      host.navigate(id, round, null);
+    },
+  });
   const pairs = document.createElement('a');
   pairs.id = 'compare-link';
   pairs.href = './observatory-compare.html';
@@ -85,6 +94,7 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
   html('#ashen-link').before(pairs, story);
   const load = presentationLoader();
   let data: RunPresentation | null = null,
+    map: SettlementMap | null = null,
     marks: Bookmark[] = [],
     state: CultureState | null = null,
     token = 0;
@@ -115,9 +125,10 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
     });
     bookmarks.update(id, frame.tick, names);
     growth.update({ id, run: data, tick: frame.tick, names });
+    settlements.update(map?.id === id ? map : null, frame.tick);
     reveal();
   }
-  // A link to a section (#world-growth, #culture-timeline, #bookmark-card) arrives before
+  // A link to a section (#world-growth, #culture-timeline, #bookmark-card, #settlement-map) arrives before
   // the section is filled; scroll to it once, when it first becomes visible.
   let revealed = !location.hash;
   function reveal(): void {
@@ -133,6 +144,7 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
       const current = ++token;
       id = experiment;
       data = null;
+      map = null;
       state = null;
       void load(experiment).then(
         (value) => {
@@ -142,6 +154,16 @@ export function observatoryCulture(root: HTMLElement, host: CultureHost) {
         },
         () => {
           // Speech stays visible from the verified frame; calls show as not indexed.
+        },
+      );
+      void load.map(experiment).then(
+        (value) => {
+          if (current !== token) return;
+          map = value;
+          paint();
+        },
+        () => {
+          // Without a published map the panel stays hidden.
         },
       );
     },

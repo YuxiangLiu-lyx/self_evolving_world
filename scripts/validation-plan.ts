@@ -164,7 +164,7 @@ export function selectChecks(
       continue;
     }
     // Presentation data published beside continuous archives changes only the continuous viewer.
-    if (/^scripts\/presentation-/.test(file)) {
+    if (/^scripts\/(presentation-|showcase-map\.ts$)/.test(file)) {
       affect([7], `Published presentation data: ${file}`);
       continue;
     }
@@ -299,6 +299,8 @@ export function browserInput(root: string, plan: CheckPlan): string {
           p === 'scripts/validate.ts' ||
           p === 'scripts/experiment-assets.ts' ||
           p.startsWith('scripts/presentation-') ||
+          // The settlement map of showcase runs is built from the run's round summaries.
+          /^scripts\/(showcase-map|long-showcase-(run|status))\.ts$/.test(p) ||
           versions.some((v) => runtimeInput(p, v)) ||
           plan.browserArchives.some((id, index) =>
             experimentInput(p, id, versions[index] ?? 7),

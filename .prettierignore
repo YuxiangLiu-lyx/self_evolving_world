@@ -7,6 +7,8 @@ test-results/
 playwright-report/
 validation-results/
 experiment-results/
+runs/
+apps/viewer/dist-world/
 
 # Retained experiment artifacts use the generator-owned canonical format.
 experiment/ex*/

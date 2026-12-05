@@ -2,8 +2,13 @@
  * Published presentation data of the culture archives: a read-only index built at
  * build time from retained archive files (see `scripts/presentation-assets.ts`).
  * Besides identifiers it carries only named fields copied verbatim from the archive:
- * spoken words, highlight quotes, request arguments and World Agent review fields.
+ * spoken words, highlight quotes, request arguments and World Agent review fields. A
+ * showcase run also has a settlement map: recorded positions per round and first
+ * contacts derived from them (`settlement-map.ts`).
  */
+import { parseSettlementMap, settlementMapPath } from './settlement-map.js';
+import type { SettlementMap } from './settlement-map.js';
+
 export const PRESENTATION_VERSION = 1;
 export const PRESENTATION_INDEX = 'presentation/culture/index.json';
 export const BOOKMARKS_PATH = 'presentation/culture/bookmarks.json';
@@ -18,6 +23,8 @@ export const presentationPath = (id: string): string =>
 export interface PresentationIndex {
   version: typeof PRESENTATION_VERSION;
   runs: string[];
+  /** Showcase runs with a settlement map (`settlementMapPath`) and its last round. */
+  maps: { id: string; through: number }[];
 }
 /** The six display groups of verified labels, in their fixed display order. */
 export const CULTURE_CATEGORIES = [
@@ -197,7 +204,14 @@ export function parsePresentationIndex(value: unknown): PresentationIndex {
   const data = record(value);
   if (data.version !== PRESENTATION_VERSION || !Array.isArray(data.runs))
     throw new Error('Invalid presentation index.');
-  return { version: PRESENTATION_VERSION, runs: data.runs.map(runId) };
+  return {
+    version: PRESENTATION_VERSION,
+    runs: data.runs.map(runId),
+    maps: (data.maps === undefined ? [] : list(data.maps)).map((value) => {
+      const m = record(value);
+      return { id: runId(m.id), through: tick(m.through) };
+    }),
+  };
 }
 function parseMark(value: unknown): TimelineMark {
   const m = record(value);
@@ -416,14 +430,14 @@ const defaultFetcher = async (path: string): Promise<unknown> => {
 export function presentationLoader(
   fetcher: (path: string) => Promise<unknown> = defaultFetcher,
 ) {
-  let index: Promise<Set<string>> | undefined;
+  let index: Promise<PresentationIndex> | undefined;
   let bookmarks: Promise<Bookmark[]> | undefined;
   const runs = new Map<string, Promise<RunPresentation>>();
+  const maps = new Map<string, Promise<SettlementMap>>();
+  const loadIndex = (): Promise<PresentationIndex> =>
+    (index ??= fetcher(PRESENTATION_INDEX).then(parsePresentationIndex));
   const run = async (id: string): Promise<RunPresentation | null> => {
-    index ??= fetcher(PRESENTATION_INDEX).then(
-      (value) => new Set(parsePresentationIndex(value).runs),
-    );
-    if (!(await index).has(id)) return null;
+    if (!(await loadIndex()).runs.includes(id)) return null;
     let loading = runs.get(id);
     if (!loading) {
       loading = fetcher(presentationPath(id)).then((value) => {
@@ -436,7 +450,22 @@ export function presentationLoader(
     return loading;
   };
   return Object.assign(run, {
+    index: loadIndex,
     bookmarks: (): Promise<Bookmark[]> =>
       (bookmarks ??= fetcher(BOOKMARKS_PATH).then(parseBookmarks)),
+    /** The run's settlement map, or null when the run is not a showcase run. */
+    map: async (id: string): Promise<SettlementMap | null> => {
+      if (!(await loadIndex()).maps.some((m) => m.id === id)) return null;
+      let loading = maps.get(id);
+      if (!loading) {
+        loading = fetcher(settlementMapPath(id)).then((value) => {
+          const parsed = parseSettlementMap(value);
+          if (parsed.id !== id) throw new Error('Settlement map run mismatch.');
+          return parsed;
+        });
+        maps.set(id, loading);
+      }
+      return loading;
+    },
   });
 }

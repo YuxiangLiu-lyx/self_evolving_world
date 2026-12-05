@@ -24,8 +24,14 @@ import type {
   TimelineMark,
 } from '../apps/viewer/src/observatory-presentation.js';
 import { CINEMA_PATH } from '../apps/viewer/src/continuous-cinema-data.js';
+import { settlementMapPath } from '../apps/viewer/src/settlement-map.js';
 import { CINEMA_SOURCE, resolveCinema } from './presentation-cinema.js';
 import type { CinemaRun } from './presentation-cinema.js';
+import {
+  replaySummaries,
+  settlementMap,
+  showcaseArchive,
+} from './showcase-map.js';
 
 /** Authored highlight bookmarks; quotes are resolved against the archives at build time. */
 export const BOOKMARKS_SOURCE = 'docs/presentation/bookmarks.json';
@@ -759,6 +765,8 @@ export function storyThread(
  * Presentation files for the published culture runs. `runs` lists the archives that
  * passed the publication integrity check; nothing here changes an archive. An archive
  * without culture runs publishes nothing; bookmarks of unpublished runs are left out.
+ * A showcase run (its configuration's scenario is the showcase) also publishes its
+ * settlement map, listed in the index.
  */
 export function presentationAssets(
   root: string,
@@ -770,6 +778,7 @@ export function presentationAssets(
   const culture = runs.filter((run) => cultureRun(run.directory));
   if (!culture.length) return assets;
   const cinemaRuns = new Map<string, CinemaRun>();
+  const maps: PresentationIndex['maps'] = [];
   for (const run of culture) {
     const rounds = archiveRounds(run.directory);
     events.set(run.id, rounds.events);
@@ -782,10 +791,21 @@ export function presentationAssets(
       growth: presentation.growth,
     });
     assets.set(presentationPath(run.id), JSON.stringify(presentation));
+    if (showcaseArchive(run.directory)) {
+      const map = settlementMap(
+        run.directory,
+        run.id,
+        replaySummaries(run.directory),
+        'replay',
+      );
+      assets.set(settlementMapPath(run.id), JSON.stringify(map));
+      maps.push({ id: run.id, through: map.through });
+    }
   }
   const index: PresentationIndex = {
     version: PRESENTATION_VERSION,
     runs: culture.map((run) => run.id),
+    maps,
   };
   assets.set(PRESENTATION_INDEX, JSON.stringify(index));
   const threads = STORY_THREADS.filter((t) =>

@@ -117,6 +117,7 @@ function expected(shot: Authored): { kind: string; text: string | null }[] {
           ] ?? '?',
       };
     if (typeof b.goals === 'string') return { kind: 'goals', text: null };
+    if (b.stats !== undefined) return { kind: 'stats', text: null };
     throw new Error('Unknown authored beat.');
   });
 }
@@ -140,6 +141,7 @@ const OVERLAY: Record<string, string> = {
   card: '#card',
   view: '#view',
   goals: '#goals',
+  stats: '#stats',
   source: '#sources',
   open: '#title',
 };
@@ -169,6 +171,19 @@ async function legible(page: Page, kind: string): Promise<void> {
   expect(box.y).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(size.width + 1);
   expect(box.y + box.height).toBeLessThanOrEqual(size.height + 1);
+  if (kind === 'stats') {
+    // Nothing on the card is cut off, and its smallest text stays readable.
+    const card = await overlay.evaluate((e) => ({
+      clipped: e.scrollHeight > e.clientHeight + 1,
+      smallest: Math.min(
+        ...[...e.querySelectorAll('*')]
+          .filter((x) => x.childElementCount === 0 && x.textContent.trim())
+          .map((x) => parseFloat(getComputedStyle(x).fontSize)),
+      ),
+    }));
+    expect(card.clipped).toBe(false);
+    expect(card.smallest).toBeGreaterThanOrEqual(11);
+  }
   for (const corner of await page.locator('.cinema-corner').all()) {
     const c = await corner.boundingBox();
     // The goal card replaces the labels, which are then transparent.
@@ -304,6 +319,87 @@ test('the speech, its call and its listeners come from the archive', async ({
   );
 });
 
+/** Tokens per actor-round of a whole archive, read here independently of the build. */
+function perActorRound(run: string): { value: number; through: number } {
+  const index = json(`experiment/${run}/replay.json`) as {
+    segments: { path: string }[];
+  };
+  const recorded = index.segments.flatMap(
+    (s) =>
+      (
+        json(`experiment/${run}/${s.path}`) as {
+          rounds: { tick: number; actions: Record<string, unknown> }[];
+        }
+      ).rounds,
+  );
+  const execution = json(`experiment/${run}/execution.json`) as {
+    attempts: {
+      usage?: { inputTokens: number; outputTokens: number };
+      reservedTokens: number;
+    }[];
+  };
+  const tokens = execution.attempts.reduce(
+    (a, x) =>
+      a +
+      (x.usage ? x.usage.inputTokens + x.usage.outputTokens : x.reservedTokens),
+    0,
+  );
+  const actorRounds = recorded.reduce(
+    (a, r) => a + Object.keys(r.actions).length,
+    0,
+  );
+  return {
+    value: tokens / actorRounds,
+    through: Math.max(...recorded.map((r) => r.tick)),
+  };
+}
+
+for (const shot of spec.shots) {
+  const authored = shot.beats.find((b) => b.stats !== undefined);
+  if (!authored) continue;
+  test(`${shot.id} shows the statistics of the archives`, async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.goto(`./cinema.html?shot=${shot.id}`);
+    await arrived(page, 0);
+    const run = shot.panes[0]?.run ?? '';
+    const card = page.locator('#stats');
+    const { through } = perActorRound(run);
+    await expect(card).toHaveAttribute('data-through', String(through));
+    await expect(card.locator('.eyebrow')).toContainText(
+      `through round ${String(through)}`,
+    );
+    const initial = (
+      json(
+        `experiment/${run}/${(json(`experiment/${run}/replay.json`) as { segments: { path: string }[] }).segments[0]?.path ?? ''}`,
+      ) as { initial: { actors: unknown[] } }
+    ).initial;
+    await expect(card.locator('[data-stat="rounds"] .value')).toHaveText(
+      String(through),
+    );
+    const world = (
+      json(`experiment/${run}/execution.json`) as {
+        world: { actors: { vitals: { health: number } }[] };
+      }
+    ).world;
+    await expect(card.locator('[data-stat="people"] .value')).toHaveText(
+      String(world.actors.length),
+    );
+    await expect(card.locator('[data-stat="people"] .note')).toContainText(
+      `${String(initial.actors.length)} from the start`,
+    );
+    await expect(card.locator('[data-stat="alive"] .value')).toHaveText(
+      String(world.actors.filter((a) => a.vitals.health > 0).length),
+    );
+    const baselines =
+      (authored.stats as { baselines?: string[] }).baselines ?? [];
+    for (const id of [run, ...baselines])
+      await expect(card.locator(`.bar[data-run="${id}"] .value`)).toHaveText(
+        Math.round(perActorRound(id).value).toLocaleString('en-US'),
+      );
+  });
+}
+
 test('presenter keys step, play, switch shots and show the note', async ({
   page,
 }) => {
@@ -375,15 +471,18 @@ for (const shot of spec.shots.filter((s) => s.talk)) {
       `./cinema.html?shot=${shot.id}&cut=talk${real ? '' : '&autoplay=0'}`,
     );
     await arrived(page, 0);
+    const steps = Number(await cinema(page).getAttribute('data-steps'));
+    // A paused shot of one screen is already on its last screen, so it has ended.
     await expect(cinema(page)).toHaveAttribute(
       'data-state',
-      real ? 'playing' : 'paused',
+      real ? 'playing' : steps === 1 ? 'ended' : 'paused',
     );
     const planned = Number(await cinema(page).getAttribute('data-seconds'));
     expect(Math.abs(planned - (shot.talk?.seconds ?? 0))).toBeLessThan(8);
     if (real) await page.keyboard.press(' ');
-    const steps = Number(await cinema(page).getAttribute('data-steps'));
-    expect(steps).toBeGreaterThanOrEqual(5);
+    // A closing statistics card is a talk shot of its own, with one screen.
+    const card = shot.talk?.beats.some((b) => b.stats !== undefined) ?? false;
+    expect(steps).toBeGreaterThanOrEqual(card ? 1 : 5);
     expect(steps).toBeLessThanOrEqual(7);
     const shown = new Map<number, string[]>();
     const want = expected({ ...shot, beats: shot.talk?.beats ?? [] });

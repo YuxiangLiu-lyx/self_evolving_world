@@ -3,6 +3,7 @@ import {
   ARCHIVE_BLOB,
   STORIES_PATH,
   parseStories,
+  presentationLoader,
 } from './observatory-presentation.js';
 import type { StorySegment, StoryThread } from './observatory-presentation.js';
 import './observatory.css';
@@ -188,6 +189,26 @@ function show(thread: StoryThread): void {
 window.addEventListener('resize', () => {
   if (current) edges(current);
 });
+// The settlement map of the latest showcase run lives in the observatory; link to it.
+void presentationLoader()
+  .index()
+  .then(
+    (index) => {
+      const latest = index.maps.at(-1);
+      if (!latest) return;
+      const link = document.createElement('a');
+      link.id = 'map-link';
+      link.href = `./observatory.html?${new URLSearchParams({
+        experiment: latest.id,
+        round: String(latest.through),
+      }).toString()}#settlement-map`;
+      link.textContent = `Settlement map (${latest.id.toUpperCase()}) ↗`;
+      el('thread').before(link);
+    },
+    () => {
+      // Without a presentation index there is no map to link to.
+    },
+  );
 try {
   const response = await fetch(`./${STORIES_PATH}`, { cache: 'no-store' });
   if (!response.ok) throw new Error('Story threads unavailable.');
