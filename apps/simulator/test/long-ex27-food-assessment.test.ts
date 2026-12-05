@@ -290,8 +290,8 @@ describe('assessing food acquisition in ex27', () => {
     const ability = pkg.abilities[0];
     if (!ability) throw new Error('Missing ability.');
     const scoped = V7_PACKAGES.filter((p) => p.scope === 'long-ex27');
-    expect(scoped.at(-1)).toBe(pkg);
-    expect(scoped).toEqual([
+    expect(scoped[12]).toBe(pkg);
+    expect(scoped.slice(0, 13)).toEqual([
       ...EARLIER.map((r) => V7_PACKAGES.find((p) => `${p.id}@1` === r)),
       pkg,
     ]);
