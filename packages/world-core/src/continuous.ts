@@ -179,6 +179,7 @@ import { LONG_EX27_STATIONARY_EXERTION } from './long-ex27-stationary-exertion.j
 import { LONG_EX27_CAPACITY_EXERTION } from './long-ex27-capacity-exertion.js';
 import { LONG_EX27_LOCAL_PROTECTION } from './long-ex27-local-protection.js';
 import { LONG_EX27_FRICTION_IGNITION } from './long-ex27-friction-ignition.js';
+import { LONG_EX27_COLD_THERMOGENESIS } from './long-ex27-cold-thermogenesis.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -353,6 +354,7 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_CAPACITY_EXERTION,
   LONG_EX27_LOCAL_PROTECTION,
   LONG_EX27_FRICTION_IGNITION,
+  LONG_EX27_COLD_THERMOGENESIS,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(
