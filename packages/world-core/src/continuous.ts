@@ -159,6 +159,7 @@ import { LONG_EX27_FIRE } from './long-ex27-fire.js';
 import { LONG_EX27_CONTACT } from './long-ex27-contact.js';
 import { LONG_EX27_PERCUSSION } from './long-ex27-percussion.js';
 import { LONG_EX27_FRICTION_ASSESSMENT } from './long-ex27-friction-assessment.js';
+import { LONG_EX27_COLD_RESPONSE } from './long-ex27-cold-response.js';
 
 /** Append reviewed package versions here; historical handlers retain their versioned identities. */
 export const V7_PACKAGES: V7Package[] = [
@@ -313,6 +314,7 @@ export const V7_PACKAGES: V7Package[] = [
   LONG_EX27_CONTACT,
   LONG_EX27_PERCUSSION,
   LONG_EX27_FRICTION_ASSESSMENT,
+  LONG_EX27_COLD_RESPONSE,
 ];
 export const continuousRegistry = (world?: V7World) =>
   v7Registry(

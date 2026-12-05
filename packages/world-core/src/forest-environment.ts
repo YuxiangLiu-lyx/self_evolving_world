@@ -39,6 +39,7 @@ import {
   contactAfterPhysiology,
   contactShielding,
 } from './long-ex27-contact-physics.js';
+import { coldResponseAfterPhysiology } from './long-ex27-cold-response-physics.js';
 import {
   v7Distance,
   v7Inside,
@@ -537,5 +538,9 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // ex27 passive-thermal-contact@1: settles the measurement of a contact round with this round's
   // final body temperature and health; nothing unless that revision is installed and it acted above.
   contactAfterPhysiology(world, actor, before);
+  // ex27 assess-cold-response@1: reads the body after this round's update to complete a paid
+  // monitoring round; changes no vital, and does nothing unless that revision is installed and
+  // the person paid a monitoring round this round.
+  coldResponseAfterPhysiology(world, actor);
 }
 import { insulationExposure } from './forest-insulation-exposure.js';
