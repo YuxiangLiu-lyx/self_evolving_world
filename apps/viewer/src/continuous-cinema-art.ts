@@ -36,6 +36,12 @@ export const PERSON_COLORS: Readonly<Record<string, string>> = {
   ivo: '#98c862',
   bram: '#b293f5',
   tova: '#f093c0',
+  juno: '#5fae6e',
+  tarn: '#b45f9c',
+  edda: '#5b8fdc',
+  rook: '#d4504f',
+  pell: '#46c2d6',
+  nia: '#9f78e6',
 };
 export const personColor = (id: string): string =>
   PERSON_COLORS[id] ?? '#d8d2c0';
@@ -53,16 +59,43 @@ const PEOPLE: Readonly<
   // Newcomers reuse a sheet with their clothing hue moved; skin, hair and leather keep theirs.
   bram: { sheet: 'field', row: 0, shift: { from: 45, to: 175, by: 175 } },
   tova: { sheet: 'field', row: 2, shift: { from: 185, to: 260, by: 145 } },
+  // The showcase cast (ex27): the coat, tunic or shirt only, kept clear of skin and leather.
+  juno: {
+    sheet: 'elder',
+    row: 4,
+    shift: { from: 30, to: 60, by: 95, floor: 0.3, saturation: 0.4 },
+  },
+  tarn: { sheet: 'field', row: 0, shift: { from: 40, to: 175, by: 300 } },
+  edda: {
+    sheet: 'elder',
+    row: 2,
+    shift: { from: 320, to: 12, by: 200, floor: 0.25, saturation: 1 },
+  },
+  rook: {
+    sheet: 'elder',
+    row: 4,
+    shift: { from: 30, to: 60, by: 320, floor: 0.3, saturation: 0.9 },
+  },
+  pell: { sheet: 'field', row: 0, shift: { from: 45, to: 175, by: 120 } },
+  nia: {
+    sheet: 'elder',
+    row: 2,
+    shift: { from: 320, to: 12, by: 280, floor: 0.25, saturation: 1 },
+  },
 };
 const ROWS = {
   field: [0, 256, 512, 768, 1024, 1280, 1536],
   elder: [0, 249, 494, 751, 1006, 1251, 1536],
 };
 interface Shift {
-  /** Hue range in degrees that is moved, and by how much. */
+  /** Hue range in degrees that is moved, and by how much; `from` above `to` wraps past 0. */
   from: number;
   to: number;
   by: number;
+  /** Least saturation of a moved pixel (0.1). */
+  floor?: number;
+  /** Saturation factor of a moved pixel (1.15). */
+  saturation?: number;
 }
 const BASE = './presentation/ex9/assets/';
 
@@ -189,9 +222,14 @@ function shifted(
           ? (b - r) / delta + 2
           : (r - g) / delta + 4;
     h = (h * 60 + 360) % 360;
-    if (h < shift.from || h > shift.to || s < 0.1) continue;
+    const inside =
+      shift.from <= shift.to
+        ? h >= shift.from && h <= shift.to
+        : h >= shift.from || h <= shift.to;
+    if (!inside || s < (shift.floor ?? 0.1)) continue;
     h = (h + shift.by) % 360;
-    const chroma = (1 - Math.abs(2 * l - 1)) * Math.min(1, s * 1.15),
+    const chroma =
+        (1 - Math.abs(2 * l - 1)) * Math.min(1, s * (shift.saturation ?? 1.15)),
       x = chroma * (1 - Math.abs(((h / 60) % 2) - 1)),
       m = l - chroma / 2;
     const [rr, gg, bb] =

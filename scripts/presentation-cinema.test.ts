@@ -39,7 +39,7 @@ function run(id: string): CinemaRun {
 }
 const published = (ids: string[]) => new Map(ids.map((id) => [id, run(id)]));
 const authored = json(CINEMA_SOURCE);
-const ALL = ['ex16', 'ex22', 'ex23', 'ex24', 'ex25'];
+const ALL = ['ex15', 'ex16', 'ex22', 'ex23', 'ex24', 'ex25', 'ex27'];
 
 describe('cinema shots', () => {
   it('resolves every authored beat to archived words, calls and records', () => {
@@ -50,8 +50,10 @@ describe('cinema shots', () => {
       'the-world-grows-a-rope',
       'quiet-camp',
       'a-name-spreads',
+      'four-settlements',
+      'showcase-in-numbers',
     ]);
-    const [apart, tale, rope, camp, name] = data.shots;
+    const [apart, tale, rope, camp, name, settlements, numbers] = data.shots;
     // Moss's lantern tale: words, listeners and call as recorded.
     const moss = apart?.beats[1];
     expect(moss).toMatchObject({
@@ -133,6 +135,61 @@ describe('cinema shots', () => {
       'speech',
       'source',
     ]);
+    // The four settlements in turn: meadow, cold basin, solitary, pair; authored cuts
+    // between places, never back in time.
+    expect(
+      settlements?.beats.map((b) => [
+        b.kind,
+        b.round,
+        b.speaker,
+        b.cut,
+        b.sources[0]?.id,
+      ]),
+    ).toEqual([
+      ['open', 0, null, false, undefined],
+      ['card', 15, 'sol', false, 'event-15-sol-234'],
+      ['speech', 31, 'kai', false, 'event-31-kai-509'],
+      ['speech', 35, 'tarn', true, 'event-35-tarn-565'],
+      ['card', 59, null, true, 'event-59-world-1004'],
+      ['card', 64, 'ivo', true, 'event-64-ivo-1104'],
+      ['card', 65, 'wren', false, 'event-65-wren-1125'],
+      ['source', 65, null, false, 'event-15-sol-234'],
+    ]);
+    expect(settlements?.beats[1]?.text).toBe(
+      'Sol named this place "The Quiet Between Roots".',
+    );
+    expect(settlements?.beats[3]?.listeners).toEqual(['edda', 'rook']);
+    expect(settlements?.beats[4]?.focus).toEqual(['juno']);
+    // The closing card: every number computed from the archives, none authored.
+    const card = numbers?.beats[0];
+    expect(card?.kind).toBe('stats');
+    expect(card?.round).toBe(card?.stats?.through);
+    expect(
+      card?.stats?.baselines.map((b) => [b.run, b.from, b.through]),
+    ).toEqual([
+      ['ex15', 0, 70],
+      ['ex16', 0, 400],
+    ]);
+    expect(
+      card?.stats?.baselines.map((b) => Math.round(b.perActorRound)),
+    ).toEqual([3143, 2062]);
+    expect(card?.stats?.capabilities.map((c) => c.package).slice(0, 4)).toEqual(
+      [
+        'prepare-food-portions@1',
+        'assemble-weather-shelter@1',
+        'controlled-exertion@1',
+        'separate-accessible-bark@1',
+      ],
+    );
+    expect(
+      card?.sources.filter((x) => x.kind === 'archive').map((x) => x.run),
+    ).toEqual(['ex27', 'ex15', 'ex16']);
+    // The authored beat names only the runs to compare.
+    expect(
+      (authored as { shots: { id: string; beats: unknown[] }[] }).shots.find(
+        (s) => s.id === 'showcase-in-numbers',
+      )?.beats,
+    ).toEqual([{ stats: { baselines: ['ex15', 'ex16'] } }]);
     // Every shot ends with its sources.
     for (const shot of data.shots)
       expect(shot.beats.at(-1)?.kind).toBe('source');
@@ -145,6 +202,12 @@ describe('cinema shots', () => {
       'quiet-camp',
       'a-name-spreads',
     ]);
+    // A statistics card also needs its baseline runs.
+    expect(
+      resolveCinema(authored, published(['ex16', 'ex27'])).shots.map(
+        (s) => s.id,
+      ),
+    ).toEqual(['the-world-grows-a-rope', 'quiet-camp', 'four-settlements']);
   });
 
   it('fails on an unknown event, words that were not spoken and a missing view', () => {
@@ -200,7 +263,7 @@ describe('subtitle screens', () => {
 });
 
 describe('talk cut', () => {
-  it('keeps the turning points of shots 1–3 and quotes whole sentences', () => {
+  it('keeps the turning points of the talk shots and quotes whole sentences', () => {
     const data = parseCinema(resolveCinema(authored, published(ALL)));
     const talks = data.shots.map((s) => s.talk);
     expect(talks.map((t) => t?.seconds ?? null)).toEqual([
@@ -209,8 +272,10 @@ describe('talk cut', () => {
       70,
       null,
       null,
+      60,
+      34,
     ]);
-    const [apart, tale, rope] = talks;
+    const [apart, tale, rope, , , settlements, numbers] = talks;
     expect(apart?.beats.map((b) => [b.kind, b.speaker, b.excerpt])).toEqual([
       ['open', null, false],
       ['speech', 'moss', true],
@@ -251,6 +316,21 @@ describe('talk cut', () => {
     );
     expect(rope?.rounds.at(-1)).toBe(400);
     expect(rope?.rounds).not.toContain(300);
+    // Tarn's words in the talk are his second and third sentences.
+    expect(settlements?.beats.map((b) => [b.kind, b.round, b.excerpt])).toEqual(
+      [
+        ['open', 0, false],
+        ['card', 15, false],
+        ['speech', 31, false],
+        ['speech', 35, true],
+        ['card', 59, false],
+        ['card', 64, false],
+      ],
+    );
+    expect(settlements?.beats[3]?.text).toBe(
+      "I'm cold and tired, so I'm resting here first. I still have the safe root you welcomed; I'd like to share it with you.",
+    );
+    expect(numbers?.beats.map((b) => b.kind)).toEqual(['stats']);
   });
 
   it('never holds a screen below its reading time and shares the rest by length', () => {

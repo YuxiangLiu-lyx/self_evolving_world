@@ -9,6 +9,8 @@ import {
   parseCinema,
   screenSeconds,
   snapScale,
+  statsCard,
+  statsReading,
   subtitleScreens,
   talkHolds,
   travelSeconds,
@@ -18,6 +20,7 @@ import type {
   CinemaData,
   CinemaShot,
   CinemaSource,
+  CinemaStats,
 } from './continuous-cinema-data.js';
 import { drawCinema } from './continuous-cinema-scene.js';
 import type { CinemaPerson, CinemaView } from './continuous-cinema-scene.js';
@@ -65,6 +68,7 @@ root.innerHTML = `<div class="cinema-stage" id="stage"></div>
 <div class="cinema-overlay cinema-subtitle" id="subtitle" hidden></div>
 <div class="cinema-overlay cinema-view" id="view" hidden></div>
 <div class="cinema-overlay cinema-goals" id="goals" hidden></div>
+<div class="cinema-overlay cinema-stats" id="stats" hidden></div>
 <div class="cinema-overlay cinema-sources" id="sources" hidden></div>
 <div class="cinema-overlay cinema-about" id="about" hidden><h2>About these shots</h2><p></p><small>Press A to close.</small></div>
 <nav class="cinema-hud" id="hud" aria-label="Shot controls"><div class="hud-shots" id="shots"></div><span class="hud-step" id="step"></span><button id="play" type="button">Play</button><button id="about-button" type="button">About</button></nav>
@@ -82,6 +86,7 @@ const overlays = {
   subtitle: el('subtitle'),
   view: el('view'),
   goals: el('goals'),
+  stats: el('stats'),
   sources: el('sources'),
   about: el('about'),
 };
@@ -93,7 +98,7 @@ const aboutText = overlays.about.querySelector('p');
 if (aboutText) aboutText.textContent = ABOUT;
 
 const params = new URLSearchParams(location.search);
-/** `cut=talk`: the shorter cut of shots 1–3, which plays by itself. */
+/** `cut=talk`: the shorter cut of the shots that have one, which plays by itself. */
 const talking = params.get('cut') === 'talk';
 const autoplay = talking
   ? params.get('autoplay') !== '0'
@@ -168,6 +173,10 @@ function expand(s: CinemaShot): Step[] {
 function readingLength(step: Step, beat: CinemaBeat): number {
   if (beat.kind === 'open')
     return (shot?.title.length ?? 0) + (shot?.summary.length ?? 0);
+  if (beat.kind === 'stats' && beat.stats)
+    return (
+      (shot?.title.length ?? 0) + statsReading(statsCard(beat.stats, nameOf))
+    );
   const own = step.screen === 0 ? beat.heading.length : 0;
   const fields = beat.fields.reduce((a, [k, v]) => a + k.length + v.length, 0);
   const goals = beat.goals.reduce(
@@ -216,6 +225,8 @@ function holdSeconds(step: Step, beat: CinemaBeat): number {
       return 5.5;
     case 'goals':
       return 12;
+    case 'stats':
+      return 16;
     case 'source':
       return 9;
     case 'view':
@@ -498,7 +509,8 @@ function frameFor(
     );
   }
   if (kind === 'open') return fit(0.07, 0.12, 0.4, 0.96, 0.12, 0.7);
-  if (kind === 'source') return fit(0.07, 0.11, 0.05, 0.95, 0.1, 0.9);
+  if (kind === 'source' || kind === 'stats')
+    return fit(0.07, 0.11, 0.05, 0.95, 0.1, 0.9);
   if (kind === 'view') return fit(0.15, 0.22, 0.5, 0.97, 0.12, 0.82);
   const mode = framing?.camera ?? 'close';
   if (kind === 'card') {
@@ -592,11 +604,13 @@ function sceneAt(
 function sourceLine(sources: readonly CinemaSource[], shown: number): string {
   return sources
     .map((x) =>
-      x.kind === 'call' && x.round !== shown
-        ? `${x.id} (decided r${String(x.round)})`
-        : x.round !== shown && x.kind === 'event'
-          ? `${x.id} (r${String(x.round)})`
-          : x.id,
+      x.kind === 'archive'
+        ? `${x.run}/${x.id}`
+        : x.kind === 'call' && x.round !== shown
+          ? `${x.id} (decided r${String(x.round)})`
+          : x.round !== shown && x.kind === 'event'
+            ? `${x.id} (r${String(x.round)})`
+            : x.id,
     )
     .join(' · ');
 }
@@ -768,6 +782,10 @@ function present(): void {
     o.hidden = false;
     return;
   }
+  if (beat.kind === 'stats' && beat.stats) {
+    presentStats(beat.stats);
+    return;
+  }
   if (beat.kind === 'goals') {
     const o = overlays.goals;
     const keys = [
@@ -824,7 +842,9 @@ function present(): void {
           ? 'Private view'
           : b.kind === 'goals'
             ? 'Goal sentence'
-            : b.heading;
+            : b.kind === 'stats'
+              ? 'Statistics'
+              : b.heading;
   const groups = shot.panes.map((pane, at) => {
     const group = node('section', 'run');
     group.append(node('h3', '', `${pane.run.toUpperCase()} · ${pane.label}`));
@@ -840,7 +860,11 @@ function present(): void {
             ? [{ who: b.speaker ?? '', records: b.sources }]
             : [];
       for (const { who, records } of rows) {
-        const name = node('span', 'who', who ? nameOf(who) : 'World');
+        const name = node(
+          'span',
+          'who',
+          who ? nameOf(who) : b.kind === 'stats' ? 'Archive' : 'World',
+        );
         if (who) name.style.color = personColor(who);
         const row = node('div', 'row');
         row.append(
@@ -869,6 +893,80 @@ function present(): void {
   o.hidden = false;
 }
 
+/** The closing statistics card: figures, grown capabilities and the cost comparison, all
+ * computed at build time from the published archives. */
+function presentStats(stats: CinemaStats): void {
+  const o = overlays.stats;
+  const card = statsCard(stats, nameOf);
+  const pane = shot?.panes.find((p) => p.run === stats.run);
+  o.dataset.through = String(stats.through);
+  const tiles = node('div', 'tiles');
+  for (const [i, t] of card.tiles.entries()) {
+    const tile = node('section', 'tile');
+    tile.dataset.stat = ['people', 'alive', 'rounds', 'capabilities'][i] ?? '';
+    tile.append(
+      node('div', 'label', t.label),
+      node('div', 'value', t.value),
+      node('div', 'note', t.note),
+    );
+    tiles.append(tile);
+  }
+  const grown = node('section', 'grown');
+  const list = node(
+    'ol',
+    card.capabilities.length > 6 ? 'capabilities two' : 'capabilities',
+  );
+  for (const c of card.capabilities) {
+    const item = node('li');
+    item.append(
+      node('span', 'name', c.name),
+      node('span', 'detail', c.detail),
+      node('span', 'use', c.use),
+    );
+    list.append(item);
+  }
+  grown.append(
+    node('h3', '', 'Capabilities grown and used'),
+    card.capabilities.length
+      ? list
+      : node('p', 'none', 'No development package was accepted.'),
+  );
+  if (card.more) grown.append(node('p', 'more', card.more));
+  const cost = node('section', 'cost');
+  const bars = node('div', 'bars');
+  for (const c of card.costs) {
+    const row = node('div', c.current ? 'bar current' : 'bar');
+    row.dataset.run = c.run.toLowerCase();
+    const track = node('span', 'track');
+    const fill = node('span', 'fill');
+    fill.style.width = `${(c.share * 100).toFixed(1)}%`;
+    track.append(fill);
+    const who = node('span', 'run');
+    who.append(node('strong', '', c.run), node('span', 'window', c.window));
+    row.append(who, track, node('span', 'value', c.value));
+    bars.append(row);
+  }
+  cost.append(
+    node('h3', '', 'Tokens per actor-round'),
+    bars,
+    node('p', 'note', card.costNote),
+  );
+  const panels = node('div', 'panels');
+  panels.append(grown, cost);
+  o.replaceChildren(
+    node(
+      'div',
+      'eyebrow',
+      `${stats.run.toUpperCase()}${pane ? ` · ${pane.label}` : ''} · through round ${String(stats.through)}`,
+    ),
+    node('h2', '', shot?.title ?? ''),
+    tiles,
+    panels,
+    node('p', 'footer', card.footer),
+  );
+  o.hidden = false;
+}
+
 /** In a split talk cut, how many lines a side spoke and how many are quoted: a side that is
  * not quoted was not silent. */
 function spokenNote(pane: number): string {
@@ -886,8 +984,11 @@ function updateCorners(arrived: boolean): void {
     const active = !!beat && (beat.pane === i || panes.length === 1);
     const round = arrived && beat ? beat.round : Math.round(clock);
     const first = `${p.run.toUpperCase()} · ${p.label}`;
+    // The closing sources and the statistics card name their records themselves.
     const sources =
-      arrived && active && beat.kind !== 'source' ? beat.sources : [];
+      arrived && active && beat.kind !== 'source' && beat.kind !== 'stats'
+        ? beat.sources
+        : [];
     const ids = sources.length ? ` · ${sourceLine(sources, round)}` : '';
     if (p.corner.dataset.text !== `${first}${String(round)}${ids}`) {
       p.corner.dataset.text = `${first}${String(round)}${ids}`;
@@ -1073,7 +1174,7 @@ async function open(position: number): Promise<void> {
   if (talking) void preload(token);
 }
 
-/** The shots of this cut, in order: all five, or those with a talk cut. */
+/** The shots of this cut, in order: all of them, or those with a talk cut. */
 function playable(): CinemaShot[] {
   return (data?.shots ?? []).filter((s) => !talking || s.talk);
 }
@@ -1235,7 +1336,8 @@ function frame(now: number): void {
           names:
             beat?.kind !== 'open' &&
             beat?.kind !== 'source' &&
-            beat?.kind !== 'goals',
+            beat?.kind !== 'goals' &&
+            beat?.kind !== 'stats',
         },
         p.view,
       );
