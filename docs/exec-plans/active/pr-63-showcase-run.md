@@ -157,3 +157,15 @@ The user asked for one showcase run of 24–48 hours under the design of
   - The observatory shows ex27's verified timeline from this window and the settlement map panel of F-173, through round 180.
   - `docs/presentation/showcase-map.*` was regenerated through round 180. Its two first contacts both involve arrivals: Moss and Pell at round 105, and Edda and Nia at round 180.
   - The story page has no ex27 thread, because the run has no verified narrative.
+
+### Materials: cinema shots and the demo script (R7, R8)
+
+- **Shots (R7).** The cinema has five ex27 shots, all in the talk cut and all checked against the final archive through round 180:
+  - "Four settlements" (rounds 0–65), from PR #67;
+  - "The cold basin" (rounds 62–157): the heat capabilities grown for the basin and what each did or could not do, the hunger and the three starvation deaths;
+  - "Juno alone" (rounds 12–173): no words in 180 rounds, a root tested without eating it, the first cold damage and the apples;
+  - "The only meeting" (rounds 105–137): it opens on the null result that the four settlements never met; Pell, a newcomer, follows the meadow's reports to the birch;
+  - "The showcase in numbers", the closing statistics card computed from the archive (PR #67, fitted to its window in PR #68).
+- **Talk cut.** The talk cut now numbers, lists and opens only its own shots, so its eight shots read "Shot 1 of 8" to "Shot 8 of 8". With ten shots, the key `0` opens the tenth.
+- **Demo script (R8).** `demo-script.md` has a "Showcase cinema" section for talk-cut shots 4–8, with what is on screen, the timing and the words to say. It states the null results plainly.
+- **Recording.** The 1080p videos are recorded after this merges, with `pnpm cinema:record -- --cut talk`, into the git-ignored `dist/cinema/`.
