@@ -1409,8 +1409,9 @@ window.addEventListener('keydown', (event) => {
     playing = !playing;
     if (playing && index === steps.length - 1 && arrivedAt) go(0);
     updateHud();
-  } else if (/^[1-9]$/.test(event.key)) {
-    void openShot(Number(event.key) - 1);
+  } else if (/^[0-9]$/.test(event.key)) {
+    // 1-9 open the first nine shots and 0 the tenth.
+    void openShot((Number(event.key) + 9) % 10);
   } else if (event.key === 'a' || event.key === 'A') {
     overlays.about.hidden = !overlays.about.hidden;
   } else if (event.key === 'Escape') {

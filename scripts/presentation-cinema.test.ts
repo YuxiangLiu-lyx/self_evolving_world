@@ -16,6 +16,8 @@ import {
   growthEntries,
 } from './presentation-assets.js';
 import { CINEMA_SOURCE, resolveCinema } from './presentation-cinema.js';
+import { firstContacts } from './long-showcase-status.js';
+import { replaySummaries } from './showcase-map.js';
 import type { CinemaRun } from './presentation-cinema.js';
 
 const root = process.cwd();
@@ -55,10 +57,21 @@ describe('cinema shots', () => {
       'four-settlements',
       'the-cold-basin',
       'juno-alone',
+      'the-only-meeting',
       'showcase-in-numbers',
     ]);
-    const [apart, tale, rope, camp, name, settlements, basin, juno, numbers] =
-      data.shots;
+    const [
+      apart,
+      tale,
+      rope,
+      camp,
+      name,
+      settlements,
+      basin,
+      juno,
+      meeting,
+      numbers,
+    ] = data.shots;
     // Moss's lantern tale: words, listeners and call as recorded.
     const moss = apart?.beats[1];
     expect(moss).toMatchObject({
@@ -221,11 +234,12 @@ describe('cinema shots', () => {
       sources: [{ kind: 'event', id: 'event-157-world-3344' }],
     });
     expect(basin?.rounds.slice(-2)).toEqual([148, 157]);
-    // The summary's claims: people in every other group learned that capability, and none
-    // of them had come into sight of the basin three through round 160.
-    const ex27 = [...run('ex27').events]
-      .filter(([tick]) => tick <= 160)
-      .flatMap(([, list]) => list);
+    // The summary's claims: people in every other settlement, and the newcomer Pell, learned
+    // that capability through the archive's final round, 180. That none of them came into
+    // sight of the three is checked by observation below.
+    const final = Math.max(...run('ex27').events.keys());
+    expect(final).toBe(180);
+    const ex27 = [...run('ex27').events].flatMap(([, list]) => list);
     const three = ['tarn', 'edda', 'rook'];
     expect(
       ex27
@@ -244,16 +258,10 @@ describe('cinema shots', () => {
       ['wren', 118],
       ['juno', 135],
       ['pell', 146],
+      ['sol', 165],
     ]);
-    expect(
-      ex27.filter(
-        (e) =>
-          e.type === 'actor-seen' &&
-          three.includes(e.actor ?? '') !==
-            three.includes(String(e.data.observedActor)),
-      ),
-    ).toEqual([]);
-    // Juno alone: no words, the World Agent reuses probe, and the cold arrives at round 160.
+    // Juno alone: no words, the World Agent reuses probe, the cold arrives at round 160 and
+    // apples follow.
     expect(
       juno?.beats.map((b) => [
         b.kind,
@@ -272,12 +280,91 @@ describe('cinema shots', () => {
       ['card', 66, null, false, 'event-66-world-1162'],
       ['card', 135, 'juno', true, 'event-135-juno-2819'],
       ['card', 160, null, true, 'event-160-world-3430'],
-      ['source', 160, null, false, 'event-30-juno-492'],
+      ['card', 164, 'juno', false, 'event-164-juno-3562'],
+      ['card', 165, 'juno', false, 'event-165-juno-3595'],
+      ['card', 165, null, false, 'event-165-world-3616'],
+      ['card', 173, 'juno', false, 'event-173-juno-3923'],
+      ['source', 173, null, false, 'event-30-juno-492'],
     ]);
     expect(juno?.beats[4]?.fields).toEqual([['decision', 'reuse']]);
     expect(
       ex27.filter((e) => e.actor === 'juno' && SPOKEN_OR_SENT.includes(e.type)),
     ).toEqual([]);
+    // From round 160 the cold harms Juno every round; the first apple Juno eats is at 165.
+    expect(
+      ex27
+        .filter((e) => e.actor === 'juno' && e.type === 'injured')
+        .map((e) => e.tick),
+    ).toEqual(Array.from({ length: final - 159 }, (_, i) => 160 + i));
+    expect(
+      ex27
+        .filter((e) => e.actor === 'juno' && e.type === 'ate')
+        .filter((e) => e.data.resource === 'apple')
+        .map((e) => [e.tick, e.data.quantity]),
+    ).toEqual([
+      [165, 1],
+      [171, 1],
+      [173, 5],
+    ]);
+    // The only meeting: the founding settlements never hear one another, and no message
+    // passes between them; only Pell, a newcomer, hears or is heard across groups, and only
+    // with the meadow. Sight is checked by observation below.
+    const home = new Map(
+      Object.entries({
+        meadow: ['lin', 'moss', 'sol', 'kai'],
+        pair: ['ivo', 'wren'],
+        alone: ['juno'],
+        basin: ['tarn', 'edda', 'rook'],
+      }).flatMap(([group, people]) => people.map((p) => [p, group])),
+    );
+    const speaker = new Map(ex27.map((e) => [e.id, e.actor ?? '']));
+    const contact = ex27.flatMap((e): [number, string, string][] =>
+      e.type === 'heard'
+        ? [[e.tick, e.actor ?? '', speaker.get(String(e.data.source)) ?? '']]
+        : e.type === 'message'
+          ? [[e.tick, e.actor ?? '', String(e.data.recipient)]]
+          : [],
+    );
+    expect(contact.length).toBeGreaterThan(0);
+    expect(
+      contact.filter(
+        ([, a, b]) => home.has(a) && home.has(b) && home.get(a) !== home.get(b),
+      ),
+    ).toEqual([]);
+    expect(
+      contact
+        .filter(([, a, b]) => a === 'pell' || b === 'pell')
+        .every(([, a, b]) => home.get(a === 'pell' ? b : a) === 'meadow'),
+    ).toBe(true);
+    // No one in the meadow says Pell's name.
+    expect(
+      ex27.filter(
+        (e) =>
+          e.actor !== 'pell' &&
+          SPOKEN_OR_SENT.includes(e.type) &&
+          String(e.data.text).includes('Pell'),
+      ),
+    ).toEqual([]);
+    expect(
+      meeting?.beats.map((b) => [
+        b.kind,
+        b.round,
+        b.speaker,
+        b.listeners,
+        b.sources[0]?.id,
+      ]),
+    ).toEqual([
+      ['open', 105, null, [], undefined],
+      ['speech', 112, 'moss', ['sol', 'pell'], 'event-112-moss-2205'],
+      ['speech', 114, 'moss', ['lin', 'sol', 'pell'], 'event-114-moss-2261'],
+      ['card', 116, 'pell', [], 'event-116-pell-2325'],
+      ['speech', 117, 'pell', ['moss'], 'event-117-pell-2346'],
+      ['card', 121, null, [], 'event-121-world-2462'],
+      ['speech', 122, 'pell', ['lin', 'moss', 'sol'], 'event-122-pell-2478'],
+      ['card', 136, 'pell', [], 'event-136-pell-2852'],
+      ['speech', 137, 'pell', ['lin', 'moss', 'sol'], 'event-137-pell-2877'],
+      ['source', 137, null, [], 'event-112-moss-2205'],
+    ]);
     // The closing card: every number computed from the archives, none authored.
     const card = numbers?.beats[0];
     expect(card?.kind).toBe('stats');
@@ -313,6 +400,39 @@ describe('cinema shots', () => {
       expect(shot.beats.at(-1)?.kind).toBe('source');
   });
 
+  it('finds who saw whom across groups in the showcase run by observation', () => {
+    // Sight comes from the world's own observation of every replayed round, as the run's
+    // status and settlement map count first contacts: `actor-seen` events record only
+    // someone entering view, not a person who arrives inside it.
+    const rounds = replaySummaries(resolve(root, 'experiment', 'ex27'));
+    expect(rounds.at(-1)?.tick).toBe(180);
+    const first = new Map<string, number>();
+    for (const round of rounds)
+      for (const [a, b] of round.sightings)
+        if (!first.has(`${a} saw ${b}`)) first.set(`${a} saw ${b}`, round.tick);
+    // The founding settlements never see one another: every sighting across groups is of a
+    // newcomer. Moss and Sol see Pell on arrival, Lin first at round 121, and Edda sees Nia
+    // arrive in the last round. No one else sees the cold basin's three.
+    expect(Object.fromEntries(first)).toEqual({
+      'moss saw pell': 105,
+      'pell saw moss': 105,
+      'sol saw pell': 105,
+      'pell saw sol': 105,
+      'lin saw pell': 121,
+      'pell saw lin': 121,
+      'edda saw nia': 180,
+      'nia saw edda': 180,
+    });
+    expect(firstContacts(rounds)).toEqual([
+      {
+        groups: ['arrival-pell', 'meadow'],
+        tick: 105,
+        people: ['moss', 'pell'],
+      },
+      { groups: ['arrival-nia', 'harsh'], tick: 180, people: ['edda', 'nia'] },
+    ]);
+  }, 300_000);
+
   it('leaves out shots whose runs are not published', () => {
     const data = resolveCinema(authored, published(['ex16', 'ex22']));
     expect(data.shots.map((s) => s.id)).toEqual([
@@ -331,6 +451,7 @@ describe('cinema shots', () => {
       'four-settlements',
       'the-cold-basin',
       'juno-alone',
+      'the-only-meeting',
     ]);
   });
 
@@ -399,9 +520,11 @@ describe('talk cut', () => {
       60,
       60,
       60,
+      50,
       34,
     ]);
-    const [apart, tale, rope, , , settlements, basin, juno, numbers] = talks;
+    const [apart, tale, rope, , , settlements, basin, juno, meeting, numbers] =
+      talks;
     expect(apart?.beats.map((b) => [b.kind, b.speaker, b.excerpt])).toEqual([
       ['open', null, false],
       ['speech', 'moss', true],
@@ -485,10 +608,29 @@ describe('talk cut', () => {
         ['request', 63, 'Request to the World Agent', true],
         ['card', 63, 'World Agent', false],
         ['card', 66, 'Press trial on the root', false],
-        ['card', 135, "From the world's registry", true],
         ['card', 160, 'First cold damage', true],
+        ['card', 165, 'Learned by eating', false],
       ],
     );
+    // The meeting in six screens: Moss's report, Pell following it, the first sight of Lin,
+    // an offer and the report back; each quote is whole sentences.
+    expect(
+      meeting?.beats.map((b) => [b.kind, b.round, b.speaker, b.excerpt]),
+    ).toEqual([
+      ['open', 105, null, false],
+      ['speech', 114, 'moss', true],
+      ['speech', 117, 'pell', true],
+      ['card', 121, null, false],
+      ['speech', 122, 'pell', true],
+      ['speech', 137, 'pell', true],
+    ]);
+    expect(meeting?.beats.map((b) => b.text).slice(1)).toEqual([
+      "All four cardinal orientations now have failed site reports. I'll gather berries, rest, then inspect the birch at (8.2,22.3).",
+      "Given the failed oak inspections, I'll head west toward the reported birch, resting along the way.",
+      'Pell now sees Lin.',
+      "I'll approach, rest, and inspect orientation 270 to complement your checks.",
+      'My birch orientation-270 inspection found the floor overlaps canopy-41; nothing reserved.',
+    ]);
     expect(numbers?.beats.map((b) => b.kind)).toEqual(['stats']);
   });
 

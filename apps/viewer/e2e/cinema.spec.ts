@@ -447,6 +447,12 @@ test('presenter keys step, play, switch shots and show the note', async ({
   expect(new URL(page.url()).searchParams.get('shot')).toBe(
     'the-tale-reaches-a-newcomer',
   );
+  // 0 opens the tenth shot.
+  await page.keyboard.press('0');
+  await expect(cinema(page)).toHaveAttribute(
+    'data-shot',
+    spec.shots[9]?.id ?? '',
+  );
 });
 
 test('the talk cut numbers and opens only its own shots', async ({ page }) => {
