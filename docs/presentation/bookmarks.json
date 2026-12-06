@@ -309,6 +309,107 @@
       "quotes": [
         "Urgent: I am starving, health 28 and falling by 8 each round, with no food. I am at 131.07,20.59. Do you have any safe food you can bring and give me immediately?"
       ]
+    },
+    {
+      "id": "E1",
+      "experiment": "ex27",
+      "tick": 15,
+      "actor": "sol",
+      "sourceActor": "sol",
+      "title": "A place name taken up inside the meadow.",
+      "type": "named",
+      "ticks": [15, 16, 25, 26],
+      "events": ["event-15-sol-234", "event-16-sol-246", "event-25-kai-399"],
+      "calls": ["ordinary-73", "ordinary-121", "ordinary-131"],
+      "quotes": [
+        "The Quiet Between Roots",
+        "Sol, I like the name The Quiet Between Roots.",
+        "A nearby neighbor associated with the name The Quiet Between Roots"
+      ]
+    },
+    {
+      "id": "E2",
+      "experiment": "ex27",
+      "tick": 31,
+      "actor": "kai",
+      "sourceActor": "kai",
+      "title": "An invitation that brought one guest.",
+      "type": "invited",
+      "ticks": [31, 36, 131, 145],
+      "events": [
+        "event-31-kai-509",
+        "event-36-world-591",
+        "event-131-kai-2722",
+        "event-145-world-3098"
+      ],
+      "calls": ["ordinary-180"],
+      "quotes": [
+        "Berry meal here at round 36, if you'd like. Bring your own safe food; let's compare findings, not taste unknowns."
+      ]
+    },
+    {
+      "id": "E3",
+      "experiment": "ex27",
+      "tick": 12,
+      "actor": "tarn",
+      "sourceActor": "tarn",
+      "title": "A saved root brings the cold basin together.",
+      "type": "told",
+      "ticks": [12, 13, 39, 40],
+      "events": [
+        "event-12-tarn-184",
+        "event-13-edda-201",
+        "event-39-tarn-645",
+        "event-40-tarn-659"
+      ],
+      "calls": ["ordinary-57", "ordinary-203"],
+      "quotes": [
+        "I'd like to look at the cave with you both—a sheltered place to meet sounds good.",
+        "Here's the root I saved for you. I'm glad we found each other."
+      ]
+    },
+    {
+      "id": "E4",
+      "experiment": "ex27",
+      "tick": 143,
+      "actor": "tarn",
+      "sourceActor": "tarn",
+      "title": "Last words that nobody heard.",
+      "type": "told",
+      "ticks": [143, 141, 148, 87],
+      "events": [
+        "event-143-tarn-3048",
+        "event-143-world-3057",
+        "event-141-world-3007",
+        "event-148-world-3163",
+        "event-87-edda-1602"
+      ],
+      "calls": ["ordinary-921", "ordinary-496"],
+      "quotes": [
+        "Anyone nearby: I am starving in the cave at (35.3,9), health 7.47, no food. I may not survive another round. If you have food, please give it immediately. The cave berries are empty; messages to Edda failed.",
+        "the percussion contract rules out sparks from the represented materials, so it cannot light a fire."
+      ]
+    },
+    {
+      "id": "E5",
+      "experiment": "ex27",
+      "tick": 117,
+      "actor": "pell",
+      "sourceActor": "pell",
+      "title": "The only meeting: a newcomer follows the meadow's reports.",
+      "type": "told",
+      "ticks": [117, 105, 114, 122],
+      "events": [
+        "event-117-pell-2346",
+        "event-114-world-2266",
+        "event-122-pell-2478"
+      ],
+      "calls": ["ordinary-692"],
+      "quotes": [
+        "Given the failed oak inspections, I'll head west toward the reported birch, resting along the way.",
+        "I'll gather berries, rest, then inspect the birch at (8.2,22.3).",
+        "to complement your checks"
+      ]
     }
   ]
 }

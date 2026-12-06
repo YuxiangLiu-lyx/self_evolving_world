@@ -10,6 +10,7 @@ import {
   growthEntries,
   labelWindow,
   presentationAssets,
+  resolveBookmarks,
   STORY_THREADS,
   storyThread,
   timelineMarks,
@@ -248,6 +249,33 @@ it('resolves every highlight quote to an archived event or call', () => {
   ]);
   const d4 = bookmarks.find((b) => b.id === 'D4');
   expect(d4?.quotes.map((q) => q.kind)).toEqual(['event', 'input']);
+});
+
+it('resolves the showcase highlights of ex27 to its archive', () => {
+  const authored = json('docs/presentation/bookmarks.json') as {
+    bookmarks: { experiment: string }[];
+  };
+  const events = archiveEvents(resolve(root, 'experiment', 'ex27'));
+  const bookmarks = resolveBookmarks(
+    root,
+    { bookmarks: authored.bookmarks.filter((b) => b.experiment === 'ex27') },
+    () => events,
+  );
+  expect(bookmarks.map((b) => [b.id, b.actor, b.tick])).toEqual([
+    ['E1', 'sol', 15],
+    ['E2', 'kai', 31],
+    ['E3', 'tarn', 12],
+    ['E4', 'tarn', 143],
+    ['E5', 'pell', 117],
+  ]);
+  // Moss's private view keeps Sol's name; it is in the decision of Moss's call.
+  expect(
+    bookmarks.find((b) => b.id === 'E1')?.quotes.map((q) => [q.kind, q.source]),
+  ).toEqual([
+    ['event', 'event-15-sol-234'],
+    ['event', 'event-25-kai-399'],
+    ['response', 'ordinary-131'],
+  ]);
 });
 
 it('pairs the original and open goal runs of each seed, leaving imported runs out', () => {

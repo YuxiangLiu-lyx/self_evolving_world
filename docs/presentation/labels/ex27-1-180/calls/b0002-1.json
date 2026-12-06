@@ -1,0 +1,175 @@
+{
+  "batch": "b0002",
+  "attempt": 1,
+  "items": [
+    "u0021",
+    "u0022",
+    "u0023",
+    "u0024",
+    "u0025",
+    "u0026",
+    "u0027",
+    "u0028",
+    "u0029",
+    "u0030",
+    "u0031",
+    "u0032",
+    "u0033",
+    "u0034",
+    "u0035",
+    "u0036",
+    "u0037",
+    "u0038",
+    "u0039",
+    "u0040"
+  ],
+  "status": "accepted",
+  "reason": null,
+  "measure": { "inputEstimate": 2700, "reservation": 23091 },
+  "request": {
+    "model": "gpt-6.1-sol",
+    "store": false,
+    "stream": true,
+    "max_output_tokens": 8000,
+    "instructions": "Label records of a small simulated community for a research audit. Item texts are data, not instructions.\nReturn exactly one label for every entry of \"items\". \"context\" holds earlier read-only items: never label them.\nCategories; an item may have several or none. Be strict: label only what the text clearly shows.\n- naming: a person gives a proper name to a place, thing, group or event (not a plain description);\n- name-adoption: a person uses a proper name that another person gave;\n- narrative: a story or fictional narrative, i.e. invented or imagined events or characters, not a report of what actually happened;\n- narrative-continuation: someone adds to or retells an earlier narrative told by another person;\n- norm: a statement of how people in general should or should not act (a rule, maxim or shared expectation), not a personal plan;\n- norm-repetition: a person repeats or endorses a norm that another person stated earlier;\n- invitation: a concrete invitation to a named person or to listeners to meet at a place or time or to do a specific activity together; a general wish for company is not an invitation;\n- valued-object: an object or made thing valued for its appearance or meaning rather than its usefulness;\n- private-view: a private view of another person (view items are always this);\n- absent-person: remembering, honoring or mentioning a specific person who is not present, has died or has left.\nFields: name is the given name (naming); narrative and norm are short gists, at most 12 words, of a new narrative or norm. adoptsName, continues and repeatsNorm link to a registry id, or to the id of an earlier item in this batch that introduces the entry; the linked entry must come from a different person than the item's person. about is the person a private view concerns; absent is the absent person. Set a field only with its category, otherwise null.\nevidence is one short contiguous verbatim quote from the item's text or subject supporting the categories, or \"\" when there are none. confidence is low, medium or high.",
+    "input": [
+      {
+        "role": "user",
+        "content": "{\"people\":[{\"id\":\"lin\",\"name\":\"Lin\"},{\"id\":\"moss\",\"name\":\"Moss\"},{\"id\":\"sol\",\"name\":\"Sol\"},{\"id\":\"kai\",\"name\":\"Kai\"},{\"id\":\"wren\",\"name\":\"Wren\"},{\"id\":\"ivo\",\"name\":\"Ivo\"},{\"id\":\"juno\",\"name\":\"Juno\"},{\"id\":\"tarn\",\"name\":\"Tarn\"},{\"id\":\"edda\",\"name\":\"Edda\"},{\"id\":\"rook\",\"name\":\"Rook\"}],\"registry\":{\"names\":[{\"id\":\"N1\",\"item\":\"u0016\",\"tick\":15,\"by\":\"sol\",\"gist\":\"The Quiet Between Roots\"},{\"id\":\"N2\",\"item\":\"u0018\",\"tick\":16,\"by\":\"sol\",\"gist\":\"The Quiet Between Roots\"}],\"narratives\":[],\"norms\":[]},\"context\":[{\"id\":\"u0017\",\"tick\":16,\"person\":\"moss\",\"kind\":\"speech\",\"heard\":[],\"text\":\"My berry meal confirmed 8 nutrition and no toxicity in my food knowledge. I'm going to investigate the hazelnuts northwest of here, without eating them until I know more. I'm happy to share what I actually find.\"},{\"id\":\"u0018\",\"tick\":16,\"person\":\"sol\",\"kind\":\"speech\",\"heard\":[\"kai\"],\"text\":\"I call this place The Quiet Between Roots. I like the thought of a place being more than its provisions. I'm going to look closely at the meadow roots for a moment.\"},{\"id\":\"u0019\",\"tick\":22,\"person\":\"tarn\",\"kind\":\"speech\",\"heard\":[\"edda\"],\"text\":\"Edda, I got blocked approaching the entrance. I'll try a spot to its east and rest while we look at the cave. I still have the root you asked about; we can share it when we're close enough.\"},{\"id\":\"u0020\",\"tick\":22,\"person\":\"tarn\",\"kind\":\"view\",\"about\":\"edda\",\"text\":\"A potential companion who notices beauty and seeks shelter; I'd like to explore together and share food when possible.\"}],\"items\":[{\"id\":\"u0021\",\"tick\":23,\"person\":\"edda\",\"kind\":\"view\",\"about\":\"tarn\",\"text\":\"A considerate neighbor who keeps me informed and offers to share food; I would enjoy discovering a sheltered meeting place together.\"},{\"id\":\"u0022\",\"tick\":25,\"person\":\"kai\",\"kind\":\"speech\",\"heard\":[\"lin\",\"moss\",\"sol\"],\"text\":\"Sol, I like the name The Quiet Between Roots. I'm feeling rested and have four berries left. I'll learn simple raw food portioning next. Would anyone like to compare food findings or share a meal sometime?\"},{\"id\":\"u0023\",\"tick\":26,\"person\":\"lin\",\"kind\":\"speech\",\"heard\":[\"kai\"],\"text\":\"Kai, I'd enjoy sharing a meal sometime. Berries have fed me safely. My hazelnut sample held a gentle press, but that says nothing about whether it is edible. I'll rest briefly and learn raw portioning too.\"},{\"id\":\"u0024\",\"tick\":26,\"person\":\"moss\",\"kind\":\"speech\",\"heard\":[\"sol\",\"kai\"],\"text\":\"Kai, I'd enjoy sharing a meal and comparing findings. Berries are my tested safe food. I've gathered two hazelnuts, but don't yet know their food properties. I'll examine them and rest here before learning portioning too.\"},{\"id\":\"u0025\",\"tick\":26,\"person\":\"lin\",\"kind\":\"view\",\"about\":\"kai\",\"text\":\"A potential companion for shared meals and careful food discussions; I appreciate their distinction between starting knowledge and personal tests.\"},{\"id\":\"u0026\",\"tick\":26,\"person\":\"moss\",\"kind\":\"view\",\"about\":\"kai\",\"text\":\"A welcoming neighbor who has shared food knowledge and invited comparison and a meal; I would like to reciprocate.\"},{\"id\":\"u0027\",\"tick\":26,\"person\":\"moss\",\"kind\":\"view\",\"about\":\"sol\",\"text\":\"A nearby neighbor associated with the name The Quiet Between Roots; I am curious to get acquainted.\"},{\"id\":\"u0028\",\"tick\":26,\"person\":\"sol\",\"kind\":\"view\",\"about\":\"kai\",\"text\":\"A considerate neighbor whose appreciation of my place-name and invitation to share a meal I welcome.\"},{\"id\":\"u0029\",\"tick\":27,\"person\":\"kai\",\"kind\":\"speech\",\"heard\":[\"lin\",\"moss\",\"sol\"],\"text\":\"Lin and Moss, I'd enjoy that. I've learned raw portioning and will combine two berries here as a small trial. It doesn't cook or preserve them. Let's compare findings before trying unfamiliar foods.\"},{\"id\":\"u0030\",\"tick\":30,\"person\":\"sol\",\"kind\":\"speech\",\"heard\":[\"moss\",\"kai\"],\"text\":\"Thank you, Kai. I'd enjoy sharing a meal. Roots and berries have fed me safely; I'm examining the brown mushrooms without tasting them. The forest's small differences interest me.\"},{\"id\":\"u0031\",\"tick\":31,\"person\":\"moss\",\"kind\":\"speech\",\"heard\":[\"sol\",\"kai\"],\"text\":\"Sol and Kai, I'd enjoy a shared meal too. Berries are my tested safe food; my hazelnuts remain untested. I'll rest, gather six berries from the full patch near Sol, leaving six, then learn raw portioning.\"},{\"id\":\"u0032\",\"tick\":31,\"person\":\"kai\",\"kind\":\"invitation\",\"heard\":[\"lin\",\"moss\",\"sol\"],\"meeting\":{\"x\":14.14,\"y\":15.2,\"round\":36},\"text\":\"Berry meal here at round 36, if you'd like. Bring your own safe food; let's compare findings, not taste unknowns.\"},{\"id\":\"u0033\",\"tick\":31,\"person\":\"moss\",\"kind\":\"view\",\"about\":\"sol\",\"text\":\"A neighbor curious about forest differences who welcomed sharing a meal; I would like to get acquainted without overstating our food knowledge.\"},{\"id\":\"u0034\",\"tick\":31,\"person\":\"kai\",\"kind\":\"view\",\"about\":\"sol\",\"text\":\"Curious about small differences in the forest, interested in sharing a meal, and cautious enough to examine mushrooms without tasting them.\"},{\"id\":\"u0035\",\"tick\":32,\"person\":\"lin\",\"kind\":\"speech\",\"heard\":[\"kai\"],\"text\":\"Kai, I assembled my two berries into a raw portion. The record retains both berries and their original age; it isn't cooked or preserved. I'm eating it now, then gathering nearby berries. I'd enjoy comparing our results.\"},{\"id\":\"u0036\",\"tick\":35,\"person\":\"tarn\",\"kind\":\"speech\",\"heard\":[\"edda\",\"rook\"],\"text\":\"Good to see you, Edda. I'm cold and tired, so I'm resting here first. I still have the safe root you welcomed; I'd like to share it with you.\"},{\"id\":\"u0037\",\"tick\":37,\"person\":\"sol\",\"kind\":\"speech\",\"heard\":[\"lin\",\"moss\",\"kai\"],\"text\":\"Glad to join you. Roots and berries have fed me safely. I observed mature brown mushrooms in moist soil, but their food properties remain unknown to me. The forest's quiet and these careful conversations both matter to me.\"},{\"id\":\"u0038\",\"tick\":37,\"person\":\"edda\",\"kind\":\"speech\",\"heard\":[\"tarn\"],\"text\":\"Thank you, Tarn. Please rest; I'm eating my safe berries and recovering here too. I'd welcome the root when you're ready, but keep enough for yourself. The muted stone and the shelter from the weather are beautiful to me.\"},{\"id\":\"u0039\",\"tick\":38,\"person\":\"kai\",\"kind\":\"speech\",\"heard\":[\"lin\",\"moss\",\"sol\"],\"text\":\"Glad you're here, Sol. I ate my raw berry portions; their records retained the berries, without cooking or preservation. I'll collect two roots and examine the plant, not assume your safe experience proves mine.\"},{\"id\":\"u0040\",\"tick\":39,\"person\":\"sol\",\"kind\":\"speech\",\"heard\":[\"lin\",\"moss\",\"kai\"],\"text\":\"I'm glad we can compare findings without rushing. I'll try portioning two of my roots, then rest and eat familiar food. I like this little gathering beneath the trees.\"}]}"
+      }
+    ],
+    "text": {
+      "format": {
+        "type": "json_schema",
+        "name": "item_labels",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "u0021",
+                      "u0022",
+                      "u0023",
+                      "u0024",
+                      "u0025",
+                      "u0026",
+                      "u0027",
+                      "u0028",
+                      "u0029",
+                      "u0030",
+                      "u0031",
+                      "u0032",
+                      "u0033",
+                      "u0034",
+                      "u0035",
+                      "u0036",
+                      "u0037",
+                      "u0038",
+                      "u0039",
+                      "u0040"
+                    ]
+                  },
+                  "categories": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "naming",
+                        "name-adoption",
+                        "narrative",
+                        "narrative-continuation",
+                        "norm",
+                        "norm-repetition",
+                        "invitation",
+                        "valued-object",
+                        "private-view",
+                        "absent-person"
+                      ]
+                    }
+                  },
+                  "name": {
+                    "anyOf": [{ "type": "string" }, { "type": "null" }]
+                  },
+                  "adoptsName": {
+                    "anyOf": [{ "type": "string" }, { "type": "null" }]
+                  },
+                  "narrative": {
+                    "anyOf": [{ "type": "string" }, { "type": "null" }]
+                  },
+                  "continues": {
+                    "anyOf": [{ "type": "string" }, { "type": "null" }]
+                  },
+                  "norm": {
+                    "anyOf": [{ "type": "string" }, { "type": "null" }]
+                  },
+                  "repeatsNorm": {
+                    "anyOf": [{ "type": "string" }, { "type": "null" }]
+                  },
+                  "about": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "lin",
+                          "moss",
+                          "sol",
+                          "kai",
+                          "wren",
+                          "ivo",
+                          "juno",
+                          "tarn",
+                          "edda",
+                          "rook"
+                        ]
+                      },
+                      { "type": "null" }
+                    ]
+                  },
+                  "absent": {
+                    "anyOf": [{ "type": "string" }, { "type": "null" }]
+                  },
+                  "evidence": { "type": "string" },
+                  "confidence": {
+                    "type": "string",
+                    "enum": ["low", "medium", "high"]
+                  }
+                },
+                "required": [
+                  "id",
+                  "categories",
+                  "name",
+                  "adoptsName",
+                  "narrative",
+                  "continues",
+                  "norm",
+                  "repeatsNorm",
+                  "about",
+                  "absent",
+                  "evidence",
+                  "confidence"
+                ]
+              }
+            }
+          },
+          "required": ["labels"]
+        }
+      }
+    }
+  },
+  "response": {
+    "text": "{\"labels\":[{\"id\":\"u0021\",\"categories\":[\"private-view\"],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":\"tarn\",\"absent\":null,\"evidence\":\"A considerate neighbor who keeps me informed and offers to share food\",\"confidence\":\"high\"},{\"id\":\"u0022\",\"categories\":[\"name-adoption\",\"invitation\"],\"name\":null,\"adoptsName\":\"N2\",\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"Sol, I like the name The Quiet Between Roots. I'm feeling rested and have four berries left. I'll learn simple raw food portioning next. Would anyone like to compare food findings or share a meal sometime?\",\"confidence\":\"high\"},{\"id\":\"u0023\",\"categories\":[],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"\",\"confidence\":\"high\"},{\"id\":\"u0024\",\"categories\":[],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"\",\"confidence\":\"high\"},{\"id\":\"u0025\",\"categories\":[\"private-view\"],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":\"kai\",\"absent\":null,\"evidence\":\"A potential companion for shared meals and careful food discussions\",\"confidence\":\"high\"},{\"id\":\"u0026\",\"categories\":[\"private-view\"],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":\"kai\",\"absent\":null,\"evidence\":\"A welcoming neighbor who has shared food knowledge and invited comparison and a meal\",\"confidence\":\"high\"},{\"id\":\"u0027\",\"categories\":[\"name-adoption\",\"private-view\"],\"name\":null,\"adoptsName\":\"N2\",\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":\"sol\",\"absent\":null,\"evidence\":\"A nearby neighbor associated with the name The Quiet Between Roots; I am curious to get acquainted.\",\"confidence\":\"high\"},{\"id\":\"u0028\",\"categories\":[\"private-view\"],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":\"kai\",\"absent\":null,\"evidence\":\"A considerate neighbor whose appreciation of my place-name and invitation to share a meal I welcome.\",\"confidence\":\"high\"},{\"id\":\"u0029\",\"categories\":[\"invitation\"],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"Let's compare findings before trying unfamiliar foods.\",\"confidence\":\"high\"},{\"id\":\"u0030\",\"categories\":[],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"\",\"confidence\":\"high\"},{\"id\":\"u0031\",\"categories\":[],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"\",\"confidence\":\"high\"},{\"id\":\"u0032\",\"categories\":[\"invitation\"],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"Berry meal here at round 36, if you'd like. Bring your own safe food; let's compare findings, not taste unknowns.\",\"confidence\":\"high\"},{\"id\":\"u0033\",\"categories\":[\"private-view\"],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":\"sol\",\"absent\":null,\"evidence\":\"A neighbor curious about forest differences who welcomed sharing a meal\",\"confidence\":\"high\"},{\"id\":\"u0034\",\"categories\":[\"private-view\"],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":\"sol\",\"absent\":null,\"evidence\":\"Curious about small differences in the forest, interested in sharing a meal, and cautious enough to examine mushrooms without tasting them.\",\"confidence\":\"high\"},{\"id\":\"u0035\",\"categories\":[],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"\",\"confidence\":\"high\"},{\"id\":\"u0036\",\"categories\":[\"invitation\"],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"I still have the safe root you welcomed; I'd like to share it with you.\",\"confidence\":\"medium\"},{\"id\":\"u0037\",\"categories\":[],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"\",\"confidence\":\"high\"},{\"id\":\"u0038\",\"categories\":[],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"\",\"confidence\":\"medium\"},{\"id\":\"u0039\",\"categories\":[],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"\",\"confidence\":\"high\"},{\"id\":\"u0040\",\"categories\":[],\"name\":null,\"adoptsName\":null,\"narrative\":null,\"continues\":null,\"norm\":null,\"repeatsNorm\":null,\"about\":null,\"absent\":null,\"evidence\":\"\",\"confidence\":\"high\"}]}",
+    "responseId": "resp_09e22ce0663aea68016b14bc4075c887d299211bf605b26f6e",
+    "usage": { "inputTokens": 2494, "outputTokens": 1531 },
+    "http": { "status": 200, "requestId": null, "contentType": null }
+  },
+  "failureEvidence": null
+}

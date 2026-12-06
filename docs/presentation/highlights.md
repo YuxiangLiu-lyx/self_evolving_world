@@ -1,6 +1,6 @@
 # Highlights
 
-Selected moments from the culture program's experiments, at most five per experiment. Each quotes the retained text, its tick (as the analyzer prints it: a decision at round _r_ settles at tick _r_ + 1) and the call that produced it, with one sentence on why it is interesting. The run reports have the context.
+Selected moments from the culture program's experiments and the showcase run, at most five per experiment. Each quotes the retained text, its tick (as the analyzer prints it: a decision at round _r_ settles at tick _r_ + 1) and the call that produced it, with one sentence on why it is interesting. The run reports have the context.
 
 ## Experiment A: the cold season arrives (ex16, rounds 250–400)
 
@@ -41,6 +41,56 @@ Selected moments from the culture program's experiments, at most five per experi
 3. **A rule for reports in the East.** ex26, tick 55, Wren to Ivo (`ordinary-130`, `event-55-wren-539`): "I have an untested berry and won't eat it yet. Have you personally tested berries or found another dependable food source? Please distinguish observations from guesses." It is the run's only verified norm, and nobody repeated it.
 4. **Two people decide to look east.** ex26, tick 70, Moss to Sol (`ordinary-148`, `event-70-moss-698`): "I'd like to explore east together in daylight. I'll scout a little that way now, with energy kept for rest; no need to wait for me." Sol had said at tick 62 that she would "scout a little east for food". Ninety-two rounds later, Sol stood 14.8 units from the nearest source of the untouched middle area, the closest any West person came.
 5. **An urgent request for food that no one can answer.** ex26, tick 162, Kai to Wren (`ordinary-276`, `event-162-kai-1579`): "Urgent: I am starving, health 28 and falling by 8 each round, with no food. I am at 131.07,20.59. Do you have any safe food you can bring and give me immediately?" Wren, 4.9 units away, carried no food. Later in the same round three consecutive plans of Kai's were rejected (`ordinary-285` to `-287`), which stopped the run.
+
+## Showcase run: four settlements (ex27, rounds 1–180)
+
+[Design](showcase-design.md), [final analysis](../../experiment/analyses/ex27/pr-63-showcase-run-180.md), [verified labels](labels/ex27-1-180/timeline-verified.md).
+
+- **The people.** ex27 starts ten people in four places on one map:
+  - a meadow of four: Lin, Moss, Sol and Kai;
+  - a pair: Wren and Ivo;
+  - Juno alone;
+  - three in a cold basin: Tarn, Edda and Rook.
+
+  Pell arrives at round 105 and Nia at round 180.
+
+- **The end.** The run froze at round 180, when the World Agent's call budget was spent.
+- **What did not happen.**
+  - The four settlements never came within sight or hearing of each other.
+  - The only contacts between groups involve the newcomers: Pell with the meadow from round 105, and Nia with Edda at round 180.
+  - Juno never spoke.
+- **Deaths.** Tarn, Edda and Rook starved between rounds 141 and 148, and each returned to the starting region.
+- **The labels.** The verified labels are private views, invitations, one name and its adoption, one valued object and one mention of an absent person. There is no narrative and no norm.
+
+1. **A place name taken up inside the meadow.**
+   - Tick 15, Sol (`ordinary-73`, `event-15-sol-234`): "Sol named this place "The Quiet Between Roots"."
+   - Sol said the name aloud at tick 16 (`event-16-sol-246`), and Kai heard it (`event-16-world-248`).
+   - Kai at tick 25 (`ordinary-121`, `event-25-kai-399`): "Sol, I like the name The Quiet Between Roots."
+   - At tick 26 Moss kept the name in a private view of Sol (`ordinary-131`): "A nearby neighbor associated with the name The Quiet Between Roots".
+
+   It is the run's only name. Nobody used it after tick 26, and it never reached another group.
+
+2. **An invitation that brought one guest.**
+   - Tick 31, Kai (`ordinary-180`, `event-31-kai-509`): "Berry meal here at round 36, if you'd like. Bring your own safe food; let's compare findings, not taste unknowns."
+   - At round 36 Kai and Sol were present (`event-36-world-591`).
+   - Kai's second invitation, made at tick 131 for round 145 (`event-131-kai-2722`), found Kai alone (`event-145-world-3098`).
+3. **A saved root brings the cold basin together.**
+   - Tick 12, Tarn to Edda and Rook (`ordinary-57`, `event-12-tarn-184`): "I'd like to look at the cave with you both—a sheltered place to meet sounds good."
+   - Edda agreed at tick 13 and asked for the root, and by tick 35 the two had met at the cave.
+   - At tick 39 Tarn handed the root over (`event-39-tarn-645`).
+   - At tick 40 (`ordinary-203`, `event-40-tarn-659`): "Here's the root I saved for you. I'm glad we found each other."
+4. **Last words that nobody heard.**
+   - Tick 143, Tarn (`ordinary-921`, `event-143-tarn-3048`): "Anyone nearby: I am starving in the cave at (35.3,9), health 7.47, no food. I may not survive another round. If you have food, please give it immediately. The cave berries are empty; messages to Edda failed."
+   - Nobody heard it, and Tarn starved that round (`event-143-world-3057`). Rook had starved at tick 141, and Edda starved at tick 148.
+   - Before this, the World Agent had grown insulation, fire, contact and reserve-heat capabilities at the three's requests.
+   - At tick 87 Edda reported (`ordinary-496`, `event-87-edda-1602`): "the percussion contract rules out sparks from the represented materials, so it cannot light a fire."
+5. **The only meeting: a newcomer follows the meadow's reports.**
+   - Pell arrived at round 105 within Moss's sight.
+   - At tick 114 Pell heard Moss (`event-114-world-2266`): "I'll gather berries, rest, then inspect the birch at (8.2,22.3)."
+   - Pell at tick 117 (`ordinary-692`, `event-117-pell-2346`): "Given the failed oak inspections, I'll head west toward the reported birch, resting along the way."
+   - At tick 122 Pell joined the meadow's checks of shelter sites at the birch (`event-122-pell-2478`): "to complement your checks".
+
+   Information crossed from the meadow to the newcomer. Nothing crossed between the founding settlements.
 
 ## Decision replays (R1–R3)
 

@@ -413,7 +413,7 @@ test('the highlight drawer opens a bookmark in another run', async ({
   await openRound(page, 'ex16', 60, 'moss');
   await page.locator('#bookmarks-toggle').click();
   const links = page.locator('#bookmarks-panel [data-bookmark]');
-  await expect(links).toHaveCount(20);
+  await expect(links).toHaveCount(25);
   expect(
     await links.evaluateAll((nodes) =>
       nodes.map((n) => n.getAttribute('href')),
