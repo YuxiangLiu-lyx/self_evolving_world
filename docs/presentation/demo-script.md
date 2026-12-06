@@ -1,6 +1,6 @@
 # Demo script: culture experiments in the replay viewer (8 or 3 minutes)
 
-This is a presenter's walkthrough of the culture experiments ex16–ex26, with a 3-minute version on the cinema page. It covers the speech bubbles, the verified culture timeline, highlight bookmarks, goal-sentence pairs, the lantern story line and world growth. Every text on screen is copied from the archives, and every item shows its round and its call. The figures below are the ones the pages show; the conclusions are those of [summary-a-d.md](summary-a-d.md).
+This is a presenter's walkthrough of the culture experiments ex16–ex26, with a 3-minute version on the cinema page and a cinema version of the showcase run ex27. It covers the speech bubbles, the verified culture timeline, highlight bookmarks, goal-sentence pairs, the lantern story line and world growth. Every text on screen is copied from the archives, and every item shows its round and its call. The figures below are the ones the pages show; the conclusions are those of [summary-a-d.md](summary-a-d.md).
 
 ## Before you start
 
@@ -44,7 +44,7 @@ If the window is smaller than 1280 × 720, zoom the browser to 90% (⌘ − or C
 
 ## 3-minute cinema version
 
-The talk cut of cinema shots 1–3, in one browser tab in full screen. It plays by itself; you only switch shots. Open [`cinema.html?shot=one-sentence-apart&cut=talk`](http://127.0.0.1:4180/cinema.html?shot=one-sentence-apart&cut=talk) just before you start, because it begins as soon as its rounds are verified (a few seconds). To start on your own cue, add `&autoplay=0` and press space. The other two shots are verified in the background, so switching does not wait.
+The first three shots of the cinema's talk cut, in one browser tab in full screen. It plays by itself; you only switch shots. Open [`cinema.html?shot=one-sentence-apart&cut=talk`](http://127.0.0.1:4180/cinema.html?shot=one-sentence-apart&cut=talk) just before you start, because it begins as soon as its rounds are verified (a few seconds). To start on your own cue, add `&autoplay=0` and press space. The other two shots are verified in the background, so switching does not wait.
 
 | Shot                           | Plays for  | Then                |
 | ------------------------------ | ---------- | ------------------- |
@@ -52,7 +52,7 @@ The talk cut of cinema shots 1–3, in one browser tab in full screen. It plays 
 | 2. The tale reaches a newcomer | about 45 s | press → (or 3)      |
 | 3. The world grows a rope      | about 70 s | the last card stays |
 
-Keys: → or PageDown at the end of a shot opens the next one; before the end it steps by hand and stops the playback. Space pauses and resumes. 1–3 jump to a shot. A shows "About these shots". The last screen of each shot stays until you switch.
+Keys: → or PageDown at the end of a shot opens the next one; before the end it steps by hand and stops the playback. Space pauses and resumes. 1–8 jump to a shot of the talk cut by its place. A shows "About these shots". The last screen of each shot stays until you switch.
 
 Every screen holds for a time set by its length, at most 20 characters per second. Words are verbatim. "Excerpt" marks a subtitle that shows only some whole sentences of a speech. The corner shows run, round, event and call. Source cards are only in the complete cut.
 
@@ -73,7 +73,69 @@ Every screen holds for a time set by its length, at most 20 characters per secon
 - The round-400 trial is of a frapped lashing, not of the knotted cord from round 240.
 - Say: "Nobody was given a rope. Wren asked in words, the World Agent added the skill to the world, and Wren twisted a cord and tied a knot. By round 400 a lashing held 10 newtons for a minute. The record claims only that."
 
-The complete cut (the same links without `cut=talk`) has 15, 11 and 17 screens, with the sources at the end of each shot. Backup videos come from `pnpm cinema:record -- --cut talk`: one file per shot and `all-in-one.webm` in `dist/cinema/talk/`.
+The complete cut (the same links without `cut=talk`) has 15, 11 and 17 screens, with the sources at the end of each shot. Backup videos come from `pnpm cinema:record -- --cut talk`: one file per shot of the talk cut and `all-in-one.webm` in `dist/cinema/talk/`.
+
+## Showcase cinema (about 4.5 minutes)
+
+The showcase run ex27 ([design](showcase-design.md)) is told in the last five shots of the talk cut. They follow straight on from the 3-minute version: after shot 3, → opens shot 4. To play only the showcase, open [`cinema.html?shot=four-settlements&cut=talk`](http://127.0.0.1:4180/cinema.html?shot=four-settlements&cut=talk). The closing card is computed from the archive when the page is built, so the figures below are those of the final archive (round 180).
+
+| Shot                       | Plays for  | Then                |
+| -------------------------- | ---------- | ------------------- |
+| 4. Four settlements        | about 60 s | press → (or 5)      |
+| 5. The cold basin          | about 61 s | press → (or 6)      |
+| 6. Juno alone              | about 64 s | press → (or 7)      |
+| 7. The only meeting        | about 52 s | press → (or 8)      |
+| 8. The showcase in numbers | about 39 s | the last card stays |
+
+### 4. Four settlements (about 60 s)
+
+- **On screen:** rounds 0–65:
+  - the meadow of Lin, Moss, Sol and Kai, with Sol's name "The Quiet Between Roots" and Kai's invitation to a berry meal;
+  - Tarn in the cold basin's cave;
+  - Juno alone inside a cave;
+  - Ivo's message to Wren.
+- **Say:** "Ten people in four places on one map. The meadow has food; the basin is ten degrees colder; Juno is alone; the pair is far to the south-east. No prompt mentions these roles: the settlements are only places."
+
+### 5. The cold basin (about 61 s)
+
+- **On screen:** rounds 62–144:
+  - `percussion-fire-start@1`, then Edda: "the percussion contract rules out sparks from the represented materials, so it cannot light a fire";
+  - `reserve-thermoregulation@1`, then Tarn: "resting raised my temperature to 6.36, but satiety is now 29.6";
+  - Rook starved at round 141;
+  - Tarn back at the start at round 144.
+- **Say:** "The three asked for warmth again and again, and the World Agent built only what this world supports. No stone here makes sparks, so the fire capability says honestly that it cannot light a fire. Reserve heat warms them by hundredths of a degree a round. Then the food ran out: all three starved between rounds 141 and 148 and returned to where they began. People in every other settlement later learned that warming capability from the world's registry, not from any person."
+
+### 6. Juno alone (about 64 s)
+
+- **On screen:** rounds 12–165:
+  - Juno's request to test a root without eating it;
+  - the World Agent pointing to the existing probe;
+  - the press trial;
+  - the first cold damage at round 160;
+  - the apple learned by eating at round 165.
+- **Say:** "Juno never said a word in 180 rounds. Juno's work was careful: test before eating, and look without tasting. The only thing Juno made was one raw food portion."
+
+### 7. The only meeting (about 52 s)
+
+- **On screen:** rounds 105–137:
+  - Pell arrives in sight of Moss and Sol;
+  - Moss reports the failed oak sites and names the birch;
+  - Pell heads "toward the reported birch";
+  - Pell first sees Lin;
+  - Pell inspects the birch and reports back.
+- **Say:** "This is a null result. The four settlements never saw or heard each other. Both contacts between groups involved a newcomer, and only Pell's became a meeting. Information went from the meadow to the newcomer, nothing went between the settlements, and nobody in the meadow said Pell's name."
+
+### 8. The showcase in numbers (about 39 s)
+
+- **On screen:** the closing card, computed from the archive:
+  - 12 people: 10 from the start, with Pell joining at round 105 and Nia at round 180;
+  - all 12 alive at round 180, after 3 deaths, each followed by a return;
+  - 180 rounds;
+  - 32 capabilities grown, 17 of them used;
+  - 5,706 tokens per actor-round, against 3,143 for ex15 and 2,062 for ex16.
+- **Say:** "Per person and round, the run cost 1.8 times what we planned. The model was asked more often, not with longer requests. The World Agent's call budget was spent by round 174, so the run froze at round 180."
+
+Backup videos for these shots come from the same `pnpm cinema:record -- --cut talk` run as the 3-minute version.
 
 ## Full walkthrough (8 minutes)
 

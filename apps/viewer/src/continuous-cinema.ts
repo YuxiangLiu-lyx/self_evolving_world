@@ -407,12 +407,35 @@ function targetView(p: Pane, pane: number, at = index): CinemaView {
   }
   // Keep the camera over the recorded world.
   const world = worldAt(p, beat?.round ?? clock);
-  const halfW = W / 2 / view.scale,
-    halfH = H / 2 / view.scale;
   const clamp = (v: number, half: number, size: number) =>
     half * 2 >= size ? size / 2 : Math.min(size - half, Math.max(half, v));
-  view.x = clamp(view.x, halfW, world.config.width);
-  view.y = clamp(view.y, halfH, world.config.height);
+  const over = (v: CinemaView): CinemaView => ({
+    x: clamp(v.x, W / 2 / v.scale, world.config.width),
+    y: clamp(v.y, H / 2 / v.scale, world.config.height),
+    scale: v.scale,
+  });
+  const kept = over(view);
+  const west = kept.x > view.x + 1e-6;
+  view = kept;
+  // The title covers the left half of the screen. Near the world's west edge the camera
+  // cannot move the framed person clear of it, so it steps in on the pixel grid, up to
+  // twice as close, until they stand whole between the centre and the right edge.
+  const subject = beat?.focus
+    .map((id) => world.actors.find((a) => a.id === id)?.position)
+    .find((q) => q !== undefined);
+  const clear = (v: CinemaView) =>
+    !subject ||
+    ((subject.x - v.x - 0.7) * v.scale >= 0 &&
+      (subject.x - v.x + 0.7) * v.scale <= W / 2);
+  const step = ART_PIXELS / ratio();
+  if (beat?.kind === 'open' && panes.length === 1 && west && !clear(view))
+    for (let s = view.scale + step; s <= view.scale * 2 + 1e-6; s += step) {
+      const closer = over(frameFor(p, pane, at, W, H, s));
+      if (clear(closer)) {
+        view = closer;
+        break;
+      }
+    }
   framed.set(key, view);
   return { ...view };
 }
@@ -666,7 +689,7 @@ function present(): void {
       node(
         'div',
         'eyebrow',
-        `Shot ${String(shotAt + 1)} of ${String(playable().length)}`,
+        `Shot ${String(cutPosition() + 1)} of ${String(playable().length)}`,
       ),
       node('h1', '', shot.title),
       node('p', 'summary', shot.summary),
@@ -1225,14 +1248,22 @@ function renderShotButtons(): void {
   );
 }
 
+/** The current shot's place among the shots of this cut, or among all shots when this cut
+ * does not hold it. */
+function cutPosition(): number {
+  const at = playable().findIndex((s) => s.id === shot?.id);
+  return at >= 0 ? at : shotAt;
+}
+
+/** Opens the shot at this place among the shots of this cut. */
 async function openShot(position: number): Promise<void> {
-  if (!data?.shots[position] || position >= playable().length) return;
-  const id = data.shots[position].id;
+  const target = playable()[position];
+  if (!data || !target) return;
   const url = new URL(location.href);
-  url.searchParams.set('shot', id);
+  url.searchParams.set('shot', target.id);
   url.searchParams.delete('beat');
   history.replaceState(null, '', url);
-  await open(position).catch(fail);
+  await open(data.shots.indexOf(target)).catch(fail);
 }
 
 function fail(error: unknown): void {
@@ -1364,7 +1395,7 @@ window.addEventListener('keydown', (event) => {
     event.preventDefault();
     // A clicker has no digits: at the end of a talk cut the next press opens the next shot.
     if (talking && arrivedAt && index === steps.length - 1) {
-      void openShot(shotAt + 1);
+      void openShot(cutPosition() + 1);
       return;
     }
     playing = false;
@@ -1378,8 +1409,9 @@ window.addEventListener('keydown', (event) => {
     playing = !playing;
     if (playing && index === steps.length - 1 && arrivedAt) go(0);
     updateHud();
-  } else if (/^[1-9]$/.test(event.key)) {
-    void openShot(Number(event.key) - 1);
+  } else if (/^[0-9]$/.test(event.key)) {
+    // 1-9 open the first nine shots and 0 the tenth.
+    void openShot((Number(event.key) + 9) % 10);
   } else if (event.key === 'a' || event.key === 'A') {
     overlays.about.hidden = !overlays.about.hidden;
   } else if (event.key === 'Escape') {

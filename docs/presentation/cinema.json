@@ -382,6 +382,311 @@
       }
     },
     {
+      "id": "the-cold-basin",
+      "title": "The cold basin",
+      "summary": "Tarn, Edda and Rook start in a cold basin and shelter in its cave. They ask the World Agent for heat, and it grows new capabilities for them; most cannot warm them, and reserve thermoregulation warms them only a little. Then the food runs out. By round 148 all three have starved and returned to where they began. People in every other settlement, and the newcomer Pell, later learn reserve thermoregulation from the world's registry; none of them had met the three.",
+      "panes": [
+        {
+          "run": "ex27",
+          "label": "Showcase run"
+        }
+      ],
+      "beats": [
+        {
+          "open": 62,
+          "focus": ["rook", "tarn", "edda"],
+          "camera": "group"
+        },
+        {
+          "speech": "event-62-rook-1063"
+        },
+        {
+          "ability": 83,
+          "actor": "rook"
+        },
+        {
+          "speech": "event-85-rook-1559"
+        },
+        {
+          "ability": 84,
+          "actor": "edda"
+        },
+        {
+          "speech": "event-87-edda-1602"
+        },
+        {
+          "request": 91,
+          "actor": "edda"
+        },
+        {
+          "ability": 91,
+          "actor": "edda"
+        },
+        {
+          "card": "event-93-world-1742",
+          "heading": "Measured on Edda"
+        },
+        {
+          "speech": "event-103-tarn-1972"
+        },
+        {
+          "request": 128,
+          "actor": "rook"
+        },
+        {
+          "card": "event-130-rook-2695",
+          "heading": "Food assessment"
+        },
+        {
+          "card": "event-141-world-3007",
+          "heading": "Starved",
+          "cut": true
+        },
+        {
+          "card": "event-143-world-3057",
+          "heading": "Starved",
+          "cut": true
+        },
+        {
+          "speech": "event-144-tarn-3077"
+        },
+        {
+          "speech": "event-145-edda-3094"
+        },
+        {
+          "card": "event-148-world-3163",
+          "heading": "Starved",
+          "cut": true
+        },
+        {
+          "card": "event-157-world-3344",
+          "heading": "Lin, from the world's registry",
+          "cut": true
+        }
+      ],
+      "talk": {
+        "seconds": 60,
+        "summary": "Tarn, Edda and Rook ask the World Agent for heat in a cold basin. It grows new capabilities; only one warms them, a little. Then the food runs out, and by round 148 all three have starved and returned to where they began. People in every other settlement later learn that warming capability from the world's registry.",
+        "beats": [
+          {
+            "open": 62,
+            "focus": ["rook", "tarn", "edda"],
+            "camera": "group"
+          },
+          {
+            "ability": 84,
+            "actor": "edda"
+          },
+          {
+            "speech": "event-87-edda-1602",
+            "sentences": [1, 1]
+          },
+          {
+            "ability": 91,
+            "actor": "edda"
+          },
+          {
+            "speech": "event-103-tarn-1972",
+            "sentences": [1, 1]
+          },
+          {
+            "card": "event-141-world-3007",
+            "heading": "Starved",
+            "cut": true
+          },
+          {
+            "speech": "event-144-tarn-3077",
+            "sentences": [1, 1],
+            "cut": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "juno-alone",
+      "title": "Juno alone",
+      "summary": "Juno starts alone in the west and says nothing to anyone through round 180. Juno makes one raw food portion and asks how to test a root without eating it; the World Agent points to the existing probe, and a press trial shows a physical property, not whether the root is food. Juno looks at two fungi without eating them. From round 160 the cold harms Juno a little every round. At round 164 Juno gathers apples and, at round 173, eats five.",
+      "panes": [
+        {
+          "run": "ex27",
+          "label": "Showcase run"
+        }
+      ],
+      "beats": [
+        {
+          "open": 12,
+          "focus": ["juno"],
+          "camera": "group"
+        },
+        {
+          "card": "event-30-juno-492",
+          "heading": "From the world's registry"
+        },
+        {
+          "card": "event-32-juno-530",
+          "heading": "One raw food portion"
+        },
+        {
+          "request": 63,
+          "actor": "juno"
+        },
+        {
+          "decision": 63,
+          "actor": "juno"
+        },
+        {
+          "card": "event-66-juno-1145",
+          "heading": "Press trial on the root"
+        },
+        {
+          "card": "event-66-world-1162",
+          "heading": "Grounded satisfaction"
+        },
+        {
+          "card": "event-135-juno-2819",
+          "heading": "From the world's registry",
+          "cut": true
+        },
+        {
+          "card": "event-160-world-3430",
+          "heading": "First cold damage",
+          "cut": true
+        },
+        {
+          "card": "event-164-juno-3562",
+          "heading": "Apples"
+        },
+        {
+          "card": "event-165-juno-3595",
+          "heading": "The first apple"
+        },
+        {
+          "card": "event-165-world-3616",
+          "heading": "Learned by eating"
+        },
+        {
+          "card": "event-173-juno-3923",
+          "heading": "Five apples"
+        }
+      ],
+      "talk": {
+        "seconds": 60,
+        "summary": "Juno lives alone and, through round 180, says nothing to anyone. Juno makes a food portion, tests a root without eating it, looks at fungi without tasting them and learns reserve thermoregulation from the world's registry. From round 160 the cold harms Juno a little every round; at round 165 Juno learns what an apple is by eating one.",
+        "beats": [
+          {
+            "open": 12,
+            "focus": ["juno"],
+            "camera": "group"
+          },
+          {
+            "request": 63,
+            "actor": "juno"
+          },
+          {
+            "decision": 63,
+            "actor": "juno"
+          },
+          {
+            "card": "event-66-juno-1145",
+            "heading": "Press trial on the root"
+          },
+          {
+            "card": "event-160-world-3430",
+            "heading": "First cold damage",
+            "cut": true
+          },
+          {
+            "card": "event-165-world-3616",
+            "heading": "Learned by eating"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-only-meeting",
+      "title": "The only meeting",
+      "summary": "Through round 180 the four founding settlements never see or hear one another, and no message passes between them. Every contact across groups involves a newcomer: Pell, who arrives at round 105 in sight of Moss and Sol, and Nia, who arrives in Edda's sight at round 180, the last round. Only Pell's becomes a meeting: Pell hears Moss's failed shelter-site reports, follows them toward a birch, first sees Lin on the way, inspects the birch and reports back. No one in the meadow says Pell's name.",
+      "panes": [
+        {
+          "run": "ex27",
+          "label": "Showcase run"
+        }
+      ],
+      "beats": [
+        {
+          "open": 105,
+          "focus": ["pell", "moss", "sol"],
+          "camera": "group"
+        },
+        {
+          "speech": "event-112-moss-2205",
+          "camera": "group"
+        },
+        {
+          "speech": "event-114-moss-2261",
+          "camera": "group"
+        },
+        {
+          "card": "event-116-pell-2325",
+          "heading": "From the world's registry"
+        },
+        {
+          "speech": "event-117-pell-2346"
+        },
+        {
+          "card": "event-121-world-2462",
+          "heading": "First sight of Lin",
+          "focus": ["lin"],
+          "camera": "group"
+        },
+        {
+          "speech": "event-122-pell-2478"
+        },
+        {
+          "card": "event-136-pell-2852",
+          "heading": "Lean-to fit check, orientation 270"
+        },
+        {
+          "speech": "event-137-pell-2877",
+          "camera": "group"
+        }
+      ],
+      "talk": {
+        "seconds": 50,
+        "summary": "In 180 rounds the four founding settlements never see or hear one another; only newcomers meet anyone. Pell arrives at round 105 in sight of the meadow, hears Moss's failed shelter-site reports, follows them to a birch and reports an inspection back. No one in the meadow says Pell's name.",
+        "beats": [
+          {
+            "open": 105,
+            "focus": ["pell", "moss", "sol"],
+            "camera": "group"
+          },
+          {
+            "speech": "event-114-moss-2261",
+            "sentences": [2, 3],
+            "camera": "group"
+          },
+          {
+            "speech": "event-117-pell-2346",
+            "sentences": [2, 2]
+          },
+          {
+            "card": "event-121-world-2462",
+            "heading": "First sight of Lin",
+            "focus": ["lin"],
+            "camera": "group"
+          },
+          {
+            "speech": "event-122-pell-2478",
+            "sentences": [2, 2]
+          },
+          {
+            "speech": "event-137-pell-2877",
+            "sentences": [1, 1]
+          }
+        ]
+      }
+    },
+    {
       "id": "showcase-in-numbers",
       "title": "The showcase in numbers",
       "summary": "Who lived, what grew and what it cost, computed from the archive when this page was built.",
