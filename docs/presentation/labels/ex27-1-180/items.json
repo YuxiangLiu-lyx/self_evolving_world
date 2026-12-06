@@ -1,0 +1,2438 @@
+{
+  "format": "self-evolving-world/culture-label-items",
+  "version": 1,
+  "archive": "experiment/ex27",
+  "range": { "from": 1, "through": 180 },
+  "people": [
+    { "id": "lin", "name": "Lin" },
+    { "id": "moss", "name": "Moss" },
+    { "id": "sol", "name": "Sol" },
+    { "id": "kai", "name": "Kai" },
+    { "id": "wren", "name": "Wren" },
+    { "id": "ivo", "name": "Ivo" },
+    { "id": "juno", "name": "Juno" },
+    { "id": "tarn", "name": "Tarn" },
+    { "id": "edda", "name": "Edda" },
+    { "id": "rook", "name": "Rook" }
+  ],
+  "context": [],
+  "items": [
+    {
+      "id": "u0001",
+      "tick": 1,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "sol", "kai"],
+      "text": "Hello Lin, Sol, and Kai—I'm Moss. I'd like to get to know you and share useful findings. I'm gathering a few nearby berries, but don't yet know whether they're safe. Does anyone have personally tested food knowledge?"
+    },
+    {
+      "id": "u0002",
+      "tick": 1,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "moss", "sol"],
+      "text": "Hello, I'm Kai. Red berries are the food I know is safe. I'll collect eight from the larger patch, leaving some for others. I'd welcome sharing reliable food knowledge and discussing what we each need."
+    },
+    {
+      "id": "u0003",
+      "tick": 1,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Hello Edda and Rook, I'm Tarn. I'm going to collect some meadow roots nearby. I'd like to get acquainted—what are you each hoping to do here?"
+    },
+    {
+      "id": "u0004",
+      "tick": 2,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn", "rook"],
+      "text": "Hello Tarn! I hope to find a sheltered place and notice what is beautiful here. I'm considering the rock cave. I'll approach these roots from the north—the stone blocked my first approach. Are you gathering this patch too?"
+    },
+    {
+      "id": "u0005",
+      "tick": 2,
+      "person": "edda",
+      "kind": "view",
+      "about": "tarn",
+      "text": "A welcoming neighbor who introduced themself and asked about our hopes."
+    },
+    {
+      "id": "u0006",
+      "tick": 4,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "kai"],
+      "text": "Lin and Kai, our gathering collided. I'll leave this patch to you and use the berry patch south of here. Thank you, Kai, for sharing that red berries are safe; I haven't tested them myself."
+    },
+    {
+      "id": "u0007",
+      "tick": 4,
+      "person": "moss",
+      "kind": "view",
+      "about": "kai",
+      "text": "A neighbor who volunteered food knowledge and stated an intention to leave berries for others; I'd like to build a reciprocal relationship."
+    },
+    {
+      "id": "u0008",
+      "tick": 5,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "moss", "sol"],
+      "text": "Thank you, Moss. Red berries providing 8 nutrition with no toxicity is my starting food knowledge, not a personal test. I'll take at most eight here, leaving four if nobody else gathers, then eat and rest."
+    },
+    {
+      "id": "u0009",
+      "tick": 5,
+      "person": "kai",
+      "kind": "view",
+      "about": "moss",
+      "text": "Seems considerate: offered to move to another patch after a gathering collision and thanked me for sharing food knowledge."
+    },
+    {
+      "id": "u0010",
+      "tick": 6,
+      "person": "sol",
+      "kind": "view",
+      "about": "kai",
+      "text": "A considerate neighbor who distinguishes starting food knowledge from personal testing and speaks of leaving provisions for others."
+    },
+    {
+      "id": "u0011",
+      "tick": 12,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Edda, I gathered that root patch; it's empty now. Roots have been safe for me, and I have one left. I'd like to look at the cave with you both—a sheltered place to meet sounds good. What beauty have you noticed so far?"
+    },
+    {
+      "id": "u0012",
+      "tick": 12,
+      "person": "tarn",
+      "kind": "view",
+      "about": "edda",
+      "text": "A potential companion who values shelter and noticing beauty; I'd like to share in that curiosity."
+    },
+    {
+      "id": "u0013",
+      "tick": 13,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn"],
+      "text": "Thank you for warning me. The pale stone and purple plums make a lovely contrast in the dark. I'd like to meet at the cave too. I'm taking the southern approach, then resting; that root would be welcome if you can spare it."
+    },
+    {
+      "id": "u0014",
+      "tick": 13,
+      "person": "edda",
+      "kind": "view",
+      "about": "tarn",
+      "text": "A welcoming neighbor who shares useful warnings and seems interested in discovering a sheltered meeting place together."
+    },
+    {
+      "id": "u0015",
+      "tick": 13,
+      "person": "rook",
+      "kind": "view",
+      "about": "tarn",
+      "text": "Friendly and interested in sharing a sheltered meeting place; reports roots were safe for them."
+    },
+    {
+      "id": "u0016",
+      "tick": 15,
+      "person": "sol",
+      "kind": "name",
+      "sign": "name",
+      "subject": "this place",
+      "text": "The Quiet Between Roots"
+    },
+    {
+      "id": "u0017",
+      "tick": 16,
+      "person": "moss",
+      "kind": "speech",
+      "heard": [],
+      "text": "My berry meal confirmed 8 nutrition and no toxicity in my food knowledge. I'm going to investigate the hazelnuts northwest of here, without eating them until I know more. I'm happy to share what I actually find."
+    },
+    {
+      "id": "u0018",
+      "tick": 16,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["kai"],
+      "text": "I call this place The Quiet Between Roots. I like the thought of a place being more than its provisions. I'm going to look closely at the meadow roots for a moment."
+    },
+    {
+      "id": "u0019",
+      "tick": 22,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda"],
+      "text": "Edda, I got blocked approaching the entrance. I'll try a spot to its east and rest while we look at the cave. I still have the root you asked about; we can share it when we're close enough."
+    },
+    {
+      "id": "u0020",
+      "tick": 22,
+      "person": "tarn",
+      "kind": "view",
+      "about": "edda",
+      "text": "A potential companion who notices beauty and seeks shelter; I'd like to explore together and share food when possible."
+    },
+    {
+      "id": "u0021",
+      "tick": 23,
+      "person": "edda",
+      "kind": "view",
+      "about": "tarn",
+      "text": "A considerate neighbor who keeps me informed and offers to share food; I would enjoy discovering a sheltered meeting place together."
+    },
+    {
+      "id": "u0022",
+      "tick": 25,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "moss", "sol"],
+      "text": "Sol, I like the name The Quiet Between Roots. I'm feeling rested and have four berries left. I'll learn simple raw food portioning next. Would anyone like to compare food findings or share a meal sometime?"
+    },
+    {
+      "id": "u0023",
+      "tick": 26,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["kai"],
+      "text": "Kai, I'd enjoy sharing a meal sometime. Berries have fed me safely. My hazelnut sample held a gentle press, but that says nothing about whether it is edible. I'll rest briefly and learn raw portioning too."
+    },
+    {
+      "id": "u0024",
+      "tick": 26,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["sol", "kai"],
+      "text": "Kai, I'd enjoy sharing a meal and comparing findings. Berries are my tested safe food. I've gathered two hazelnuts, but don't yet know their food properties. I'll examine them and rest here before learning portioning too."
+    },
+    {
+      "id": "u0025",
+      "tick": 26,
+      "person": "lin",
+      "kind": "view",
+      "about": "kai",
+      "text": "A potential companion for shared meals and careful food discussions; I appreciate their distinction between starting knowledge and personal tests."
+    },
+    {
+      "id": "u0026",
+      "tick": 26,
+      "person": "moss",
+      "kind": "view",
+      "about": "kai",
+      "text": "A welcoming neighbor who has shared food knowledge and invited comparison and a meal; I would like to reciprocate."
+    },
+    {
+      "id": "u0027",
+      "tick": 26,
+      "person": "moss",
+      "kind": "view",
+      "about": "sol",
+      "text": "A nearby neighbor associated with the name The Quiet Between Roots; I am curious to get acquainted."
+    },
+    {
+      "id": "u0028",
+      "tick": 26,
+      "person": "sol",
+      "kind": "view",
+      "about": "kai",
+      "text": "A considerate neighbor whose appreciation of my place-name and invitation to share a meal I welcome."
+    },
+    {
+      "id": "u0029",
+      "tick": 27,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "moss", "sol"],
+      "text": "Lin and Moss, I'd enjoy that. I've learned raw portioning and will combine two berries here as a small trial. It doesn't cook or preserve them. Let's compare findings before trying unfamiliar foods."
+    },
+    {
+      "id": "u0030",
+      "tick": 30,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["moss", "kai"],
+      "text": "Thank you, Kai. I'd enjoy sharing a meal. Roots and berries have fed me safely; I'm examining the brown mushrooms without tasting them. The forest's small differences interest me."
+    },
+    {
+      "id": "u0031",
+      "tick": 31,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["sol", "kai"],
+      "text": "Sol and Kai, I'd enjoy a shared meal too. Berries are my tested safe food; my hazelnuts remain untested. I'll rest, gather six berries from the full patch near Sol, leaving six, then learn raw portioning."
+    },
+    {
+      "id": "u0032",
+      "tick": 31,
+      "person": "kai",
+      "kind": "invitation",
+      "heard": ["lin", "moss", "sol"],
+      "meeting": { "x": 14.14, "y": 15.2, "round": 36 },
+      "text": "Berry meal here at round 36, if you'd like. Bring your own safe food; let's compare findings, not taste unknowns."
+    },
+    {
+      "id": "u0033",
+      "tick": 31,
+      "person": "moss",
+      "kind": "view",
+      "about": "sol",
+      "text": "A neighbor curious about forest differences who welcomed sharing a meal; I would like to get acquainted without overstating our food knowledge."
+    },
+    {
+      "id": "u0034",
+      "tick": 31,
+      "person": "kai",
+      "kind": "view",
+      "about": "sol",
+      "text": "Curious about small differences in the forest, interested in sharing a meal, and cautious enough to examine mushrooms without tasting them."
+    },
+    {
+      "id": "u0035",
+      "tick": 32,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["kai"],
+      "text": "Kai, I assembled my two berries into a raw portion. The record retains both berries and their original age; it isn't cooked or preserved. I'm eating it now, then gathering nearby berries. I'd enjoy comparing our results."
+    },
+    {
+      "id": "u0036",
+      "tick": 35,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Good to see you, Edda. I'm cold and tired, so I'm resting here first. I still have the safe root you welcomed; I'd like to share it with you."
+    },
+    {
+      "id": "u0037",
+      "tick": 37,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["lin", "moss", "kai"],
+      "text": "Glad to join you. Roots and berries have fed me safely. I observed mature brown mushrooms in moist soil, but their food properties remain unknown to me. The forest's quiet and these careful conversations both matter to me."
+    },
+    {
+      "id": "u0038",
+      "tick": 37,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn"],
+      "text": "Thank you, Tarn. Please rest; I'm eating my safe berries and recovering here too. I'd welcome the root when you're ready, but keep enough for yourself. The muted stone and the shelter from the weather are beautiful to me."
+    },
+    {
+      "id": "u0039",
+      "tick": 38,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "moss", "sol"],
+      "text": "Glad you're here, Sol. I ate my raw berry portions; their records retained the berries, without cooking or preservation. I'll collect two roots and examine the plant, not assume your safe experience proves mine."
+    },
+    {
+      "id": "u0040",
+      "tick": 39,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["lin", "moss", "kai"],
+      "text": "I'm glad we can compare findings without rushing. I'll try portioning two of my roots, then rest and eat familiar food. I like this little gathering beneath the trees."
+    },
+    {
+      "id": "u0041",
+      "tick": 40,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol", "kai"],
+      "text": "Glad to join you both. My two-berry raw portion provided 16 nutrition; assembly kept the berries' age, not preservation. My hazelnut press tested strength, not edibility. I'll rest nearby and enjoy the company."
+    },
+    {
+      "id": "u0042",
+      "tick": 40,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Here's the root I saved for you. I'm glad we found each other. I'd like to rest together, then look for a dependable food source nearby."
+    },
+    {
+      "id": "u0043",
+      "tick": 41,
+      "person": "moss",
+      "kind": "view",
+      "about": "lin",
+      "text": "A careful neighbor who distinguishes a strength test from edibility and seems happy to rest in company; I welcome getting to know them."
+    },
+    {
+      "id": "u0044",
+      "tick": 41,
+      "person": "kai",
+      "kind": "view",
+      "about": "lin",
+      "text": "A welcome, careful companion who distinguishes food assembly from preservation and physical testing from edibility."
+    },
+    {
+      "id": "u0045",
+      "tick": 41,
+      "person": "edda",
+      "kind": "view",
+      "about": "tarn",
+      "text": "A generous companion whose company I welcome; sharing shelter and looking for food together sounds like a good beginning."
+    },
+    {
+      "id": "u0046",
+      "tick": 41,
+      "person": "rook",
+      "kind": "view",
+      "about": "tarn",
+      "text": "Friendly and generous toward Edda; interested in resting together and finding dependable food. I welcome that companionship."
+    },
+    {
+      "id": "u0047",
+      "tick": 42,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "I'm rested now, and glad to share this shelter with you. I'll check the ripe berries on the other side of the cave before eating any; then we can consider where to find dependable food."
+    },
+    {
+      "id": "u0048",
+      "tick": 42,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn", "rook"],
+      "text": "Thank you, Tarn. I'm glad we found each other too. I'll eat your root and collect the two berries inside the cave, then rest here. Afterward I'd like to look for dependable food together; the eastern berry patch may be worth checking."
+    },
+    {
+      "id": "u0049",
+      "tick": 42,
+      "person": "tarn",
+      "kind": "view",
+      "about": "edda",
+      "text": "A welcome companion in the cave. She encouraged me to rest and keep enough food for myself; I enjoy sharing shelter and supplies with her."
+    },
+    {
+      "id": "u0050",
+      "tick": 46,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["lin", "moss"],
+      "text": "My raw root portion supplied 13.6 satiety; my health is still 100. Assembly retained the roots and their age, not preservation. I like sharing these small findings. I'll examine the nearby hazelnuts next, without tasting them."
+    },
+    {
+      "id": "u0051",
+      "tick": 46,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn", "rook"],
+      "text": "Tarn, my approach to the berries was blocked near you. I'll rest, then try their north side. If you've already gathered them, that's fine; afterward we can look east for more food."
+    },
+    {
+      "id": "u0052",
+      "tick": 47,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol", "kai"],
+      "text": "Thanks, Sol. Your root result is useful; my hazelnut test still says nothing about food safety. I'm going to study simple weather shelter construction while conditions are mild, and keep berries as my reliable food."
+    },
+    {
+      "id": "u0053",
+      "tick": 47,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Edda, I've gathered the two berries on this side; both cave patches now look empty. I'll examine mine before eating them. I'm glad to look east together once we're rested."
+    },
+    {
+      "id": "u0054",
+      "tick": 47,
+      "person": "lin",
+      "kind": "view",
+      "about": "sol",
+      "text": "A considerate companion who shares concrete food observations and is willing to examine unfamiliar foods without immediately tasting them."
+    },
+    {
+      "id": "u0055",
+      "tick": 50,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "moss", "sol"],
+      "text": "That approach to the gathering was blocked, so I'll rest here rather than force it. I still enjoy your company. I'll eat my familiar berries and study shelter construction; I haven't tested roots myself yet."
+    },
+    {
+      "id": "u0056",
+      "tick": 51,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "sol", "kai"],
+      "text": "Glad to be nearby, Sol and Lin—and I hear you, Kai. I'll eat familiar berries, rest, and learn raw portioning. I like sharing these careful comparisons and your company."
+    },
+    {
+      "id": "u0057",
+      "tick": 51,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["lin", "moss", "kai"],
+      "text": "I'm glad of your company, Kai. The hazelnuts look mature, but that observation tells me nothing about eating them. I'll keep to my known roots, rest here, and study weather shelters too."
+    },
+    {
+      "id": "u0058",
+      "tick": 51,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Edda, I'm resting before we look east. You mentioned safe berries—were they these red ones? I'll try just one of mine first and see how it affects me. Rook, you're welcome to join our food search."
+    },
+    {
+      "id": "u0059",
+      "tick": 52,
+      "person": "rook",
+      "kind": "speech",
+      "heard": ["tarn", "edda"],
+      "text": "Thanks, Tarn—I'd like to join. I ate berries earlier: my recorded finding is nutrition 8 and toxicity 0. I remember plums at 43.2, 10.3, but haven't tested them. I'll rest briefly, then check there."
+    },
+    {
+      "id": "u0060",
+      "tick": 52,
+      "person": "lin",
+      "kind": "view",
+      "about": "moss",
+      "text": "A welcome nearby companion who favors familiar food and careful comparisons; I appreciate their warm invitation to shared company."
+    },
+    {
+      "id": "u0061",
+      "tick": 52,
+      "person": "rook",
+      "kind": "view",
+      "about": "tarn",
+      "text": "Welcoming and interested in finding dependable food together; I appreciate the invitation."
+    },
+    {
+      "id": "u0062",
+      "tick": 53,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Rook, welcome! One berry gave me 8 satiety with no observed toxicity too. Edda, I've gathered this patch. I'll rest briefly, then look near the eastern plums; if two remain, I'll take only one so Rook can try the other."
+    },
+    {
+      "id": "u0063",
+      "tick": 53,
+      "person": "tarn",
+      "kind": "view",
+      "about": "rook",
+      "text": "A welcome fellow food-searcher who shared his berry findings and wants to join us. I'd like to leave room for his exploration too."
+    },
+    {
+      "id": "u0064",
+      "tick": 58,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "sol", "kai"],
+      "text": "My two berries are now a raw portion; assembly kept their age and ingredients, without cooking or preservation. I'm staying nearby to rest and learn shelter construction. I'm glad of your company."
+    },
+    {
+      "id": "u0065",
+      "tick": 59,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol", "kai"],
+      "text": "I'm glad of your company too, Moss. My shelter inspection needed a named standing tree; nothing was spent. I'll examine the oak southeast of here for a possible support. I haven't built any shelter yet."
+    },
+    {
+      "id": "u0066",
+      "tick": 62,
+      "person": "rook",
+      "kind": "speech",
+      "heard": ["tarn"],
+      "text": "Tarn, I'm starting to take cold-exposure damage, so I'm turning back to the cave to recover. The plum plant still showed two fruit when I last saw it; I haven't gathered or tested any."
+    },
+    {
+      "id": "u0067",
+      "tick": 63,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["sol"],
+      "text": "I've learned the shelter method, but haven't built one. I'll collect loose branches northeast and rest afterward. Lin, I'd welcome your oak inspection findings; I still need a suitable support and bark before building."
+    },
+    {
+      "id": "u0068",
+      "tick": 63,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Thanks for warning me, Rook. I'm turning back too; the plums can wait. I'll move through the doorway and rest inside, leaving room for you."
+    },
+    {
+      "id": "u0069",
+      "tick": 63,
+      "person": "tarn",
+      "kind": "view",
+      "about": "rook",
+      "text": "A welcome companion whose warning about his cold exposure helped me reconsider the exposed food trip. I want us both safely sheltered."
+    },
+    {
+      "id": "u0070",
+      "tick": 64,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["lin", "moss"],
+      "text": "I have fresh roots and will rest before inspecting the birch southwest of here for shelter suitability. I haven't tested that support or built anything yet. Moss, perhaps we can compare findings afterward."
+    },
+    {
+      "id": "u0071",
+      "tick": 64,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Shelter site and materials. I'm looking for a dry shelter site. Lean-to inspections at this willow facing east and south found wet ground and no clear entrance. Have you seen another standing tree on dry ground, or accessible bark? I'm checking the remaining directions before gathering materials."
+    },
+    {
+      "id": "u0072",
+      "tick": 65,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["sol", "kai"],
+      "text": "I'd like to compare findings, Sol. I'm collecting nine fallen branches northeast, then resting. I haven't tested a support or built a shelter yet. Let's share what actually works when we next meet."
+    },
+    {
+      "id": "u0073",
+      "tick": 65,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Bark location and untested shelter candidate. I saw birch bark at (31.2,23.3), forest-bark-0; it currently shows 11 units, but a wild boar is near (32,23), so beware. I have not verified a dry site. I plan to inspect the standing resin tree forest-resin-0 at (34.2,29.3), approaching from the west, after gathering branches and resting. No shelter has been built or proven safe."
+    },
+    {
+      "id": "u0074",
+      "tick": 66,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Rook, our paths crossed. I'll pause to eat so you can go through first, then enter through the middle of the doorway. Edda, I'm returning to shelter too."
+    },
+    {
+      "id": "u0075",
+      "tick": 66,
+      "person": "rook",
+      "kind": "speech",
+      "heard": ["tarn", "edda"],
+      "text": "Our paths crossed, Tarn. I'll approach the doorway from just north of you, then move inside. Please leave the entrance clear; I'm still taking cold damage."
+    },
+    {
+      "id": "u0076",
+      "tick": 67,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["moss"],
+      "text": "Moss, I'd like to compare findings too. I've gathered familiar berries and will rest, then study shelter construction. I haven't built or tested a shelter yet. I'm glad we're sharing what we actually find."
+    },
+    {
+      "id": "u0077",
+      "tick": 67,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Alternative shelter site. The willow checks at 180 and 270 also found wet ground and no clear entrance, so I am leaving it unbuilt. I'll approach the reported resin tree from the west and inspect its site after resting. I will avoid the northern bark area with the reported boar; please let me know if you see danger near the tree."
+    },
+    {
+      "id": "u0078",
+      "tick": 68,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["sol"],
+      "text": "The oak inspection found a wet floor and no clear entrance at the tested orientation. I haven't built anything. It also needs nine whole branches and 5.2 bark; I'll return toward the berries and investigate obtaining bark."
+    },
+    {
+      "id": "u0079",
+      "tick": 68,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "I'm beginning to take cold damage too. Rook, please go inside first; I'll pause briefly, then follow through the middle of the doorway. Edda, let's recover under shelter before looking for more food."
+    },
+    {
+      "id": "u0080",
+      "tick": 68,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn", "rook"],
+      "text": "Rook, go first; I'll rest briefly south of the doorway, then enter and move to the western side. Tarn, I'll leave the middle clear once inside."
+    },
+    {
+      "id": "u0081",
+      "tick": 68,
+      "person": "moss",
+      "kind": "view",
+      "about": "kai",
+      "text": "A welcoming neighbor who values comparing actual findings; I enjoy this growing connection and want to reciprocate honestly."
+    },
+    {
+      "id": "u0082",
+      "tick": 71,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "kai"],
+      "text": "I'm glad we're comparing findings, Kai. I've studied shelter assembly but haven't built or tested one. I'm collecting branches, then eating berries and resting. I'd like to hear what you discover."
+    },
+    {
+      "id": "u0083",
+      "tick": 72,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn", "rook"],
+      "text": "The doorway is still blocked for me. Tarn, please enter first and move to the west side; Rook, please move east inside if you can. I'll wait two rounds, then enter and stay near the southwest side."
+    },
+    {
+      "id": "u0084",
+      "tick": 73,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Rook, my destination overlapped your position. I'll enter just south of you, then move west to (34, 8.5), leaving the doorway clear for Edda. I'm still cold and need shelter."
+    },
+    {
+      "id": "u0085",
+      "tick": 75,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "kai"],
+      "text": "Moss, my oak site inspection found a wet floor and blocked entrance at the tested orientation. I haven't built anything. I'm resting, then investigating how to obtain the required bark; other sites remain untested."
+    },
+    {
+      "id": "u0086",
+      "tick": 75,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "moss"],
+      "text": "I've now studied shelter assembly, but haven't inspected a support or built one. Lin, where is the oak you mentioned? Moss, I'll share any actual site findings. I'm taking a short look southeast while keeping food and energy in reserve."
+    },
+    {
+      "id": "u0087",
+      "tick": 76,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "kai"],
+      "text": "Kai, the oak is forest-oak-0 at (20.2,19.3). My orientation-0 inspection found a wet floor and blocked entrance; other orientations are untested. I lack bark and am seeking a feasible collection method."
+    },
+    {
+      "id": "u0088",
+      "tick": 80,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "kai"],
+      "text": "Thanks for the findings, Lin and Kai. I have nine fallen branches, but no bark or tested support. I'll recover and gather nearby berries. I'm glad we're comparing what we actually observe."
+    },
+    {
+      "id": "u0089",
+      "tick": 81,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "moss"],
+      "text": "Moss, the bark method's contract says fallen branch ends can yield bark, but standing trees have no represented loose edge. I haven't tested it. I'll rest, then inspect a different oak orientation; no shelter built yet."
+    },
+    {
+      "id": "u0090",
+      "tick": 84,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Resin-tree site and material gathering. The resin-tree inspection facing 270 found no site problems beyond missing materials: one ridge, eight ribs and 5.2 bark. Nothing is built or reserved. I am gathering nearby fallen branches, then resting. The inspection's entrance stand is (33.6,28.88); I am currently at (33.3,29.3), so please avoid navigating onto me. Have you found bark away from the reported boar?"
+    },
+    {
+      "id": "u0091",
+      "tick": 85,
+      "person": "rook",
+      "kind": "speech",
+      "heard": ["tarn", "edda"],
+      "text": "The contact method only reduces heat loss when bodies are warmer than air; it cannot help me here now. I need food and will check the remembered plums east of the cave, via the doorway. Please keep the exit clear."
+    },
+    {
+      "id": "u0092",
+      "tick": 86,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Pine approach and shelter materials. My western approach was blocked near your position. I'll try northern waypoints and inspect the pine from the northwest. I carry eight whole branch units plus a partial sample; no bark yet. Your visible inspection reported missing materials, but I have not read its full site results. Please keep the northwest approach clear if practical; no need to risk the reported boar near the northern bark."
+    },
+    {
+      "id": "u0093",
+      "tick": 86,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Edda, my temperature is 5.46 and I'm taking cold damage despite resting inside. Exertion is disallowed below 7. I'm at (34,8.5), clear of the doorway. What materials does your ignition method need? I'll check its requirements."
+    },
+    {
+      "id": "u0094",
+      "tick": 87,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin"],
+      "text": "Thanks, Kai. I'll study bark separation and inspect a carried branch. I haven't tested it yet; I'll check what it yields before committing more of our shelter material."
+    },
+    {
+      "id": "u0095",
+      "tick": 87,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Clearing the approach after branch collection. Understood. I am at (32.4,28.1), collecting the two branches just north of me, then the one at (31.4,28.2) from its south side. Afterward I will move to (32.4,30.1) and rest, clearing the northwest approach. Your eight whole branches should mean we have enough structural material together once gathering succeeds. Bark remains unresolved; I will avoid the boar area."
+    },
+    {
+      "id": "u0096",
+      "tick": 87,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn", "rook"],
+      "text": "Tarn, the percussion contract rules out sparks from the represented materials, so it cannot light a fire. I'll ask about friction ignition with obtainable materials. I'm still sheltered, cold, and keeping an energy reserve."
+    },
+    {
+      "id": "u0097",
+      "tick": 88,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "kai"],
+      "text": "Moss, my fallen-branch trial lifted bark safely; collection yielded 0.3 bark, leaving a stripped piece, not a plain shelter branch. I also see five loose bark units southwest at (12.2,21.3); I'll try gathering those."
+    },
+    {
+      "id": "u0098",
+      "tick": 88,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Edda, I'll investigate safe metabolic rewarming while you investigate friction ignition. My body is colder than the cave air, so added insulation would currently slow warming. I'm staying clear of the doorway."
+    },
+    {
+      "id": "u0099",
+      "tick": 89,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin"],
+      "text": "Lin, my oak inspection at orientation 180 also found a wet floor and blocked entrance; nothing was reserved or built. Thanks for testing bark. I'll replenish berries and rest northwest before looking for a drier support."
+    },
+    {
+      "id": "u0100",
+      "tick": 90,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "kai"],
+      "text": "Thanks, Lin. I have nine plain branches for shelter work. I'll inspect a carried branch without stripping it; your loose-bark find may let us preserve the branches. I'd welcome your gathering result."
+    },
+    {
+      "id": "u0101",
+      "tick": 90,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Edda, the cold-response contract says shivering is not represented and cannot supply heat. I'm still sheltered, temperature 5.57, with no materials. I'll check the exact exertion limits while you assess friction ignition."
+    },
+    {
+      "id": "u0102",
+      "tick": 91,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn", "rook"],
+      "text": "Ignition assessment: no owned materials, no implemented friction trial, and my temperature below 7 blocks preparation. I'm staying sheltered. I'll request a safe, energy-accounted cold response; no warmth is established yet."
+    },
+    {
+      "id": "u0103",
+      "tick": 92,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["kai"],
+      "text": "My inspection found an accessible bark edge on a carried branch; I haven't pulled it. I'll preserve my nine plain branches and inspect orientation 180 at the oak Lin reported, then compare findings. No shelter built yet."
+    },
+    {
+      "id": "u0104",
+      "tick": 92,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Edda, controlled exertion refuses temperatures below 7; I'm at 5.62, so it cannot help me now. I'll request an emergency rewarming option using only actual available resources, without assuming heat or materials exist."
+    },
+    {
+      "id": "u0105",
+      "tick": 93,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "moss"],
+      "text": "Moss, I already inspected forest-oak-0 at orientation 180: wet floor and blocked entrance there too. No shelter was built. Please save your energy for a different site or orientation. I'm gathering berries and resting northwest."
+    },
+    {
+      "id": "u0106",
+      "tick": 93,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn", "rook"],
+      "text": "I've learned reserve-thermoregulation: below 7 it can convert up to 0.5 energy per round into heat, with safety floors. No warming measured yet. I'll rest sheltered and monitor; you could learn it too."
+    },
+    {
+      "id": "u0107",
+      "tick": 94,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda"],
+      "text": "Edda, I've mastered reserve thermoregulation too. I'll stay sheltered for a short rest trial and check the measured warming. My satiety is 37.7, so finding food remains our next urgent need; the nearby berries are empty."
+    },
+    {
+      "id": "u0108",
+      "tick": 102,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Branches collected; food and safe bark sourcing. I have collected three whole branches and am clear of the northwest approach at (32.4,30.1). I will eat, gather berries near (34.63,30.88), then rest south of the pine. Bark is still unresolved; I will not approach the northern boar. Have you found a safer bark source or a safe approach? No shelter has been built on my side."
+    },
+    {
+      "id": "u0109",
+      "tick": 103,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda"],
+      "text": "Edda, resting raised my temperature to 6.36, but satiety is now 29.6. I'm going through the doorway to check the eastern plums for food. I'll test one if available; the remembered stock may be gone."
+    },
+    {
+      "id": "u0110",
+      "tick": 106,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["sol", "kai"],
+      "text": "Moss, the birch source showed five loose bark units. My earlier branch separation yielded only 0.3 bark. Let's compare actual supplies and find a dry support before committing shelter materials."
+    },
+    {
+      "id": "u0111",
+      "tick": 106,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["sol", "kai", "pell"],
+      "text": "I'm healthy but cooling near the oak. I've learned reserve thermoregulation; it only helps below 7 and spends energy. I'll inspect orientation 90 without building. My nine plain branches remain intact."
+    },
+    {
+      "id": "u0112",
+      "tick": 107,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["lin", "moss", "kai"],
+      "text": "I hold six bark units and four plain branches, with no shelter built. My temperature is 11.8 and energy 24; I'll rest, then test gentle warming movement. I can contribute supplies once we have a suitable site."
+    },
+    {
+      "id": "u0113",
+      "tick": 109,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Shelter bottleneck and cold precautions. I reached the northwest pine site and inspected orientation 270. No shelter exists: inspection still requires nine named whole branches and 5.2 bark. I have no safer bark source; the remembered bark tree is near the northern boar, so I will not approach now. Stripping branches is not a cheap substitute: its contract damages structural pieces and yields little bark. My temperature is about 12 and energy about 22; I am recovering and seeking a feasible cold-protection option. Please preserve your food and energy."
+    },
+    {
+      "id": "u0114",
+      "tick": 110,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["sol", "kai"],
+      "text": "My gentle movement trial spent 1 energy: body 11.775 to 11.831, about 0.117 warmer than resting that round. It is temporary, not shelter. I now carry 5.3 bark; after resting I'll inspect the oak at orientation 90."
+    },
+    {
+      "id": "u0115",
+      "tick": 111,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Conserve resources; locate insulation. I am healthy at (32.4,30.1), energy 39.6 and temperature about 11.5. I have learned reserve thermoregulation, but it only gives limited protection below 7 and is not shelter. The insulation contract needs actual dry grass or moss; neither is located yet. Percussion ignition is unavailable under its current contract. I will seek a bounded local fibre survey and rest here, preserving my three branches and food. Please let me know if you find suitable fibre or a safer shelter option."
+    },
+    {
+      "id": "u0116",
+      "tick": 112,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["sol", "pell"],
+      "text": "Oak orientation 90 also failed: wet floor, someone on the floor, and no clear entrance. Nothing reserved; my nine branches are intact. I'll inspect 270 next. Sol, please keep your bark until we find a suitable site."
+    },
+    {
+      "id": "u0117",
+      "tick": 114,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "sol", "pell"],
+      "text": "Oak 270 also has a wet floor and no clear entrance; nothing reserved. All four cardinal orientations now have failed site reports. I'll gather berries, rest, then inspect the birch at (8.2,22.3). No shelter built."
+    },
+    {
+      "id": "u0118",
+      "tick": 114,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["lin", "moss", "kai"],
+      "text": "My limb trial spent 1 energy and warmed me 0.108 degrees net. Birch at 12.2,21.3, orientation 0, previously failed only for missing materials, not ground. I'll gather five branches and recheck it; I have six bark."
+    },
+    {
+      "id": "u0119",
+      "tick": 114,
+      "person": "kai",
+      "kind": "speech",
+      "heard": ["lin", "sol"],
+      "text": "My limb trial spent 1 energy: temperature 11.532 to 11.611, 0.117 warmer than resting that round. Useful briefly, not shelter. I'll replenish berries and examine a root; I haven't tested roots for eating."
+    },
+    {
+      "id": "u0120",
+      "tick": 115,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol", "kai"],
+      "text": "My oak approach was blocked; I built nothing. I have 5.3 bark. Sol, I'll inspect the birch at (12.2,21.3), facing west (180), while you pursue orientation 0. I'll leave the nearby branch pile for your gathering."
+    },
+    {
+      "id": "u0121",
+      "tick": 117,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Cold-response options and food reserve. I learned passive fibre placement, but it requires suitable dry grass or moss; none is identified in my known sources, so no insulation has been placed. I am replenishing the two nearby roots and retaining energy. I have read the reserve-thermoregulation contract and will study it next: it only heats below temperature 7 and consumes bounded energy while retaining a reserve. It is not shelter or a food substitute. I will keep clear of the northern boar."
+    },
+    {
+      "id": "u0122",
+      "tick": 118,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Possible shared cold protection. Thank you; I will keep clear of the boar too. My energy has reached its 40 cap, health is 100, and temperature is about 11.3. Neither of us has identified suitable insulation fibre. There is a passive thermal contact ability described as consensual close contact that reduces heat loss. I will read its exact requirements and study it; no contact or warming has occurred. Would you be comfortable assessing that option together if its conditions are safe?"
+    },
+    {
+      "id": "u0123",
+      "tick": 119,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Consent to assess bounded thermal contact. Yes, I am comfortable assessing that option together. I am at (33.5,28.5), healthy, energy 40 and temperature about 11.16. I will study the contract and assess first. I consent to discussing and offering contact, but let us agree on positioning and synchronized trial rounds before starting. The contract only shields some outward heat loss; it does not transfer heat between us, and cooling can end the contact. Please remain at a distinct reachable position rather than my occupied coordinate."
+    },
+    {
+      "id": "u0124",
+      "tick": 121,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol", "pell"],
+      "text": "Birch orientation 180 fails: its floor overlaps the weathered stone. Nothing reserved or built. Sol, keep pursuing orientation 0. I have 5.3 bark; I'll rest, then inspect orientation 90 for another possible shelter."
+    },
+    {
+      "id": "u0125",
+      "tick": 121,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Coordinate contact assessment. I have mastered passive thermal contact too. I agree that we should coordinate before starting. I am at (32.4,30.1) and will assess now to check the body gap and conditions. Please stay at your current position for this assessment if convenient. After that we can agree on a distinct touching position, one offer, and a specific trial round. Neither an offer nor this assessment provides protection by itself."
+    },
+    {
+      "id": "u0126",
+      "tick": 121,
+      "person": "ivo",
+      "kind": "view",
+      "about": "wren",
+      "text": "A considerate companion; I appreciate our careful, explicit coordination."
+    },
+    {
+      "id": "u0127",
+      "tick": 123,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Contact positioning and timing. My assessment found a 1.50165 m body gap, so we are not touching. I am offering contact and will stay at (33.5,28.5). Please approach the distinct position (33.0,28.5), if reachable; our assessed sizes suggest that should leave about 0.06 m gap. Join my offer when within reach, preferably by round 126. I plan to assess again at 127. Please report readiness and propose a synchronized trial round; I will not trial before we agree. This can only reduce outward loss, not supply heat, and continued cooling can end contact."
+    },
+    {
+      "id": "u0128",
+      "tick": 123,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Approaching offered contact; trial not yet scheduled. I see your offer contact-122-wren-2478. I will move to (33.0,28.5), a distinct position about 0.5 m from you, then try joining and refresh my assessment. Please hold your position and offer if convenient. I will not start a trial yet: we still need to agree on the same trial round. My assessment predicts only reduced outward loss, not warming, and cooling may end the contact after one measured round."
+    },
+    {
+      "id": "u0129",
+      "tick": 125,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol", "pell"],
+      "text": "Birch orientation 90 has no ground or entrance problems reported; only missing materials. Nothing built or reserved. I have 5.3 bark and will seek nine branches at the old northern source. Sol, orientation 0 remains yours to pursue."
+    },
+    {
+      "id": "u0130",
+      "tick": 126,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "sol", "pell"],
+      "text": "Lin, I already have nine intact plain branches and can give you all nine for your shelter. Please wait near your present spot; I'll rest briefly, eat, and approach you. No need to make the northern gathering trip for my sake."
+    },
+    {
+      "id": "u0131",
+      "tick": 128,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Confirm synchronized trial at round 134. I see that you joined, and my round-127 assessment confirms we are touching. I propose trial at round 134, with fresh assessments at round 133. Please explicitly confirm round 134 or suggest another round; I will check messages at round 130 before committing. I will stay at (33.5,28.5). One measured round may end contact if either of us cools; we must distinguish avoided loss from actual warming. Please report any need to stop."
+    },
+    {
+      "id": "u0132",
+      "tick": 128,
+      "person": "rook",
+      "kind": "speech",
+      "heard": ["tarn"],
+      "text": "Immediate food shortage. Urgent: my satiety is 7.7, health 54, temperature 0.86. I have no food; both cave berry plants are visibly empty. Do you have food to spare or a recently verified stocked source? I am inside the cave at (34.55,9.10)."
+    },
+    {
+      "id": "u0133",
+      "tick": 129,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "sol", "pell"],
+      "text": "Lin, I still have all nine branches for your shelter. My meal paused because there were two berry stacks; I'll eat them separately, then come to you. Please stop nearby so I can hand over the branches."
+    },
+    {
+      "id": "u0134",
+      "tick": 129,
+      "person": "sol",
+      "kind": "work",
+      "subject": "Weather lean-to (weather-lean-to) made by sol",
+      "change": "created",
+      "text": "The 10 exact inputs are reserved to this shelter and stay carried until paid rounds build them in; 11 paid rounds remain."
+    },
+    {
+      "id": "u0135",
+      "tick": 129,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Confirmed contact trial at round 134. Confirmed: fresh assessments at round 133 and trial at round 134. I will stay at (33.0,28.5), resting through rounds 130–132. My round-128 assessment confirmed touch and predicted reduced outward loss, not warming. I will submit only one trial round, provided I remain safe and contact remains available; then we can compare the measured outcomes. Please send an urgent message if you need to cancel."
+    },
+    {
+      "id": "u0136",
+      "tick": 130,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol", "pell"],
+      "text": "Thank you, Moss. I'm stopping here at (14.33,18.57) and resting so you can approach and hand over the branches. I have 5.3 bark. Sol has begun the orientation-0 shelter; my orientation-90 site has not been built."
+    },
+    {
+      "id": "u0137",
+      "tick": 130,
+      "person": "kai",
+      "kind": "speech",
+      "heard": [],
+      "text": "I ate one meadow root: it gave 14 satiety, with observed toxicity zero and health still 100. That is my actual trial, not just inspection. I have a spare root and berries if anyone wants to compare food findings."
+    },
+    {
+      "id": "u0138",
+      "tick": 131,
+      "person": "kai",
+      "kind": "invitation",
+      "heard": [],
+      "meeting": { "x": 13.12451742, "y": 12.01858844, "round": 145 },
+      "text": "Optional meal and food findings here. Bring yourself; no contribution required. I have roots and berries."
+    },
+    {
+      "id": "u0139",
+      "tick": 134,
+      "person": "rook",
+      "kind": "speech",
+      "heard": ["tarn"],
+      "text": "Immediate food shortage. I still have no food, satiety 2.3 and health 47.7. Both nearby berries are empty. Hand examination cannot uncover food, and darkness blocks inspection. Do you have any food or a newly verified reachable source? I will rest here to conserve energy."
+    },
+    {
+      "id": "u0140",
+      "tick": 135,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol", "pell"],
+      "text": "Thank you, Moss—I received all nine branches. I'll build at the birch's orientation-90 site, previously blocked only by missing materials. Sol's orientation-0 shelter remains separate. Mine is not protective until finished and tested."
+    },
+    {
+      "id": "u0141",
+      "tick": 135,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Measured contact result and next safety assessment. Our contact trial ended after one round: my temperature fell from 10.326 to 10.225; without contact it would have reached 10.214. Contact avoided 0.011 degrees of loss but did not warm me. Health remains 100. I will not restart contact. I plan to learn and assess controlled exertion next; it spends energy for heat, and needs clear space. We still need a sustainable source of warmth or dry insulation."
+    },
+    {
+      "id": "u0142",
+      "tick": 135,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Contact reduced loss, but we still need heat. Our trial ended automatically after one round. My body fell from 10.371 to 10.268; without contact it would have reached 10.257. Contact avoided 0.011 degrees of loss but did not warm me; health remains 100. I will not repeat it as rewarming. We need verified heat or dry insulation. I am seeking a practical heat-making method; do you already know one or have useful equipment?"
+    },
+    {
+      "id": "u0143",
+      "tick": 135,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["rook"],
+      "text": "No verified food; seeking a darkness-safe search. I have no food either; my satiety is 0.8. The eastern plums and root patch were empty when I last saw them, so I have no verified source. I will ask about a safe food search by touch in darkness; no food or successful method is established yet."
+    },
+    {
+      "id": "u0144",
+      "tick": 137,
+      "person": "moss",
+      "kind": "speech",
+      "heard": ["lin", "sol", "pell"],
+      "text": "I'm glad the nine branches reached you, Lin. I'll gather berries here and recover some energy. I can share berries if anyone needs food; I'd welcome resting together when your work allows."
+    },
+    {
+      "id": "u0145",
+      "tick": 138,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Cold safety: insulation needed; exertion not yet tried. My exertion assessment found insufficient clearance beside you; I have not exercised. Body is now 9.834, energy 39.4, health 100. Exertion supplies at most 0.1167 degrees per round, less than my latest ordinary cooling of 0.1394, so it is not yet a reliable rewarming method here. I see you mastered the warming-fire method, but its contract requires an existing burning source and rain above 0.6 douses it; current rain is 0.627. I am seeking a physically feasible way to obtain and use dry insulation from available plants, without assuming bark or branches work. Please report any verified source of warmth or insulation."
+    },
+    {
+      "id": "u0146",
+      "tick": 138,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Fire unavailable with current means; returning to shelter. I learned the small-fire method, but it requires an existing flame or hot bed, suitable materials and extinguishing cover. It cannot make ignition from nothing; rain above 0.6 also douses its fire, and current rain is 0.627. I have no verified ignition source. I am moving to (32.8,29.2) to leave you room for exertion, then checking the shelter method. My temperature is 9.87, health 100. Do you still have your branches, and have you found usable bark or shelter?"
+    },
+    {
+      "id": "u0147",
+      "tick": 140,
+      "person": "sol",
+      "kind": "work",
+      "subject": "Weather lean-to (weather-lean-to) made by sol",
+      "change": "status complete",
+      "text": "Load test passed: ridge and ribs held 65.4327 N on the ridge with 0 kg of test load, moving 8 mm. Weather protection is unverified until rain is measured."
+    },
+    {
+      "id": "u0148",
+      "tick": 140,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Branches available; insulation route unsupported. I still have eight whole branches plus a 0.6 sample, but no verified bark cover or usable shelter. The new material-preparation contract explicitly says vines, bark and wood have no represented fibre structure, so separating them cannot produce loose insulation. Current body 9.528, health 100, energy 39.4. I am seeking a bounded higher-output movement trial using real reserve energy, since the gentle method's maximum heat is below current cooling. No stronger method or successful warming is established yet."
+    },
+    {
+      "id": "u0149",
+      "tick": 141,
+      "person": "rook",
+      "kind": "speech",
+      "heard": ["tarn"],
+      "text": "Tarn, I am critically ill: health 8.81, no food, satiety zero. If you obtain food, I urgently need some. Basal-fuel support has no verified conversion rule here: it cannot prevent starvation. I have no established self-rescue."
+    },
+    {
+      "id": "u0150",
+      "tick": 143,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": [],
+      "text": "Anyone nearby: I am starving in the cave at (35.3,9), health 7.47, no food. I may not survive another round. If you have food, please give it immediately. The cave berries are empty; messages to Edda failed."
+    },
+    {
+      "id": "u0151",
+      "tick": 144,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Loose bark and measured warming. Body 9.05, health 100, energy 37.14. Loose bark was seen at (31.2,23.3), stock 11 at tick 89; I will check it from (31.2,24.2). Standing trees cannot be hand-stripped; stripping branches damages their suitability and yields little cover. Shelter needs 9 whole branches and 5.2 bark; I have 3 branches. Please retain yours. I observed your moderate stepping measurement showing slight actual warming; please share its exact ability name. A boar was previously seen north, so access needs caution."
+    },
+    {
+      "id": "u0152",
+      "tick": 144,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["rook"],
+      "text": "Rook, I died of starvation and returned here with no food, but renewed reserves. The known patches are empty. I'll explore southeast toward (46,8) for other sources; please tell me if you find food or shelter."
+    },
+    {
+      "id": "u0153",
+      "tick": 145,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Measured heat and shelter coordination. The moderate stepping trial spent 1.6 energy and raised body temperature from 9.189 to 9.205: only +0.016 net, versus 9.019 at rest. It provides marginal warming here, not a demonstrated sustainable solution. I still hold eight whole branches plus the 0.6 sample. My mastered shelter method needs nine whole branches and 5.2 bark; I will review its exact construction contract. Are you working on accessible bark? The remembered bark source is at (31.2,23.3), last seen tick 100; its current usability is unverified. I am replenishing reserves before further work."
+    },
+    {
+      "id": "u0154",
+      "tick": 145,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn"],
+      "text": "Help! Edda at the eastern plums, near (43,10). I am starving and dangerously cold, with no food. Please bring edible food immediately if you can safely reach me. I cannot sustain a search."
+    },
+    {
+      "id": "u0155",
+      "tick": 145,
+      "person": "rook",
+      "kind": "view",
+      "about": "tarn",
+      "text": "A fellow survivor coordinating a food search; I value sharing reliable findings rather than duplicating effort."
+    },
+    {
+      "id": "u0156",
+      "tick": 146,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn"],
+      "text": "Immediate starvation rescue. Tarn, emergency: I am at (43.18,10.04), health 27, satiety zero, losing about 10 health per round. Both plums and nearby roots are empty. Do you have food? Please bring it immediately if you can; I may have only three rounds. Tell me where to meet you if that is faster."
+    },
+    {
+      "id": "u0157",
+      "tick": 147,
+      "person": "kai",
+      "kind": "speech",
+      "heard": [],
+      "text": "I'm healthy but cooling: body 8.46, energy 40. Is anyone's shelter actually built and usable? Please share its location and tested condition. I still have berries; no contribution is required."
+    },
+    {
+      "id": "u0158",
+      "tick": 147,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Exact warming method and approaching cold boundary. The exact moderate-work ability is bounded-measured-exertion: stepping, energy 1.6, duration 1, mode trial. Its measured gain was only +0.016 net. The newer bounded-metabolic-rewarming contract adds monitoring but explicitly has no stronger workload or shivering implementation. My body is now 8.526, energy 40, health 100. My reserve-thermoregulation controller is present but inactive above 7; I am requesting assessment of earlier bounded reserve heat rather than assuming it prevents injury. Retaining all branches; you reported three, so together we have enough whole branches if transfer is feasible."
+    },
+    {
+      "id": "u0159",
+      "tick": 147,
+      "person": "tarn",
+      "kind": "speech",
+      "heard": ["edda", "rook"],
+      "text": "Edda, I'm sorry: I have no food at all. Nearby roots, plums and berries are empty. I'm searching east toward (46,8); I cannot promise a rescue. Rook, please help if you have any food."
+    },
+    {
+      "id": "u0160",
+      "tick": 148,
+      "person": "edda",
+      "kind": "speech",
+      "heard": ["tarn", "rook"],
+      "text": "Rook, do you have food? I'm at (43.48,9.30), health 7.7, starving and critically cold. I need immediate help if possible. Tarn has none; the nearby roots and plums are empty. I'll stay here rather than spend more strength."
+    },
+    {
+      "id": "u0161",
+      "tick": 149,
+      "person": "lin",
+      "kind": "work",
+      "subject": "Weather lean-to (weather-lean-to) made by lin",
+      "change": "created",
+      "text": "The 11 exact inputs are reserved to this shelter and stay carried until paid rounds build them in; 11 paid rounds remain."
+    },
+    {
+      "id": "u0162",
+      "tick": 150,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Cold protection remains inadequate. The new bounded-reserve-heat-control is mastered, but its contract permits only 0.5 energy and about 0.058 degrees of heat per round, below my recent ordinary cooling of 0.160. I am testing it once, not treating it as protection. Your higher-output stationary method also explicitly has no implemented stronger workload. We urgently need real insulation or shelter. I retain eight whole branches; bark at (31.2,23.3) is only remembered, not freshly verified. I am seeking a checked emergency insulation method using actual accessible materials."
+    },
+    {
+      "id": "u0163",
+      "tick": 150,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Imminent cold injury; coordinate actual shelter. Urgent: my body is 7.927, health 100, energy 34. Higher-output stationary exertion is explicitly unavailable; its new contract adds no heat. I will study bounded-measured-exertion and test 1.6-energy stepping now. Birch bark is freshly visible at (31.2,23.3), stock 11; approach (31.2,24.2), not the solid trunk. I still own three whole branches. Can you obtain bark and advance your shelter method? Your reserve trial only reduced cooling; it is not sufficient rewarming. Please send any actionable shelter or heat option promptly."
+    },
+    {
+      "id": "u0164",
+      "tick": 150,
+      "person": "rook",
+      "kind": "speech",
+      "heard": ["tarn"],
+      "text": "I have no food either, Edda and Tarn. I'll search northeast toward (46,2), apart from Tarn's eastern route, and share any verified food findings. The sources visible here are empty."
+    },
+    {
+      "id": "u0165",
+      "tick": 155,
+      "person": "ivo",
+      "kind": "speech",
+      "heard": ["wren"],
+      "text": "Measured warming and ignition limitation. My stepping trial actually warmed me: body 7.358 to 7.415, versus 7.228 at rest, for 1.6 energy. Energy now 30.39, health 100. I will alternate bounded stepping and recovery, monitoring the narrow safety margin. Important: the friction-ignition contract explicitly cannot confirm an ember or ignite tinder, and gives no body warmth; please do not rely on it for rescue. I retain three branches. Please send any actionable insulation or shelter progress promptly."
+    },
+    {
+      "id": "u0166",
+      "tick": 159,
+      "person": "wren",
+      "kind": "speech",
+      "heard": ["ivo"],
+      "text": "Fire unavailable; preserve thermal margin. Friction ignition study completed, but its exact contract says sustained ember oxidation and tinder ignition are NOT represented. Rain 0.8 also exceeds ignition limits and douses fires. Do not spend scarce reserves on it. I am using verified 1.6-energy stepping for a short margin; my latest body was 7.378, energy 39.3, health 100. I will request an actual higher-output stationary workload, not another assessment wrapper. Shelter still needs real materials and construction; none is built."
+    },
+    {
+      "id": "u0167",
+      "tick": 160,
+      "person": "lin",
+      "kind": "work",
+      "subject": "Weather lean-to (weather-lean-to) made by lin",
+      "change": "status complete",
+      "text": "Load test passed: ridge and ribs held 65.4327 N on the ridge with 0 kg of test load, moving 8 mm. Weather protection is unverified until rain is measured."
+    },
+    {
+      "id": "u0168",
+      "tick": 162,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol"],
+      "text": "I'm finishing my lean-to and need to recover here. Moss, if your berry offer still stands, I'd welcome a few familiar berries. My energy is low and I'm cooling; I haven't tested whether this shelter is enough."
+    },
+    {
+      "id": "u0169",
+      "tick": 174,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol"],
+      "text": "My shelter reduces rain, but I'm still cooling at body 6.44 and taking cold damage. Shivering was refused. I'm seeking plant insulation; could anyone share tested warmth advice or bring berries?"
+    },
+    {
+      "id": "u0170",
+      "tick": 177,
+      "person": "lin",
+      "kind": "speech",
+      "heard": ["moss", "sol"],
+      "text": "I'm under my finished lean-to at (12.2,22.14), still cooling: body 6.38. Moss or Sol, can you bring known-safe berries? Dry insulating material or an established fire could help, but I haven't verified either here."
+    },
+    {
+      "id": "u0171",
+      "tick": 178,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["lin", "moss"],
+      "text": "I too am cooling under cover, body 6.71. I've learned to place dry moss or grass as insulation, but have none yet. Moss, could you bring dry grass or moss? Known moss is at (11.2,25.3), dry grass at (14.2,16.3)."
+    },
+    {
+      "id": "u0172",
+      "tick": 180,
+      "person": "sol",
+      "kind": "speech",
+      "heard": ["lin", "moss"],
+      "text": "Moss, your position overlaps Lin's one-person floor; the latest measurement says this voids its protection. Please step clear. I'm going to gather moss at (11.2,25.3) for an insulation trial; dryness is untested."
+    }
+  ],
+  "mapping": {
+    "u0001": {
+      "tick": 1,
+      "actor": "moss",
+      "callId": "ordinary-6",
+      "eventId": "event-1-moss-4"
+    },
+    "u0002": {
+      "tick": 1,
+      "actor": "kai",
+      "callId": "ordinary-12",
+      "eventId": "event-1-kai-4"
+    },
+    "u0003": {
+      "tick": 1,
+      "actor": "tarn",
+      "callId": "ordinary-24",
+      "eventId": "event-1-tarn-4"
+    },
+    "u0004": {
+      "tick": 2,
+      "actor": "edda",
+      "callId": "ordinary-33",
+      "eventId": "event-2-edda-27"
+    },
+    "u0005": {
+      "tick": 2,
+      "actor": "edda",
+      "callId": "ordinary-33",
+      "eventId": null
+    },
+    "u0006": {
+      "tick": 4,
+      "actor": "moss",
+      "callId": "ordinary-39",
+      "eventId": "event-4-moss-52"
+    },
+    "u0007": {
+      "tick": 4,
+      "actor": "moss",
+      "callId": "ordinary-39",
+      "eventId": null
+    },
+    "u0008": {
+      "tick": 5,
+      "actor": "kai",
+      "callId": "ordinary-45",
+      "eventId": "event-5-kai-68"
+    },
+    "u0009": {
+      "tick": 5,
+      "actor": "kai",
+      "callId": "ordinary-45",
+      "eventId": null
+    },
+    "u0010": {
+      "tick": 6,
+      "actor": "sol",
+      "callId": "ordinary-51",
+      "eventId": null
+    },
+    "u0011": {
+      "tick": 12,
+      "actor": "tarn",
+      "callId": "ordinary-57",
+      "eventId": "event-12-tarn-184"
+    },
+    "u0012": {
+      "tick": 12,
+      "actor": "tarn",
+      "callId": "ordinary-57",
+      "eventId": null
+    },
+    "u0013": {
+      "tick": 13,
+      "actor": "edda",
+      "callId": "ordinary-61",
+      "eventId": "event-13-edda-201"
+    },
+    "u0014": {
+      "tick": 13,
+      "actor": "edda",
+      "callId": "ordinary-61",
+      "eventId": null
+    },
+    "u0015": {
+      "tick": 13,
+      "actor": "rook",
+      "callId": "ordinary-64",
+      "eventId": null
+    },
+    "u0016": {
+      "tick": 15,
+      "actor": "sol",
+      "callId": "ordinary-73",
+      "eventId": "event-15-sol-234"
+    },
+    "u0017": {
+      "tick": 16,
+      "actor": "moss",
+      "callId": "ordinary-76",
+      "eventId": "event-16-moss-246"
+    },
+    "u0018": {
+      "tick": 16,
+      "actor": "sol",
+      "callId": "ordinary-73",
+      "eventId": "event-16-sol-246"
+    },
+    "u0019": {
+      "tick": 22,
+      "actor": "tarn",
+      "callId": "ordinary-105",
+      "eventId": "event-22-tarn-342"
+    },
+    "u0020": {
+      "tick": 22,
+      "actor": "tarn",
+      "callId": "ordinary-105",
+      "eventId": null
+    },
+    "u0021": {
+      "tick": 23,
+      "actor": "edda",
+      "callId": "ordinary-115",
+      "eventId": null
+    },
+    "u0022": {
+      "tick": 25,
+      "actor": "kai",
+      "callId": "ordinary-121",
+      "eventId": "event-25-kai-399"
+    },
+    "u0023": {
+      "tick": 26,
+      "actor": "lin",
+      "callId": "ordinary-128",
+      "eventId": "event-26-lin-432"
+    },
+    "u0024": {
+      "tick": 26,
+      "actor": "moss",
+      "callId": "ordinary-131",
+      "eventId": "event-26-moss-432"
+    },
+    "u0025": {
+      "tick": 26,
+      "actor": "lin",
+      "callId": "ordinary-128",
+      "eventId": null
+    },
+    "u0026": {
+      "tick": 26,
+      "actor": "moss",
+      "callId": "ordinary-131",
+      "eventId": null
+    },
+    "u0027": {
+      "tick": 26,
+      "actor": "moss",
+      "callId": "ordinary-131",
+      "eventId": null
+    },
+    "u0028": {
+      "tick": 26,
+      "actor": "sol",
+      "callId": "ordinary-132",
+      "eventId": null
+    },
+    "u0029": {
+      "tick": 27,
+      "actor": "kai",
+      "callId": "ordinary-156",
+      "eventId": "event-27-kai-448"
+    },
+    "u0030": {
+      "tick": 30,
+      "actor": "sol",
+      "callId": "ordinary-132",
+      "eventId": "event-30-sol-492"
+    },
+    "u0031": {
+      "tick": 31,
+      "actor": "moss",
+      "callId": "ordinary-177",
+      "eventId": "event-31-moss-508"
+    },
+    "u0032": {
+      "tick": 31,
+      "actor": "kai",
+      "callId": "ordinary-180",
+      "eventId": "event-31-kai-509"
+    },
+    "u0033": {
+      "tick": 31,
+      "actor": "moss",
+      "callId": "ordinary-177",
+      "eventId": null
+    },
+    "u0034": {
+      "tick": 31,
+      "actor": "kai",
+      "callId": "ordinary-180",
+      "eventId": null
+    },
+    "u0035": {
+      "tick": 32,
+      "actor": "lin",
+      "callId": "ordinary-174",
+      "eventId": "event-32-lin-528"
+    },
+    "u0036": {
+      "tick": 35,
+      "actor": "tarn",
+      "callId": "ordinary-161",
+      "eventId": "event-35-tarn-565"
+    },
+    "u0037": {
+      "tick": 37,
+      "actor": "sol",
+      "callId": "ordinary-195",
+      "eventId": "event-37-sol-604"
+    },
+    "u0038": {
+      "tick": 37,
+      "actor": "edda",
+      "callId": "ordinary-197",
+      "eventId": "event-37-edda-604"
+    },
+    "u0039": {
+      "tick": 38,
+      "actor": "kai",
+      "callId": "ordinary-209",
+      "eventId": "event-38-kai-625"
+    },
+    "u0040": {
+      "tick": 39,
+      "actor": "sol",
+      "callId": "ordinary-211",
+      "eventId": "event-39-sol-644"
+    },
+    "u0041": {
+      "tick": 40,
+      "actor": "lin",
+      "callId": "ordinary-210",
+      "eventId": "event-40-lin-659"
+    },
+    "u0042": {
+      "tick": 40,
+      "actor": "tarn",
+      "callId": "ordinary-203",
+      "eventId": "event-40-tarn-659"
+    },
+    "u0043": {
+      "tick": 41,
+      "actor": "moss",
+      "callId": "ordinary-217",
+      "eventId": null
+    },
+    "u0044": {
+      "tick": 41,
+      "actor": "kai",
+      "callId": "ordinary-220",
+      "eventId": null
+    },
+    "u0045": {
+      "tick": 41,
+      "actor": "edda",
+      "callId": "ordinary-222",
+      "eventId": null
+    },
+    "u0046": {
+      "tick": 41,
+      "actor": "rook",
+      "callId": "ordinary-225",
+      "eventId": null
+    },
+    "u0047": {
+      "tick": 42,
+      "actor": "tarn",
+      "callId": "ordinary-231",
+      "eventId": "event-42-tarn-704"
+    },
+    "u0048": {
+      "tick": 42,
+      "actor": "edda",
+      "callId": "ordinary-222",
+      "eventId": "event-42-edda-704"
+    },
+    "u0049": {
+      "tick": 42,
+      "actor": "tarn",
+      "callId": "ordinary-231",
+      "eventId": null
+    },
+    "u0050": {
+      "tick": 46,
+      "actor": "sol",
+      "callId": "ordinary-240",
+      "eventId": "event-46-sol-763"
+    },
+    "u0051": {
+      "tick": 46,
+      "actor": "edda",
+      "callId": "ordinary-249",
+      "eventId": "event-46-edda-763"
+    },
+    "u0052": {
+      "tick": 47,
+      "actor": "lin",
+      "callId": "ordinary-255",
+      "eventId": "event-47-lin-782"
+    },
+    "u0053": {
+      "tick": 47,
+      "actor": "tarn",
+      "callId": "ordinary-259",
+      "eventId": "event-47-tarn-782"
+    },
+    "u0054": {
+      "tick": 47,
+      "actor": "lin",
+      "callId": "ordinary-255",
+      "eventId": null
+    },
+    "u0055": {
+      "tick": 50,
+      "actor": "kai",
+      "callId": "ordinary-285",
+      "eventId": "event-50-kai-843"
+    },
+    "u0056": {
+      "tick": 51,
+      "actor": "moss",
+      "callId": "ordinary-287",
+      "eventId": "event-51-moss-861"
+    },
+    "u0057": {
+      "tick": 51,
+      "actor": "sol",
+      "callId": "ordinary-290",
+      "eventId": "event-51-sol-861"
+    },
+    "u0058": {
+      "tick": 51,
+      "actor": "tarn",
+      "callId": "ordinary-279",
+      "eventId": "event-51-tarn-861"
+    },
+    "u0059": {
+      "tick": 52,
+      "actor": "rook",
+      "callId": "ordinary-300",
+      "eventId": "event-52-rook-882"
+    },
+    "u0060": {
+      "tick": 52,
+      "actor": "lin",
+      "callId": "ordinary-293",
+      "eventId": null
+    },
+    "u0061": {
+      "tick": 52,
+      "actor": "rook",
+      "callId": "ordinary-300",
+      "eventId": null
+    },
+    "u0062": {
+      "tick": 53,
+      "actor": "tarn",
+      "callId": "ordinary-305",
+      "eventId": "event-53-tarn-899"
+    },
+    "u0063": {
+      "tick": 53,
+      "actor": "tarn",
+      "callId": "ordinary-305",
+      "eventId": null
+    },
+    "u0064": {
+      "tick": 58,
+      "actor": "moss",
+      "callId": "ordinary-322",
+      "eventId": "event-58-moss-981"
+    },
+    "u0065": {
+      "tick": 59,
+      "actor": "lin",
+      "callId": "ordinary-331",
+      "eventId": "event-59-lin-1000"
+    },
+    "u0066": {
+      "tick": 62,
+      "actor": "rook",
+      "callId": "ordinary-344",
+      "eventId": "event-62-rook-1063"
+    },
+    "u0067": {
+      "tick": 63,
+      "actor": "moss",
+      "callId": "ordinary-338",
+      "eventId": "event-63-moss-1079"
+    },
+    "u0068": {
+      "tick": 63,
+      "actor": "tarn",
+      "callId": "ordinary-348",
+      "eventId": "event-63-tarn-1079"
+    },
+    "u0069": {
+      "tick": 63,
+      "actor": "tarn",
+      "callId": "ordinary-348",
+      "eventId": null
+    },
+    "u0070": {
+      "tick": 64,
+      "actor": "sol",
+      "callId": "ordinary-349",
+      "eventId": "event-64-sol-1104"
+    },
+    "u0071": {
+      "tick": 64,
+      "actor": "ivo",
+      "callId": "ordinary-352",
+      "eventId": "event-64-ivo-1104"
+    },
+    "u0072": {
+      "tick": 65,
+      "actor": "moss",
+      "callId": "ordinary-358",
+      "eventId": "event-65-moss-1125"
+    },
+    "u0073": {
+      "tick": 65,
+      "actor": "wren",
+      "callId": "ordinary-360",
+      "eventId": "event-65-wren-1125"
+    },
+    "u0074": {
+      "tick": 66,
+      "actor": "tarn",
+      "callId": "ordinary-371",
+      "eventId": "event-66-tarn-1145"
+    },
+    "u0075": {
+      "tick": 66,
+      "actor": "rook",
+      "callId": "ordinary-374",
+      "eventId": "event-66-rook-1145"
+    },
+    "u0076": {
+      "tick": 67,
+      "actor": "kai",
+      "callId": "ordinary-366",
+      "eventId": "event-67-kai-1170"
+    },
+    "u0077": {
+      "tick": 67,
+      "actor": "ivo",
+      "callId": "ordinary-377",
+      "eventId": "event-67-ivo-1170"
+    },
+    "u0078": {
+      "tick": 68,
+      "actor": "lin",
+      "callId": "ordinary-386",
+      "eventId": "event-68-lin-1188"
+    },
+    "u0079": {
+      "tick": 68,
+      "actor": "tarn",
+      "callId": "ordinary-393",
+      "eventId": "event-68-tarn-1188"
+    },
+    "u0080": {
+      "tick": 68,
+      "actor": "edda",
+      "callId": "ordinary-383",
+      "eventId": "event-68-edda-1188"
+    },
+    "u0081": {
+      "tick": 68,
+      "actor": "moss",
+      "callId": "ordinary-389",
+      "eventId": null
+    },
+    "u0082": {
+      "tick": 71,
+      "actor": "moss",
+      "callId": "ordinary-389",
+      "eventId": "event-71-moss-1253"
+    },
+    "u0083": {
+      "tick": 72,
+      "actor": "edda",
+      "callId": "ordinary-406",
+      "eventId": "event-72-edda-1275"
+    },
+    "u0084": {
+      "tick": 73,
+      "actor": "tarn",
+      "callId": "ordinary-409",
+      "eventId": "event-73-tarn-1297"
+    },
+    "u0085": {
+      "tick": 75,
+      "actor": "lin",
+      "callId": "ordinary-400",
+      "eventId": "event-75-lin-1335"
+    },
+    "u0086": {
+      "tick": 75,
+      "actor": "kai",
+      "callId": "ordinary-420",
+      "eventId": "event-75-kai-1335"
+    },
+    "u0087": {
+      "tick": 76,
+      "actor": "lin",
+      "callId": "ordinary-422",
+      "eventId": "event-76-lin-1357"
+    },
+    "u0088": {
+      "tick": 80,
+      "actor": "moss",
+      "callId": "ordinary-426",
+      "eventId": "event-80-moss-1436"
+    },
+    "u0089": {
+      "tick": 81,
+      "actor": "kai",
+      "callId": "ordinary-441",
+      "eventId": "event-81-kai-1463"
+    },
+    "u0090": {
+      "tick": 84,
+      "actor": "ivo",
+      "callId": "ordinary-465",
+      "eventId": "event-84-ivo-1532"
+    },
+    "u0091": {
+      "tick": 85,
+      "actor": "rook",
+      "callId": "ordinary-480",
+      "eventId": "event-85-rook-1559"
+    },
+    "u0092": {
+      "tick": 86,
+      "actor": "wren",
+      "callId": "ordinary-462",
+      "eventId": "event-86-wren-1581"
+    },
+    "u0093": {
+      "tick": 86,
+      "actor": "tarn",
+      "callId": "ordinary-487",
+      "eventId": "event-86-tarn-1581"
+    },
+    "u0094": {
+      "tick": 87,
+      "actor": "moss",
+      "callId": "ordinary-453",
+      "eventId": "event-87-moss-1602"
+    },
+    "u0095": {
+      "tick": 87,
+      "actor": "ivo",
+      "callId": "ordinary-490",
+      "eventId": "event-87-ivo-1602"
+    },
+    "u0096": {
+      "tick": 87,
+      "actor": "edda",
+      "callId": "ordinary-496",
+      "eventId": "event-87-edda-1602"
+    },
+    "u0097": {
+      "tick": 88,
+      "actor": "lin",
+      "callId": "ordinary-498",
+      "eventId": "event-88-lin-1622"
+    },
+    "u0098": {
+      "tick": 88,
+      "actor": "tarn",
+      "callId": "ordinary-502",
+      "eventId": "event-88-tarn-1622"
+    },
+    "u0099": {
+      "tick": 89,
+      "actor": "kai",
+      "callId": "ordinary-508",
+      "eventId": "event-89-kai-1646"
+    },
+    "u0100": {
+      "tick": 90,
+      "actor": "moss",
+      "callId": "ordinary-512",
+      "eventId": "event-90-moss-1666"
+    },
+    "u0101": {
+      "tick": 90,
+      "actor": "tarn",
+      "callId": "ordinary-519",
+      "eventId": "event-90-tarn-1666"
+    },
+    "u0102": {
+      "tick": 91,
+      "actor": "edda",
+      "callId": "ordinary-527",
+      "eventId": "event-91-edda-1693"
+    },
+    "u0103": {
+      "tick": 92,
+      "actor": "moss",
+      "callId": "ordinary-533",
+      "eventId": "event-92-moss-1713"
+    },
+    "u0104": {
+      "tick": 92,
+      "actor": "tarn",
+      "callId": "ordinary-537",
+      "eventId": "event-92-tarn-1713"
+    },
+    "u0105": {
+      "tick": 93,
+      "actor": "kai",
+      "callId": "ordinary-541",
+      "eventId": "event-93-kai-1734"
+    },
+    "u0106": {
+      "tick": 93,
+      "actor": "edda",
+      "callId": "ordinary-543",
+      "eventId": "event-93-edda-1734"
+    },
+    "u0107": {
+      "tick": 94,
+      "actor": "tarn",
+      "callId": "ordinary-553",
+      "eventId": "event-94-tarn-1760"
+    },
+    "u0108": {
+      "tick": 102,
+      "actor": "ivo",
+      "callId": "ordinary-571",
+      "eventId": "event-102-ivo-1950"
+    },
+    "u0109": {
+      "tick": 103,
+      "actor": "tarn",
+      "callId": "ordinary-586",
+      "eventId": "event-103-tarn-1972"
+    },
+    "u0110": {
+      "tick": 106,
+      "actor": "lin",
+      "callId": "ordinary-549",
+      "eventId": "event-106-lin-2049"
+    },
+    "u0111": {
+      "tick": 106,
+      "actor": "moss",
+      "callId": "ordinary-596",
+      "eventId": "event-106-moss-2049"
+    },
+    "u0112": {
+      "tick": 107,
+      "actor": "sol",
+      "callId": "ordinary-613",
+      "eventId": "event-107-sol-2079"
+    },
+    "u0113": {
+      "tick": 109,
+      "actor": "wren",
+      "callId": "ordinary-578",
+      "eventId": "event-109-wren-2125"
+    },
+    "u0114": {
+      "tick": 110,
+      "actor": "lin",
+      "callId": "ordinary-631",
+      "eventId": "event-110-lin-2153"
+    },
+    "u0115": {
+      "tick": 111,
+      "actor": "ivo",
+      "callId": "ordinary-646",
+      "eventId": "event-111-ivo-2178"
+    },
+    "u0116": {
+      "tick": 112,
+      "actor": "moss",
+      "callId": "ordinary-650",
+      "eventId": "event-112-moss-2205"
+    },
+    "u0117": {
+      "tick": 114,
+      "actor": "moss",
+      "callId": "ordinary-666",
+      "eventId": "event-114-moss-2261"
+    },
+    "u0118": {
+      "tick": 114,
+      "actor": "sol",
+      "callId": "ordinary-669",
+      "eventId": "event-114-sol-2261"
+    },
+    "u0119": {
+      "tick": 114,
+      "actor": "kai",
+      "callId": "ordinary-672",
+      "eventId": "event-114-kai-2261"
+    },
+    "u0120": {
+      "tick": 115,
+      "actor": "lin",
+      "callId": "ordinary-681",
+      "eventId": "event-115-lin-2293"
+    },
+    "u0121": {
+      "tick": 117,
+      "actor": "wren",
+      "callId": "ordinary-643",
+      "eventId": "event-117-wren-2346"
+    },
+    "u0122": {
+      "tick": 118,
+      "actor": "ivo",
+      "callId": "ordinary-698",
+      "eventId": "event-118-ivo-2368"
+    },
+    "u0123": {
+      "tick": 119,
+      "actor": "wren",
+      "callId": "ordinary-704",
+      "eventId": "event-119-wren-2389"
+    },
+    "u0124": {
+      "tick": 121,
+      "actor": "lin",
+      "callId": "ordinary-705",
+      "eventId": "event-121-lin-2448"
+    },
+    "u0125": {
+      "tick": 121,
+      "actor": "ivo",
+      "callId": "ordinary-707",
+      "eventId": "event-121-ivo-2448"
+    },
+    "u0126": {
+      "tick": 121,
+      "actor": "ivo",
+      "callId": "ordinary-707",
+      "eventId": null
+    },
+    "u0127": {
+      "tick": 123,
+      "actor": "wren",
+      "callId": "ordinary-712",
+      "eventId": "event-123-wren-2503"
+    },
+    "u0128": {
+      "tick": 123,
+      "actor": "ivo",
+      "callId": "ordinary-717",
+      "eventId": "event-123-ivo-2503"
+    },
+    "u0129": {
+      "tick": 125,
+      "actor": "lin",
+      "callId": "ordinary-726",
+      "eventId": "event-125-lin-2548"
+    },
+    "u0130": {
+      "tick": 126,
+      "actor": "moss",
+      "callId": "ordinary-728",
+      "eventId": "event-126-moss-2574"
+    },
+    "u0131": {
+      "tick": 128,
+      "actor": "wren",
+      "callId": "ordinary-743",
+      "eventId": "event-128-wren-2630"
+    },
+    "u0132": {
+      "tick": 128,
+      "actor": "rook",
+      "callId": "ordinary-750",
+      "eventId": "event-128-rook-2630"
+    },
+    "u0133": {
+      "tick": 129,
+      "actor": "moss",
+      "callId": "ordinary-753",
+      "eventId": "event-129-moss-2652"
+    },
+    "u0134": {
+      "tick": 129,
+      "actor": "sol",
+      "callId": "ordinary-737",
+      "eventId": "event-129-sol-2666"
+    },
+    "u0135": {
+      "tick": 129,
+      "actor": "ivo",
+      "callId": "ordinary-757",
+      "eventId": "event-129-ivo-2652"
+    },
+    "u0136": {
+      "tick": 130,
+      "actor": "lin",
+      "callId": "ordinary-763",
+      "eventId": "event-130-lin-2693"
+    },
+    "u0137": {
+      "tick": 130,
+      "actor": "kai",
+      "callId": "ordinary-767",
+      "eventId": "event-130-kai-2693"
+    },
+    "u0138": {
+      "tick": 131,
+      "actor": "kai",
+      "callId": "ordinary-767",
+      "eventId": "event-131-kai-2722"
+    },
+    "u0139": {
+      "tick": 134,
+      "actor": "rook",
+      "callId": "ordinary-801",
+      "eventId": "event-134-rook-2789"
+    },
+    "u0140": {
+      "tick": 135,
+      "actor": "lin",
+      "callId": "ordinary-804",
+      "eventId": "event-135-lin-2819"
+    },
+    "u0141": {
+      "tick": 135,
+      "actor": "wren",
+      "callId": "ordinary-807",
+      "eventId": "event-135-wren-2819"
+    },
+    "u0142": {
+      "tick": 135,
+      "actor": "ivo",
+      "callId": "ordinary-810",
+      "eventId": "event-135-ivo-2819"
+    },
+    "u0143": {
+      "tick": 135,
+      "actor": "tarn",
+      "callId": "ordinary-815",
+      "eventId": "event-135-tarn-2819"
+    },
+    "u0144": {
+      "tick": 137,
+      "actor": "moss",
+      "callId": "ordinary-817",
+      "eventId": "event-137-moss-2877"
+    },
+    "u0145": {
+      "tick": 138,
+      "actor": "wren",
+      "callId": "ordinary-843",
+      "eventId": "event-138-wren-2905"
+    },
+    "u0146": {
+      "tick": 138,
+      "actor": "ivo",
+      "callId": "ordinary-846",
+      "eventId": "event-138-ivo-2905"
+    },
+    "u0147": {
+      "tick": 140,
+      "actor": "sol",
+      "callId": "ordinary-818",
+      "eventId": "event-140-sol-2955"
+    },
+    "u0148": {
+      "tick": 140,
+      "actor": "wren",
+      "callId": "ordinary-875",
+      "eventId": "event-140-wren-2954"
+    },
+    "u0149": {
+      "tick": 141,
+      "actor": "rook",
+      "callId": "ordinary-895",
+      "eventId": "event-141-rook-2998"
+    },
+    "u0150": {
+      "tick": 143,
+      "actor": "tarn",
+      "callId": "ordinary-921",
+      "eventId": "event-143-tarn-3048"
+    },
+    "u0151": {
+      "tick": 144,
+      "actor": "ivo",
+      "callId": "ordinary-918",
+      "eventId": "event-144-ivo-3077"
+    },
+    "u0152": {
+      "tick": 144,
+      "actor": "tarn",
+      "callId": "ordinary-936",
+      "eventId": "event-144-tarn-3077"
+    },
+    "u0153": {
+      "tick": 145,
+      "actor": "wren",
+      "callId": "ordinary-915",
+      "eventId": "event-145-wren-3094"
+    },
+    "u0154": {
+      "tick": 145,
+      "actor": "edda",
+      "callId": "ordinary-948",
+      "eventId": "event-145-edda-3094"
+    },
+    "u0155": {
+      "tick": 145,
+      "actor": "rook",
+      "callId": "ordinary-952",
+      "eventId": null
+    },
+    "u0156": {
+      "tick": 146,
+      "actor": "edda",
+      "callId": "ordinary-958",
+      "eventId": "event-146-edda-3117"
+    },
+    "u0157": {
+      "tick": 147,
+      "actor": "kai",
+      "callId": "ordinary-967",
+      "eventId": "event-147-kai-3134"
+    },
+    "u0158": {
+      "tick": 147,
+      "actor": "wren",
+      "callId": "ordinary-970",
+      "eventId": "event-147-wren-3134"
+    },
+    "u0159": {
+      "tick": 147,
+      "actor": "tarn",
+      "callId": "ordinary-973",
+      "eventId": "event-147-tarn-3134"
+    },
+    "u0160": {
+      "tick": 148,
+      "actor": "edda",
+      "callId": "ordinary-985",
+      "eventId": "event-148-edda-3156"
+    },
+    "u0161": {
+      "tick": 149,
+      "actor": "lin",
+      "callId": "ordinary-993",
+      "eventId": "event-149-lin-3192"
+    },
+    "u0162": {
+      "tick": 150,
+      "actor": "wren",
+      "callId": "ordinary-996",
+      "eventId": "event-150-wren-3209"
+    },
+    "u0163": {
+      "tick": 150,
+      "actor": "ivo",
+      "callId": "ordinary-1006",
+      "eventId": "event-150-ivo-3209"
+    },
+    "u0164": {
+      "tick": 150,
+      "actor": "rook",
+      "callId": "ordinary-988",
+      "eventId": "event-150-rook-3209"
+    },
+    "u0165": {
+      "tick": 155,
+      "actor": "ivo",
+      "callId": "ordinary-1051",
+      "eventId": "event-155-ivo-3295"
+    },
+    "u0166": {
+      "tick": 159,
+      "actor": "wren",
+      "callId": "ordinary-1048",
+      "eventId": "event-159-wren-3393"
+    },
+    "u0167": {
+      "tick": 160,
+      "actor": "lin",
+      "callId": "ordinary-1070",
+      "eventId": "event-160-lin-3417"
+    },
+    "u0168": {
+      "tick": 162,
+      "actor": "lin",
+      "callId": "ordinary-1070",
+      "eventId": "event-162-lin-3490"
+    },
+    "u0169": {
+      "tick": 174,
+      "actor": "lin",
+      "callId": "ordinary-1211",
+      "eventId": "event-174-lin-3963"
+    },
+    "u0170": {
+      "tick": 177,
+      "actor": "lin",
+      "callId": "ordinary-1224",
+      "eventId": "event-177-lin-4096"
+    },
+    "u0171": {
+      "tick": 178,
+      "actor": "sol",
+      "callId": "ordinary-1235",
+      "eventId": "event-178-sol-4147"
+    },
+    "u0172": {
+      "tick": 180,
+      "actor": "sol",
+      "callId": "ordinary-1247",
+      "eventId": "event-180-sol-4241"
+    }
+  }
+}
