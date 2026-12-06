@@ -505,7 +505,7 @@
     {
       "id": "juno-alone",
       "title": "Juno alone",
-      "summary": "Juno starts alone beside a cave in the west and, through round 180, says nothing to anyone. Juno learns food portions from the world's registry and makes one raw portion, then asks how to test an unfamiliar root without eating it. The World Agent points to the existing probe, and a press trial confirms a physical property, not whether the root is food. Juno looks at a red fungus and a mushroom without eating them and learns reserve thermoregulation. From round 160 the cold harms Juno a little every round. At round 164 Juno gathers apples, learns their properties by eating one and, at round 173, eats five.",
+      "summary": "Juno starts alone in the west and says nothing to anyone through round 180. Juno makes one raw food portion and asks how to test a root without eating it; the World Agent points to the existing probe, and a press trial shows a physical property, not whether the root is food. Juno looks at two fungi without eating them. From round 160 the cold harms Juno a little every round. At round 164 Juno gathers apples and, at round 173, eats five.",
       "panes": [
         {
           "run": "ex27",
