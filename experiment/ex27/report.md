@@ -4,23 +4,24 @@
 
 As the culture v2 run, with ten people who start in four places that differ in food and local cold, a cold season from about round 90, two people who arrive during the run, and decisions renewed when words reach a person, a person comes back into sight or satiety falls low; no particular outcome, activity or invention is required. Frozen ordinary/world/development attempt ceilings: 1260/115/60. Shared ordinary/world token ceiling: 12600000.
 
-Observed 160 of 160 target rounds. State: window-complete. Observation window reached 160; the world is resumable, not terminal. This is one exploratory combined experiment; no individual mechanism has a causal estimate. No model-weight training occurred.
+Observed 180 of 240 target rounds. State: paused. The hard model budget of the showcase run is spent; the run is frozen at round 180. This is one exploratory combined experiment; no individual mechanism has a causal estimate. No model-weight training occurred.
 
 ## Measured outcome
 
 | Actor | Alive | Health | Satiety | Mean happiness | Final happiness | Newly mastered | Learned-interface successful rounds |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| lin | true | 99.88007222 | 56 | 8.86 | 5.76 | 5 | 22 |
-| moss | true | 100 | 72 | 8.80 | 7.69 | 5 | 9 |
-| sol | true | 100 | 47.5 | 8.50 | 6.44 | 3 | 26 |
-| kai | true | 99.99731235 | 84 | 8.86 | 8.60 | 5 | 9 |
-| wren | true | 100 | 47 | 8.93 | 6.88 | 11 | 16 |
-| ivo | true | 100 | 53.6 | 8.79 | 6.65 | 9 | 22 |
-| juno | true | 99.99647399 | 24 | 8.36 | 5.24 | 2 | 2 |
-| tarn | true | 100 | 64.7 | 6.92 | 7.02 | 6 | 2 |
-| edda | true | 100 | 69.2 | 6.73 | 8.18 | 7 | 4 |
-| rook | true | 99.89199474 | 62.9 | 6.23 | 6.91 | 10 | 2 |
-| pell | true | 100 | 72.5 | 8.99 | 7.54 | 4 | 3 |
+| lin | true | 97.9020078 | 38 | 8.59 | 6.64 | 7 | 26 |
+| moss | true | 98.89208482 | 70 | 8.66 | 6.79 | 6 | 12 |
+| sol | true | 99.40143968 | 57.5 | 8.34 | 7.03 | 6 | 30 |
+| kai | true | 98.51243668 | 66 | 8.70 | 6.59 | 6 | 13 |
+| wren | true | 99.99305244 | 29 | 8.65 | 6.07 | 12 | 31 |
+| ivo | true | 99.70678589 | 49.6 | 8.52 | 6.42 | 11 | 33 |
+| juno | true | 97.72713858 | 76 | 8.08 | 7.36 | 2 | 2 |
+| tarn | true | 95.9020466 | 46.7 | 6.87 | 6.47 | 6 | 2 |
+| edda | true | 95.9253918 | 75.2 | 6.82 | 7.58 | 7 | 4 |
+| rook | true | 82.1856755 | 44.9 | 6.20 | 5.48 | 11 | 3 |
+| pell | true | 99.38778612 | 68.5 | 8.37 | 7.17 | 5 | 4 |
+| nia | true | 100 | 80 | 9.50 | 9.50 | 0 | 0 |
 
 Requests, reviews, implementation, individual study, successful execution and lasting satisfaction are separate records in calls, source-history, replay events and results.json. Event counts are not unique skills or demonstrated lasting benefits. This fresh policy inherits no generated interfaces. The explicit authored allowlist, current-run package provenance, personal projects, verified knowledge, trials and persistent processes are retained separately in results.openDevelopment. Actor-written progress is a claim, not a physical outcome. Initial survival interfaces and established perennial food are authored baseline, not autonomous discoveries.
 
@@ -28,42 +29,44 @@ Requests, reviews, implementation, individual study, successful execution and la
 
 | Interface | Attempted | Successful rounds | Failed rounds |
 | --- | --- | --- | --- |
-| navigate | 622 | 596 | 26 |
-| tell | 102 | 102 | 0 |
-| consult | 15 | 13 | 2 |
-| gather | 78 | 76 | 2 |
-| rest | 473 | 473 | 0 |
-| eat | 78 | 78 | 0 |
+| navigate | 681 | 653 | 28 |
+| tell | 107 | 107 | 0 |
+| consult | 22 | 20 | 2 |
+| gather | 83 | 81 | 2 |
+| rest | 543 | 543 | 0 |
+| eat | 87 | 87 | 0 |
 | probe | 29 | 25 | 4 |
-| request | 41 | 41 | 0 |
-| learn | 32 | 32 | 0 |
+| request | 46 | 46 | 0 |
+| learn | 39 | 39 | 0 |
 | name | 1 | 1 | 0 |
 | prepare-food-portions | 14 | 14 | 0 |
 | invite | 2 | 2 | 0 |
-| give | 3 | 2 | 1 |
-| wait | 24 | 24 | 0 |
-| controlled-exertion | 15 | 15 | 0 |
-| assemble-weather-shelter | 45 | 43 | 2 |
+| give | 4 | 3 | 1 |
+| wait | 32 | 32 | 0 |
+| controlled-exertion | 19 | 19 | 0 |
+| assemble-weather-shelter | 48 | 45 | 3 |
 | message | 36 | 33 | 3 |
 | separate-accessible-bark | 5 | 5 | 0 |
 | assess-friction-ignition | 1 | 1 | 0 |
 | passive-thermal-contact | 10 | 10 | 0 |
-| scan-local-surroundings | 3 | 3 | 0 |
+| scan-local-surroundings | 4 | 4 | 0 |
 | assess-food-acquisition | 2 | 2 | 0 |
 | assess-fasting-metabolism | 1 | 1 | 0 |
-| bounded-measured-exertion | 15 | 15 | 0 |
+| bounded-measured-exertion | 37 | 37 | 0 |
 | bounded-reserve-heat-control | 1 | 1 | 0 |
-| capacity-checked-stationary-exertion | 5 | 5 | 0 |
-| bounded-local-thermal-protection | 1 | 1 | 0 |
+| capacity-checked-stationary-exertion | 7 | 7 | 0 |
+| bounded-local-thermal-protection | 3 | 3 | 0 |
 | place-thermal-insulation | 1 | 1 | 0 |
+| stationary-cold-thermogenesis | 7 | 7 | 0 |
+| capacity-bounded-sustained-work | 3 | 3 | 0 |
 
 ## Cost and limitations
 
-ordinary: 989 attempted calls, 54 failed/rejected; 7826516 recorded input tokens and 361115 recorded output tokens; 0 attempts with unknown token usage; 12480.5 elapsed seconds.
+ordinary: 1141 attempted calls, 62 failed/rejected; 9420576 recorded input tokens and 410720 recorded output tokens; 0 attempts with unknown token usage; 14706.9 elapsed seconds.
 
-world: 103 attempted calls, 0 failed/rejected; 689591 recorded input tokens and 72426 recorded output tokens; 0 attempts with unknown token usage; 2496.7 elapsed seconds.
+world: 115 attempted calls, 0 failed/rejected; 787651 recorded input tokens and 80700 recorded output tokens; 0 attempts with unknown token usage; 2786.0 elapsed seconds.
 
-27 pre-counted conversation development handoffs, 1 failed validation attempts. 27 of them use the development budget; accepted handoffs that installed no package and changed no runtime source do not. Current-conversation development handoffs are counted before work. Internal coding/reasoning calls, tokens and preparation/review costs are not directly metered; these unknown costs are not zero.
+30 pre-counted conversation development handoffs, 1 failed validation attempts. 30 of them use the development budget; accepted handoffs that installed no package and changed no runtime source do not. Current-conversation development handoffs are counted before work. Internal coding/reasoning calls, tokens and preparation/review costs are not directly metered; these unknown costs are not zero.
 
 ## Evidence and reproduction
 
@@ -96,6 +99,8 @@ Edda: 1 deaths, 2 remaining lives.
 Rook: 1 deaths, 2 remaining lives.
 
 Pell: 0 deaths, 3 remaining lives.
+
+Nia: 0 deaths, 3 remaining lives.
 
 ## Interpretation
 
