@@ -52,6 +52,8 @@ import {
 import { coldResponseAfterPhysiology } from './long-ex27-cold-response-physics.js';
 import { thermoregulationAfterPhysiology } from './long-ex27-thermoregulation-physics.js';
 import { reserveHeatAfterPhysiology } from './long-ex27-reserve-heat-control-physics.js';
+import { shiverAfterPhysiology } from './long-ex27-cold-thermogenesis-physics.js';
+import { sustainedAfterPhysiology } from './long-ex27-sustained-exertion-physics.js';
 import { localProtectionAfterPhysiology } from './long-ex27-local-protection-physics.js';
 import {
   v7Distance,
@@ -578,6 +580,11 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // person has a manual round of it pending this round. Then, after the step above and sharing its
   // per-round ledger, it rechecks and commits that round's reserve debit and heat once, or nothing.
   reserveHeatAfterPhysiology(world, actor, before);
+  // ex27 stationary-cold-thermogenesis@1: does nothing unless that revision is installed and the
+  // person has a supported round of it pending this round. Then, after the automatic step and any
+  // manual reserve-heat round above (whose shared ledger it reads and counts), it rechecks and
+  // commits that round's additional debit and heat once, or ends the run with nothing spent.
+  shiverAfterPhysiology(world, actor, before);
   // ex27 bounded-measured-exertion@1: measures a trial round with this round's final body and ends
   // it; nothing unless that revision is installed and its heat hook acted above this round.
   boundedExertionAfterPhysiology(world, actor);
@@ -594,6 +601,10 @@ export function forestPhysiology(world: V7World, actor: V7Actor): void {
   // this round's final body; changes no vital, and does nothing unless that revision is installed
   // and the person has a record of it.
   capacityAfterPhysiology(world, actor);
+  // ex27 capacity-bounded-sustained-work@1: labels this round's events of a round of it settled
+  // just above with its mode and rule; changes no vital and adds no heat, and does nothing unless
+  // that revision is installed and the person committed a round of it this round.
+  sustainedAfterPhysiology(world, actor);
   // ex27 bounded-local-thermal-protection@1: settles a measurement this person asked this round
   // from the handlers' own same-round records and this round's final body; changes no vital, and
   // does nothing unless that revision is installed and the person asked one this round.

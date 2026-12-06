@@ -1,0 +1,19 @@
+{
+  "id": "ex27",
+  "status": "passed",
+  "replayHash": "c7c8d8b8c1412ae441ee510149a89112bff3c957c422e2fdb4c3f3448df0467f",
+  "frameTicks": [
+    0,
+    80,
+    160
+  ],
+  "assertions": [
+    "segment-integrity-and-deterministic-reconstruction",
+    "initial-midpoint-final-state",
+    "private-observation-and-global-view",
+    "camera-and-playback-do-not-change-state",
+    "continuous-geometry-and-object-inspection",
+    "runtime-and-layout-health"
+  ],
+  "errors": []
+}
