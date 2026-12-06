@@ -652,7 +652,7 @@ Experiment D ran two separated groups as ex26 until a rejection stop at round 16
 
 ## 14. Showcase run: newly exposed problems
 
-The showcase run ex27 ([PR-63 plan](../exec-plans/active/pr-63-showcase-run.md)) is in progress. 14a was fixed during the run.
+The showcase run ex27 ([PR-63 plan](../exec-plans/completed/pr-63-showcase-run.md)) ran from 2026-12-03 until it froze at round 180 on 2026-12-05. 14a was fixed during the run.
 
 ### 14a. The CI quality job outgrew its 45-minute limit
 

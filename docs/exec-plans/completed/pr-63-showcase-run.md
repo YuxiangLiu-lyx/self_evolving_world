@@ -170,3 +170,17 @@ The user asked for one showcase run of 24–48 hours under the design of
 - **Talk cut.** The talk cut now numbers, lists and opens only its own shots, so its eight shots read "Shot 1 of 8" to "Shot 8 of 8". With ten shots, the key `0` opens the tenth.
 - **Demo script (R8).** `demo-script.md` has a "Showcase cinema" section for talk-cut shots 4–8, with what is on screen, the timing and the words to say. It states the null results plainly.
 - **Recording.** The 1080p videos are recorded after this merges, with `pnpm cinema:record -- --cut talk`, into the git-ignored `dist/cinema/`.
+
+### Closing: recordings and outcome
+
+- **Recordings (R7).** After PR #72, every cinema shot was recorded at 1920 × 1080 with `pnpm cinema:record`, into the git-ignored `dist/cinema/`:
+  - **Talk cut** (`--cut talk`, `dist/cinema/talk/`): eight shots and `all-in-one.webm`, 443 s in all. The five ex27 shots run about 60, 61, 65, 52 and 39 s.
+  - **Complete cut** (`dist/cinema/`): all ten shots, the five ex27 shots running about 86, 222, 118, 119 and 26 s.
+  - Each file's header gives 1920 × 1080. Frames of the new shots were checked by eye, including each Juno title.
+- **Outcome by requirement.**
+  - R1: the run froze at round 180, when its World Agent budget (115 calls) was spent. That came before round 300 and before the deadline. The configuration did not change.
+  - R2: stage PRs at round 80 (#63), round 160 (#69) and the end (#70). No window reached round 240.
+  - R3: one code fix, the round-86 resume fix (#66), recorded under Deviations.
+  - R4: each stage PR has its companion analysis.
+  - R5–R8: done in PRs #64, #67, #68, #71 and #72. The five highlights wait for a human check in `human-check.md` (E1–E5).
+- **Final report.** The answers to questions a–f, with evidence ids, are in the [final analysis](../../../experiment/analyses/ex27/pr-63-showcase-run-180.md) and in the report to the user.
