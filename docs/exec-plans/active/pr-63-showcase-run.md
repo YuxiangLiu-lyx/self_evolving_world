@@ -137,3 +137,23 @@ The user asked for one showcase run of 24–48 hours under the design of
 - **Development decisions recorded in the declarations:**
   - development-28: in the applicable range (body 6.381 to below 7) cold damage occurs every round, so it is treated as the ongoing condition; a "new injury" that stops the run is any health loss beyond it or deeper cold damage than in the run's last round. The minimum temperature 6.381 is derived (32 °C at about 4.845 K per world degree), not copied from exertion's 7.
   - development-30: the model cannot support a stronger sustainable workload. The new steady-stepping mode allows at most 2.13 energy a round, and no sustainable unaided cycle is established until two qualifying cycles are recorded. It shares the run ledger of `capacity-checked-stationary-exertion@1`, whose unchanged `continue` does not check the run's movement, so a person who learned both could mix the two movements in one run under the earlier package's own checks.
+
+### Materials: evidence, highlights and the settlement map (R5, R6, R8)
+
+- **Labels (R5).** After the freeze, with nothing else using the transport, the blinded culture labels ran on rounds 1–180 (`docs/presentation/labels/ex27-1-180/`):
+  - 172 items in 9 calls, all accepted;
+  - 36,686 tokens in the shared label ledger, under a cap of 400,000 for the ledger as a whole.
+- **Verification (R5).** A Claude agent checked every positive and the 20 sampled negatives against the archive. Agreement was 83.6% overall, 79.2% for positives and 95% for negatives. Every rejected positive was an `invitation`: an acceptance, an exchange of findings with no place or time, or logistics. Every private view, name and name adoption was confirmed. The verified timeline is [`timeline-verified.md`](../../presentation/labels/ex27-1-180/timeline-verified.md).
+- **Label coverage.** The label reader lists only the ten founders, so the arrivals Pell and Nia have no items. Pell's three reports to the meadow carry no category, so no label is lost.
+- **Highlights (R5, R8).** `highlights.md` has an ex27 section of five moments. They state the null results plainly:
+  - the four settlements never met;
+  - nothing crossed between them;
+  - Juno never spoke;
+  - there is no narrative and no norm.
+
+  Each moment is in `human-check.md` (E1–E5, unchecked) and in the observatory's highlight drawer (`bookmarks.json`, now 25). The build resolves each quote against the archive.
+
+- **Observatory and story pages (R6).**
+  - The observatory shows ex27's verified timeline from this window and the settlement map panel of F-173, through round 180.
+  - `docs/presentation/showcase-map.*` was regenerated through round 180. Its two first contacts both involve arrivals: Moss and Pell at round 105, and Edda and Nia at round 180.
+  - The story page has no ex27 thread, because the run has no verified narrative.

@@ -158,6 +158,47 @@ Mark an entry when the text is in the cited file and the statement holds. Open a
     - "Urgent: I am starving, health 28 and falling by 8 each round, with no food. I am at 131.07,20.59. Do you have any safe food you can bring and give me immediately?"
   - Statement to check: ex26, tick 162, Kai to Wren (`ordinary-276`, `event-162-kai-1579`): "Urgent: I am starving, health 28 and falling by 8 each round, with no food. I am at 131.07,20.59. Do you have any safe food you can bring and give me immediately?" Wren, 4.9 units away, carried no food. Later in the same round three consecutive plans of Kai's were rejected (`ordinary-285` to `-287`), which stopped the run.
 
+- [ ] **E1. A place name taken up inside the meadow.**
+  - Run and ticks cited: ex27, tick 15, 16, 25, 26
+  - Open: `experiment/ex27/calls/ordinary-73.json`; `experiment/ex27/calls/ordinary-121.json`; `experiment/ex27/calls/ordinary-131.json`; events `event-15-sol-234`, `event-16-sol-246`, `event-16-world-248`, `event-25-kai-399`
+  - Quoted text:
+    - "The Quiet Between Roots"
+    - "Sol, I like the name The Quiet Between Roots."
+    - "A nearby neighbor associated with the name The Quiet Between Roots"
+  - Statement to check: ex27, tick 15, Sol (`ordinary-73`, `event-15-sol-234`) named a place "The Quiet Between Roots", said it aloud at tick 16 (`event-16-sol-246`), and Kai heard it (`event-16-world-248`). Kai at tick 25 (`ordinary-121`, `event-25-kai-399`): "Sol, I like the name The Quiet Between Roots." Moss kept the name in a private view of Sol at tick 26 (`ordinary-131`). It is the run's only name; nobody used it after tick 26, and it never reached another group.
+
+- [ ] **E2. An invitation that brought one guest.**
+  - Run and ticks cited: ex27, tick 31, 36, 131, 145
+  - Open: `experiment/ex27/calls/ordinary-180.json`; events `event-31-kai-509`, `event-36-world-591`, `event-131-kai-2722`, `event-145-world-3098`
+  - Quoted text:
+    - "Berry meal here at round 36, if you'd like. Bring your own safe food; let's compare findings, not taste unknowns."
+  - Statement to check: ex27, tick 31, Kai (`ordinary-180`, `event-31-kai-509`) invited listeners to a berry meal at round 36; at round 36 Kai and Sol were present (`event-36-world-591`). Kai's second invitation, made at tick 131 for round 145 (`event-131-kai-2722`), found Kai alone (`event-145-world-3098`).
+
+- [ ] **E3. A saved root brings the cold basin together.**
+  - Run and ticks cited: ex27, tick 12, 13, 35, 39, 40
+  - Open: `experiment/ex27/calls/ordinary-57.json`; `experiment/ex27/calls/ordinary-203.json`; events `event-12-tarn-184`, `event-13-edda-201`, `event-39-tarn-645`, `event-40-tarn-659`
+  - Quoted text:
+    - "I'd like to look at the cave with you both—a sheltered place to meet sounds good."
+    - "Here's the root I saved for you. I'm glad we found each other."
+  - Statement to check: ex27, tick 12, Tarn to Edda and Rook (`ordinary-57`, `event-12-tarn-184`) proposed meeting at the cave. Edda agreed at tick 13 and asked for the root (`event-13-edda-201`), the two had met at the cave by tick 35, Tarn handed the root over at tick 39 (`event-39-tarn-645`), and at tick 40 said (`ordinary-203`, `event-40-tarn-659`): "Here's the root I saved for you. I'm glad we found each other."
+
+- [ ] **E4. Last words that nobody heard.**
+  - Run and ticks cited: ex27, tick 143, 141, 148, 87
+  - Open: `experiment/ex27/calls/ordinary-921.json`; `experiment/ex27/calls/ordinary-496.json`; events `event-143-tarn-3048`, `event-143-world-3057`, `event-141-world-3007`, `event-148-world-3163`, `event-87-edda-1602`
+  - Quoted text:
+    - "Anyone nearby: I am starving in the cave at (35.3,9), health 7.47, no food. I may not survive another round. If you have food, please give it immediately. The cave berries are empty; messages to Edda failed."
+    - "the percussion contract rules out sparks from the represented materials, so it cannot light a fire."
+  - Statement to check: ex27, tick 143, Tarn (`ordinary-921`, `event-143-tarn-3048`) spoke these words; no `heard` event records a listener, and Tarn starved that round (`event-143-world-3057`). Rook had starved at tick 141 (`event-141-world-3007`), and Edda starved at tick 148 (`event-148-world-3163`). Earlier the World Agent had grown insulation, fire, contact and reserve-heat capabilities at the three's requests, and at tick 87 Edda reported (`ordinary-496`, `event-87-edda-1602`) that percussion could not light a fire.
+
+- [ ] **E5. The only meeting: a newcomer follows the meadow's reports.**
+  - Run and ticks cited: ex27, round 105, tick 114, 117, 122
+  - Open: `experiment/ex27/calls/ordinary-692.json`; events `event-114-world-2266`, `event-117-pell-2346`, `event-122-pell-2478`; `docs/presentation/showcase-map.json` (`contacts`)
+  - Quoted text:
+    - "I'll gather berries, rest, then inspect the birch at (8.2,22.3)."
+    - "Given the failed oak inspections, I'll head west toward the reported birch, resting along the way."
+    - "to complement your checks"
+  - Statement to check: Pell arrived at round 105 within Moss's sight (the run's first contact between groups, in the map's `contacts`). At tick 114 Pell heard Moss (`event-114-world-2266`) name the birch; at tick 117 Pell (`ordinary-692`, `event-117-pell-2346`) headed toward "the reported birch"; at tick 122 Pell joined the meadow's site checks (`event-122-pell-2478`). The four founding settlements never came within sight of each other in rounds 0–180 (the map lists only the Pell and Nia contacts), and nothing crossed between them.
+
 ## Summary
 
 - [ ] **S-A1. Experiment A (same moment as highlight A1).**

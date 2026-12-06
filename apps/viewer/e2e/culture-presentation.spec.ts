@@ -387,7 +387,7 @@ test('every highlight has a bookmark link that opens its round with verbatim quo
   page,
 }) => {
   test.setTimeout(600_000);
-  expect(AUTHORED.map((b) => b.id)).toHaveLength(20);
+  expect(AUTHORED.map((b) => b.id)).toHaveLength(25);
   for (const b of AUTHORED) {
     await page.goto(
       `/observatory.html?experiment=${b.experiment}&round=${String(b.tick)}&actor=${b.actor}&bookmark=${b.id}`,
@@ -413,7 +413,7 @@ test('the highlight drawer opens a bookmark in another run', async ({
   await openRound(page, 'ex16', 60, 'moss');
   await page.locator('#bookmarks-toggle').click();
   const links = page.locator('#bookmarks-panel [data-bookmark]');
-  await expect(links).toHaveCount(20);
+  await expect(links).toHaveCount(25);
   expect(
     await links.evaluateAll((nodes) =>
       nodes.map((n) => n.getAttribute('href')),
