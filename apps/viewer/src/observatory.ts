@@ -32,6 +32,10 @@ import { parseReplay } from './timeline.js';
 import type { Timeline } from './timeline.js';
 import { observatoryCulture } from './observatory-culture.js';
 import './observatory.css';
+import { warnAboutEngine } from './engine-math.js';
+
+// Replays verify only where math matches the recording engine; say so before loading.
+warnAboutEngine();
 
 const root = document.getElementById('observatory');
 if (!root) throw new Error('Missing observatory root.');

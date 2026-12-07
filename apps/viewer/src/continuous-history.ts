@@ -3,6 +3,7 @@ import type {
   CollectiveIntent,
 } from '@self-evolving-world/world-core';
 import { collectiveSettle } from '@self-evolving-world/world-core';
+import { mismatchMessage } from './engine-math.js';
 import {
   continuousRegistry,
   v7CanonicalNumbers,
@@ -167,7 +168,7 @@ export function incrementalSceneReplay(segment: SceneSegment) {
             (segment.initialCursors &&
               v7Signature(cursors) !== v7Signature(record.tasks))
           )
-            throw new Error(`Replay mismatch at ${String(record.tick)}.`);
+            throw new Error(mismatchMessage(record.tick));
           world = result.world;
           frames.push(world);
           // Cancellation only happens at a fully verified boundary. Never leave

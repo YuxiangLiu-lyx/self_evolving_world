@@ -5,9 +5,11 @@ This is a presenter's walkthrough of the culture experiments ex16–ex26, with a
 ## Before you start
 
 1. Build the offline copy once: `pnpm demo:build` (or `pnpm demo:build -- --skip-build` after `pnpm build`). It writes `dist/demo/` with the site, `serve.mjs`, `start-demo.command` and a README.
-2. Start it: double-click `dist/demo/start-demo.command`, or run `node dist/demo/serve.mjs`. The server binds `http://127.0.0.1:4180` and needs no network.
-3. Use a window at least 1440 pixels wide. Open the links of steps 1–7 in tabs in advance; each replay verifies its saved rounds when opened, which takes a few seconds for late rounds.
-4. Labels and their verdicts were checked by agents, not yet by a person. [human-check.md](human-check.md) lists every cited moment for that check; say so if asked.
+2. Rehearse it: `pnpm demo:check` opens every page linked below and steps through every cinema shot in the installed Google Chrome, in both cuts. It prints how long each takes to verify and fails on any replay mismatch, page error or request to another host. `-- --cut talk` checks only the talk cut, and `-- --browser webkit` or `firefox` checks another engine.
+3. Use Google Chrome, or another Chromium browser (Microsoft Edge, Brave, Arc). Each page recomputes the saved rounds and compares them with the archive. Safari and Firefox round some math results (`Math.hypot`, `Math.sin`) differently from V8, so several pages stop with "Replay mismatch" there, and a red note at the top says so.
+4. Start it: double-click `dist/demo/start-demo.command`, which waits for the server and opens the observatory in Chrome, or run `node dist/demo/serve.mjs`. The server binds `http://127.0.0.1:4180` and needs no network. If the port is in use, it says whether an older demo server is already running there.
+5. Use a window at least 1440 pixels wide. Open the links of steps 1–7 in tabs in advance; each replay verifies its saved rounds when opened. In Chrome this takes up to 8 s for ex16 at round 400 and 11 s for ex27 at round 180. A cinema shot of ex27 shows its first screen 5–15 s after it is opened, and the talk cut verifies the other shots in the background.
+6. Labels and their verdicts were checked by agents, not yet by a person. [human-check.md](human-check.md) lists every cited moment for that check; say so if asked.
 
 All links below are relative to `http://127.0.0.1:4180/`.
 

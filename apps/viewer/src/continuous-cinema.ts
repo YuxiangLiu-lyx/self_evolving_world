@@ -29,6 +29,10 @@ import type { CinemaPerson, CinemaView } from './continuous-cinema-scene.js';
 import type { SceneIndex } from './continuous-history.js';
 import { ReplayClient } from './replay-client.js';
 import './continuous-cinema.css';
+import { warnAboutEngine } from './engine-math.js';
+
+// Replays verify only where math matches the recording engine; say so before loading.
+warnAboutEngine();
 
 /*
  * Cinema shots page: plays the published shots over worlds replayed and verified in this

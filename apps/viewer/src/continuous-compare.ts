@@ -25,6 +25,10 @@ import { replayPlayback } from './replay-playback.js';
 import './observatory.css';
 import './observatory-culture.css';
 import './continuous-compare.css';
+import { warnAboutEngine } from './engine-math.js';
+
+// Replays verify only where math matches the recording engine; say so before loading.
+warnAboutEngine();
 
 /*
  * Split comparison of a goal-sentence pair: the same seed with the original goal
