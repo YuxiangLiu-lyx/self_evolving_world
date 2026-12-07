@@ -734,11 +734,16 @@ export class Launcher {
       },
     };
   }
+  /** The newest live snapshot; before the worker's first one, the run's initial world. */
   live(id: string): string {
-    const path = resolve(runPaths(this.#runDir(id)).run, 'live.json');
-    return existsSync(path)
-      ? readFileSync(path, 'utf8')
-      : JSON.stringify({ world: null });
+    const paths = runPaths(this.#runDir(id));
+    const path = resolve(paths.run, 'live.json');
+    if (existsSync(path)) return readFileSync(path, 'utf8');
+    const initial = resolve(paths.archive, 'initial.json');
+    return JSON.stringify({
+      world: existsSync(initial) ? continuousRead<V7World>(initial) : null,
+      words: [],
+    });
   }
   /** Build the replay of the archive so far for the observatory. */
   async openReplay(id: string): Promise<string> {

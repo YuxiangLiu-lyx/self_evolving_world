@@ -1,17 +1,27 @@
 import type { V7Event, V7World } from '@self-evolving-world/world-core';
 import { continuousScene, sceneSvg } from './continuous-scene.js';
+import { speechRecords } from './continuous-speech.js';
+import { placeBubbles, speechBubble } from './observatory-speech.js';
 import {
+  BANNER_MS,
+  capabilityName,
+  grownKey,
+  grownSoFar,
+  holdWords,
   isGoing,
   roleSummary,
   ROLES,
   worldSummary,
 } from './world-launcher-model.js';
 import type {
+  HeldWords,
   Preset,
   ProviderSettings,
+  RequestStatus,
   Role,
   RunSettings,
 } from './world-launcher-model.js';
+import './observatory-culture.css';
 import './world-launcher.css';
 
 /**
@@ -61,13 +71,7 @@ interface Status {
     rate: number | null;
     last: string | null;
   };
-  requests: {
-    tick: number;
-    actor: string;
-    name: string;
-    ability: string | null;
-    status: string;
-  }[];
+  requests: RequestStatus[];
   config: RunSettings;
 }
 
@@ -594,6 +598,8 @@ runSelect.addEventListener('change', () => {
   current = runSelect.value || current;
   feed.replaceChildren();
   lastTick = -1;
+  held.clear();
+  banner.hidden = true;
 });
 
 // --- Live view ----------------------------------------------------------------------------
@@ -608,6 +614,90 @@ const developerLine = el('p', { class: 'developer' });
 const requestsList = el('ol', { class: 'requests' });
 const feed = el('ol', { class: 'feed' });
 let lastTick = -1;
+// The map's stage: the scene and, over it, the latest words of each person.
+const bubbles = el('div', { class: 'speech-bubbles', id: 'live-bubbles' });
+const stage = el('div', { class: 'stage' });
+stage.append(map, bubbles);
+new ResizeObserver(() => {
+  placeBubbles(map, stage, bubbles);
+}).observe(stage);
+const held = new Map<string, HeldWords>();
+let names: (id: string) => string = (id) => id;
+/** Each person's latest words for a few seconds, verbatim; long ones cut with " …". */
+function drawWords(world: V7World, words: readonly V7Event[]): void {
+  const shown = holdWords(held, speechRecords(words), Date.now());
+  const stacks = new Map<string, number>();
+  bubbles.replaceChildren(
+    ...shown.flatMap((record) => {
+      const at =
+        world.actors.find((a) => a.id === record.speaker)?.position ??
+        record.position;
+      if (!at) return [];
+      const stack = stacks.get(record.speaker) ?? 0;
+      stacks.set(record.speaker, stack + 1);
+      return [
+        speechBubble(record, names, at, stack, {
+          open: false,
+          meta: true,
+          source: null,
+        }),
+      ];
+    }),
+  );
+  placeBubbles(map, stage, bubbles);
+}
+// A registered capability: a banner for about ten seconds and the list beside the map.
+const banner = el('div', {
+  class: 'grown-banner',
+  role: 'status',
+  'aria-live': 'polite',
+});
+banner.hidden = true;
+// Over the top of the map, so that the map never moves when it comes and goes.
+stage.append(banner);
+const grownList = el('ol', { class: 'grown' });
+const grownEmpty = el('p', { class: 'grown-empty' }, 'Nothing yet.');
+let seen: { run: string; keys: Set<string> } | null = null;
+let bannerTimer = 0;
+function showBanner(items: RequestStatus[]): void {
+  banner.replaceChildren(
+    el('p', { class: 'grown-kicker' }, 'The world grew a capability'),
+    ...items.map((r) =>
+      el(
+        'p',
+        { class: 'grown-line' },
+        el('strong', {}, capabilityName(r)),
+        ` requested by ${names(r.actor)}${r.name ? ` (“${r.name}”)` : ''}, round ${String(r.tick)}`,
+      ),
+    ),
+  );
+  banner.hidden = false;
+  window.clearTimeout(bannerTimer);
+  bannerTimer = window.setTimeout(() => {
+    banner.hidden = true;
+  }, BANNER_MS);
+}
+function drawGrown(s: Status): void {
+  const grown = grownSoFar(s.requests);
+  const keys = new Set(grown.map(grownKey));
+  // Only capabilities registered while the page watches get a banner.
+  if (seen?.run === s.id) {
+    const fresh = grown.filter((r) => !seen?.keys.has(grownKey(r)));
+    if (fresh.length) showBanner(fresh);
+  }
+  seen = { run: s.id, keys };
+  grownList.replaceChildren(
+    ...grown.map((r) =>
+      el(
+        'li',
+        {},
+        el('strong', {}, capabilityName(r)),
+        el('span', {}, `${names(r.actor)} · round ${String(r.tick)}`),
+      ),
+    ),
+  );
+  grownEmpty.hidden = grown.length > 0;
+}
 function describe(event: V7Event, world: V7World): string {
   const who =
     world.actors.find((a) => a.id === event.actor)?.name ??
@@ -618,6 +708,7 @@ function describe(event: V7Event, world: V7World): string {
   return `${String(world.tick)} · ${who} · ${event.type}${event.interface ? ` (${event.interface})` : ''}${event.success ? '' : ' — failed'}${text}`;
 }
 function drawWorld(world: V7World): void {
+  names = (id) => world.actors.find((a) => a.id === id)?.name ?? id;
   const frame = continuousScene(world, null);
   map.setAttribute(
     'viewBox',
@@ -706,9 +797,16 @@ async function poll(): Promise<void> {
   try {
     const [s, live] = await Promise.all([
       api<Status>(`/api/runs/${current}/status`),
-      api<{ world: V7World | null }>(`/api/runs/${current}/live`),
+      api<{ world: V7World | null; words?: V7Event[] }>(
+        `/api/runs/${current}/live`,
+      ),
     ]);
+    if (live.world) {
+      drawWorld(live.world);
+      drawWords(live.world, live.words ?? live.world.events);
+    }
     drawStatus(s);
+    drawGrown(s);
     // The form shows what the watched run really uses, once per run, never a key.
     if (s.id !== filledFor) {
       fillForm(s.config);
@@ -719,7 +817,6 @@ async function poll(): Promise<void> {
       going = isGoing(s.state);
       lockForm();
     }
-    if (live.world) drawWorld(live.world);
   } catch (error) {
     statusLine.textContent =
       error instanceof Error ? error.message : String(error);
@@ -824,7 +921,18 @@ app.append(
       'section',
       { class: 'live' },
       statusLine,
-      map,
+      el(
+        'div',
+        { class: 'stage-row' },
+        stage,
+        el(
+          'aside',
+          { class: 'grown-box', 'aria-label': 'Grown so far' },
+          el('h3', {}, 'Grown so far'),
+          grownEmpty,
+          grownList,
+        ),
+      ),
       el(
         'div',
         { class: 'panels' },

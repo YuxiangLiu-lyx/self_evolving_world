@@ -8,7 +8,11 @@ import {
 } from 'node:fs';
 import { resolve } from 'node:path';
 import { v7Clone, v7Signature } from '@self-evolving-world/world-core';
-import type { V7Package, V7World } from '@self-evolving-world/world-core';
+import type {
+  V7Event,
+  V7Package,
+  V7World,
+} from '@self-evolving-world/world-core';
 import {
   newContinuousExecution,
   resolveContinuousDevelopment,
@@ -81,6 +85,25 @@ export const readConfig = (runDir: string): LauncherConfig =>
   parseLauncherConfig(
     JSON.parse(readFileSync(resolve(runDir, 'config.json'), 'utf8')),
   );
+
+/** Event types that carry or receive words: what the page's speech bubbles read. */
+const WORD_EVENTS = new Set(['told', 'invited', 'message', 'heard']);
+/** The words of the last `rounds` rounds, oldest first, at most `limit` events. */
+export function recentWords(
+  kept: readonly V7Event[],
+  events: readonly V7Event[],
+  tick: number,
+  rounds = 12,
+  limit = 120,
+): V7Event[] {
+  const seen = new Set(kept.map((e) => e.id));
+  return [
+    ...kept,
+    ...events.filter((e) => WORD_EVENTS.has(e.type) && !seen.has(e.id)),
+  ]
+    .filter((e) => e.tick > tick - rounds)
+    .slice(-limit);
+}
 
 /** A new run directory under `runs/`, named by its start time. */
 export function newRunDirectory(root: string, now = new Date()): string {
@@ -402,6 +425,8 @@ async function worker(runDir: string, developFile?: string): Promise<void> {
   });
   let lastLive = 0,
     lastTick = -1;
+  // Words of the last rounds, so that the page misses none between two of its polls.
+  let words: V7Event[] = [];
   const env: ShowcaseEnvironment = {
     paths,
     provider: pipelineProvider({
@@ -446,10 +471,11 @@ async function worker(runDir: string, developFile?: string): Promise<void> {
       const now = Date.now();
       if (state.world.tick === lastTick && now - lastLive < 1000) return;
       lastLive = now;
+      words = recentWords(words, state.world.events, state.world.tick);
       lastTick = state.world.tick;
       writeFileSync(
         resolve(paths.run, 'live.json'),
-        JSON.stringify({ phase: state.phase, world: state.world }),
+        JSON.stringify({ phase: state.phase, world: state.world, words }),
       );
     },
   };

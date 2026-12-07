@@ -14,11 +14,18 @@ import {
 import { request as httpRequest } from 'node:http';
 import { resolve } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
+import type { V7Event } from '@self-evolving-world/world-core';
 import { fileLedger } from '../apps/simulator/src/provider-role.js';
 import { parseLauncherConfig } from './world-config.js';
 import { Launcher, startLauncherServer } from './world-server.js';
 import { registryEntries } from './world-registry.js';
-import { runPaths, savedState } from './world-run.js';
+import {
+  createRun,
+  newRunDirectory,
+  recentWords,
+  runPaths,
+  savedState,
+} from './world-run.js';
 
 // Each run starts worker processes; the development case also validates a package.
 vi.setConfig({ testTimeout: 900_000 });
@@ -480,6 +487,73 @@ describe('presets and a failed --start', () => {
   });
 });
 
+describe('the live view', () => {
+  it('keeps the words of the last rounds, once each, for the page', () => {
+    const event = (id: string, tick: number, type: string): V7Event => ({
+      id,
+      tick,
+      actor: 'lin',
+      type,
+      interface: null,
+      success: true,
+      description: '',
+      position: null,
+      target: null,
+      data: {},
+    });
+    let words = recentWords(
+      [],
+      [event('a', 1, 'told'), event('b', 1, 'moved'), event('c', 1, 'heard')],
+      1,
+    );
+    expect(words.map((e) => e.id)).toEqual(['a', 'c']);
+    // The same round seen again adds nothing; a later round adds its words.
+    words = recentWords(words, [event('a', 1, 'told')], 1);
+    words = recentWords(
+      words,
+      [event('d', 5, 'message'), event('e', 5, 'invited')],
+      5,
+    );
+    expect(words.map((e) => e.id)).toEqual(['a', 'c', 'd', 'e']);
+    // Words older than twelve rounds leave; at most `limit` stay.
+    expect(recentWords(words, [], 13).map((e) => e.id)).toEqual(['d', 'e']);
+    expect(recentWords(words, [], 5, 12, 3).map((e) => e.id)).toEqual([
+      'c',
+      'd',
+      'e',
+    ]);
+  });
+  it('shows a new run’s initial world before the worker’s first round', () => {
+    const dir = mkdtempSync(resolve('validation-results', 'world-live-'));
+    try {
+      const runDir = newRunDirectory(dir);
+      createRun(
+        dir,
+        runDir,
+        parseLauncherConfig(config('http://a', 'http://b')),
+      );
+      const l = new Launcher({
+        root: dir,
+        env: { PATH: process.env.PATH },
+        sessionPath: resolve(dir, 'no-session.json'),
+      });
+      const live = JSON.parse(l.live(runDir.split('/').at(-1) ?? '')) as {
+        world: { tick: number; actors: { name: string }[] } | null;
+        words: unknown[];
+      };
+      expect(live.world?.tick).toBe(0);
+      expect(live.world?.actors.map((a) => a.name)).toEqual([
+        'Lin',
+        'Moss',
+        'Sol',
+      ]);
+      expect(live.words).toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('a local run end to end (no paid calls)', () => {
   it('runs with a different provider per role, develops and registers a capability, and stores no key', async () => {
     const decision = await decisionServer('request');
@@ -548,6 +622,13 @@ describe('a local run end to end (no paid calls)', () => {
         totalActions: 18,
       });
       expect(String(entry?.objective).length).toBeGreaterThanOrEqual(20);
+      // The live snapshot carries the recent words for the page's bubbles.
+      const live = JSON.parse(l.live(id)) as {
+        world: { tick: number };
+        words: unknown[];
+      };
+      expect(live.world.tick).toBe(6);
+      expect(Array.isArray(live.words)).toBe(true);
       expectNoKeys(runDir);
     } finally {
       // No worker may outlive its temporary root.

@@ -1,4 +1,4 @@
-import type { V7Cursor } from '@self-evolving-world/world-core';
+import type { V7Cursor, V7Point } from '@self-evolving-world/world-core';
 import type { SceneFrame } from './continuous-scene.js';
 import {
   attendanceRecords,
@@ -35,6 +35,116 @@ function shape(
 }
 
 /**
+ * Place speech bubbles over a scene: above their speaker (below when there is no room),
+ * kept on the stage, with the tail pointing at the speaker. `scene` is an SVG whose viewBox
+ * matches the drawn scene; each bubble carries its speaker's scene position in `data-x`/`data-y`
+ * and its stack index among that speaker's bubbles in `data-stack`.
+ */
+export function placeBubbles(
+  scene: SVGSVGElement,
+  stage: HTMLElement,
+  bubbles: HTMLElement,
+): void {
+  const matrix = scene.getScreenCTM();
+  const box = stage.getBoundingClientRect();
+  for (const bubble of bubbles.querySelectorAll<HTMLElement>(
+    '[data-speech-event]',
+  )) {
+    const x = Number(bubble.dataset.x),
+      y = Number(bubble.dataset.y);
+    if (!matrix) continue;
+    const p = new DOMPoint(x, y).matrixTransform(matrix);
+    const anchor = p.x - box.left,
+      head = p.y - box.top - Number(bubble.dataset.stack ?? 0) * 12;
+    // Keep the whole bubble on the stage; its tail still points at the speaker.
+    const width = bubble.offsetWidth,
+      height = bubble.offsetHeight,
+      margin = 6,
+      gap = 26;
+    const left = Math.max(
+      margin,
+      Math.min(box.width - width - margin, anchor - width / 2),
+    );
+    const below = head - gap - height < margin;
+    const top = below ? head + gap / 2 : head - gap - height;
+    bubble.classList.toggle('below', below);
+    bubble.style.left = `${String(Math.round(left))}px`;
+    bubble.style.top = `${String(Math.round(top))}px`;
+    bubble.style.setProperty(
+      '--tail',
+      `${String(Math.round(Math.max(12, Math.min(width - 12, anchor - left))))}px`,
+    );
+    bubble.classList.toggle(
+      'offstage',
+      anchor < 0 || anchor > box.width || head < 0 || head > box.height,
+    );
+  }
+}
+
+export interface BubbleOptions {
+  /** The whole text; otherwise a preview cut at a word boundary and ending in " …". */
+  open: boolean;
+  /** Offers "Full text" / "Shorter" on a cut text. */
+  onToggle?: () => void;
+  /** The meeting place and the audience. */
+  meta: boolean;
+  /** The source line (round, call and event), or none. */
+  source: string | null;
+}
+/** One bubble of recorded words: header, subject, the archived text (whole or cut, never
+ * reworded) and optional meta and source lines. */
+export function speechBubble(
+  record: SpeechRecord,
+  name: (id: string) => string,
+  at: V7Point,
+  stack: number,
+  options: BubbleOptions,
+): HTMLElement {
+  const b = node('article', `speech-bubble kind-${record.kind}`);
+  b.dataset.speechEvent = record.event;
+  b.dataset.speaker = record.speaker;
+  b.dataset.listeners = record.listeners.join(' ');
+  b.dataset.call = record.call ?? '';
+  b.dataset.x = String(at.x);
+  b.dataset.y = String(at.y);
+  b.dataset.stack = String(stack);
+  b.append(node('header', 'speech-head', speechHeader(record, name)));
+  if (record.subject)
+    b.append(node('strong', 'speech-subject', record.subject));
+  const preview = speechPreview(record.text);
+  const whole = options.open || !preview.truncated;
+  const body = node(
+    'p',
+    'speech-text',
+    whole ? record.text : `${preview.text} …`,
+  );
+  body.dataset.full = String(whole);
+  b.append(body);
+  const toggle = options.onToggle;
+  if (preview.truncated && toggle) {
+    const more = node(
+      'button',
+      'speech-more',
+      options.open ? 'Shorter' : 'Full text',
+    );
+    more.setAttribute('aria-expanded', String(options.open));
+    more.addEventListener('click', (event) => {
+      event.stopPropagation();
+      toggle();
+    });
+    b.append(more);
+  }
+  if (options.meta) {
+    const place = speechMeeting(record);
+    if (place) b.append(node('p', 'speech-meta', place));
+    b.append(node('p', 'speech-meta', speechAudience(record, name)));
+  }
+  if (options.source !== null)
+    b.append(node('small', 'speech-source', options.source));
+  return b;
+}
+
+/**
  * Speech bubbles over the observatory map and a text list of the same words. The
  * overlay mirrors the scene's camera; it never changes the scene, the replay or time.
  */
@@ -67,40 +177,7 @@ export function speechView(host: {
   function layout(): void {
     const box = host.scene.getAttribute('viewBox');
     if (box) layer.setAttribute('viewBox', box);
-    const matrix = layer.getScreenCTM();
-    const stage = host.stage.getBoundingClientRect();
-    for (const bubble of bubbles.querySelectorAll<HTMLElement>(
-      '[data-speech-event]',
-    )) {
-      const x = Number(bubble.dataset.x),
-        y = Number(bubble.dataset.y);
-      if (!matrix) continue;
-      const p = new DOMPoint(x, y).matrixTransform(matrix);
-      const anchor = p.x - stage.left,
-        head = p.y - stage.top - Number(bubble.dataset.stack ?? 0) * 12;
-      // Keep the whole bubble on the stage; its tail still points at the speaker.
-      const width = bubble.offsetWidth,
-        height = bubble.offsetHeight,
-        margin = 6,
-        gap = 26;
-      const left = Math.max(
-        margin,
-        Math.min(stage.width - width - margin, anchor - width / 2),
-      );
-      const below = head - gap - height < margin;
-      const top = below ? head + gap / 2 : head - gap - height;
-      bubble.classList.toggle('below', below);
-      bubble.style.left = `${String(Math.round(left))}px`;
-      bubble.style.top = `${String(Math.round(top))}px`;
-      bubble.style.setProperty(
-        '--tail',
-        `${String(Math.round(Math.max(12, Math.min(width - 12, anchor - left))))}px`,
-      );
-      bubble.classList.toggle(
-        'offstage',
-        anchor < 0 || anchor > stage.width || head < 0 || head > stage.height,
-      );
-    }
+    placeBubbles(layer, host.stage, bubbles);
   }
   new MutationObserver(layout).observe(host.scene, {
     attributes: true,
@@ -125,45 +202,17 @@ export function speechView(host: {
   ): HTMLElement | null {
     const at = where(frame, record.speaker, record);
     if (!at) return null;
-    const b = node('article', `speech-bubble kind-${record.kind}`);
-    b.dataset.speechEvent = record.event;
-    b.dataset.speaker = record.speaker;
-    b.dataset.listeners = record.listeners.join(' ');
-    b.dataset.call = record.call ?? '';
-    b.dataset.x = String(at.x);
-    b.dataset.y = String(at.y);
-    b.dataset.stack = String(stack);
-    b.append(node('header', 'speech-head', speechHeader(record, name)));
-    if (record.subject)
-      b.append(node('strong', 'speech-subject', record.subject));
     const open = expanded.has(record.event);
-    const preview = speechPreview(record.text);
-    const body = node(
-      'p',
-      'speech-text',
-      open || !preview.truncated ? record.text : `${preview.text} …`,
-    );
-    body.dataset.full = String(open || !preview.truncated);
-    b.append(body);
-    if (preview.truncated) {
-      const more = node(
-        'button',
-        'speech-more',
-        open ? 'Shorter' : 'Full text',
-      );
-      more.setAttribute('aria-expanded', String(open));
-      more.addEventListener('click', (event) => {
-        event.stopPropagation();
+    const b = speechBubble(record, name, at, stack, {
+      open,
+      onToggle: () => {
         if (open) expanded.delete(record.event);
         else expanded.add(record.event);
         if (last) update(last);
-      });
-      b.append(more);
-    }
-    const place = speechMeeting(record);
-    if (place) b.append(node('p', 'speech-meta', place));
-    b.append(node('p', 'speech-meta', speechAudience(record, name)));
-    b.append(node('small', 'speech-source', speechSource(record, indexed)));
+      },
+      meta: true,
+      source: speechSource(record, indexed),
+    });
     b.addEventListener('click', () => {
       for (const other of bubbles.children) other.classList.remove('front');
       b.classList.add('front');
