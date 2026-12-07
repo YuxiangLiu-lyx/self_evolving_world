@@ -36,6 +36,8 @@ export const GROUP_FILES: Readonly<Record<string, readonly string[]>> = {
     'culture-presentation.spec.ts',
     'demo-offline.spec.ts',
     'cinema.spec.ts',
+    // The local launcher page draws the continuous scene.
+    'world-launcher.spec.ts',
   ],
   historical: ['continuous.spec.ts'],
 };

@@ -31,20 +31,30 @@ chooses another port). The first start builds the page and, if it is missing, th
 ### Start from saved settings
 
 `pnpm world -- --start <settings.json>` serves the page and starts a run with saved settings, as
-**Start** does. Keys come from the environment variables below. Two examples, 3 people for 20
-rounds each:
+**Start** does. Keys come from the environment variables below. If the run cannot start (for
+example, no ChatGPT session or a missing key), the terminal prints the reason and the page shows
+it too. The page also has a **Load preset** button for every file in
+[`try-configs/`](try-configs/), which fills the form without starting. Three examples:
+
+- [`try-configs/demo.json`](try-configs/demo.json): the live-demo run, 3 people on the ring for
+  30 rounds, ChatGPT sign-in for all three roles, and the built-in developer limited to 8 replies
+  and 10 minutes per handoff.
+
+  ```sh
+  pnpm world -- --start docs/try-configs/demo.json
+  ```
 
 - [`try-configs/chatgpt-signin.json`](try-configs/chatgpt-signin.json): ChatGPT sign-in for all
-  three roles.
+  three roles, 3 people for 20 rounds.
 
   ```sh
   pnpm experiment:login
   pnpm world -- --start docs/try-configs/chatgpt-signin.json
   ```
 
-- [`try-configs/api-keys.json`](try-configs/api-keys.json): one Anthropic key, a different
-  model per role (Claude Haiku 5.5 for decisions, Claude Sonnet 5.5 for the World Agent, Claude
-  Opus 5.5 for the developer).
+- [`try-configs/api-keys.json`](try-configs/api-keys.json): one Anthropic key, 3 people for 20
+  rounds, a different model per role (Claude Haiku 5.5 for decisions, Claude Sonnet 5.5 for the
+  World Agent, Claude Opus 5.5 for the developer).
 
   ```sh
   read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
@@ -103,15 +113,18 @@ environment, so they use their own login.
 | Budget           | Calls per role, repairs and connection tests included. A role that reaches its budget stops the run.                                                                  |
 | Developer limits | 12 replies, 4 validations and 30 minutes per handoff by default.                                                                                                      |
 
-**Start** creates `runs/<time>/` and starts the run. **Stop** stops at the next round boundary
-(or before the next request) and checkpoints. **Resume** continues a stopped run from its newest
-checkpoint, as the showcase run does; no answered call is requested again. Keys are not stored,
-so after restarting the launcher enter them again before **Resume**.
+**Start** first shows one line with the provider and model of every role and the world's size, and
+starts only after **Confirm start**. It creates `runs/<time>/` and starts the run. **Stop** stops at
+the next round boundary (or before the next request) and checkpoints. **Resume** continues a stopped
+run from its newest checkpoint, as the showcase run does; no answered call is requested again. Keys
+are not stored, so after restarting the launcher enter them again before **Resume**.
 
-While a run goes, the page shows the map (the observatory's scene), an event feed, capability
-requests and their status (reused, developing, registered, rejected), the developer's success
-rate, calls used per role and invalid outputs per model. **Open in observatory** opens the run's
-archive in the existing observatory.
+The form always shows the settings of the run you watch (the running one, or one chosen under
+**Choose a saved run**, or `?run=<id>` in the address), keys excluded, and is locked while a run
+goes. While a run goes, the page shows the map (the observatory's scene), an event feed, capability
+requests and their status (reused, developing, registered, rejected), the developer's success rate,
+calls used per role and invalid outputs per model. **Open in observatory** opens the run's archive
+in the existing observatory.
 
 ## What a run keeps
 

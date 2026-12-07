@@ -95,6 +95,54 @@ button.primary {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 4px;
 }
+fieldset.settings {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+fieldset.settings:disabled {
+  opacity: 0.72;
+}
+.presets {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.form-source {
+  margin: 8px 0 0;
+  color: var(--accent);
+  font-size: 13px;
+}
+.limits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.limits input {
+  width: 72px;
+}
+.confirm {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: #12322a;
+}
+.confirm p {
+  margin: 0 0 6px;
+}
+.confirm-world {
+  color: var(--muted);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
 fieldset.role {
   border: 1px solid var(--line);
   border-radius: 8px;
