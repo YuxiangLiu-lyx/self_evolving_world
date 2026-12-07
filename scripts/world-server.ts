@@ -274,7 +274,7 @@ export class Launcher {
       this.startError = this.redact(
         `Could not start ${path}: ${error instanceof Error ? error.message : String(error)}`,
       );
-      throw new Error(this.startError);
+      throw new Error(this.startError, { cause: error });
     }
   }
   /** The saved settings the page offers as presets: `docs/try-configs/*.json`, checked. */
