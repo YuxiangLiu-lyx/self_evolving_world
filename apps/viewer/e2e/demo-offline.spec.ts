@@ -78,3 +78,35 @@ test('the offline demo server serves every walkthrough page without any other ho
     rmSync(folder, { recursive: true, force: true });
   }
 });
+
+test('a replaying page warns only when the browser rounds math unlike Chrome', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(120_000);
+  // Chromium rounds like Node, where the archives are verified: no warning.
+  await page.goto('./observatory.html?experiment=ex24&round=1&actor=moss');
+  await expect(page.locator('#status')).toContainText('Verified', {
+    timeout: 60_000,
+  });
+  await expect(page.locator('.engine-warning')).toHaveCount(0);
+  // Safari and Firefox round Math.hypot without V8's compensated sum.
+  const other = await context.newPage();
+  await other.addInitScript(() => {
+    Math.hypot = (...values: number[]) =>
+      Math.sqrt(values.reduce((sum, v) => sum + v * v, 0));
+  });
+  for (const path of [
+    'observatory.html?experiment=ex24&round=1&actor=moss',
+    'cinema.html?shot=a-name-spreads&autoplay=0',
+    'observatory-compare.html?pair=ex23-ex24&round=1',
+  ]) {
+    await other.goto(`./${path}`);
+    const warning = other.locator('.engine-warning');
+    await expect(warning).toBeVisible();
+    await expect(warning).toHaveAttribute('role', 'alert');
+    await expect(warning).toContainText(
+      'Open this page in Google Chrome or another Chromium browser',
+    );
+  }
+});

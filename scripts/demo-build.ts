@@ -66,21 +66,84 @@ const server = createServer((request, response) => {
     response.writeHead(404).end();
     return;
   }
-  response.writeHead(200, {
-    'Content-Type': types[extname(file)] ?? 'application/octet-stream',
-    'Cache-Control': 'no-store',
+  // Headers are sent only once the file opens, so an unreadable file is a 500, not a crash.
+  const stream = createReadStream(file);
+  stream.on('open', () => {
+    response.writeHead(200, {
+      'Content-Type': types[extname(file)] ?? 'application/octet-stream',
+      'Cache-Control': 'no-store',
+    });
+    stream.pipe(response);
   });
-  createReadStream(file).pipe(response);
+  stream.on('error', () => {
+    if (response.headersSent) response.destroy();
+    else response.writeHead(500).end();
+  });
+});
+const origin = 'http://127.0.0.1:' + String(port);
+server.on('error', async (error) => {
+  if (error.code !== 'EADDRINUSE') throw error;
+  // Tell an older demo server apart from another program on the same port.
+  let demo = false;
+  try {
+    demo = (await fetch(origin + '/observatory.html')).ok;
+  } catch {}
+  console.error(
+    demo
+      ? 'A demo server already answers at ' + origin + '/observatory.html. Use it, or stop it first (Ctrl+C in its window) if it may serve an older build.'
+      : 'Port ' + String(port) + ' is used by another program. Stop it, or run: node serve.mjs --port ' + String(port + 1),
+  );
+  process.exit(1);
 });
 server.listen(port, '127.0.0.1', () => {
-  console.log('Offline viewer ready at http://127.0.0.1:' + String(port) + '/observatory.html');
+  console.log('Offline viewer ready at ' + origin + '/observatory.html');
+  console.log('Cinema talk cut: ' + origin + '/cinema.html?shot=one-sentence-apart&cut=talk');
+  console.log('Use Google Chrome or another Chromium browser: Safari and Firefox cannot verify some replays.');
 });
 `;
-const START_SOURCE = `#!/bin/sh
-# Double-click on macOS (or run in a terminal): starts the offline server and opens the observatory.
+/**
+ * Double-click on macOS (or run in a terminal). Starts the server, waits until the page
+ * answers and opens it in Google Chrome, or another Chromium browser: the replays are
+ * verified with V8's math, which Safari and Firefox round differently.
+ */
+export const START_SOURCE = `#!/bin/sh
+# Starts the offline server, waits until it answers and opens the observatory in Google Chrome.
 cd "$(dirname "$0")" || exit 1
-(sleep 1; open "http://127.0.0.1:${String(DEMO_PORT)}/observatory.html" 2>/dev/null || xdg-open "http://127.0.0.1:${String(DEMO_PORT)}/observatory.html" 2>/dev/null) &
-exec node serve.mjs
+url="http://127.0.0.1:${String(DEMO_PORT)}/observatory.html"
+open_page() {
+  for app in "Google Chrome" "Microsoft Edge" "Brave Browser" "Arc" "Chromium"; do
+    if open -Ra "$app" 2>/dev/null; then
+      open -a "$app" "$url"
+      return
+    fi
+  done
+  for command in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge; do
+    if command -v "$command" >/dev/null 2>&1; then
+      "$command" "$url" >/dev/null 2>&1 &
+      return
+    fi
+  done
+  echo "No Chromium browser found. Opening the default browser; Safari and Firefox cannot verify some replays." >&2
+  open "$url" 2>/dev/null || xdg-open "$url" 2>/dev/null
+}
+node serve.mjs &
+server=$!
+tries=0
+until curl -fs -o /dev/null "$url"; do
+  if ! kill -0 "$server" 2>/dev/null; then
+    echo "The demo server did not start; see the message above." >&2
+    exit 1
+  fi
+  tries=$((tries + 1))
+  if [ "$tries" -ge 80 ]; then
+    echo "The demo server did not answer at $url within 20 seconds." >&2
+    kill "$server" 2>/dev/null
+    exit 1
+  fi
+  sleep 0.25
+done
+open_page
+wait "$server"
 `;
 const README = `Self-Evolving World: offline viewer
 =====================================
@@ -89,15 +152,22 @@ This folder is a static copy of the replay viewer with every published experimen
 archive. It needs Node.js but no network access.
 
 Start:   double-click start-demo.command (macOS), or run: node serve.mjs
-Open:    http://127.0.0.1:${String(DEMO_PORT)}/observatory.html
+Open:    http://127.0.0.1:${String(DEMO_PORT)}/observatory.html in Google Chrome
 Stop:    Ctrl+C in the server window.
+
+Browser: use Google Chrome or another Chromium browser (Microsoft Edge, Brave, Arc).
+         Each page replays and verifies the saved rounds with V8's math; Safari and
+         Firefox round some results differently and stop with "Replay mismatch".
+         start-demo.command opens Chrome when it is installed.
+Check:   in the repository, pnpm demo:check plays every walkthrough page and cinema
+         shot in Google Chrome and reports how long each takes to verify.
 
 Pages:
   observatory.html          World Observatory: replay, speech bubbles, culture timeline,
                             highlight bookmarks and world growth
   observatory-compare.html  Goal sentence pairs side by side
   observatory-story.html    The lantern story line
-  cinema.html               Cinema shots for presenting (keys: arrows, space, 1-5)
+  cinema.html               Cinema shots for presenting (keys: arrows, space, 1-9 and 0)
   ashen.html                Ashen-style replay preview of ex9 and ex13
 
 Browsers do not run module scripts or workers from file:// pages, which is why the pages

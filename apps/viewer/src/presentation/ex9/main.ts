@@ -17,6 +17,10 @@ import {
   progress,
 } from './model.js';
 import type { Person } from './model.js';
+import { warnAboutEngine } from '../../engine-math.js';
+
+// Replays verify only where math matches the recording engine; say so before loading.
+warnAboutEngine();
 
 const root = document.querySelector<HTMLDivElement>('#presentation');
 if (!root) throw new Error('Missing presentation root.');

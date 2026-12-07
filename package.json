@@ -42,6 +42,7 @@
     "labels:culture": "tsx scripts/culture-labels.ts",
     "compat:long": "tsx scripts/long-compatibility.ts",
     "demo:build": "tsx scripts/demo-build.ts",
+    "demo:check": "tsx scripts/demo-check.ts",
     "submission:build": "tsx scripts/submission-build.ts",
     "cinema:record": "tsx scripts/cinema-record.ts",
     "showcase:map": "tsx scripts/showcase-map.ts",
