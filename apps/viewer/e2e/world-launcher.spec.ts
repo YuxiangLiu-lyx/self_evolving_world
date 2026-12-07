@@ -240,9 +240,7 @@ test('the launcher form shows saved settings, loads presets, asks before Start a
     await expect(page.locator('.form-source')).toHaveText(
       `Settings of ${fixture.saved}, locked while it runs.`,
     );
-    await expect(page.locator('fieldset.settings')).toHaveAttribute(
-      'disabled',
-    );
+    await expect(page.locator('fieldset.settings')).toHaveAttribute('disabled');
     await expect(page.locator('#rounds')).toBeDisabled();
     await expect(page.locator('#rounds')).toHaveValue('45');
     await expect(
