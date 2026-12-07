@@ -9,6 +9,7 @@ import {
   grownSoFar,
   holdWords,
   isGoing,
+  separateBoxes,
   roleSummary,
   ROLES,
   worldSummary,
@@ -618,9 +619,29 @@ let lastTick = -1;
 const bubbles = el('div', { class: 'speech-bubbles', id: 'live-bubbles' });
 const stage = el('div', { class: 'stage' });
 stage.append(map, bubbles);
-new ResizeObserver(() => {
+/** The observatory's placement, then, since people often stand close together, no overlap. */
+function layoutWords(): void {
   placeBubbles(map, stage, bubbles);
-}).observe(stage);
+  const list = [...bubbles.querySelectorAll<HTMLElement>('.speech-bubble')];
+  for (const b of list) b.classList.remove('moved');
+  const tops = separateBoxes(
+    list.map((b) => ({
+      left: b.offsetLeft,
+      top: b.offsetTop,
+      width: b.offsetWidth,
+      height: b.offsetHeight,
+    })),
+    stage.clientHeight,
+  );
+  list.forEach((b, i) => {
+    const top = tops[i] ?? b.offsetTop;
+    if (top !== b.offsetTop) {
+      b.style.top = `${String(Math.round(top))}px`;
+      b.classList.add('moved');
+    }
+  });
+}
+new ResizeObserver(layoutWords).observe(stage);
 const held = new Map<string, HeldWords>();
 let names: (id: string) => string = (id) => id;
 /** Each person's latest words for a few seconds, verbatim; long ones cut with " …". */
@@ -644,7 +665,7 @@ function drawWords(world: V7World, words: readonly V7Event[]): void {
       ];
     }),
   );
-  placeBubbles(map, stage, bubbles);
+  layoutWords();
 }
 // A registered capability: a banner for about ten seconds and the list beside the map.
 const banner = el('div', {

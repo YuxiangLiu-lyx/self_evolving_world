@@ -262,6 +262,10 @@ table.outcomes {
   font-size: 14px;
   pointer-events: none;
 }
+/* A bubble moved off its speaker to avoid another: its tail would point at nothing. */
+.live .speech-bubble.moved::after {
+  display: none;
+}
 .live .speech-head {
   font-size: 12px;
 }

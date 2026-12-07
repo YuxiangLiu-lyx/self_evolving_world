@@ -148,3 +148,44 @@ export function grownSoFar(
 /** "warm-shelter@1" for the banner and list; the request's own name when there is no id. */
 export const capabilityName = (r: RequestStatus): string =>
   r.ability ?? (r.name || 'a capability');
+
+export interface Box {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+const overlaps = (a: Box, b: Box, gap: number): boolean =>
+  a.left < b.left + b.width + gap &&
+  b.left < a.left + a.width + gap &&
+  a.top < b.top + b.height + gap &&
+  b.top < a.top + a.height + gap;
+/**
+ * New tops for bubbles placed over their speakers, so that no two overlap: each bubble, in the
+ * given order, moves up past any earlier one it overlaps, or below it when there is no room
+ * above. Left positions stay, so every tail still points at its speaker's side.
+ */
+export function separateBoxes(
+  boxes: readonly Box[],
+  height: number,
+  gap = 6,
+): number[] {
+  const placed: Box[] = [];
+  return boxes.map((box) => {
+    let at = { ...box };
+    for (let tries = 0; tries < boxes.length * 2; tries++) {
+      const hit = placed.find((p) => overlaps(at, p, gap));
+      if (!hit) break;
+      const up = hit.top - at.height - gap;
+      at =
+        up >= 0
+          ? { ...at, top: up }
+          : {
+              ...at,
+              top: Math.min(height - at.height, hit.top + hit.height + gap),
+            };
+    }
+    placed.push(at);
+    return at.top;
+  });
+}

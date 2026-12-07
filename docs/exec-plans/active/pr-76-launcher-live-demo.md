@@ -72,4 +72,6 @@ The ex27 archive stays frozen; archives are immutable; the ChatGPT credential fi
   `live.json`, since the page polls every 1.5 s and rounds without a call pass faster; the page
   shows each person's latest words for 8 s and never shows the same words twice. Before a run's
   first round the live view shows its initial world from the archive. The banner lies over the top
-  of the map so that the map does not move.
+  of the map so that the map does not move. In the first real run the three people stood close
+  together on the ring and their bubbles overlapped, so the launcher moves overlapping bubbles
+  apart (up when there is room, else down) after the observatory's placement.

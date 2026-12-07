@@ -7,6 +7,7 @@ import {
   grownSoFar,
   holdWords,
   isGoing,
+  separateBoxes,
   providerSummary,
   roleSummary,
   WORDS_MS,
@@ -172,5 +173,26 @@ describe('live words and grown capabilities', () => {
       }),
     ).toBe('a capability');
     expect(BANNER_MS).toBe(10_000);
+  });
+});
+
+describe('bubbles of people standing close together', () => {
+  it('moves overlapping bubbles apart, up when there is room and down otherwise', () => {
+    const box = (left: number, top: number) => ({
+      left,
+      top,
+      width: 200,
+      height: 60,
+    });
+    // Three people side by side: the second and third bubbles move above the first.
+    expect(
+      separateBoxes([box(100, 200), box(150, 205), box(120, 210)], 600),
+    ).toEqual([200, 134, 68]);
+    // No room above: below the one it overlaps.
+    expect(separateBoxes([box(100, 10), box(150, 20)], 600)).toEqual([10, 76]);
+    // Bubbles apart from each other stay where they are.
+    expect(separateBoxes([box(0, 100), box(400, 100)], 600)).toEqual([
+      100, 100,
+    ]);
   });
 });

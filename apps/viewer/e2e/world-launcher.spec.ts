@@ -338,7 +338,20 @@ test('the live view shows each person’s words, a banner when a capability is r
       resolve(paths.run, 'live.json'),
       JSON.stringify({
         phase: 'running',
-        world: { ...fixture.world, tick: 5, events: [] },
+        // Bo stands right beside Ada, as people often do: their bubbles must not overlap.
+        world: {
+          ...fixture.world,
+          tick: 5,
+          events: [],
+          actors: fixture.world.actors.map((a) =>
+            a.id === bo.id
+              ? {
+                  ...a,
+                  position: { x: ada.position.x + 0.6, y: ada.position.y },
+                }
+              : a,
+          ),
+        },
         words,
       }),
     );
@@ -373,6 +386,19 @@ test('the live view shows each person’s words, a banner when a capability is r
       expect(box.x + box.width).toBeLessThanOrEqual(map.x + map.width + 1);
       expect(box.y).toBeGreaterThanOrEqual(map.y);
     }
+
+    const [a, b] = [
+      await adaBubble.boundingBox(),
+      await boBubble.boundingBox(),
+    ];
+    if (!a || !b) throw new Error('No bubble boxes.');
+    expect(
+      a.x < b.x + b.width &&
+        b.x < a.x + a.width &&
+        a.y < b.y + b.height &&
+        b.y < a.y + a.height,
+      'bubbles overlap',
+    ).toBe(false);
 
     // Grown so far: the capability registered before the page opened, without a banner.
     const grown = page.locator('.grown li');
