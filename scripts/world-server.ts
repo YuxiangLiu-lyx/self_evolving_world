@@ -65,6 +65,18 @@ import {
   STOP_AT_BOUNDARY,
 } from './world-run.js';
 import type { LauncherDeclaration } from './world-run.js';
+import {
+  callDetail,
+  redactFile,
+  redactSessionStrings,
+  handoffOutcomes,
+  reviewStatus,
+  roundWorld,
+  runFile,
+  runLogs,
+  runZip,
+} from './world-logs.js';
+import type { ReviewLine } from './world-logs.js';
 
 /**
  * The local launcher behind `pnpm world`: one page on 127.0.0.1, one run at a time. It holds
@@ -670,31 +682,21 @@ export class Launcher {
       ? readFileSync(resolve(paths.run, 'reviews.jsonl'), 'utf8')
           .split('\n')
           .filter(Boolean)
-          .map(
-            (l) =>
-              JSON.parse(l) as {
-                tick: number;
-                actor: string;
-                decision: string;
-                ability: string | null;
-                reason: string;
-                request: { name?: unknown } | null;
-              },
-          )
+          .map((l) => JSON.parse(l) as ReviewLine)
       : [];
-    const requests = reviews.map((r) => ({
+    const handoffs = handoffOutcomes(dir);
+    const requests: {
+      tick: number;
+      actor: string;
+      name: string;
+      ability: string | null;
+      status: string;
+    }[] = reviews.map((r) => ({
       tick: r.tick,
       actor: r.actor,
       name: typeof r.request?.name === 'string' ? r.request.name : '',
       ability: r.ability,
-      status:
-        r.decision === 'reuse'
-          ? r.reason.endsWith('Implemented at the preserved round boundary.')
-            ? 'registered'
-            : 'reused'
-          : r.reason.includes('The development handoff was rejected')
-            ? 'rejected (developer)'
-            : 'rejected',
+      status: reviewStatus(r, handoffs),
     }));
     if (state.phase === 'development' && state.barrier)
       for (const r of state.barrier.reviews.filter(
@@ -784,6 +786,37 @@ export class Launcher {
       ],
     });
   }
+  /** Keys of this launcher and its key variables, then session strings: every log view, file
+   * and download passes this. */
+  redactAll(text: string): string {
+    return redactSessionStrings(this.redact(text));
+  }
+  /** The log view of a run from its saved files; rounds after `after` only. */
+  logs(id: string, after = 0): string {
+    return this.redactAll(JSON.stringify(runLogs(id, this.#runDir(id), after)));
+  }
+  /** One call's request and reply. */
+  call(id: string, index: number): string {
+    return this.redactAll(JSON.stringify(callDetail(this.#runDir(id), index)));
+  }
+  /** The world at the end of a round, for the map. */
+  roundWorld(id: string, round: number): string {
+    return this.redactAll(
+      JSON.stringify({ world: roundWorld(this.#runDir(id), round) }),
+    );
+  }
+  /** One file of the run, redacted. */
+  file(id: string, path: string): { name: string; body: Buffer } {
+    const found = runFile(this.#runDir(id), path);
+    return {
+      name: found.name,
+      body: redactFile(found.body, (t) => this.redactAll(t)),
+    };
+  }
+  /** The run folder as a zip, every file redacted. */
+  zip(id: string): Buffer {
+    return runZip(id, this.#runDir(id), (t) => this.redactAll(t));
+  }
   /** Sign in with the existing flow; the page only learns whether a session exists. */
   login(): void {
     spawn('pnpm', ['experiment:login'], {
@@ -821,6 +854,18 @@ function send(
 ) {
   response.writeHead(status, {
     'content-type': type,
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff',
+  });
+  response.end(body);
+}
+/** A file to save, never shown inline. */
+function download(response: ServerResponse, name: string, body: Buffer) {
+  response.writeHead(200, {
+    'content-type': name.endsWith('.zip')
+      ? 'application/zip'
+      : 'application/octet-stream',
+    'content-disposition': `attachment; filename="${name.replace(/[^A-Za-z0-9._-]/g, '_')}"`,
     'cache-control': 'no-store',
     'x-content-type-options': 'nosniff',
   });
@@ -948,6 +993,37 @@ export async function startLauncherServer(
         }
         if (run?.[1] && run[2] === 'live') {
           send(response, 200, launcher.live(run[1]));
+          return;
+        }
+        // The log view, read from the run's files.
+        const logs = /^\/api\/runs\/([0-9TZ-]+)\/(logs|zip)$/.exec(path);
+        if (logs?.[1] && logs[2] === 'logs') {
+          const after = Number(url.searchParams.get('after') ?? 0);
+          send(
+            response,
+            200,
+            launcher.logs(logs[1], Number.isSafeInteger(after) ? after : 0),
+          );
+          return;
+        }
+        if (logs?.[1] && logs[2] === 'zip') {
+          download(response, `${logs[1]}.zip`, launcher.zip(logs[1]));
+          return;
+        }
+        const call = /^\/api\/runs\/([0-9TZ-]+)\/calls\/(\d+)$/.exec(path);
+        if (call?.[1] && call[2]) {
+          send(response, 200, launcher.call(call[1], Number(call[2])));
+          return;
+        }
+        const round = /^\/api\/runs\/([0-9TZ-]+)\/rounds\/(\d+)$/.exec(path);
+        if (round?.[1] && round[2]) {
+          send(response, 200, launcher.roundWorld(round[1], Number(round[2])));
+          return;
+        }
+        const one = /^\/api\/runs\/([0-9TZ-]+)\/files\/(.+)$/.exec(path);
+        if (one?.[1] && one[2]) {
+          const found = launcher.file(one[1], decodeURIComponent(one[2]));
+          download(response, found.name, found.body);
           return;
         }
         const view = /^\/view\/([0-9TZ-]+)(\/.*)$/.exec(path);

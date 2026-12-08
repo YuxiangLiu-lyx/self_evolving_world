@@ -97,6 +97,19 @@ recorded and skipped.
   (flipped to the left near the map's edge) and for the World Agent and the developer, and
   people glide for 1.2 s between snapshots (not with reduced motion). `docs/try-configs/live.json`
   is the short live preset.
+- R5–R9 (PR #81): `scripts/world-logs.ts` builds the log view of a run from its saved files
+  only: rounds from the journal (start points from the round before or the initial world),
+  decisions from the archived call records, calls from the provider ledger joined to the records
+  by request digest plus the requests in flight from `live.json` (none once the worker has
+  exited after it), and request cards from the review lines, the waiting barrier and the
+  development folders. The server adds `/api/runs/<id>/logs`, `/calls/<n>`, `/rounds/<n>`,
+  `/files/<path>` (only files the folder lists) and `/zip`; every answer is redacted. The page's
+  **Logs** tab follows the watched run. The fixture run (`scripts/world-logs-fixture.ts`) is made
+  by the launcher with fake models in about 10 s. Two findings on the verification run: a review
+  reason is kept to 600 characters, so a long one lost the sentence that marks a registration and
+  the page called the registered package "reused" (and a developer's rejected handoff "rejected");
+  both now come from the handoff's result, and new review lines carry a `registered` flag. And a
+  stopped run still showed a call in flight from its last snapshot.
 - Real timing of `live.json` on 2026-12-08 (R10, two runs, ChatGPT sign-in, `gpt-6.1-sol`):
   `20261208T022811Z` first movement at 41.4 s, then rounds 2 and 3 after 0.2 s each;
   `20261208T022917Z` first movement at 38.9 s, then 0.8 s and 0.7 s. Each run made 12 decision

@@ -336,6 +336,8 @@ export function sealRun(
  * is committed, so that it stops at that boundary and not before a request in the middle of a
  * round, when replies sent ahead for the round would be lost and paid for again on resume. */
 export const STOP_AT_BOUNDARY = 'stop-at-boundary';
+/** The sentence the controller appends to the review of a request its handoff registered. */
+export const REGISTERED = 'Implemented at the preserved round boundary.';
 /** One line per World Agent review of the run, for the page's capability list; and the stop
  * request taking effect at the round boundary. */
 function reviewSink(runDir: string, base: V7Sink): V7Sink {
@@ -358,6 +360,8 @@ function reviewSink(runDir: string, base: V7Sink): V7Sink {
             decision: r.decision,
             ability: r.ability,
             reason: r.reason.slice(0, 600),
+            // Decided on the whole reason: the kept part may lose its last sentence.
+            registered: r.decision === 'reuse' && r.reason.endsWith(REGISTERED),
             request: record.actions[r.actor]?.args ?? null,
           }),
         );
