@@ -1,6 +1,10 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { buildPages, startLauncherServer } from './world-server.js';
+import {
+  buildPages,
+  DEFAULT_PORT,
+  startLauncherServer,
+} from './world-server.js';
 import { runPaths } from './world-run.js';
 
 /**
@@ -9,14 +13,13 @@ import { runPaths } from './world-run.js';
  * starts a run with saved settings (keys from environment variables), as the page's Start does.
  * Ctrl+C asks a running run to stop at its next round boundary; Resume continues it later.
  */
-const USAGE =
-  'Usage: pnpm world [-- --port N] [--no-build] [--start settings.json]';
+const USAGE = `Usage: pnpm world [-- --port N] [--no-build] [--start settings.json]\nThe page is served on 127.0.0.1, port ${String(DEFAULT_PORT)} unless --port is given.`;
 const args = process.argv.slice(2).filter((a) => a !== '--');
 const option = (name: string) => {
   const at = args.indexOf(name);
   return at >= 0 ? args[at + 1] : undefined;
 };
-const port = Number(option('--port') ?? 4190);
+const port = Number(option('--port') ?? DEFAULT_PORT);
 if (!Number.isSafeInteger(port) || port < 1 || port > 65535)
   throw new Error(USAGE);
 const startFile = option('--start');

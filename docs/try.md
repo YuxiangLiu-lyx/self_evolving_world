@@ -24,8 +24,8 @@ This is a local tool, not a hosted service. The page listens on 127.0.0.1 only.
 pnpm world
 ```
 
-Open the address it prints (`http://127.0.0.1:4190/` by default; `pnpm world -- --port 4300`
-chooses another port). The first start builds the page and, if it is missing, the observatory
+Open the address it prints (`http://127.0.0.1:4280/` by default; `pnpm world -- --port 4300`
+chooses another port; avoid ports that browsers block, such as 4190, the default before). The first start builds the page and, if it is missing, the observatory
 (`pnpm build`), which takes a minute or two.
 
 ### Start from saved settings
@@ -166,7 +166,7 @@ For a live demo, start the demo preset and watch it in Google Chrome:
 pnpm world -- --start docs/try-configs/demo.json
 ```
 
-Then open `http://127.0.0.1:4190/`. The command needs a ChatGPT session (`pnpm experiment:login`);
+Then open `http://127.0.0.1:4280/`. The command needs a ChatGPT session (`pnpm experiment:login`);
 without one, the terminal and the page say so and nothing starts.
 
 A rehearsal run is kept as a fallback. `runs/` is git-ignored, so it exists only on the machine
@@ -177,7 +177,7 @@ where it ran, not in a clone:
   try. One capability request (Lin at round 21, "Assess unfamiliar food safely"), which the World
   Agent answered with the existing `probe`; no development handoff, so nothing was grown.
 
-To show it, run `pnpm world` and open `http://127.0.0.1:4190/?run=20261207T232841Z`. The form shows
+To show it, run `pnpm world` and open `http://127.0.0.1:4280/?run=20261207T232841Z`. The form shows
 its settings and the map its last round; **Open in observatory** replays all 30 rounds, verified,
 with the observatory's speech bubbles.
 
