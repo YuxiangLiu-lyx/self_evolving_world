@@ -158,6 +158,33 @@ Each development handoff adds up to 12 developer replies, which read the contrac
 (often tens of thousands of tokens per reply), plus about 5 seconds per validation. With a
 ChatGPT sign-in, calls count against your plan's usage limits instead of a bill.
 
+## Live demo and rehearsal runs
+
+For a live demo, start the demo preset and watch it in Google Chrome:
+
+```sh
+pnpm world -- --start docs/try-configs/demo.json
+```
+
+Then open `http://127.0.0.1:4190/`. The command needs a ChatGPT session (`pnpm experiment:login`);
+without one, the terminal and the page say so and nothing starts.
+
+A rehearsal run is kept as a fallback. `runs/` is git-ignored, so it exists only on the machine
+where it ran, not in a clone:
+
+- `20261207T232841Z`: [`demo.json`](try-configs/demo.json) on 2026-12-07, complete. 30 rounds in
+  8.1 minutes; 38 decision and 3 World Agent calls on `gpt-6.1-sol`, every reply valid at the first
+  try. One capability request (Lin at round 21, "Assess unfamiliar food safely"), which the World
+  Agent answered with the existing `probe`; no development handoff, so nothing was grown.
+
+To show it, run `pnpm world` and open `http://127.0.0.1:4190/?run=20261207T232841Z`. The form shows
+its settings and the map its last round; **Open in observatory** replays all 30 rounds, verified,
+with the observatory's speech bubbles.
+
+With 3 people for 30 rounds a development handoff is unlikely: the experiments had about one per
+120–170 person-rounds, and this run had none in 90. A live demo of this preset will probably not
+show the capability banner.
+
 ## Limitations
 
 - **Weaker developer models may fail to grow capabilities.** Packages must type-check, pass
