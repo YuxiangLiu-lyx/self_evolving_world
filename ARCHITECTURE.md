@@ -127,7 +127,10 @@ rounds and edits the goal text of ordinary requests. `scripts/world-config.ts` v
 settings; `scripts/world-run.ts` creates `runs/<time>/` and runs a worker under the showcase
 run's `runShowcase` with `pipelineProvider`, the run registry and per-role call budgets; the
 server supervises workers, runs the built-in developer between them and serves a run's archive to
-the observatory.
+the observatory. In the worker, the simulator's `parallel-decisions.ts` sends the independent
+decision requests of a round together and answers the controller from them, which itself is
+unchanged ([ADR-0043](docs/decisions/0043-parallel-decision-calls.md)); the requests in flight go
+to the live snapshot.
 
 ## Survival programs
 

@@ -1,4 +1,8 @@
-import type { V7Event, V7World } from '@self-evolving-world/world-core';
+import type {
+  V7Event,
+  V7Point,
+  V7World,
+} from '@self-evolving-world/world-core';
 import { continuousScene, sceneSvg } from './continuous-scene.js';
 import { speechRecords } from './continuous-speech.js';
 import { placeBubbles, speechBubble } from './observatory-speech.js';
@@ -9,6 +13,7 @@ import {
   grownSoFar,
   holdWords,
   isGoing,
+  MOVE_MS,
   separateBoxes,
   roleSummary,
   ROLES,
@@ -16,6 +21,7 @@ import {
 } from './world-launcher-model.js';
 import type {
   HeldWords,
+  InFlight,
   Preset,
   ProviderSettings,
   RequestStatus,
@@ -601,6 +607,8 @@ runSelect.addEventListener('change', () => {
   lastTick = -1;
   held.clear();
   banner.hidden = true;
+  shown.clear();
+  sceneKey = '';
 });
 
 // --- Live view ----------------------------------------------------------------------------
@@ -617,10 +625,23 @@ const feed = el('ol', { class: 'feed' });
 let lastTick = -1;
 // The map's stage: the scene and, over it, the latest words of each person.
 const bubbles = el('div', { class: 'speech-bubbles', id: 'live-bubbles' });
+// Who is waiting for a model: a marker over each such person, and one for the World Agent and
+// the developer.
+const thinkingBox = el('div', { class: 'thinking-markers', id: 'thinking' });
 const stage = el('div', { class: 'stage' });
-stage.append(map, bubbles);
+stage.append(map, bubbles, thinkingBox);
+/** Where each person is drawn now (between two snapshots while moving). */
+const shown = new Map<string, V7Point>();
 /** The observatory's placement, then, since people often stand close together, no overlap. */
 function layoutWords(): void {
+  // A bubble stays with its speaker while the speaker moves.
+  for (const b of bubbles.querySelectorAll<HTMLElement>('.speech-bubble')) {
+    const at = shown.get(b.dataset.speaker ?? '');
+    if (at) {
+      b.dataset.x = String(at.x);
+      b.dataset.y = String(at.y);
+    }
+  }
   placeBubbles(map, stage, bubbles);
   const list = [...bubbles.querySelectorAll<HTMLElement>('.speech-bubble')];
   for (const b of list) b.classList.remove('moved');
@@ -641,7 +662,129 @@ function layoutWords(): void {
     }
   });
 }
-new ResizeObserver(layoutWords).observe(stage);
+/** The markers of people waiting for their decision, beside each person's head. */
+function layoutThinking(): void {
+  const matrix = map.getScreenCTM();
+  const box = stage.getBoundingClientRect();
+  if (!matrix) return;
+  for (const marker of thinkingBox.querySelectorAll<HTMLElement>(
+    '.thinking[data-actor]',
+  )) {
+    const at = shown.get(marker.dataset.actor ?? '');
+    if (!at) continue;
+    const p = new DOMPoint(at.x, at.y).matrixTransform(matrix);
+    const x = p.x - box.left,
+      y = p.y - box.top,
+      width = marker.offsetWidth,
+      margin = 6;
+    // Right of the head, or left of it near the map's right edge; always on the map.
+    const right = x + 10 + width <= box.width - margin;
+    const left = Math.max(margin, right ? x + 10 : x - 10 - width);
+    const top = Math.max(
+      margin,
+      Math.min(box.height - marker.offsetHeight - margin, y - 30),
+    );
+    marker.style.left = `${String(Math.round(left))}px`;
+    marker.style.top = `${String(Math.round(top))}px`;
+  }
+}
+function layoutOverlays(): void {
+  layoutWords();
+  layoutThinking();
+}
+new ResizeObserver(layoutOverlays).observe(stage);
+// --- People move smoothly from one live snapshot to the next ----------------------------
+let sceneKey = '';
+let moveFrame = 0;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function placeActor(id: string, at: V7Point): void {
+  map
+    .querySelector(`[data-scene-actor="${CSS.escape(id)}"]`)
+    ?.setAttribute('transform', `translate(${String(at.x)} ${String(at.y)})`);
+}
+/** Glide everyone who moved from where they were drawn to the new snapshot's position. */
+function animateMoves(world: V7World): void {
+  window.cancelAnimationFrame(moveFrame);
+  const moves = world.actors.flatMap((a) => {
+    const from = shown.get(a.id);
+    if (!from || (from.x === a.position.x && from.y === a.position.y)) {
+      shown.set(a.id, { ...a.position });
+      return [];
+    }
+    return [{ id: a.id, from, to: { ...a.position } }];
+  });
+  if (!moves.length || reducedMotion.matches) {
+    for (const m of moves) shown.set(m.id, m.to);
+    layoutOverlays();
+    return;
+  }
+  for (const m of moves) placeActor(m.id, m.from);
+  const start = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / MOVE_MS);
+    const ease = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    for (const m of moves) {
+      const at = {
+        x: m.from.x + (m.to.x - m.from.x) * ease,
+        y: m.from.y + (m.to.y - m.from.y) * ease,
+      };
+      shown.set(m.id, at);
+      placeActor(m.id, at);
+    }
+    layoutOverlays();
+    if (t < 1) moveFrame = window.requestAnimationFrame(step);
+  };
+  moveFrame = window.requestAnimationFrame(step);
+}
+let thinkingKey = '';
+/** "thinking…" over each person whose decision is being asked for, and the World Agent and the
+ * developer when they work. */
+function drawThinking(calls: readonly InFlight[], developing: boolean): void {
+  const people = [
+    ...new Set(calls.filter((c) => c.role === 'ordinary').map((c) => c.actor)),
+  ].sort();
+  const world = calls.some((c) => c.role === 'world');
+  const key = `${people.join(',')}|${String(world)}|${String(developing)}`;
+  if (key !== thinkingKey) {
+    thinkingKey = key;
+    thinkingBox.replaceChildren(
+      ...people.map((actor) =>
+        el(
+          'span',
+          { class: 'thinking', 'data-actor': actor, title: names(actor) },
+          'thinking…',
+        ),
+      ),
+      ...(world || developing
+        ? [
+            el(
+              'div',
+              { class: 'agents' },
+              ...(world
+                ? [
+                    el(
+                      'span',
+                      { class: 'thinking agent' },
+                      'World Agent is reviewing a request…',
+                    ),
+                  ]
+                : []),
+              ...(developing
+                ? [
+                    el(
+                      'span',
+                      { class: 'thinking agent' },
+                      'The developer is writing code…',
+                    ),
+                  ]
+                : []),
+            ),
+          ]
+        : []),
+    );
+  }
+  layoutThinking();
+}
 const held = new Map<string, HeldWords>();
 let names: (id: string) => string = (id) => id;
 /** Each person's latest words for a few seconds, verbatim; long ones cut with " …". */
@@ -730,13 +873,21 @@ function describe(event: V7Event, world: V7World): string {
 }
 function drawWorld(world: V7World): void {
   names = (id) => world.actors.find((a) => a.id === id)?.name ?? id;
-  const frame = continuousScene(world, null);
-  map.setAttribute(
-    'viewBox',
-    `0 0 ${String(frame.width)} ${String(frame.height)}`,
-  );
-  // sceneSvg escapes every recorded text before it builds the markup.
-  map.innerHTML = sceneSvg(frame, '');
+  // Draw again only when the world changed, so that a movement in progress goes on.
+  const key = `${String(world.tick)}|${String(world.events.length)}|${world.actors
+    .map((a) => `${a.id}:${String(a.position.x)},${String(a.position.y)}`)
+    .join(';')}`;
+  if (key !== sceneKey) {
+    sceneKey = key;
+    const frame = continuousScene(world, null);
+    map.setAttribute(
+      'viewBox',
+      `0 0 ${String(frame.width)} ${String(frame.height)}`,
+    );
+    // sceneSvg escapes every recorded text before it builds the markup.
+    map.innerHTML = sceneSvg(frame, '');
+    animateMoves(world);
+  }
   if (world.tick !== lastTick) {
     lastTick = world.tick;
     for (const event of world.events
@@ -818,14 +969,17 @@ async function poll(): Promise<void> {
   try {
     const [s, live] = await Promise.all([
       api<Status>(`/api/runs/${current}/status`),
-      api<{ world: V7World | null; words?: V7Event[] }>(
-        `/api/runs/${current}/live`,
-      ),
+      api<{
+        world: V7World | null;
+        words?: V7Event[];
+        inFlight?: InFlight[];
+      }>(`/api/runs/${current}/live`),
     ]);
     if (live.world) {
       drawWorld(live.world);
       drawWords(live.world, live.words ?? live.world.events);
     }
+    drawThinking(live.inFlight ?? [], s.state === 'developing');
     drawStatus(s);
     drawGrown(s);
     // The form shows what the watched run really uses, once per run, never a key.

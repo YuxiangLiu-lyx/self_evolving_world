@@ -189,3 +189,17 @@ export function separateBoxes(
     return at.top;
   });
 }
+
+/** How long a person glides from one live snapshot to the next (shorter than one poll). */
+export const MOVE_MS = 1200;
+/** A request on its way to the model, as the worker's live snapshot lists it. */
+export interface InFlight {
+  digest: string;
+  role: 'ordinary' | 'world';
+  actor: string;
+  /** The round the request decides. */
+  round: number;
+  since: string;
+  /** Sent ahead of the controller, in parallel with the person it is asking now. */
+  ahead: boolean;
+}

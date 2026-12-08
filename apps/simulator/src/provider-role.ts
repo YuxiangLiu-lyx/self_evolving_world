@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { renewableAccessToken } from './chatgpt-renewal.js';
+import { requestDigest } from './parallel-decisions.js';
 import { continuousRequest, V7TransportError } from './continuous-provider.js';
 import type { V7Provider } from './continuous-provider.js';
 import type {
@@ -41,6 +42,9 @@ export interface ProviderLedgerEntry {
   error?: string;
   /** The run's attempt id when the call belongs to one. */
   attempt?: string;
+  /** The digest of the pipeline request it answers (`requestDigest`), joining the entry to the
+   * archived call record with the same input. */
+  request?: string;
 }
 export interface ProviderLedger {
   append(entry: ProviderLedgerEntry): void;
@@ -138,7 +142,13 @@ export interface RoleModel {
   config: ProviderConfig;
   complete(
     request: ModelRequest,
-    options?: { attempt?: string; repair?: boolean; kind?: 'call' | 'test' },
+    options?: {
+      attempt?: string;
+      repair?: boolean;
+      kind?: 'call' | 'test';
+      /** The pipeline request's digest, kept in the ledger. */
+      request?: string;
+    },
   ): Promise<RoleResult>;
 }
 
@@ -184,6 +194,7 @@ export function roleModel(options: {
     request: ModelRequest,
     kind: ProviderLedgerEntry['kind'],
     attempt: string | undefined,
+    digest?: string,
   ): Promise<{ reply: ModelReply; checked: StrictJson }> => {
     options.beforeCall?.(options.role);
     const start = now();
@@ -194,6 +205,7 @@ export function roleModel(options: {
       kind,
       schema: request.schemaName,
       ...(attempt ? { attempt } : {}),
+      ...(digest ? { request: digest } : {}),
     };
     try {
       const reply = await options.transport(request);
@@ -240,9 +252,9 @@ export function roleModel(options: {
     config: options.config,
     complete: async (
       request,
-      { attempt, repair = true, kind = 'call' } = {},
+      { attempt, repair = true, kind = 'call', request: digest } = {},
     ) => {
-      const first = await send(request, kind, attempt);
+      const first = await send(request, kind, attempt, digest);
       if (first.checked.ok || !repair)
         return {
           text: first.reply.text,
@@ -262,7 +274,7 @@ export function roleModel(options: {
       };
       let second: { reply: ModelReply; checked: StrictJson };
       try {
-        second = await send(retry, 'repair', attempt);
+        second = await send(retry, 'repair', attempt, digest);
       } catch (error) {
         // A budget stop or failed repair keeps the invalid first reply; the caller rejects it.
         if (error instanceof BudgetExhausted) throw error;
@@ -351,7 +363,10 @@ export function pipelineProvider(options: {
     );
     try {
       const attempt = options.attempt?.();
-      const result = await model.complete(request, attempt ? { attempt } : {});
+      const result = await model.complete(request, {
+        ...(attempt ? { attempt } : {}),
+        request: requestDigest(role, input),
+      });
       return {
         text: result.text,
         responseId: result.reply.responseId,

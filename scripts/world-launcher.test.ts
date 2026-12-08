@@ -15,6 +15,8 @@ import { request as httpRequest } from 'node:http';
 import { resolve } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import type { V7Event } from '@self-evolving-world/world-core';
+import type { V7CallRecord } from '../apps/simulator/src/continuous-run.js';
+import { requestDigest } from '../apps/simulator/src/parallel-decisions.js';
 import { fileLedger } from '../apps/simulator/src/provider-role.js';
 import { parseLauncherConfig } from './world-config.js';
 import { DEFAULT_PORT, Launcher, startLauncherServer } from './world-server.js';
@@ -446,9 +448,31 @@ describe('presets and a failed --start', () => {
         ['chatgpt-signin', 'docs/try-configs/chatgpt-signin.json'],
         ['demo', 'docs/try-configs/demo.json'],
         ['leaky', 'docs/try-configs/leaky.json'],
+        ['live', 'docs/try-configs/live.json'],
       ]);
       expect(presets[3]?.config).toBeNull();
       expect(presets[3]?.error).toContain('never saved');
+      // The short live preset: 4 people close together (the ring) for 3 rounds, every role on
+      // ChatGPT sign-in and the built-in developer on, so that every feature can happen.
+      expect(presets[4]?.error).toBeNull();
+      expect(presets[4]?.config).toMatchObject({
+        people: [
+          { name: 'Lin' },
+          { name: 'Moss' },
+          { name: 'Sol' },
+          { name: 'Ivo' },
+        ],
+        layout: { kind: 'ring' },
+        rounds: 3,
+        roles: {
+          decision: { kind: 'chatgpt-signin' },
+          world: { kind: 'chatgpt-signin' },
+          developer: {
+            mode: 'built-in',
+            provider: { kind: 'chatgpt-signin' },
+          },
+        },
+      });
       expect(JSON.stringify(presets)).not.toContain(KEYS.decision);
       // The talk preset: 3 people on the ring for 30 rounds, ChatGPT sign-in for every role.
       expect(presets[2]?.config).toMatchObject({
@@ -629,6 +653,27 @@ describe('a local run end to end (no paid calls)', () => {
       };
       expect(live.world.tick).toBe(6);
       expect(Array.isArray(live.words)).toBe(true);
+      // Nothing is in flight once the run is complete.
+      expect(live).toMatchObject({ inFlight: [] });
+      // Every decision and World Agent call of the ledger names the request it answered, and
+      // every archived call record is found there by the digest of its input.
+      const calls = readdirSync(resolve(runPaths(runDir).archive, 'calls')).map(
+        (name) =>
+          JSON.parse(
+            readFileSync(
+              resolve(runPaths(runDir).archive, 'calls', name),
+              'utf8',
+            ),
+          ) as V7CallRecord,
+      );
+      const digests = new Set(
+        entries.filter((e) => e.role !== 'developer').map((e) => e.request),
+      );
+      expect(calls.length).toBeGreaterThan(3);
+      for (const record of calls)
+        expect(
+          digests.has(requestDigest(record.attempt.role, record.input)),
+        ).toBe(true);
       expectNoKeys(runDir);
     } finally {
       // No worker may outlive its temporary root.
