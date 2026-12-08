@@ -238,3 +238,132 @@ table.outcomes {
 [hidden] {
   display: none !important;
 }
+/* Live view for an audience: the stage with words, the grown list and the banner. */
+.stage-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 270px);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .stage-row {
+    grid-template-columns: 1fr;
+  }
+}
+.stage {
+  position: relative;
+  min-width: 0;
+}
+.stage .map {
+  display: block;
+}
+.live .speech-bubble {
+  max-width: 300px;
+  font-size: 14px;
+  pointer-events: none;
+}
+/* A bubble moved off its speaker to avoid another: its tail would point at nothing. */
+.live .speech-bubble.moved::after {
+  display: none;
+}
+.live .speech-head {
+  font-size: 12px;
+}
+.live .speech-meta {
+  font-size: 12px;
+}
+.grown-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 12px 10px;
+  background: #12322a;
+}
+.grown-box h3 {
+  color: var(--accent);
+}
+.grown,
+.grown-empty {
+  margin: 0;
+  font-size: 14px;
+}
+.grown {
+  padding-left: 18px;
+}
+.grown li {
+  margin: 0 0 6px;
+}
+.grown li strong,
+.grown li span {
+  display: block;
+}
+.grown li span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.grown-empty {
+  color: var(--muted);
+}
+.grown-banner {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 3;
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #1d2a22;
+  box-shadow: 0 6px 20px #0a1a1466;
+  animation: grown-in 0.4s ease-out;
+}
+.grown-banner p {
+  margin: 0;
+}
+.grown-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.grown-line {
+  font-size: 20px;
+}
+@keyframes grown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grown-banner {
+    animation: none;
+  }
+}
+/* Wide windows (a projector or a large screen): larger type where the audience looks. */
+@media (min-width: 1440px) {
+  .status {
+    font-size: 21px;
+  }
+  .feed {
+    font-size: 16px;
+  }
+  .live .speech-bubble {
+    max-width: 340px;
+    font-size: 16px;
+  }
+  .live .speech-head,
+  .live .speech-meta {
+    font-size: 13px;
+  }
+  .grown,
+  .grown-empty {
+    font-size: 16px;
+  }
+  .grown li span {
+    font-size: 14px;
+  }
+  .grown-line {
+    font-size: 26px;
+  }
+}

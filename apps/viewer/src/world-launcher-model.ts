@@ -1,3 +1,5 @@
+import type { SpeechRecord } from './continuous-speech.js';
+
 /**
  * Plain data and text of the local launcher page (`pnpm world`), kept apart from the DOM so
  * that tests can check them. The settings mirror `runs/<run>/config.json`, which never holds a
@@ -86,4 +88,104 @@ export function worldSummary(c: RunSettings): string {
         ? 'ring layout'
         : 'four-settlement layout';
   return `${String(c.people.length)} people, ${String(c.rounds)} rounds, ${layout}`;
+}
+
+/** How long a person's latest words stay on the live map, and a new capability's banner. */
+export const WORDS_MS = 8000;
+export const BANNER_MS = 10_000;
+export interface HeldWords {
+  record: SpeechRecord;
+  since: number;
+}
+/**
+ * Each person's latest words, shown for `hold` ms after the page first saw them. `held` is
+ * updated in place and keeps one entry per person, so that words already shown never come back
+ * while they stay in the run's recent words. The result is in the order first seen.
+ */
+export function holdWords(
+  held: Map<string, HeldWords>,
+  records: readonly SpeechRecord[],
+  now: number,
+  hold = WORDS_MS,
+): SpeechRecord[] {
+  const latest = new Map<string, SpeechRecord>();
+  for (const r of records) {
+    const before = latest.get(r.speaker);
+    if (!before || r.tick >= before.tick) latest.set(r.speaker, r);
+  }
+  for (const [speaker, record] of latest) {
+    const old = held.get(speaker);
+    if (
+      !old ||
+      (old.record.event !== record.event && record.tick >= old.record.tick)
+    )
+      held.set(speaker, { record, since: now });
+  }
+  return [...held.values()]
+    .filter((h) => now - h.since < hold)
+    .sort((a, b) => a.since - b.since)
+    .map((h) => h.record);
+}
+
+/** A capability request as the launcher's status reports it. */
+export interface RequestStatus {
+  tick: number;
+  actor: string;
+  name: string;
+  ability: string | null;
+  status: string;
+}
+export const grownKey = (r: RequestStatus): string =>
+  `${String(r.tick)}|${r.actor}|${r.ability ?? r.name}`;
+/** Registered capabilities in round order: what the world has grown so far. */
+export function grownSoFar(
+  requests: readonly RequestStatus[],
+): RequestStatus[] {
+  return requests
+    .filter((r) => r.status === 'registered')
+    .sort((a, b) => a.tick - b.tick);
+}
+/** "warm-shelter@1" for the banner and list; the request's own name when there is no id. */
+export const capabilityName = (r: RequestStatus): string =>
+  r.ability ?? (r.name || 'a capability');
+
+export interface Box {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+const overlaps = (a: Box, b: Box, gap: number): boolean =>
+  a.left < b.left + b.width + gap &&
+  b.left < a.left + a.width + gap &&
+  a.top < b.top + b.height + gap &&
+  b.top < a.top + a.height + gap;
+/**
+ * New tops for bubbles placed over their speakers, so that no two overlap: each bubble, in the
+ * given order, moves up past any earlier one it overlaps, or below it when there is no room
+ * above. Left positions stay, so every tail still points at its speaker's side.
+ */
+export function separateBoxes(
+  boxes: readonly Box[],
+  height: number,
+  gap = 6,
+): number[] {
+  const placed: Box[] = [];
+  return boxes.map((box) => {
+    let at = { ...box };
+    for (let tries = 0; tries < boxes.length * 2; tries++) {
+      const hit = placed.find((p) => overlaps(at, p, gap));
+      if (!hit) break;
+      const up = hit.top - at.height - gap;
+      at =
+        up >= 0
+          ? { ...at, top: up }
+          : {
+              ...at,
+              top: Math.min(height - at.height, hit.top + hit.height + gap),
+            };
+    }
+    placed.push(at);
+    return at.top;
+  });
 }

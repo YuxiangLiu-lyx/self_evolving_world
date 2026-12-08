@@ -1,12 +1,24 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import {
+  appendFileSync,
+  cpSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import type { Locator, Page, TestInfo } from '@playwright/test';
 import { test, expect } from './validators.js';
 import { parseLauncherConfig } from '../../../scripts/world-config.js';
 import type { LauncherConfig } from '../../../scripts/world-config.js';
-import { createRun, newRunDirectory } from '../../../scripts/world-run.js';
+import type { V7Data, V7Event } from '@self-evolving-world/world-core';
+import {
+  createRun,
+  newRunDirectory,
+  runPaths,
+} from '../../../scripts/world-run.js';
 import { startLauncherServer } from '../../../scripts/world-server.js';
 
 /*
@@ -75,7 +87,7 @@ async function launcherRoot() {
     recursive: true,
   });
   const dir = newRunDirectory(root, new Date('2026-12-01T10:00:00Z'));
-  createRun(root, dir, SAVED);
+  const world = createRun(root, dir, SAVED).world;
   const server = await startLauncherServer({
     root,
     env: { PATH: process.env.PATH },
@@ -86,6 +98,8 @@ async function launcherRoot() {
     root,
     server,
     saved: dir.split('/').at(-1) ?? '',
+    dir,
+    world,
     close: async () => {
       await server.close();
       rmSync(root, { recursive: true, force: true });
@@ -262,6 +276,164 @@ test('the launcher form shows saved settings, loads presets, asks before Start a
       'Could not start docs/try-configs/missing.json',
     );
     await expect(page.locator('.notice')).toHaveClass(/error/);
+  } finally {
+    await fixture.close();
+  }
+});
+
+/** A recorded review line of the run, as the worker appends it. */
+const reviewLine = (
+  tick: number,
+  actor: string,
+  ability: string,
+  name: string,
+) =>
+  JSON.stringify({
+    tick,
+    actor,
+    decision: 'reuse',
+    ability,
+    reason: 'Reviewed. Implemented at the preserved round boundary.',
+    request: { name },
+  }) + '\n';
+const LONG =
+  'I am going to walk the whole east ridge before the light goes, count every apple tree I can find on the way, and come back to tell you which ones are worth the climb tomorrow.';
+
+test('the live view shows each person’s words, a banner when a capability is registered and what was grown', async ({
+  page,
+}, info) => {
+  test.setTimeout(120_000);
+  const fixture = await launcherRoot();
+  const { server } = fixture;
+  try {
+    const [ada, bo] = fixture.world.actors;
+    if (!ada?.position || !bo?.position) throw new Error('No actors.');
+    const event = (
+      id: string,
+      type: string,
+      actor: string,
+      data: V7Data,
+    ): V7Event => ({
+      id,
+      tick: 5,
+      actor,
+      type,
+      interface: null,
+      success: true,
+      description: '',
+      position: null,
+      target: null,
+      data,
+    });
+    // Words of rounds 4 and 5 kept by the worker; Ada's are long, Bo's short.
+    const words = [
+      event('e4-told-bo', 'told', bo.id, { text: 'Too early.' }),
+      event('e5-told-ada', 'told', ada.id, { text: LONG }),
+      event('e5-heard-bo', 'heard', bo.id, { source: 'e5-told-ada' }),
+      event('e5-told-bo', 'told', bo.id, { text: 'Bring me one.' }),
+      event('e5-heard-ada', 'heard', ada.id, { source: 'e5-told-bo' }),
+    ];
+    const paths = runPaths(fixture.dir);
+    writeFileSync(
+      resolve(paths.run, 'live.json'),
+      JSON.stringify({
+        phase: 'running',
+        // Bo stands right beside Ada, as people often do: their bubbles must not overlap.
+        world: {
+          ...fixture.world,
+          tick: 5,
+          events: [],
+          actors: fixture.world.actors.map((a) =>
+            a.id === bo.id
+              ? {
+                  ...a,
+                  position: { x: ada.position.x + 0.6, y: ada.position.y },
+                }
+              : a,
+          ),
+        },
+        words,
+      }),
+    );
+    const reviews = resolve(paths.run, 'reviews.jsonl');
+    writeFileSync(
+      reviews,
+      reviewLine(3, ada.id, 'apple-count@1', 'count apples'),
+    );
+    await page.goto(`${server.url}?run=${fixture.saved}`);
+
+    // Each person's latest words, verbatim; the long ones cut with an ellipsis.
+    const bubbles = page.locator('#live-bubbles .speech-bubble');
+    await expect(bubbles).toHaveCount(2);
+    const adaBubble = bubbles.filter({ hasText: 'Ada · said' });
+    const cut = (await adaBubble.locator('.speech-text').textContent()) ?? '';
+    expect(cut.endsWith(' …')).toBe(true);
+    expect(LONG.startsWith(cut.slice(0, -2))).toBe(true);
+    expect(cut.length).toBeLessThan(LONG.length);
+    await expect(adaBubble.locator('.speech-meta')).toHaveText('Heard by Bo');
+    const boBubble = bubbles.filter({ hasText: 'Bo · said' });
+    await expect(boBubble.locator('.speech-text')).toHaveText('Bring me one.');
+    await expect(boBubble.locator('.speech-meta')).toHaveText('Heard by Ada');
+    // The bubbles sit on the map.
+    const map = await page.locator('.stage').boundingBox();
+    for (const box of [
+      await adaBubble.boundingBox(),
+      await boBubble.boundingBox(),
+    ]) {
+      expect(box && map).toBeTruthy();
+      if (!box || !map) continue;
+      expect(box.x).toBeGreaterThanOrEqual(map.x);
+      expect(box.x + box.width).toBeLessThanOrEqual(map.x + map.width + 1);
+      expect(box.y).toBeGreaterThanOrEqual(map.y);
+    }
+
+    const [a, b] = [
+      await adaBubble.boundingBox(),
+      await boBubble.boundingBox(),
+    ];
+    if (!a || !b) throw new Error('No bubble boxes.');
+    expect(
+      a.x < b.x + b.width &&
+        b.x < a.x + a.width &&
+        a.y < b.y + b.height &&
+        b.y < a.y + a.height,
+      'bubbles overlap',
+    ).toBe(false);
+
+    // Grown so far: the capability registered before the page opened, without a banner.
+    const grown = page.locator('.grown li');
+    await expect(grown).toHaveText(['apple-count@1Ada · round 3']);
+    const banner = page.locator('.grown-banner');
+    await expect(banner).toBeHidden();
+
+    // A capability registered while the page watches: a banner, and the list grows.
+    appendFileSync(reviews, reviewLine(5, bo.id, 'cord-knot@1', 'tie a knot'));
+    await expect(banner).toBeVisible();
+    await expect(banner).toHaveText(
+      'The world grew a capabilitycord-knot@1 requested by Bo (“tie a knot”), round 5',
+    );
+    await expect(grown).toHaveText([
+      'apple-count@1Ada · round 3',
+      'cord-knot@1Bo · round 5',
+    ]);
+    // Larger type for the audience at 1440 px and wider.
+    const size = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((n) => parseFloat(getComputedStyle(n).fontSize));
+    expect(await size('.status')).toBeGreaterThanOrEqual(20);
+    expect(await size('#live-bubbles .speech-text')).toBeGreaterThanOrEqual(16);
+    await review(page, info, 'launcher-live-1440');
+    await page.setViewportSize({ width: 1280, height: 900 });
+    expect(await size('.status')).toBeLessThan(18);
+    await page.setViewportSize({ width: 1440, height: 1100 });
+
+    // Words leave after a few seconds and do not come back; the banner after about ten.
+    await expect(bubbles).toHaveCount(0, { timeout: 15_000 });
+    await expect(banner).toBeHidden({ timeout: 15_000 });
+    await page.waitForTimeout(2_000);
+    await expect(bubbles).toHaveCount(0);
   } finally {
     await fixture.close();
   }

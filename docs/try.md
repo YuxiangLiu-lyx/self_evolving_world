@@ -126,6 +126,14 @@ requests and their status (reused, developing, registered, rejected), the develo
 calls used per role and invalid outputs per model. **Open in observatory** opens the run's archive
 in the existing observatory.
 
+The map is drawn for an audience. Each person's latest words appear in a speech bubble over them for
+about 8 seconds, verbatim, with who heard them; words longer than 140 characters are cut at a word
+boundary and end in "…", and bubbles of people standing close together are moved apart. When the
+developer's package is registered, a banner over the map names the capability, the person who asked
+for it, their request and the round for about 10 seconds, and **Grown so far** beside the map lists
+every registered capability. On windows at least 1440 pixels wide the status line, the bubbles, the
+list and the event feed use larger type.
+
 ## What a run keeps
 
 `runs/<time>/` (git-ignored) holds the configuration with the models (no key), the provider

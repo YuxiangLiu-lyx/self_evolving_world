@@ -66,3 +66,12 @@ The ex27 archive stays frozen; archives are immutable; the ChatGPT credential fi
   settings fieldset, presets, Start and Resume while the run is going, adds the developer's limits
   (they were not on the page before, so every run started from the page used 12, 4 and 30), moves the run controls to
   the top, asks before Start and shows a failed `--start` in the notice.
+- R5–R7 (PR #77): the observatory's bubble builder and placement are shared functions
+  (`speechBubble`, `placeBubbles`) that the observatory and the launcher both use. The worker
+  keeps the word events (`told`, `invited`, `message`, `heard`) of the last 12 rounds in
+  `live.json`, since the page polls every 1.5 s and rounds without a call pass faster; the page
+  shows each person's latest words for 8 s and never shows the same words twice. Before a run's
+  first round the live view shows its initial world from the archive. The banner lies over the top
+  of the map so that the map does not move. In the first real run the three people stood close
+  together on the ring and their bubbles overlapped, so the launcher moves overlapping bubbles
+  apart (up when there is room, else down) after the observatory's placement.
