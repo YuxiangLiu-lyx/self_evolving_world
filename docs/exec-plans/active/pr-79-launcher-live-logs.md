@@ -82,3 +82,23 @@ recorded and skipped.
 - R1 (PR #79): the default port is 4280 (`DEFAULT_PORT` in `scripts/world-server.ts`); the usage
   hint names it, `docs/try.md` uses it, and a test checks that Node's `fetch` sends to it while
   it refuses 4190.
+- R2–R4 (PR #80): `parallelDecisions` in the simulator sends the other people's requests of a
+  round (and their query follow-ups) when the controller asks for the first, from a copy of the
+  round-start world, and answers the controller by request digest; the controller is unchanged
+  ([ADR-0043](../../decisions/0043-parallel-decision-calls.md)). Two findings while testing: an
+  input field that is undefined in memory is absent from the archived JSON, so the digest is
+  taken of the JSON form; and requests sent ahead all passed the budget gate before any was
+  logged, so a budget of 2 spent 3 calls; the controller's own request now goes first and a
+  request is sent ahead only while the budget minus the calls in flight has room. The worker
+  writes the requests in flight to `live.json`; the page shows "thinking…" beside those people
+  (flipped to the left near the map's edge) and for the World Agent and the developer, and
+  people glide for 1.2 s between snapshots (not with reduced motion). `docs/try-configs/live.json`
+  is the short live preset.
+- Real timing of `live.json` on 2026-12-08 (R10, two runs, ChatGPT sign-in, `gpt-6.1-sol`):
+  `20261208T022811Z` first movement at 41.4 s, then rounds 2 and 3 after 0.2 s each;
+  `20261208T022917Z` first movement at 38.9 s, then 0.8 s and 0.7 s. Each run made 12 decision
+  calls, all valid, with up to 4 in flight at once. Each person sent two query batches (4–9 s
+  each) and then a plan of 700–900 output tokens (18–23 s), so round 1 lasts as long as the
+  slowest person's three calls (38 s) plus the worker's start (2–5 s). The same calls one at a
+  time took 123 s in total. The target of about 20 s to the first movement is not met with this
+  model and these requests; rounds after the first meet the target of 30 s or less.

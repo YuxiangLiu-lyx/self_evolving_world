@@ -4,6 +4,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  renameSync,
   writeFileSync,
 } from 'node:fs';
 import { resolve } from 'node:path';
@@ -25,6 +26,8 @@ import {
   launcherGoalEdit,
   launcherRunWorld,
 } from '../apps/simulator/src/long-launcher.js';
+import { parallelDecisions } from '../apps/simulator/src/parallel-decisions.js';
+import type { CallInFlight } from '../apps/simulator/src/parallel-decisions.js';
 import type { RoleId } from '../apps/simulator/src/provider-config.js';
 import { KeyRing } from '../apps/simulator/src/provider-keys.js';
 import {
@@ -74,7 +77,8 @@ import { loadRunPackages, runRegistry } from './world-registry.js';
  *   runs/<run>/config.json          the page's settings and models, never a key
  *   runs/<run>/ledger.jsonl         every provider call: role, provider, model, outcome, usage
  *   runs/<run>/experiment/ex1/      the archive (the viewer opens it)
- *   runs/<run>/state/               checkpoints, dispatch ledger, status, live snapshot
+ *   runs/<run>/state/               checkpoints, dispatch ledger, status, live snapshot (with the
+ *                                   requests in flight)
  *   runs/<run>/development/<id>/    each handoff's transcript, validations and result
  *   runs/<run>/registry/            packages that passed validation
  */
@@ -424,16 +428,50 @@ async function worker(runDir: string, developFile?: string): Promise<void> {
     onBudget: (role) => exit(SHOWCASE_EXIT.stop, `budget:${role}`),
   });
   let lastLive = 0,
-    lastTick = -1;
+    lastTick = -1,
+    latest: V7Execution | null = null,
+    inFlight: CallInFlight[] = [];
   // Words of the last rounds, so that the page misses none between two of its polls.
   let words: V7Event[] = [];
-  const env: ShowcaseEnvironment = {
-    paths,
+  /** The page's live snapshot: the world, recent words and the requests in flight. Written
+   * whole and then renamed, so that a reader never sees half a file. */
+  const writeLive = () => {
+    if (!latest) return;
+    const path = resolve(paths.run, 'live.json');
+    writeFileSync(
+      `${path}.tmp`,
+      JSON.stringify({
+        phase: latest.phase,
+        world: latest.world,
+        words,
+        inFlight,
+      }),
+    );
+    renameSync(`${path}.tmp`, path);
+  };
+  // The independent decision calls of a round go out together (the controller is unchanged).
+  const parallel = parallelDecisions({
     provider: pipelineProvider({
       ...models,
       edit: (request, role) =>
         role === 'ordinary' ? launcherGoalEdit(request, config.goal) : request,
     }),
+    state: () => latest,
+    remaining: (role) => {
+      const name = role === 'ordinary' ? 'decision' : 'world';
+      return config.budget[name] - callsByRole(ledger.entries())[name];
+    },
+    onChange: (calls) => {
+      inFlight = calls;
+      writeLive();
+    },
+    log: (message) => {
+      logLine(paths, message);
+    },
+  });
+  const env: ShowcaseEnvironment = {
+    paths,
+    provider: parallel.provider,
     registry: (world) => runRegistry(world, packages),
     sink: reviewSink(runDir, continuousSink(runDir, ARCHIVE_ID)),
     deadline: null,
@@ -468,15 +506,13 @@ async function worker(runDir: string, developFile?: string): Promise<void> {
     },
     handoff: () => undefined,
     observe: (state) => {
+      latest = state;
       const now = Date.now();
       if (state.world.tick === lastTick && now - lastLive < 1000) return;
       lastLive = now;
       words = recentWords(words, state.world.events, state.world.tick);
       lastTick = state.world.tick;
-      writeFileSync(
-        resolve(paths.run, 'live.json'),
-        JSON.stringify({ phase: state.phase, world: state.world, words }),
-      );
+      writeLive();
     },
   };
   await runShowcase(

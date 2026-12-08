@@ -34,7 +34,16 @@ chooses another port; avoid ports that browsers block, such as 4190, the default
 **Start** does. Keys come from the environment variables below. If the run cannot start (for
 example, no ChatGPT session or a missing key), the terminal prints the reason and the page shows
 it too. The page also has a **Load preset** button for every file in
-[`try-configs/`](try-configs/), which fills the form without starting. Three examples:
+[`try-configs/`](try-configs/), which fills the form without starting. Four examples:
+
+- [`try-configs/live.json`](try-configs/live.json): a short live run, 4 people close together on
+  the ring for 3 rounds, ChatGPT sign-in for all three roles and the built-in developer on, so
+  that every feature can happen. The first round lasts about as long as the slowest person's
+  queries and plan; the next rounds pass quickly while everyone follows a plan.
+
+  ```sh
+  pnpm world -- --start docs/try-configs/live.json
+  ```
 
 - [`try-configs/demo.json`](try-configs/demo.json): the live-demo run, 3 people on the ring for
   30 rounds, ChatGPT sign-in for all three roles, and the built-in developer limited to 8 replies
@@ -131,8 +140,10 @@ about 8 seconds, verbatim, with who heard them; words longer than 140 characters
 boundary and end in "…", and bubbles of people standing close together are moved apart. When the
 developer's package is registered, a banner over the map names the capability, the person who asked
 for it, their request and the round for about 10 seconds, and **Grown so far** beside the map lists
-every registered capability. On windows at least 1440 pixels wide the status line, the bubbles, the
-list and the event feed use larger type.
+every registered capability. While a person's decision is being asked for, "thinking…" stands
+beside them, and the World Agent and the developer get the same marker in the map's corner while
+they work; people glide from one snapshot to the next instead of jumping. On windows at least 1440
+pixels wide the status line, the bubbles, the list and the event feed use larger type.
 
 ## What a run keeps
 
@@ -146,7 +157,9 @@ passed under `registry/`, and the archive under `experiment/ex1/`.
 Measured in the experiments with one ChatGPT model (`gpt-6.1-sol`): per person and round about
 0.24–0.29 decision calls and 0.02–0.03 World Agent calls, about 2,100–2,700 tokens, at about
 11 seconds per call. Development handoffs came about once per 120–170 person-rounds. Other models
-and providers differ, and you pay your provider's prices.
+and providers differ, and you pay your provider's prices. The launcher sends the decision requests
+of one round together, so a run takes less time than the call time below: a round lasts about as
+long as its slowest person's queries and plan.
 
 | Example               | Decision calls | World Agent calls | Tokens (without development) | Call time |
 | --------------------- | -------------: | ----------------: | ---------------------------: | --------- |

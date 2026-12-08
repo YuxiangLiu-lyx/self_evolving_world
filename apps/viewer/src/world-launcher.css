@@ -367,3 +367,52 @@ table.outcomes {
     font-size: 26px;
   }
 }
+
+/* Who is waiting for a model: beside each person's head, and the agents at the map's corner. */
+.thinking-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.thinking {
+  position: absolute;
+  padding: 2px 9px;
+  border: 1px solid #c99a3c;
+  border-radius: 999px;
+  background: #fff7e0;
+  color: #5b4100;
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+  animation: thinking-pulse 1.4s ease-in-out infinite;
+}
+.thinking-markers .agents {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.thinking.agent {
+  position: static;
+  border-color: #5a7fb5;
+  background: #eef4ff;
+  color: #1f3c66;
+}
+@keyframes thinking-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thinking {
+    animation: none;
+  }
+}
+@media (min-width: 1440px) {
+  .thinking {
+    font-size: 16px;
+  }
+}

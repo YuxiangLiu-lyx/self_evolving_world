@@ -13,7 +13,7 @@ import type { Locator, Page, TestInfo } from '@playwright/test';
 import { test, expect } from './validators.js';
 import { parseLauncherConfig } from '../../../scripts/world-config.js';
 import type { LauncherConfig } from '../../../scripts/world-config.js';
-import type { V7Data, V7Event } from '@self-evolving-world/world-core';
+import type { V7Data, V7Event, V7World } from '@self-evolving-world/world-core';
 import {
   createRun,
   newRunDirectory,
@@ -132,6 +132,7 @@ test('the launcher form shows saved settings, loads presets, asks before Start a
       'Load preset: api-keys',
       'Load preset: chatgpt-signin',
       'Load preset: demo',
+      'Load preset: live',
     ]);
     await page.getByRole('button', { name: 'Load preset: demo' }).click();
     const demo = preset('demo');
@@ -434,6 +435,106 @@ test('the live view shows each person’s words, a banner when a capability is r
     await expect(banner).toBeHidden({ timeout: 15_000 });
     await page.waitForTimeout(2_000);
     await expect(bubbles).toHaveCount(0);
+  } finally {
+    await fixture.close();
+  }
+});
+
+test('the live map shows who is waiting for a model and moves people smoothly between snapshots', async ({
+  page,
+}, info) => {
+  test.setTimeout(120_000);
+  const fixture = await launcherRoot();
+  const { server } = fixture;
+  try {
+    const [ada, bo] = fixture.world.actors;
+    if (!ada || !bo) throw new Error('No actors.');
+    const paths = runPaths(fixture.dir);
+    const live = (world: V7World, inFlight: unknown[]) => {
+      writeFileSync(
+        resolve(paths.run, 'live.json'),
+        JSON.stringify({ phase: 'running', world, words: [], inFlight }),
+      );
+    };
+    const call = (actor: string, role: 'ordinary' | 'world') => ({
+      digest: '0123456789abcdef',
+      role,
+      actor,
+      round: 1,
+      since: '2026-12-01T10:00:00.000Z',
+      ahead: actor === bo.id,
+    });
+    // Ada's and Bo's decisions are in flight together, and the World Agent reviews a request.
+    live({ ...fixture.world, events: [] }, [
+      call(ada.id, 'ordinary'),
+      call(bo.id, 'ordinary'),
+      call('world', 'world'),
+    ]);
+    await page.goto(`${server.url}?run=${fixture.saved}`);
+    const markers = page.locator('#thinking .thinking[data-actor]');
+    await expect(markers).toHaveCount(2);
+    await expect(markers).toHaveText(['thinking…', 'thinking…']);
+    await expect(page.locator('#thinking .thinking.agent')).toHaveText(
+      'World Agent is reviewing a request…',
+    );
+    // Each marker sits beside its person's head on the map.
+    const person = page.locator(`[data-scene-actor="${ada.id}"]`);
+    const seen = await person.boundingBox();
+    const mark = await markers
+      .and(page.locator(`[data-actor="${ada.id}"]`))
+      .boundingBox();
+    if (!seen || !mark) throw new Error('No person or marker box.');
+    const centre = seen.x + seen.width / 2;
+    expect(
+      Math.min(
+        Math.abs(mark.x - centre),
+        Math.abs(mark.x + mark.width - centre),
+      ),
+    ).toBeLessThan(40);
+    expect(Math.abs(mark.y + mark.height - seen.y)).toBeLessThan(40);
+    // Every marker stays on the map, also beside a person at its edge.
+    const stage = await page.locator('.stage').boundingBox();
+    if (!stage) throw new Error('No stage.');
+    for (const box of await Promise.all(
+      (await markers.all()).map((m) => m.boundingBox()),
+    )) {
+      expect(
+        box && box.x >= stage.x && box.x + box.width <= stage.x + stage.width,
+      ).toBe(true);
+    }
+    await review(page, info, 'launcher-thinking-1440');
+
+    // Ada walks three units east in round 1: she glides there instead of jumping.
+    const from = ada.position,
+      to = { x: from.x + 3, y: from.y };
+    live(
+      {
+        ...fixture.world,
+        tick: 1,
+        events: [],
+        actors: fixture.world.actors.map((a) =>
+          a.id === ada.id ? { ...a, position: to } : a,
+        ),
+      },
+      [],
+    );
+    const xs: number[] = [];
+    const end = Date.now() + 10_000;
+    while (Date.now() < end) {
+      const transform = (await person.getAttribute('transform')) ?? '';
+      const x = Number(/translate\(([-\d.e]+)/.exec(transform)?.[1]);
+      xs.push(x);
+      if (Math.abs(x - to.x) < 1e-6) break;
+      await page.waitForTimeout(30);
+    }
+    expect(xs.at(-1)).toBeCloseTo(to.x, 6);
+    expect(
+      xs.some((x) => x > from.x + 0.3 && x < to.x - 0.3),
+      `positions seen: ${xs.join(', ')}`,
+    ).toBe(true);
+    // Nothing is in flight any more: no markers.
+    await expect(markers).toHaveCount(0);
+    await expect(page.locator('#thinking .thinking.agent')).toHaveCount(0);
   } finally {
     await fixture.close();
   }
