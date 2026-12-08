@@ -6,6 +6,7 @@ import type {
 import { continuousScene, sceneSvg } from './continuous-scene.js';
 import { speechRecords } from './continuous-speech.js';
 import { placeBubbles, speechBubble } from './observatory-speech.js';
+import { logsView } from './world-logs-view.js';
 import {
   BANNER_MS,
   capabilityName,
@@ -609,6 +610,7 @@ runSelect.addEventListener('change', () => {
   banner.hidden = true;
   shown.clear();
   sceneKey = '';
+  backToLive();
 });
 
 // --- Live view ----------------------------------------------------------------------------
@@ -964,8 +966,114 @@ function drawStatus(s: Status): void {
       ),
   );
 }
+// --- Map and Logs tabs ---------------------------------------------------------------------
+const mapTab = el(
+  'button',
+  {
+    type: 'button',
+    role: 'tab',
+    id: 'tab-map',
+    'aria-selected': 'true',
+    'aria-controls': 'map-panel',
+  },
+  'Map',
+);
+const logsTab = el(
+  'button',
+  {
+    type: 'button',
+    role: 'tab',
+    id: 'tab-logs',
+    'aria-selected': 'false',
+    'aria-controls': 'logs-panel',
+  },
+  'Logs',
+);
+const tabs = el(
+  'div',
+  { class: 'view-tabs', role: 'tablist', 'aria-label': 'Live view' },
+  mapTab,
+  logsTab,
+);
+// A round chosen in the log, shown on the map instead of the live world until Back to live.
+let pastRound: number | null = null;
+const pastLabel = el('span', {});
+const liveButton = el('button', { type: 'button' }, 'Back to live');
+const pastBar = el(
+  'p',
+  { class: 'past-round', role: 'status' },
+  pastLabel,
+  liveButton,
+);
+pastBar.hidden = true;
+function backToLive(): void {
+  pastRound = null;
+  pastBar.hidden = true;
+}
+liveButton.addEventListener('click', () => {
+  backToLive();
+  void poll();
+});
+const logs = logsView({
+  showRound: (round) => {
+    if (!current) return;
+    const id = current;
+    selectTab('map');
+    void api<{ world: V7World }>(
+      `/api/runs/${id}/rounds/${String(round)}`,
+    ).then(({ world }) => {
+      if (current !== id) return;
+      pastRound = round;
+      pastLabel.textContent = `Round ${String(round)} from the log, as it ended. `;
+      pastBar.hidden = false;
+      drawWorld(world);
+      bubbles.replaceChildren();
+      thinkingBox.replaceChildren();
+      thinkingKey = '';
+    });
+  },
+});
+const mapPanel = el('div', {
+  class: 'map-panel',
+  id: 'map-panel',
+  role: 'tabpanel',
+  'aria-labelledby': 'tab-map',
+});
+mapPanel.append(
+  pastBar,
+  el(
+    'div',
+    { class: 'stage-row' },
+    stage,
+    el(
+      'aside',
+      { class: 'grown-box', 'aria-label': 'Grown so far' },
+      el('h3', {}, 'Grown so far'),
+      grownEmpty,
+      grownList,
+    ),
+  ),
+);
+function selectTab(which: 'map' | 'logs'): void {
+  mapTab.setAttribute('aria-selected', String(which === 'map'));
+  logsTab.setAttribute('aria-selected', String(which === 'logs'));
+  mapPanel.hidden = which !== 'map';
+  logs.root.hidden = which !== 'logs';
+  if (which === 'logs') void logs.update().catch(() => undefined);
+  else layoutOverlays();
+}
+mapTab.addEventListener('click', () => {
+  selectTab('map');
+});
+logsTab.addEventListener('click', () => {
+  selectTab('logs');
+});
+logs.root.hidden = true;
 async function poll(): Promise<void> {
   if (!current) return;
+  logs.setRun(current);
+  // The Logs tab follows the run while it is open.
+  if (!logs.root.hidden) void logs.update().catch(() => undefined);
   try {
     const [s, live] = await Promise.all([
       api<Status>(`/api/runs/${current}/status`),
@@ -975,11 +1083,12 @@ async function poll(): Promise<void> {
         inFlight?: InFlight[];
       }>(`/api/runs/${current}/live`),
     ]);
-    if (live.world) {
+    if (live.world && pastRound === null) {
       drawWorld(live.world);
       drawWords(live.world, live.words ?? live.world.events);
     }
-    drawThinking(live.inFlight ?? [], s.state === 'developing');
+    if (pastRound === null)
+      drawThinking(live.inFlight ?? [], s.state === 'developing');
     drawStatus(s);
     drawGrown(s);
     // The form shows what the watched run really uses, once per run, never a key.
@@ -1088,6 +1197,11 @@ app.append(
         resumeButton,
         openButton,
       ),
+      el(
+        'p',
+        { class: 'saved-note' },
+        'Every run is saved automatically under runs/<time>/. Choose a saved run to watch it and read its logs (the Logs tab beside the map).',
+      ),
       confirmBox,
       formSource,
       settings,
@@ -1096,18 +1210,9 @@ app.append(
       'section',
       { class: 'live' },
       statusLine,
-      el(
-        'div',
-        { class: 'stage-row' },
-        stage,
-        el(
-          'aside',
-          { class: 'grown-box', 'aria-label': 'Grown so far' },
-          el('h3', {}, 'Grown so far'),
-          grownEmpty,
-          grownList,
-        ),
-      ),
+      tabs,
+      mapPanel,
+      logs.root,
       el(
         'div',
         { class: 'panels' },

@@ -2,9 +2,11 @@ import { spawnSync } from 'node:child_process';
 import {
   appendFileSync,
   cpSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,6 +22,17 @@ import {
   runPaths,
 } from '../../../scripts/world-run.js';
 import { startLauncherServer } from '../../../scripts/world-server.js';
+import {
+  FIXTURE_ABILITY,
+  FIXTURE_KEYS,
+  FIXTURE_REQUESTS,
+  FIXTURE_WORDS,
+  SECRETS,
+  fixtureConfig,
+  fixtureDeveloperFetch,
+  fixtureModels,
+  plantSecrets,
+} from '../../../scripts/world-logs-fixture.js';
 
 /*
  * The local launcher page (`pnpm world`) against its own server in a temporary repository
@@ -62,8 +75,8 @@ const SAVED: LauncherConfig = {
   },
 };
 
-async function launcherRoot() {
-  const root = mkdtempSync(join(tmpdir(), 'world-launcher-'));
+/** Build the launcher page into a temporary root. */
+function buildPage(root: string): void {
   const built = spawnSync(
     'pnpm',
     [
@@ -83,6 +96,10 @@ async function launcherRoot() {
     { cwd: REPO, encoding: 'utf8' },
   );
   expect(built.status, built.stderr).toBe(0);
+}
+async function launcherRoot() {
+  const root = mkdtempSync(join(tmpdir(), 'world-launcher-'));
+  buildPage(root);
   cpSync(resolve(REPO, 'docs/try-configs'), resolve(root, 'docs/try-configs'), {
     recursive: true,
   });
@@ -537,5 +554,228 @@ test('the live map shows who is waiting for a model and moves people smoothly be
     await expect(page.locator('#thinking .thinking.agent')).toHaveCount(0);
   } finally {
     await fixture.close();
+  }
+});
+
+/** A root whose launcher starts real workers: the repository's code through links, and a page
+ * of its own (`apps/` is a real folder, so the build does not touch the repository's). */
+function workerRoot(): string {
+  const root = mkdtempSync(resolve(REPO, 'validation-results', 'world-logs-'));
+  for (const name of [
+    'node_modules',
+    'scripts',
+    'packages',
+    'tsconfig.json',
+    'tsconfig.base.json',
+    'package.json',
+  ])
+    symlinkSync(resolve(REPO, name), resolve(root, name));
+  mkdirSync(resolve(root, 'apps'));
+  symlinkSync(resolve(REPO, 'apps/simulator'), resolve(root, 'apps/simulator'));
+  buildPage(root);
+  return root;
+}
+
+test('the Logs tab follows the current run round by round, from its saved files, and shows no secret', async ({
+  page,
+}, info) => {
+  test.setTimeout(300_000);
+  const root = workerRoot();
+  // Slow replies, so that the page sees the rounds come in.
+  const models = await fixtureModels(500);
+  writeFileSync(resolve(root, 'session.json'), '{}');
+  const server = await startLauncherServer({
+    root,
+    env: { PATH: process.env.PATH, HOME: process.env.HOME },
+    chatgptToken: () => Promise.resolve(FIXTURE_KEYS.developer),
+    fetch: fixtureDeveloperFetch,
+    sessionPath: resolve(root, 'session.json'),
+    restartDelayMs: 200,
+  });
+  try {
+    server.launcher.setKey('decision', FIXTURE_KEYS.decision);
+    server.launcher.setKey('world', FIXTURE_KEYS.world);
+    const id = server.launcher.start(
+      fixtureConfig(models.decision.url, models.world.url),
+    );
+    await page.goto(`${server.url}?run=${id}`);
+    await expect(page.locator('.saved-note')).toContainText(
+      'Every run is saved automatically',
+    );
+    // The Logs tab sits beside the Map tab and shows the run being watched.
+    const tabs = page.getByRole('tablist', { name: 'Live view' });
+    await expect(tabs.getByRole('tab')).toHaveText(['Map', 'Logs']);
+    await tabs.getByRole('tab', { name: 'Logs' }).click();
+    const panel = page.locator('#logs-panel');
+    await expect(panel).toBeVisible();
+    await expect(page.locator('#map-panel')).toBeHidden();
+    await expect(panel.locator('.saved')).toHaveText(
+      `Every run is saved automatically. This one is in runs/${id}/.`,
+    );
+    // Rounds arrive while the tab is open, without a reload.
+    const done = panel.locator('.log-round:not(.pending)');
+    await expect(done.first()).toBeVisible({ timeout: 60_000 });
+    const early = await done.count();
+    await expect(panel.locator('.log-run')).toContainText(
+      `${id} · round 6 of 6 · complete`,
+      { timeout: 240_000 },
+    );
+    expect(early).toBeLessThan(6);
+    await expect(done).toHaveCount(6);
+    await expect(done.locator('h4')).toHaveText([
+      'Round 6',
+      'Round 5',
+      'Round 4',
+      'Round 3',
+      'Round 2',
+      'Round 1',
+    ]);
+    await expect(
+      panel.locator('.log-usage tr[data-role="decision"]'),
+    ).toHaveText('decision65,400360');
+    // The secrets a model or tool might echo, planted in the saved files: the reload below
+    // reads them and must show none.
+    plantSecrets(resolve(root, 'runs', id));
+    await page.reload();
+    await tabs.getByRole('tab', { name: 'Logs' }).click();
+    await expect(done).toHaveCount(6);
+    const header = panel.locator('.log-run');
+    for (const text of [
+      'Lin (freedom), Moss (belonging), Sol (beauty)',
+      'OpenAI-compatible, fake-decision',
+      'Anthropic, claude-fake-world',
+      'built-in on ChatGPT sign-in, gpt-fake-developer; 2 replies, 1 validations, 5 min per handoff',
+      'ring',
+    ])
+      await expect(header).toContainText(text);
+
+    // Round 1: decisions and words verbatim, and Moss walking from → to.
+    const round1 = panel.locator('.log-round[data-round="1"]');
+    const lin = round1.locator('.log-person[data-actor="lin"]');
+    await expect(lin.locator('.log-decision')).toContainText(
+      'Decided: Ask for a counting capability, then rest.',
+    );
+    await expect(lin.locator('.log-said')).toHaveText(
+      `Said: “${FIXTURE_WORDS.lin}”`,
+    );
+    await expect(
+      round1.locator('.log-person[data-actor="moss"] .log-move'),
+    ).toContainText('→');
+    await expect(
+      round1.locator('.log-person[data-actor="moss"] .log-move'),
+    ).toContainText('0.80 units');
+    // Filters: one person, then one event type.
+    await page.locator('#log-person').selectOption('moss');
+    expect(
+      new Set(
+        await panel
+          .locator('.log-round .log-person')
+          .evaluateAll((n) => n.map((x) => x.getAttribute('data-actor'))),
+      ),
+    ).toEqual(new Set(['moss']));
+    await page.locator('#log-person').selectOption('');
+    await page.locator('#log-type').selectOption('told');
+    await expect(panel.locator('.log-events li')).toHaveCount(2);
+    expect(
+      new Set(
+        await panel
+          .locator('.log-events li')
+          .evaluateAll((n) => n.map((x) => x.getAttribute('data-type'))),
+      ),
+    ).toEqual(new Set(['told']));
+    await page.locator('#log-type').selectOption('');
+
+    // Model calls: the repaired one opens its request and reply.
+    const repaired = panel.locator('.calls-table tr.repaired');
+    await expect(repaired).toHaveCount(1);
+    await expect(repaired).toContainText('Sol, round 1');
+    await repaired.click();
+    const detail = panel.locator('.call-detail');
+    await expect(detail.locator('.call-request')).toContainText(
+      'Repair: the invalid reply',
+    );
+    await expect(detail.locator('.call-response')).toContainText(
+      'Greet the others.',
+    );
+    await panel.locator('.calls-table tr.invalid').click();
+    await expect(detail.locator('.call-response')).toContainText(
+      'Bearer [REDACTED]',
+    );
+
+    // Capability requests: one card each, from request to use.
+    const cards = panel.locator('.request-card');
+    await expect(cards).toHaveCount(2);
+    const linCard = cards.filter({ hasText: FIXTURE_REQUESTS.lin });
+    await expect(linCard.locator('.card-outcome')).toHaveText(
+      `Registered · ${FIXTURE_ABILITY}`,
+    );
+    await expect(linCard.locator('.card-review')).toContainText(
+      'World Agent review: develop',
+    );
+    await expect(linCard.locator('.card-validation')).toHaveText(
+      /^Validation passed/,
+    );
+    await expect(linCard.locator('.card-after')).toHaveText(
+      'Learned by Lin in round 3. Used by Lin in round 4.',
+    );
+    const solCard = cards.filter({ hasText: FIXTURE_REQUESTS.sol });
+    await expect(solCard.locator('.card-outcome')).toHaveText(
+      'Rejected: the developer’s package did not pass',
+    );
+    await expect(solCard.locator('.card-validation summary')).toHaveText(
+      /^Validation failed/,
+    );
+    await review(page, info, 'launcher-logs-1440');
+
+    // Nothing secret anywhere on the page, the call details included.
+    const pageText = await page.content();
+    for (const secret of SECRETS) expect(pageText).not.toContain(secret);
+
+    // Downloads: the folder as a zip and any single file, redacted.
+    const zipped = await page.request.get(`${server.url}api/runs/${id}/zip`);
+    expect(zipped.status()).toBe(200);
+    expect(zipped.headers()['content-disposition']).toBe(
+      `attachment; filename="${id}.zip"`,
+    );
+    expect((await zipped.body()).subarray(0, 2).toString()).toBe('PK');
+    await panel.locator('.log-files-box summary').click();
+    const ledgerLink = panel.locator('.log-files a', {
+      hasText: /^ledger\.jsonl$/,
+    });
+    const ledger = await page.request.get(
+      new URL((await ledgerLink.getAttribute('href')) ?? '', server.url).href,
+    );
+    const ledgerText = await ledger.text();
+    expect(ledgerText).toContain('"kind":"repair"');
+    for (const secret of SECRETS) expect(ledgerText).not.toContain(secret);
+
+    // A round of the log on the map, then back to the live world.
+    await panel.locator('.log-round[data-round="2"] .show-round').click();
+    await expect(page.locator('#map-panel')).toBeVisible();
+    await expect(page.locator('.past-round')).toContainText(
+      'Round 2 from the log, as it ended.',
+    );
+    await page.getByRole('button', { name: 'Back to live' }).click();
+    await expect(page.locator('.past-round')).toBeHidden();
+
+    // A reload shows the same logs: they are read from the saved files.
+    await tabs.getByRole('tab', { name: 'Logs' }).click();
+    const before = await panel
+      .locator('.log-rounds-list, .calls-table tbody, .request-cards')
+      .allInnerTexts();
+    await page.reload();
+    await tabs.getByRole('tab', { name: 'Logs' }).click();
+    await expect(done).toHaveCount(6);
+    await expect(cards).toHaveCount(2);
+    expect(
+      await panel
+        .locator('.log-rounds-list, .calls-table tbody, .request-cards')
+        .allInnerTexts(),
+    ).toEqual(before);
+  } finally {
+    server.launcher.active?.worker?.kill('SIGKILL');
+    await server.close();
+    await models.close();
+    rmSync(root, { recursive: true, force: true });
   }
 });

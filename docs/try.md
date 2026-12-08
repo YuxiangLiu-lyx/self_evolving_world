@@ -145,6 +145,30 @@ beside them, and the World Agent and the developer get the same marker in the ma
 they work; people glide from one snapshot to the next instead of jumping. On windows at least 1440
 pixels wide the status line, the bubbles, the list and the event feed use larger type.
 
+### Logs
+
+Every run is saved automatically under `runs/<time>/` as it goes. The **Logs** tab beside the
+**Map** tab, above the map, shows the logs of the run you watch, the running one while it runs,
+and updates after every round without a reload; choose any saved run to read its logs. Everything
+in the tab is read from the run's saved files, so a reload shows the same logs.
+
+- **Run**: people, layout, goal, each role's provider and model (never a key), when it started,
+  the current round, and calls and tokens per role. **Download the run folder (.zip)** and
+  **Files** (any single file) give the files themselves.
+- **Rounds, newest first**: per person, the decision (intention, plan steps and words, verbatim),
+  the step being followed, the action, the words said, the movement from → to, the events and
+  failures. Filter by person and by event type. **Round N** shows that round's end on the map,
+  until **Back to live**. Decisions of the round being decided appear before the round ends.
+- **Model calls, newest first**: role, model, whom and which round it was for, latency, tokens
+  and valid, invalid, repaired or failed, and the calls in flight. A row opens its request and
+  reply.
+- **Capability requests**: one card per request, updating as it goes: the request, the World
+  Agent's review and specification, the developer's replies and each validation's output, the
+  outcome, and who learned and who first used (or tried) the capability.
+
+Keys the launcher holds, its key variables, bearer and JWT-shaped tokens and token fields are
+replaced by `[REDACTED]` in the tab, in each call's request and reply, and in every download.
+
 ## What a run keeps
 
 `runs/<time>/` (git-ignored) holds the configuration with the models (no key), the provider

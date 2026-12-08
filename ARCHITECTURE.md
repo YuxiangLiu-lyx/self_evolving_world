@@ -130,7 +130,10 @@ server supervises workers, runs the built-in developer between them and serves a
 the observatory. In the worker, the simulator's `parallel-decisions.ts` sends the independent
 decision requests of a round together and answers the controller from them, which itself is
 unchanged ([ADR-0043](docs/decisions/0043-parallel-decision-calls.md)); the requests in flight go
-to the live snapshot.
+to the live snapshot. `scripts/world-logs.ts` builds the page's log view of a run only from its saved
+files (journal rounds, archived call records joined to the provider ledger by request digest,
+review lines, development folders and the live snapshot), serves single files and the folder as a
+zip, and redacts keys and session strings in all of them.
 
 ## Survival programs
 
