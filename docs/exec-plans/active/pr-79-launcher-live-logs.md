@@ -1,0 +1,84 @@
+# PR-79: launcher with every feature, live logs and a short live preset
+
+## Requirement summary
+
+The user will start a new launcher run on stage, let it go for 1–3 rounds and open the same
+run's logs while it is still running. The launcher keeps every feature: running a world, agent
+actions, capability requests, the World Agent's review and developer handoffs that write,
+validate and register code. Nothing is removed for the demo. The work comes in small PRs:
+
+1. a default port that browsers and Node's `fetch` accept;
+2. faster rounds and a readable wait: the independent decision calls of a round run in
+   parallel, a short live preset, a "thinking…" marker and smooth movement;
+3. a live log view of the current run, read from its saved files, with downloads;
+4. real checks: the live preset twice and one verification run that grows a capability.
+
+The ChatGPT credential file is never read; archives are immutable; refused tool calls are
+recorded and skipped.
+
+## Requirements
+
+- R1: The default port of `pnpm world` is 4280, which is not on the Fetch standard's list of
+  blocked ports (4190 is, so Node's `fetch` refused it). `--port` stays. `docs/try.md` and the
+  terminal's usage hint name the new default.
+- R2: In a launcher run, the decision calls of one round that do not depend on each other are
+  sent in parallel: when the controller asks for one person's decision, the worker also sends the
+  other people's requests of that round (the same requests the controller will build, including
+  their query-batch follow-ups) and answers the controller from them. The controller, its order,
+  the archive and resume stay as they are: for the same replies, a run gives the same archive
+  files with and without parallel calls.
+- R3: A preset `docs/try-configs/live.json`: 4 people close together, 3 rounds, ChatGPT sign-in
+  for every role, the built-in developer enabled (every feature on). Targets: the first movement
+  shows within about 20 s of Start and each round takes about 30 s or less.
+- R4: While a call is in flight, a "thinking…" marker over each person whose call it is; people
+  move smoothly between two live snapshots; speech bubbles keep their verbatim words.
+- R5: A **Logs** tab beside the map shows the current run and updates after every round without
+  a reload; any saved run can be selected. The page states that every run is saved
+  automatically under `runs/<id>/`.
+- R6: The log view shows (a) a run header: roles, providers, models, goal, people and layout
+  (never a key), the start time, the current round, and calls and tokens per role; (b) per round
+  and person, newest round first: the decision (intention, plan steps and words said, verbatim)
+  and the resulting events (movement from → to, actions, failures), with filters by person and
+  event type, and a click on a round shows that round on the map; (c) the model calls as they
+  happen: role, model, latency, tokens and invalid, repaired or failed, where a row opens the
+  request and the response with keys and session strings redacted; (d) one card per capability
+  request that updates live: the request, the World Agent's review, the developer's progress and
+  validation output, and the outcome.
+- R7: Downloads: the run folder as a `.zip` and any single log file, redacted.
+- R8: Everything in the log view is read from the run's saved files, so a reload shows the same
+  logs.
+- R9: Tests of the log view on a fixture run made by the launcher's own pipeline with fake
+  providers, containing movement, speech, a capability request, a registered package, a rejected
+  handoff and a repaired call; a reload shows the same logs; no secret string appears in any view
+  or download.
+- R10: Real checks on ChatGPT sign-in: the live preset twice, with the time to the first
+  movement and the time per round; one verification run for every role (about 6 people, at most
+  60 rounds and 400 calls) until the first package registers, stopped 5 rounds later, whose
+  chain (request → review → developer → validation → registered → learned or used) is visible in
+  the log view, with its package's code read for a real-or-hollow verdict, or, if nothing
+  registers, the reason.
+
+## Scope and exclusions
+
+- PR #79: R1 and this plan. Then one PR for R2–R4, one for R5–R9 and one recording R10.
+- No change to the world core, prompts, parsers or any archive. Parallel calls live in the
+  launcher's worker; the experiments' controller is not changed.
+- Launcher runs are local (`runs/` is git-ignored) and are not numbered experiments.
+
+## Acceptance criteria
+
+- R1: a test that the default port is not blocked by Node's `fetch` (while 4190 is).
+- R2: a test that runs one launcher world with a deterministic fake provider with and without
+  parallel calls and compares every archive file, and a test that the calls of a round overlap.
+- R3–R4: the preset passes the launcher's checks; a browser test of the marker and the movement.
+- R5–R9: unit tests of the log builder, the downloads and redaction on the fixture run; a browser
+  test of the Logs tab (live update, filters, a round on the map, a call's request and response,
+  the request cards, downloads, a reload).
+- R10: real runs reported with their ids, timings and the package verdict.
+- `pnpm validate` passes for every PR.
+
+## Progress
+
+- R1 (PR #79): the default port is 4280 (`DEFAULT_PORT` in `scripts/world-server.ts`); the usage
+  hint names it, `docs/try.md` uses it, and a test checks that Node's `fetch` sends to it while
+  it refuses 4190.

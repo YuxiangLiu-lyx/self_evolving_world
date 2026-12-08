@@ -17,7 +17,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import type { V7Event } from '@self-evolving-world/world-core';
 import { fileLedger } from '../apps/simulator/src/provider-role.js';
 import { parseLauncherConfig } from './world-config.js';
-import { Launcher, startLauncherServer } from './world-server.js';
+import { DEFAULT_PORT, Launcher, startLauncherServer } from './world-server.js';
 import { registryEntries } from './world-registry.js';
 import {
   createRun,
@@ -771,5 +771,28 @@ describe('launcher server', () => {
     } finally {
       await server.close();
     }
+  });
+});
+
+/** Why Node's `fetch` refuses a URL, or null when it sends the request (whatever the answer). */
+async function fetchRefusal(port: number): Promise<string | null> {
+  try {
+    await fetch(`http://127.0.0.1:${String(port)}/`, {
+      signal: AbortSignal.timeout(3000),
+    });
+    return null;
+  } catch (error) {
+    const cause = (error as { cause?: unknown }).cause;
+    return cause instanceof Error && cause.message === 'bad port'
+      ? 'bad port'
+      : null;
+  }
+}
+describe('the default port', () => {
+  it('is one that Node’s fetch (and the Fetch standard) does not block', async () => {
+    expect(DEFAULT_PORT).toBe(4280);
+    expect(await fetchRefusal(DEFAULT_PORT)).toBeNull();
+    // The former default is on the Fetch standard's list of blocked ports.
+    expect(await fetchRefusal(4190)).toBe('bad port');
   });
 });

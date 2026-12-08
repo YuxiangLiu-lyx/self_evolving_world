@@ -94,6 +94,9 @@ export interface LauncherOptions {
   /** Fewer restarts and shorter waits in tests. */
   restartDelayMs?: number;
 }
+/** The page's default port. It is not on the Fetch standard's list of blocked ports, so browsers
+ * and Node's `fetch` both reach it (the former default, 4190, is blocked). */
+export const DEFAULT_PORT = 4280;
 const KEY_VARIABLES =
   /^(SEW_[A-Z]+_API_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|OPENROUTER_API_KEY)$/;
 

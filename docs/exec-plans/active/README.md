@@ -5,3 +5,4 @@ This directory contains unfinished tasks. Agents must inspect active plans and c
 Move finished plans to completed. Keep only this entry point and genuinely active tasks here; do not create placeholders for unspecified future work.
 
 - [PR-75](pr-75-demo-readiness.md): demo readiness: the Chromium requirement with a warning elsewhere, a safe start and the `pnpm demo:check` rehearsal.
+- [PR-79](pr-79-launcher-live-logs.md): the launcher with every feature, live logs of the current run, a short live preset and parallel decision calls.
