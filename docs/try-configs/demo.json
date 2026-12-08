@@ -1,0 +1,46 @@
+{
+  "people": [
+    {
+      "name": "Lin",
+      "leaning": "freedom"
+    },
+    {
+      "name": "Moss",
+      "leaning": "belonging"
+    },
+    {
+      "name": "Sol",
+      "leaning": "beauty"
+    }
+  ],
+  "goal": "Keep yourself healthy and safe; that is required. Beyond that, how you live, what you do and what you care about is up to you.",
+  "layout": {
+    "kind": "ring"
+  },
+  "rounds": 30,
+  "budget": {
+    "decision": 120,
+    "world": 20,
+    "developer": 40
+  },
+  "roles": {
+    "decision": {
+      "kind": "chatgpt-signin",
+      "model": "gpt-6.1-sol"
+    },
+    "world": {
+      "kind": "chatgpt-signin",
+      "model": "gpt-6.1-sol"
+    },
+    "developer": {
+      "mode": "built-in",
+      "provider": {
+        "kind": "chatgpt-signin",
+        "model": "gpt-6.1-sol"
+      },
+      "turns": 8,
+      "validations": 4,
+      "minutes": 10
+    }
+  }
+}

@@ -1,6 +1,8 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import {
+  cpSync,
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -405,6 +407,79 @@ describe('launcher configuration', () => {
   });
 });
 
+describe('presets and a failed --start', () => {
+  it('offers every docs/try-configs file, checked, and keeps a failed start for the page', () => {
+    const dir = mkdtempSync(resolve('validation-results', 'world-presets-'));
+    try {
+      mkdirSync(resolve(dir, 'docs'));
+      cpSync('docs/try-configs', resolve(dir, 'docs/try-configs'), {
+        recursive: true,
+      });
+      const demo = JSON.parse(
+        readFileSync('docs/try-configs/demo.json', 'utf8'),
+      ) as { roles: { decision: Record<string, unknown> } };
+      writeFileSync(
+        resolve(dir, 'docs/try-configs/leaky.json'),
+        JSON.stringify({
+          ...demo,
+          roles: {
+            ...demo.roles,
+            decision: { ...demo.roles.decision, apiKey: KEYS.decision },
+          },
+        }),
+      );
+      const l = new Launcher({
+        root: dir,
+        env: { PATH: process.env.PATH },
+        sessionPath: resolve(dir, 'no-session.json'),
+      });
+      const presets = l.presets();
+      expect(presets.map((p) => [p.name, p.file])).toEqual([
+        ['api-keys', 'docs/try-configs/api-keys.json'],
+        ['chatgpt-signin', 'docs/try-configs/chatgpt-signin.json'],
+        ['demo', 'docs/try-configs/demo.json'],
+        ['leaky', 'docs/try-configs/leaky.json'],
+      ]);
+      expect(presets[3]?.config).toBeNull();
+      expect(presets[3]?.error).toContain('never saved');
+      expect(JSON.stringify(presets)).not.toContain(KEYS.decision);
+      // The talk preset: 3 people on the ring for 30 rounds, ChatGPT sign-in for every role.
+      expect(presets[2]?.config).toMatchObject({
+        people: [{ name: 'Lin' }, { name: 'Moss' }, { name: 'Sol' }],
+        layout: { kind: 'ring' },
+        rounds: 30,
+        roles: {
+          decision: { kind: 'chatgpt-signin' },
+          world: { kind: 'chatgpt-signin' },
+          developer: {
+            mode: 'built-in',
+            provider: { kind: 'chatgpt-signin' },
+            turns: 8,
+            minutes: 10,
+          },
+        },
+      });
+      // A failed `--start` throws for the terminal and keeps the reason for the page.
+      expect(l.session().startError).toBeNull();
+      expect(() => l.startFile('docs/try-configs/demo.json')).toThrow(
+        'Could not start docs/try-configs/demo.json: Not signed in with ChatGPT',
+      );
+      expect(l.session().startError).toContain('Not signed in with ChatGPT');
+      expect(() => l.startFile('docs/try-configs/missing.json')).toThrow(
+        'Could not start docs/try-configs/missing.json',
+      );
+      expect(() => l.startFile('docs/try-configs/leaky.json')).toThrow(
+        'never saved',
+      );
+      expect(l.session().startError).not.toContain(KEYS.decision);
+      expect(l.active).toBeNull();
+      expect(readdirSync(dir)).not.toContain('runs');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('a local run end to end (no paid calls)', () => {
   it('runs with a different provider per role, develops and registers a capability, and stores no key', async () => {
     const decision = await decisionServer('request');
@@ -432,6 +507,12 @@ describe('a local run end to end (no paid calls)', () => {
         ]),
       );
       const status = l.status(id);
+      // The page shows the run's saved settings: the models, never a key.
+      expect(status.config).toEqual(
+        parseLauncherConfig(config(decision.url, world.url)),
+      );
+      for (const key of Object.values(KEYS))
+        expect(JSON.stringify(status)).not.toContain(key);
       expect(
         status.requests.some(
           (r) => r.actor === 'lin' && r.status === 'registered',
@@ -580,6 +661,10 @@ describe('launcher server', () => {
     try {
       const port = new URL(server.url).port;
       expect((await raw(`${server.url}api/session`)).status).toBe(200);
+      // The test root has no docs/try-configs: no presets.
+      expect(JSON.parse((await raw(`${server.url}api/presets`)).text)).toEqual(
+        [],
+      );
       expect(
         (
           await raw(`${server.url}api/session`, {

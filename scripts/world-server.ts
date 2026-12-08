@@ -100,6 +100,8 @@ const KEY_VARIABLES =
 export class Launcher {
   readonly ring = new KeyRing();
   active: Active | null = null;
+  /** Why `--start` could not start its run, shown on the page until a run starts. */
+  startError: string | null = null;
   readonly root: string;
   readonly env: Record<string, string | undefined>;
   constructor(readonly options: LauncherOptions) {
@@ -128,6 +130,7 @@ export class Launcher {
         limits: LAUNCHER_LIMITS,
       },
       runs: runList(this.root),
+      startError: this.startError,
       active: this.active
         ? {
             id: this.active.id,
@@ -244,6 +247,7 @@ export class Launcher {
     const dir = newRunDirectory(this.root);
     createRun(this.root, dir, config);
     const id = dir.split(sep).at(-1) ?? '';
+    this.startError = null;
     this.active = {
       id,
       dir,
@@ -256,6 +260,55 @@ export class Launcher {
     };
     this.#spawn();
     return id;
+  }
+  /**
+   * `pnpm world -- --start settings.json`: start a run from a saved file, relative to the
+   * repository. A failure keeps its reason for the page and is thrown for the terminal.
+   */
+  startFile(path: string): string {
+    try {
+      return this.start(
+        JSON.parse(readFileSync(resolve(this.root, path), 'utf8')) as unknown,
+      );
+    } catch (error) {
+      this.startError = this.redact(
+        `Could not start ${path}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      throw new Error(this.startError, { cause: error });
+    }
+  }
+  /** The saved settings the page offers as presets: `docs/try-configs/*.json`, checked. */
+  presets(): {
+    name: string;
+    file: string;
+    config: LauncherConfig | null;
+    error: string | null;
+  }[] {
+    const dir = resolve(this.root, 'docs/try-configs');
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir)
+      .filter((name) => name.endsWith('.json'))
+      .sort()
+      .map((name) => {
+        const file = `docs/try-configs/${name}`;
+        try {
+          return {
+            name: name.slice(0, -'.json'.length),
+            file,
+            config: parseLauncherConfig(
+              JSON.parse(readFileSync(resolve(dir, name), 'utf8')),
+            ),
+            error: null,
+          };
+        } catch (error) {
+          return {
+            name: name.slice(0, -'.json'.length),
+            file,
+            config: null,
+            error: error instanceof Error ? error.message : String(error),
+          };
+        }
+      });
   }
   /** Stop at the next round boundary or before the next request, then checkpoint. */
   stop(): void {
@@ -672,6 +725,8 @@ export class Launcher {
         last: results.at(-1)?.reason ?? null,
       },
       requests,
+      // The saved settings (never a key), so that the page shows what the run uses.
+      config,
       models: {
         decision: config.roles.decision,
         world: config.roles.world,
@@ -868,6 +923,10 @@ export async function startLauncherServer(
         }
         if (path === '/api/session') {
           send(response, 200, JSON.stringify(launcher.session()));
+          return;
+        }
+        if (path === '/api/presets') {
+          send(response, 200, JSON.stringify(launcher.presets()));
           return;
         }
         const run = /^\/api\/runs\/([0-9TZ-]+)\/(status|live)$/.exec(path);

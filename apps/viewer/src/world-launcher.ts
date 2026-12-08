@@ -1,13 +1,25 @@
 import type { V7Event, V7World } from '@self-evolving-world/world-core';
 import { continuousScene, sceneSvg } from './continuous-scene.js';
+import {
+  isGoing,
+  roleSummary,
+  ROLES,
+  worldSummary,
+} from './world-launcher-model.js';
+import type {
+  Preset,
+  ProviderSettings,
+  Role,
+  RunSettings,
+} from './world-launcher-model.js';
 import './world-launcher.css';
 
 /**
  * The local launcher page (`pnpm world`): world settings, a provider and model per role, keys
  * that stay in the launcher's memory, Start / Stop / Resume, and the live run drawn with the
- * observatory's own scene. It talks only to its own server on 127.0.0.1.
+ * observatory's own scene. It talks only to its own server on 127.0.0.1. The form shows the
+ * saved settings of the run being watched and is locked while a run is going.
  */
-type Role = 'decision' | 'world' | 'developer';
 interface Session {
   signedIn: boolean;
   keys: Record<Role, boolean>;
@@ -20,6 +32,7 @@ interface Session {
     limits: { minPeople: number; maxPeople: number; maxRounds: number };
   };
   runs: string[];
+  startError: string | null;
   active: { id: string; state: string; message: string } | null;
 }
 interface Counts {
@@ -55,6 +68,7 @@ interface Status {
     ability: string | null;
     status: string;
   }[];
+  config: RunSettings;
 }
 
 const el = <K extends keyof HTMLElementTagNameMap>(
@@ -126,14 +140,14 @@ const budgetInputs: Record<Role, HTMLInputElement> = {
   developer: el('input', { type: 'number', min: '0', value: '120' }),
 };
 let defaults: Session['defaults'] | null = null;
-function renderPeople(): void {
+function renderPeople(given?: RunSettings['people']): void {
   const n = Math.max(2, Math.min(12, Number(countInput.value) || 2));
-  const old = [...peopleBox.querySelectorAll<HTMLElement>('.person')].map(
-    (row) => ({
+  const old =
+    given ??
+    [...peopleBox.querySelectorAll<HTMLElement>('.person')].map((row) => ({
       name: row.querySelector<HTMLInputElement>('.name')?.value ?? '',
       leaning: row.querySelector<HTMLInputElement>('.leaning')?.value ?? '',
-    }),
-  );
+    }));
   const extra = ['Juno', 'Tarn', 'Edda', 'Rook', 'Pell', 'Nia'];
   peopleBox.replaceChildren(
     ...Array.from({ length: n }, (_, i) => {
@@ -160,7 +174,9 @@ function renderPeople(): void {
     }),
   );
 }
-countInput.addEventListener('change', renderPeople);
+countInput.addEventListener('change', () => {
+  renderPeople();
+});
 
 // --- Roles --------------------------------------------------------------------------------
 interface RoleCard {
@@ -172,8 +188,10 @@ interface RoleCard {
   key: HTMLInputElement;
   keyState: HTMLElement;
   result: HTMLElement;
+  sync: () => void;
   mode?: HTMLSelectElement;
   cliModel?: HTMLInputElement;
+  limits?: Record<'turns' | 'validations' | 'minutes', HTMLInputElement>;
 }
 const MODELS: Record<string, string> = {
   'chatgpt-signin': 'gpt-6.1-sol',
@@ -184,7 +202,7 @@ const signInState = el('span', { class: 'signin-state' });
 function roleCard(role: Role, title: string): RoleCard {
   const kind = el(
     'select',
-    {},
+    { class: 'kind' },
     el('option', { value: 'chatgpt-signin' }, 'ChatGPT sign-in'),
     el(
       'option',
@@ -194,15 +212,17 @@ function roleCard(role: Role, title: string): RoleCard {
     el('option', { value: 'anthropic' }, 'Anthropic API'),
   );
   const model = el('input', {
+    class: 'model',
     value: MODELS['chatgpt-signin'] ?? '',
     placeholder: 'model name',
   });
   const baseUrl = el('input', {
+    class: 'base-url',
     placeholder: 'https://api.openai.com/v1 or http://localhost:11434/v1',
   });
   const effort = el(
     'select',
-    {},
+    { class: 'effort-level' },
     el('option', { value: '' }, 'default'),
     el('option', { value: 'low' }, 'low'),
     el('option', { value: 'medium' }, 'medium'),
@@ -236,7 +256,11 @@ function roleCard(role: Role, title: string): RoleCard {
     ),
   );
   const card: RoleCard = {
-    root: el('fieldset', { class: 'role' }, el('legend', {}, title)),
+    root: el(
+      'fieldset',
+      { class: 'role', 'data-role': role },
+      el('legend', {}, title),
+    ),
     kind,
     model,
     baseUrl,
@@ -244,21 +268,40 @@ function roleCard(role: Role, title: string): RoleCard {
     key,
     keyState,
     result,
+    sync: () => undefined,
   };
   if (role === 'developer') {
     const mode = el(
       'select',
-      {},
+      { id: 'developer-mode' },
       el('option', { value: 'built-in' }, 'Built-in developer'),
       el('option', { value: 'claude' }, 'Claude Code CLI (claude -p)'),
       el('option', { value: 'codex' }, 'Codex CLI (codex exec)'),
     );
-    const cliModel = el('input', { placeholder: 'CLI model (optional)' });
+    const cliModel = el('input', {
+      id: 'cli-model',
+      placeholder: 'CLI model (optional)',
+    });
+    const limit = (id: string, value: string, max: string) =>
+      el('input', { id, type: 'number', min: '1', max, value });
+    const limits = {
+      turns: limit('developer-turns', '12', '50'),
+      validations: limit('developer-validations', '4', '20'),
+      minutes: limit('developer-minutes', '30', '240'),
+    };
     card.mode = mode;
     card.cliModel = cliModel;
+    card.limits = limits;
     card.root.append(
       el('label', {}, 'Developer ', mode),
       el('label', { class: 'cli' }, 'CLI model ', cliModel),
+      el(
+        'div',
+        { class: 'limits' },
+        el('label', {}, 'Replies per handoff ', limits.turns),
+        el('label', {}, 'Validations ', limits.validations),
+        el('label', {}, 'Minutes ', limits.minutes),
+      ),
     );
     mode.addEventListener('change', () => {
       sync();
@@ -280,6 +323,7 @@ function roleCard(role: Role, title: string): RoleCard {
     (providerRows.querySelector('.signin') as HTMLElement).hidden =
       kind.value !== 'chatgpt-signin';
   };
+  card.sync = sync;
   kind.addEventListener('change', () => {
     model.value = MODELS[kind.value] ?? '';
     sync();
@@ -334,15 +378,29 @@ function providerConfig(card: RoleCard) {
 function roleConfig(role: Role, card: RoleCard): unknown {
   if (role !== 'developer') return providerConfig(card);
   const mode = card.mode?.value ?? 'built-in';
+  const limits = {
+    turns: Number(card.limits?.turns.value),
+    validations: Number(card.limits?.validations.value),
+    minutes: Number(card.limits?.minutes.value),
+  };
   return mode === 'built-in'
-    ? { mode: 'built-in', provider: providerConfig(card) }
+    ? { mode: 'built-in', provider: providerConfig(card), ...limits }
     : {
         mode: 'cli',
         cli: mode,
         ...(card.cliModel?.value.trim()
           ? { model: card.cliModel.value.trim() }
           : {}),
+        ...limits,
       };
+}
+/** Show a provider exactly as saved: no default model and no default effort. */
+function fillProvider(card: RoleCard, p: ProviderSettings): void {
+  card.kind.value = p.kind;
+  card.model.value = p.model;
+  card.baseUrl.value = p.baseUrl ?? '';
+  card.effort.value = p.effort ?? '';
+  card.sync();
 }
 const cards: Record<Role, RoleCard> = {
   decision: roleCard('decision', 'Decision agents'),
@@ -350,7 +408,32 @@ const cards: Record<Role, RoleCard> = {
   developer: roleCard('developer', 'Developer'),
 };
 
-function config(): unknown {
+/** Fill every field and role card from saved settings (which never hold a key). */
+function fillForm(c: RunSettings): void {
+  countInput.value = String(c.people.length);
+  renderPeople(c.people);
+  goalInput.value = c.goal;
+  layoutSelect.value = c.layout.kind;
+  if (c.layout.kind === 'random') seedInput.value = String(c.layout.seed);
+  roundsInput.value = String(c.rounds);
+  for (const role of ROLES) budgetInputs[role].value = String(c.budget[role]);
+  fillProvider(cards.decision, c.roles.decision);
+  fillProvider(cards.world, c.roles.world);
+  const dev = c.roles.developer,
+    card = cards.developer;
+  if (dev.mode === 'built-in') fillProvider(card, dev.provider);
+  if (card.mode) card.mode.value = dev.mode === 'cli' ? dev.cli : 'built-in';
+  if (card.cliModel)
+    card.cliModel.value = dev.mode === 'cli' ? (dev.model ?? '') : '';
+  if (card.limits) {
+    card.limits.turns.value = String(dev.turns);
+    card.limits.validations.value = String(dev.validations);
+    card.limits.minutes.value = String(dev.minutes);
+  }
+  card.sync();
+}
+
+function config(): RunSettings {
   const people = [...peopleBox.querySelectorAll<HTMLElement>('.person')].map(
     (row) => ({
       name: row.querySelector<HTMLInputElement>('.name')?.value ?? '',
@@ -375,7 +458,7 @@ function config(): unknown {
       world: roleConfig('world', cards.world),
       developer: roleConfig('developer', cards.developer),
     },
-  };
+  } as RunSettings;
 }
 
 // --- Run controls -------------------------------------------------------------------------
@@ -384,11 +467,68 @@ const startButton = el('button', { type: 'button', class: 'primary' }, 'Start');
 const stopButton = el('button', { type: 'button' }, 'Stop');
 const resumeButton = el('button', { type: 'button' }, 'Resume');
 const openButton = el('button', { type: 'button' }, 'Open in observatory');
-let current: string | null = null;
+let current: string | null = new URLSearchParams(location.search).get('run');
+/** The run whose settings the form shows; null while the form holds the user's own. */
+let filledFor: string | null = null;
+let going = false;
+const settings = el('fieldset', { class: 'settings' });
+const formSource = el('p', { class: 'form-source' });
+/** Lock every setting (and Start) while a run is going; Stop stays usable. */
+function lockForm(): void {
+  settings.disabled = going;
+  presetBox.disabled = going;
+  startButton.disabled = going || !confirmBox.hidden;
+  resumeButton.disabled = going;
+  stopButton.disabled = !going;
+}
+function showSource(id: string, state: string): void {
+  formSource.textContent = isGoing(state)
+    ? `Settings of ${id}, locked while it runs.`
+    : `Settings of ${id} (${state}). Start begins a new run with them.`;
+}
+
+// Start asks first: one line with every role's provider and model.
+const confirmText = el('p', { class: 'confirm-roles' });
+const confirmWorld = el('p', { class: 'confirm-world' });
+const confirmButton = el(
+  'button',
+  { type: 'button', class: 'primary' },
+  'Confirm start',
+);
+const cancelButton = el('button', { type: 'button' }, 'Cancel');
+const confirmBox = el(
+  'div',
+  { class: 'confirm', role: 'group', 'aria-label': 'Confirm start' },
+  confirmText,
+  confirmWorld,
+  el('div', { class: 'controls' }, confirmButton, cancelButton),
+);
+confirmBox.hidden = true;
+let pending: RunSettings | null = null;
+function closeConfirm(): void {
+  pending = null;
+  confirmBox.hidden = true;
+  lockForm();
+}
 startButton.addEventListener('click', () => {
-  void api<{ id: string }>('/api/start', { config: config() })
+  pending = config();
+  confirmText.textContent = roleSummary(pending);
+  confirmWorld.textContent = `Start ${worldSummary(pending)}?`;
+  confirmBox.hidden = false;
+  lockForm();
+  confirmButton.focus();
+});
+cancelButton.addEventListener('click', closeConfirm);
+confirmButton.addEventListener('click', () => {
+  const chosen = pending;
+  closeConfirm();
+  if (!chosen) return;
+  void api<{ id: string }>('/api/start', { config: chosen })
     .then((r) => {
       current = r.id;
+      filledFor = null;
+      going = true;
+      lockForm();
       say(`Started ${r.id}.`);
       void refreshSession();
     })
@@ -396,6 +536,28 @@ startButton.addEventListener('click', () => {
       say(e instanceof Error ? e.message : String(e), true);
     });
 });
+
+// Saved settings from docs/try-configs/*.json, checked by the launcher.
+const presetBox = el('fieldset', { class: 'presets' });
+function showPresets(presets: Preset[]): void {
+  presetBox.replaceChildren(
+    ...presets.map((p) => {
+      const button = el(
+        'button',
+        { type: 'button', title: p.error ?? p.file },
+        `Load preset: ${p.name}`,
+      );
+      button.disabled = !p.config;
+      button.addEventListener('click', () => {
+        if (!p.config) return;
+        fillForm(p.config);
+        formSource.textContent = `Preset ${p.file}.`;
+        say(`Loaded ${p.file}. Check the settings, then press Start.`);
+      });
+      return button;
+    }),
+  );
+}
 stopButton.addEventListener('click', () => {
   void api('/api/stop', {})
     .then(() => {
@@ -431,6 +593,7 @@ openButton.addEventListener('click', () => {
 runSelect.addEventListener('change', () => {
   current = runSelect.value || current;
   feed.replaceChildren();
+  lastTick = -1;
 });
 
 // --- Live view ----------------------------------------------------------------------------
@@ -546,14 +709,32 @@ async function poll(): Promise<void> {
       api<{ world: V7World | null }>(`/api/runs/${current}/live`),
     ]);
     drawStatus(s);
+    // The form shows what the watched run really uses, once per run, never a key.
+    if (s.id !== filledFor) {
+      fillForm(s.config);
+      filledFor = s.id;
+    }
+    showSource(s.id, s.state);
+    if (s.id === activeId) {
+      going = isGoing(s.state);
+      lockForm();
+    }
     if (live.world) drawWorld(live.world);
   } catch (error) {
     statusLine.textContent =
       error instanceof Error ? error.message : String(error);
   }
 }
+let activeId: string | null = null;
+let shownStartError: string | null = null;
 async function refreshSession(): Promise<void> {
   const s = await api<Session>('/api/session');
+  activeId = s.active?.id ?? null;
+  going = isGoing(s.active?.state);
+  lockForm();
+  // A failed `pnpm world -- --start file`: the same reason as in the terminal.
+  if (s.startError && s.startError !== shownStartError) say(s.startError, true);
+  shownStartError = s.startError;
   defaults ??= s.defaults;
   if (!goalInput.value) goalInput.value = s.defaults.goal;
   if (!peopleBox.children.length) renderPeople();
@@ -575,12 +756,37 @@ async function refreshSession(): Promise<void> {
     el('option', { value: '' }, 'Choose a saved run'),
     ...s.runs.map((id) => el('option', { value: id }, id)),
   );
-  if (s.active) {
-    current ??= s.active.id;
-    runSelect.value = s.active.id;
-  }
+  if (current && !s.runs.includes(current)) current = null;
+  if (s.active) current ??= s.active.id;
+  runSelect.value = current ?? '';
 }
 
+settings.append(
+  el('h2', {}, 'World'),
+  el('label', {}, 'People (2–12) ', countInput),
+  peopleBox,
+  el(
+    'datalist',
+    { id: 'leanings' },
+    ...['freedom', 'belonging', 'beauty', 'fairness', 'mastery', 'calm'].map(
+      (l) => el('option', { value: l }),
+    ),
+  ),
+  el('label', { class: 'wide' }, 'Goal ', goalInput),
+  el('label', {}, 'Spawn layout ', layoutSelect),
+  el('label', {}, 'Seed ', seedInput),
+  el('label', {}, 'Rounds ', roundsInput),
+  el('h2', {}, 'Roles'),
+  cards.decision.root,
+  cards.world.root,
+  cards.developer.root,
+  el('h2', {}, 'Budget (calls per role)'),
+  el(
+    'div',
+    { class: 'budget' },
+    ...ROLES.map((r) => el('label', {}, `${r} `, budgetInputs[r])),
+  ),
+);
 app.append(
   el(
     'header',
@@ -599,37 +805,8 @@ app.append(
     el(
       'section',
       { class: 'setup' },
-      el('h2', {}, 'World'),
-      el('label', {}, 'People (2–12) ', countInput),
-      peopleBox,
-      el(
-        'datalist',
-        { id: 'leanings' },
-        ...[
-          'freedom',
-          'belonging',
-          'beauty',
-          'fairness',
-          'mastery',
-          'calm',
-        ].map((l) => el('option', { value: l })),
-      ),
-      el('label', { class: 'wide' }, 'Goal ', goalInput),
-      el('label', {}, 'Spawn layout ', layoutSelect),
-      el('label', {}, 'Seed ', seedInput),
-      el('label', {}, 'Rounds ', roundsInput),
-      el('h2', {}, 'Roles'),
-      cards.decision.root,
-      cards.world.root,
-      cards.developer.root,
-      el('h2', {}, 'Budget (calls per role)'),
-      el(
-        'div',
-        { class: 'budget' },
-        ...(['decision', 'world', 'developer'] as Role[]).map((r) =>
-          el('label', {}, `${r} `, budgetInputs[r]),
-        ),
-      ),
+      el('h2', {}, 'Run'),
+      presetBox,
       el(
         'div',
         { class: 'controls' },
@@ -639,6 +816,9 @@ app.append(
         resumeButton,
         openButton,
       ),
+      confirmBox,
+      formSource,
+      settings,
     ),
     el(
       'section',
@@ -666,6 +846,11 @@ app.append(
 void refreshSession().catch((e: unknown) => {
   say(String(e), true);
 });
+void api<Preset[]>('/api/presets')
+  .then(showPresets)
+  .catch((e: unknown) => {
+    say(String(e), true);
+  });
 setInterval(() => {
   void poll();
 }, 1500);

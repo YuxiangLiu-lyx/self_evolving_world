@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { buildPages, startLauncherServer } from './world-server.js';
 import { runPaths } from './world-run.js';
@@ -29,15 +29,13 @@ console.log(
 );
 if (startFile) {
   try {
-    const id = server.launcher.start(
-      JSON.parse(readFileSync(resolve(root, startFile), 'utf8')) as unknown,
-    );
+    const id = server.launcher.startFile(startFile);
     console.log(
       `Started ${id} from ${startFile}: open ${server.url} to watch it; files in runs/${id}/.`,
     );
   } catch (error) {
     console.error(
-      `Could not start ${startFile}: ${error instanceof Error ? error.message : String(error)}`,
+      `${error instanceof Error ? error.message : String(error)}\nThe page at ${server.url} shows the same reason. Fix it, then press Start there or run the command again.`,
     );
   }
 }
