@@ -89,7 +89,10 @@ recorded and skipped.
   input field that is undefined in memory is absent from the archived JSON, so the digest is
   taken of the JSON form; and requests sent ahead all passed the budget gate before any was
   logged, so a budget of 2 spent 3 calls; the controller's own request now goes first and a
-  request is sent ahead only while the budget minus the calls in flight has room. The worker
+  request is sent ahead only while the budget minus the calls in flight has room. A third, from
+  the stop-and-resume test: Stop ended a round before its next request, losing a reply sent
+  ahead that resume then paid for again (73 calls for 72 answers); the launcher's Stop now takes
+  effect at the round boundary. The worker
   writes the requests in flight to `live.json`; the page shows "thinking…" beside those people
   (flipped to the left near the map's edge) and for the World Agent and the developer, and
   people glide for 1.2 s between snapshots (not with reduced motion). `docs/try-configs/live.json`

@@ -45,6 +45,10 @@ built from the round-start world and that person's own task and query results.
   than the call for a reply sent ahead; the provider ledger keeps the call's own time.
 - A request sent ahead that the controller then builds differently is a wasted call; the worker
   logs it. The test above sends none.
-- A worker stopped in the middle of a round loses replies sent ahead that the controller had not
-  taken yet; resume asks for them again.
+- **Stop at the round boundary.** The launcher's Stop no longer writes the showcase stop file,
+  which the runner checks before every request and would end a round in its middle, after
+  replies had been sent ahead. It writes a stop request that the worker turns into the stop file
+  once a round is committed, when every reply of the round has been taken. A worker that dies in
+  the middle of a round (a crash or a kill) still loses the replies sent ahead that the
+  controller had not taken; resume asks for them again.
 - A round still lasts as long as its slowest person's queries and plan.

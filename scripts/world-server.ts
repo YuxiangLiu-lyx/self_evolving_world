@@ -62,6 +62,7 @@ import {
   runList,
   runPaths,
   savedState,
+  STOP_AT_BOUNDARY,
 } from './world-run.js';
 import type { LauncherDeclaration } from './world-run.js';
 
@@ -313,14 +314,15 @@ export class Launcher {
         }
       });
   }
-  /** Stop at the next round boundary or before the next request, then checkpoint. */
+  /** Stop at the next round boundary, then checkpoint. The worker stops there itself, after
+   * the round's decisions: a reply sent ahead is never lost (ADR-0043). */
   stop(): void {
     const run = this.active;
     if (!run || !['running', 'developing'].includes(run.state))
       throw new Error('No run is going.');
     run.stop = true;
     writeFileSync(
-      resolve(runPaths(run.dir).run, 'stop'),
+      resolve(runPaths(run.dir).run, STOP_AT_BOUNDARY),
       `${new Date().toISOString()}\n`,
     );
     run.state = 'stopping';
@@ -336,7 +338,8 @@ export class Launcher {
     const dir = this.#runDir(id);
     const config = readConfig(dir);
     this.#requireKeys(config);
-    rmSync(resolve(runPaths(dir).run, 'stop'), { force: true });
+    for (const name of ['stop', STOP_AT_BOUNDARY])
+      rmSync(resolve(runPaths(dir).run, name), { force: true });
     this.active = {
       id,
       dir,
@@ -500,7 +503,8 @@ export class Launcher {
     const run = this.active;
     if (!run) return;
     run.message = message;
-    rmSync(resolve(runPaths(run.dir).run, 'stop'), { force: true });
+    for (const name of ['stop', STOP_AT_BOUNDARY])
+      rmSync(resolve(runPaths(run.dir).run, name), { force: true });
     // The run counts as stopped only once its checkpoint is written (or could not be).
     void loadRunPackages(run.dir)
       .then((packages) => {

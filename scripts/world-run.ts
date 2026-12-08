@@ -58,6 +58,7 @@ import type { V7ReplaySegment, V7StoredRound } from './continuous-store.js';
 import { runShowcase, SHOWCASE_EXIT } from './long-showcase-run.js';
 import type { ShowcaseEnvironment } from './long-showcase-run.js';
 import {
+  controlPath,
   durableJson,
   logLine,
   showcasePaths,
@@ -331,12 +332,23 @@ export function sealRun(
   });
 }
 
-/** One line per World Agent review of the run, for the page's capability list. */
+/** The launcher's stop request. The worker turns it into the showcase stop file once a round
+ * is committed, so that it stops at that boundary and not before a request in the middle of a
+ * round, when replies sent ahead for the round would be lost and paid for again on resume. */
+export const STOP_AT_BOUNDARY = 'stop-at-boundary';
+/** One line per World Agent review of the run, for the page's capability list; and the stop
+ * request taking effect at the round boundary. */
 function reviewSink(runDir: string, base: V7Sink): V7Sink {
   return {
     ...base,
     round: async (record, state) => {
       await base.round(record, state);
+      const paths = runPaths(runDir);
+      if (existsSync(resolve(paths.run, STOP_AT_BOUNDARY)))
+        writeFileSync(
+          controlPath(paths, 'stop'),
+          `${new Date().toISOString()}\n`,
+        );
       if (record.reviews.length) {
         const path = resolve(runDir, 'state', 'reviews.jsonl');
         const lines = record.reviews.map((r) =>

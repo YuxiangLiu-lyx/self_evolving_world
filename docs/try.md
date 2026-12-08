@@ -124,7 +124,7 @@ environment, so they use their own login.
 
 **Start** first shows one line with the provider and model of every role and the world's size, and
 starts only after **Confirm start**. It creates `runs/<time>/` and starts the run. **Stop** stops at
-the next round boundary (or before the next request) and checkpoints. **Resume** continues a stopped
+the next round boundary, once the round's decisions are in, and checkpoints. **Resume** continues a stopped
 run from its newest checkpoint, as the showcase run does; no answered call is requested again. Keys
 are not stored, so after restarting the launcher enter them again before **Resume**.
 
