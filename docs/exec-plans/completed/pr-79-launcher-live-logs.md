@@ -118,3 +118,29 @@ recorded and skipped.
   slowest person's three calls (38 s) plus the worker's start (2–5 s). The same calls one at a
   time took 123 s in total. The target of about 20 s to the first movement is not met with this
   model and these requests; rounds after the first meet the target of 30 s or less.
+- Verification run (R10) `20261208T023311Z` on 2026-12-08: 6 people (Lin, Moss, Sol, Kai, Wren,
+  Ivo) on the ring, every role on ChatGPT sign-in (`gpt-6.1-sol`), the built-in developer with 12
+  replies, 4 validations and 20 minutes, budgets 300, 40 and 60 calls. Stopped after round 16,
+  five rounds after the first registration, with 73 calls (43 decision, 6 World Agent, 24
+  developer), all valid. The chain, as the Logs tab shows it: in round 11 Wren requested
+  "Cultivate meadow roots" (a renewable root crop); the World Agent asked for a general
+  "Propagate and cultivate plants" operation; the developer (`development-1`) worked for about 5
+  minutes, 12 replies, failed two validations and passed the third; `propagation-cultivation@1`
+  was registered at the round-11 boundary; Wren studied it in rounds 11 and 12 and mastered it in
+  round 13; in round 14 Wren tried to plant a root and failed ("Occupied plot or obstructed hand
+  work": the meadow-root plant stood within reach). In round 15 Sol requested "Arrange found
+  materials"; its handoff (`development-2`) failed all 4 validations and was rejected.
+- Verdict on `propagation-cultivation@1`: real but reduced, not hollow. Planting is implemented
+  with real checks and costs: the person must stand within 0.65 of a point on ordinary,
+  non-waterlogged soil clear of other objects, own a whole plain root or tuber and have energy; two
+  rounds of work at one energy each reserve the root, then move one unit out of the person's stock
+  into a new persistent plot object that ages every round, with cancel and death releasing the
+  reservation. Cultivation is not: tending always fails, nothing sprouts, grows or can be
+  harvested, so the requested renewable crop does not exist; the package's REVIEW says so
+  ("a reduced passive material trial, not a living crop", since the world has no viability or
+  growth rules for harvested roots). Planting therefore only costs a root and two energy.
+- Not met: the first movement of `live.json` comes after about 40 s, not 20 s. Meeting it would
+  need fewer query batches or a shorter plan, which changes what the model is asked; that is left
+  to the user. Rounds after the first meet the target.
+- Pull requests: #79 (R1), #80 (R2–R4 and the round-boundary stop), #81 (R5–R9) and this record
+  of R10.

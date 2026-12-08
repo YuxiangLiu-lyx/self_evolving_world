@@ -197,30 +197,43 @@ ChatGPT sign-in, calls count against your plan's usage limits instead of a bill.
 
 ## Live demo and rehearsal runs
 
-For a live demo, start the demo preset and watch it in Google Chrome:
+For a live demo of a few rounds, start the short live preset and watch it in Google Chrome:
 
 ```sh
-pnpm world -- --start docs/try-configs/demo.json
+pnpm world -- --start docs/try-configs/live.json
 ```
 
 Then open `http://127.0.0.1:4280/`. The command needs a ChatGPT session (`pnpm experiment:login`);
-without one, the terminal and the page say so and nothing starts.
+without one, the terminal and the page say so and nothing starts. The live map shows "thinking…"
+beside each person while their decision is asked for; with `gpt-6.1-sol` the first movement came
+after about 40 seconds in two runs, the later rounds within a second. To read the same run's logs
+while it runs, click **Logs**, the tab beside **Map** above the map; it updates after every round.
 
-A rehearsal run is kept as a fallback. `runs/` is git-ignored, so it exists only on the machine
-where it ran, not in a clone:
+For a longer run, `docs/try-configs/demo.json` (3 people, 30 rounds) starts the same way.
+
+Two rehearsal runs are kept as fallbacks. `runs/` is git-ignored, so they exist only on the
+machine where they ran, not in a clone:
 
 - `20261207T232841Z`: [`demo.json`](try-configs/demo.json) on 2026-12-07, complete. 30 rounds in
   8.1 minutes; 38 decision and 3 World Agent calls on `gpt-6.1-sol`, every reply valid at the first
   try. One capability request (Lin at round 21, "Assess unfamiliar food safely"), which the World
   Agent answered with the existing `probe`; no development handoff, so nothing was grown.
+- `20261208T023311Z`: a verification run on 2026-12-08 with 6 people on the ring and every role on
+  ChatGPT sign-in, stopped after round 16. In round 11 Wren asked for a way to cultivate meadow
+  roots; the developer registered `propagation-cultivation@1` after three validations, Wren
+  mastered it in round 13 and tried it in round 14 (it failed: the plot was obstructed). A second
+  request, Sol's, was rejected after four failed validations. The package plants a root as a
+  trial but grows nothing: cultivation is not implemented, as its developer's note says.
 
-To show it, run `pnpm world` and open `http://127.0.0.1:4280/?run=20261207T232841Z`. The form shows
-its settings and the map its last round; **Open in observatory** replays all 30 rounds, verified,
-with the observatory's speech bubbles.
+To show one, run `pnpm world` and open `http://127.0.0.1:4280/?run=20261207T232841Z` (or
+`?run=20261208T023311Z`). The form shows its settings and the map its last round; **Logs** shows
+every round, call and capability request (for the verification run, each step from Wren's request
+to the failed use); **Open in observatory** replays the rounds, verified, with the observatory's
+speech bubbles.
 
 With 3 people for 30 rounds a development handoff is unlikely: the experiments had about one per
-120–170 person-rounds, and this run had none in 90. A live demo of this preset will probably not
-show the capability banner.
+120–170 person-rounds, and the demo run had none in 90. A live demo of that preset will probably
+not show the capability banner.
 
 ## Limitations
 
