@@ -518,7 +518,14 @@ export function runFiles(dir: string): { path: string; size: number }[] {
 }
 
 /** The whole log view of a run, newest round and call first. */
-export function runLogs(id: string, dir: string, after = 0): RunLogs {
+export function runLogs(
+  id: string,
+  dir: string,
+  after = 0,
+  /** Whether a worker of this launcher runs it now. The launcher knows; without it, a worker
+   * exit recorded after the last live snapshot means the run is not going. */
+  going?: boolean,
+): RunLogs {
   const config = readConfig(dir);
   const paths = runPaths(dir);
   const execution = json<{
@@ -532,14 +539,17 @@ export function runLogs(id: string, dir: string, after = 0): RunLogs {
   const live = existsSync(resolve(paths.run, 'live.json'))
     ? record(json<unknown>(resolve(paths.run, 'live.json')))
     : {};
-  // The worker's exit, when it came after its last live snapshot: the run is not going.
+  // A run no worker runs has nothing in flight, whatever its last live snapshot says (a copied
+  // run's file times say nothing, and a worker that crashed writes no exit).
   const exitPath = resolve(paths.run, 'exit.json');
   const exit = existsSync(exitPath) ? record(json<unknown>(exitPath)) : null;
   const ended =
-    exit !== null &&
-    (!existsSync(resolve(paths.run, 'live.json')) ||
-      Date.parse(text(exit.at) ?? '') >=
-        statSync(resolve(paths.run, 'live.json')).mtimeMs - 1);
+    going !== undefined
+      ? !going
+      : exit !== null &&
+        (!existsSync(resolve(paths.run, 'live.json')) ||
+          Date.parse(text(exit.at) ?? '') >=
+            statSync(resolve(paths.run, 'live.json')).mtimeMs - 1);
   const reason = text(exit?.reason) ?? '';
   const stopLabel =
     reason === 'stopped'

@@ -560,6 +560,7 @@ test('the live map shows who is waiting for a model and moves people smoothly be
 /** A root whose launcher starts real workers: the repository's code through links, and a page
  * of its own (`apps/` is a real folder, so the build does not touch the repository's). */
 function workerRoot(): string {
+  mkdirSync(resolve(REPO, 'validation-results'), { recursive: true });
   const root = mkdtempSync(resolve(REPO, 'validation-results', 'world-logs-'));
   for (const name of [
     'node_modules',

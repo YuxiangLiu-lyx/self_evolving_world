@@ -1,4 +1,5 @@
 import {
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -9,7 +10,7 @@ import { resolve } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { RunLogs } from './world-logs.js';
-import { runFiles } from './world-logs.js';
+import { runFiles, runLogs } from './world-logs.js';
 import {
   FIXTURE_ABILITY,
   FIXTURE_KEYS,
@@ -28,6 +29,7 @@ import { Launcher } from './world-server.js';
 vi.setConfig({ testTimeout: 900_000, hookTimeout: 900_000 });
 
 // A temporary repository root whose runs/ is the test's own; the code is the real one (links).
+mkdirSync(resolve('validation-results'), { recursive: true });
 const root = mkdtempSync(resolve('validation-results', 'world-logs-tests-'));
 for (const name of [
   'node_modules',
@@ -294,6 +296,43 @@ describe('the live log view of a launcher run', () => {
         .find((r) => r.round === 2)
         ?.people.find((p) => p.actor === 'moss')?.move?.to,
     );
+  });
+
+  it('shows calls in flight only while a worker runs the run, whatever its last snapshot says', () => {
+    // A stale snapshot with a request in flight, newer than the worker's exit (as after a copy).
+    const live = resolve(dir, 'state', 'live.json');
+    const saved = readFileSync(live, 'utf8');
+    try {
+      writeFileSync(
+        live,
+        JSON.stringify({
+          ...(JSON.parse(saved) as Record<string, unknown>),
+          inFlight: [
+            {
+              digest: '0123456789abcdef',
+              role: 'ordinary',
+              actor: 'lin',
+              round: 7,
+              since: '2026-12-08T00:00:00.000Z',
+              ahead: false,
+            },
+          ],
+        }),
+      );
+      // No worker of this launcher runs it: nothing in flight, and the run is complete.
+      const shown = JSON.parse(l.logs(id)) as RunLogs;
+      expect(shown.calls.some((c) => c.outcome === 'in flight')).toBe(false);
+      expect(shown.header.phase).toBe('complete');
+      // While a worker runs it, the request in flight is shown.
+      const going = runLogs(id, dir, 0, true);
+      expect(going.calls[0]).toMatchObject({
+        outcome: 'in flight',
+        actor: 'lin',
+        round: 7,
+      });
+    } finally {
+      writeFileSync(live, saved);
+    }
   });
 
   it('never shows or downloads a key or a session string, though the files hold them', () => {
