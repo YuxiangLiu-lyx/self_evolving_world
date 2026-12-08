@@ -793,7 +793,12 @@ export class Launcher {
   }
   /** The log view of a run from its saved files; rounds after `after` only. */
   logs(id: string, after = 0): string {
-    return this.redactAll(JSON.stringify(runLogs(id, this.#runDir(id), after)));
+    const going =
+      this.active?.id === id &&
+      ['running', 'developing', 'stopping'].includes(this.active.state);
+    return this.redactAll(
+      JSON.stringify(runLogs(id, this.#runDir(id), after, going)),
+    );
   }
   /** One call's request and reply. */
   call(id: string, index: number): string {
