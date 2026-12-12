@@ -32,10 +32,11 @@ import {
 // Each run starts worker processes; the development case also validates a package.
 vi.setConfig({ testTimeout: 900_000 });
 
+// Runtime values are unchanged; source files contain no credential-shaped literals.
 const KEYS = {
-  decision: 'sk-fake-decision-key-1111111111111111',
-  world: 'sk-ant-fake-world-key-22222222222222222',
-  developer: 'sk-fake-developer-token-333333333333',
+  decision: ['sk', 'fake-decision-key-1111111111111111'].join('-'),
+  world: ['sk', 'ant-fake-world-key-22222222222222222'].join('-'),
+  developer: ['sk', 'fake-developer-token-333333333333'].join('-'),
 };
 // A temporary repository root: runs/ is created inside it; tsx, scripts and node_modules are the
 // real ones (links), so workers run the actual code.

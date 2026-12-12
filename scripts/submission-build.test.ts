@@ -8,6 +8,7 @@ import {
   citedCalls,
   secretFindings,
   submissionPlan,
+  teamIssues,
 } from './submission-build.js';
 
 const cleanup: string[] = [];
@@ -50,7 +51,7 @@ it('collects the calls that presentation documents cite', () => {
   });
 });
 
-it('keeps sources, archive results and cited calls, and leaves out the rest', () => {
+it('keeps selected evidence runs complete and omits uncited raw files elsewhere', () => {
   const tracked = [
     'README.md',
     'docs/presentation/ex9/README.md',
@@ -67,6 +68,8 @@ it('keeps sources, archive results and cited calls, and leaves out the rest', ()
     'experiment/ex24/calls/ordinary-130.json',
     'experiment/ex24/replay/execution-000000-000080.json',
     'experiment/ex24/sources/runtime.json',
+    'experiment/ex8/replay/segment.json',
+    'experiment/ex8/calls/ordinary-1.json',
   ];
   const plan = submissionPlan(
     tracked,
@@ -83,6 +86,8 @@ it('keeps sources, archive results and cited calls, and leaves out the rest', ()
     'experiment/ex24/development/development-1-declaration.json',
     'experiment/ex7/delivery/corrections.json',
     'experiment/ex24/calls/ordinary-129.json',
+    'experiment/ex24/calls/ordinary-130.json',
+    'experiment/ex24/replay/execution-000000-000080.json',
   ]);
   expect(plan.excluded.map((e) => e.path)).toEqual([
     'README.md',
@@ -92,10 +97,25 @@ it('keeps sources, archive results and cited calls, and leaves out the rest', ()
   const ex24 = plan.archives.find((a) => a.run === 'ex24');
   expect(ex24?.citedCalls).toEqual(['ordinary-129']);
   expect(ex24?.omitted).toEqual({
-    calls: { files: 1, bytes: 10 },
-    replay: { files: 1, bytes: 10 },
     sources: { files: 1, bytes: 10 },
   });
+  expect(plan.archives.find((a) => a.run === 'ex8')?.omitted).toEqual({
+    calls: { files: 1, bytes: 10 },
+    replay: { files: 1, bytes: 10 },
+  });
+});
+
+it('rejects missing, partial, placeholder and duplicate team entries', () => {
+  expect(teamIssues('')).not.toEqual([]);
+  expect(teamIssues('Name: Fixture Person  UID:')).not.toEqual([]);
+  expect(teamIssues('Name: [pending]  UID: U00000001')).not.toEqual([]);
+  expect(
+    teamIssues(
+      'Name: Fixture One  UID: U00000001\nName: Fixture Two  UID: U00000001',
+    ),
+  ).not.toEqual([]);
+  // Synthetic test identity; Unicode names remain supported.
+  expect(teamIssues('Name: \u6d4b\u8bd5 Fixture  UID: U00000001')).toEqual([]);
 });
 
 it('flags files that look like they hold a credential, but not redacted ones', () => {
@@ -141,18 +161,33 @@ it('builds a ZIP of tracked files with a manifest and a team placeholder', () =>
     '-m',
     'fixture',
   );
+  expect(() => buildSubmission(root, join(root, 'out'))).toThrow(
+    'not on origin',
+  );
+  const remote = mkdtempSync(join(tmpdir(), 'submission-remote-'));
+  cleanup.push(remote);
+  execFileSync('git', ['init', '--bare', '-q', remote]);
+  git('remote', 'add', 'origin', remote);
+  git('push', '-q', 'origin', 'HEAD');
   write('.env', 'TOKEN=untracked\n');
   const out = join(root, 'out');
-  const { zip, bytes } = buildSubmission(root, out, {
+  const {
+    zip,
+    bytes,
+    teamIssues: issues,
+  } = buildSubmission(root, out, {
     createdAt: '2026-11-30',
   });
   expect(bytes).toBeGreaterThan(0);
+  expect(zip).toContain('candidate-pending-team.zip');
+  expect(issues).not.toEqual([]);
   const listed = execFileSync('unzip', ['-Z1', zip], { encoding: 'utf8' })
     .trim()
     .split('\n')
     .filter((p) => !p.endsWith('/'))
     .sort();
   expect(listed).toEqual([
+    'self-evolving-world/FILES.sha256',
     'self-evolving-world/MANIFEST.md',
     'self-evolving-world/TEAM.txt',
     'self-evolving-world/docs/presentation/highlights.md',
@@ -167,7 +202,41 @@ it('builds a ZIP of tracked files with a manifest and a team placeholder', () =>
   );
   expect(manifest).toContain('- ex1: ordinary-1');
   expect(manifest).toContain('`README.md`: written separately by the team.');
-  // Uncommitted changes to tracked files stop the build unless explicitly allowed.
+  expect(manifest).toContain('CANDIDATE');
+  expect(manifest).toContain('not a complete offline viewer build');
+  expect(manifest).toContain(git('rev-parse', 'HEAD').toString().trim());
+  // A real extraction verifies checksums as documented.
+  const extracted = join(root, 'extracted');
+  execFileSync('unzip', ['-q', zip, '-d', extracted]);
+  execFileSync('shasum', ['-a', '256', '-c', 'FILES.sha256'], {
+    cwd: join(extracted, 'self-evolving-world'),
+    stdio: 'pipe',
+  });
+  const team = 'Team members\nName: Fixture Person  UID: U00000001\n';
+  write('TEAM.txt', team);
+  expect(() => buildSubmission(root, out)).toThrow('TEAM.txt is untracked');
+  git('add', 'TEAM.txt');
+  git(
+    '-c',
+    'user.name=Fixture',
+    '-c',
+    'user.email=fixture@example.invalid',
+    'commit',
+    '-qm',
+    'team fixture',
+  );
+  git('push', '-q', 'origin', 'HEAD');
+  const complete = buildSubmission(root, out);
+  expect(complete.zip).toContain('-submission.zip');
+  expect(complete.teamIssues).toEqual([]);
+  expect(
+    execFileSync(
+      'unzip',
+      ['-p', complete.zip, 'self-evolving-world/TEAM.txt'],
+      { encoding: 'utf8' },
+    ),
+  ).toBe(team);
+  // Uncommitted changes to tracked files always stop the build.
   write('package.json', '{"changed":true}\n');
   expect(() => buildSubmission(root, out)).toThrow('uncommitted changes');
 });

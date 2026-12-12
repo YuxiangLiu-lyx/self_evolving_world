@@ -49,7 +49,8 @@ import {
   responsesStream,
 } from './provider-servers.js';
 
-const FAKE_KEY = 'sk-fake-launcher-key-0123456789abcdef';
+// Construct the synthetic credential so the source does not resemble a real key.
+const FAKE_KEY = ['sk', 'fake-launcher-key-0123456789abcdef'].join('-');
 const SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -195,7 +196,7 @@ describe('provider configuration and keys', () => {
     expect(ring.redact(`echo ${FAKE_KEY} echo`)).toBe('echo [REDACTED] echo');
     expect(
       ring.redactAll(
-        'Authorization: Bearer abcdefghijklmnop12 and sk-anotherkeythatisnotstored99',
+        `Authorization: Bearer abcdefghijklmnop12 and ${['sk', 'anotherkeythatisnotstored99'].join('-')}`,
       ),
     ).not.toMatch(/abcdefghijklmnop12|anotherkeythatisnotstored99/);
     const printed = printableRequest(

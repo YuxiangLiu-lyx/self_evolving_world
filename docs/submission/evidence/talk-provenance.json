@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "kind": "transcoded-retained-recording",
+  "sourceRecordingCommit": null,
+  "sourceCommitNote": "The local recording has no embedded source commit. Do not infer it from modification time. Scene text and numbers were checked against the archive paths in evidence-index.md.",
+  "checkedAgainstCommit": "24bebb5420e8deaf55774de951d6b649a4d8809b",
+  "source": {
+    "shot": "all",
+    "source": "dist/cinema/talk/all-in-one.webm",
+    "bytes": 1032249133,
+    "sha256": "d5405665983e02e62602a047dd858fe03458aa0f0a91fb95652ae2fde99cde8c",
+    "mediaSeconds": 461.12,
+    "plannedSeconds": 443.2
+  },
+  "output": {
+    "path": "docs/submission/evidence/talk.webm",
+    "bytes": 67064955,
+    "sha256": "f9b857057d667bca261db6e906d2540da61b6195d6fa0445b66881117dcf1b7e",
+    "width": 1920,
+    "height": 1080,
+    "framesPerSecond": 15,
+    "mediaSeconds": 461.2,
+    "audio": false
+  },
+  "transcode": "ffmpeg -i dist/cinema/talk/all-in-one.webm -an -c:v libvpx-vp9 -b:v 0 -crf 36 -deadline realtime -cpu-used 8 -row-mt 1 -threads 4 -r 15 docs/submission/evidence/talk.webm",
+  "inspectionSeconds": [20, 78, 128, 207, 267, 334, 397, 444],
+  "note": "The recorder summary lists planned shot time (443.2 seconds), not the actual container duration (461.12 seconds). This viewing copy preserves the whole recording with frame-rate conversion; it has no narration. The original local recording remains unchanged and is not included.",
+  "sampledEvidence": [
+    {
+      "seconds": 20,
+      "path": "experiment/ex24/calls/ordinary-137.json",
+      "matchingText": "at dawn its friends brought no grand answers"
+    },
+    {
+      "seconds": 78,
+      "path": "experiment/ex25/calls/ordinary-143.json",
+      "matchingText": "the traveler found a bench"
+    },
+    {
+      "seconds": 128,
+      "path": "experiment/ex16/development/development-6-declaration.json",
+      "matchingText": "hand-twist-fiber-cord"
+    },
+    {
+      "seconds": 207,
+      "path": "experiment/ex27/calls/ordinary-161.json",
+      "matchingText": "safe root you welcomed"
+    },
+    {
+      "seconds": 267,
+      "path": "experiment/ex27/calls/ordinary-496.json",
+      "matchingText": "percussion contract rules out sparks"
+    },
+    {
+      "seconds": 334,
+      "path": "experiment/ex27/calls/world-355.json",
+      "matchingText": "probe already supports non-ingestive observation"
+    },
+    {
+      "seconds": 397,
+      "path": "experiment/ex27/calls/ordinary-692.json",
+      "matchingText": "toward the reported birch"
+    }
+  ],
+  "statisticsEvidence": {
+    "seconds": 444,
+    "paths": [
+      "experiment/ex27/execution.json",
+      "experiment/ex27/replay.json",
+      "scripts/cinema-statistics.ts",
+      "scripts/presentation-assets.ts"
+    ],
+    "alive": 12,
+    "deaths": 3,
+    "rounds": 180,
+    "grown": 32,
+    "usedBySuccessfulEvent": 17,
+    "tokens": 10699647,
+    "actorRounds": 1875
+  }
+}
