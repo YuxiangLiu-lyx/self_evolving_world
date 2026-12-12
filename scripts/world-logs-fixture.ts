@@ -13,11 +13,11 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { resolve } from 'node:path';
 
-/** Keys given to the launcher; none may reach a saved file, a view or a download. */
+/** Synthetic keys constructed at runtime; none may reach a saved file, a view or a download. */
 export const FIXTURE_KEYS = {
-  decision: 'sk-fake-decision-key-1111111111111111',
-  world: 'sk-ant-fake-world-key-22222222222222222',
-  developer: 'sk-fake-developer-token-333333333333',
+  decision: ['sk', 'fake-decision-key-1111111111111111'].join('-'),
+  world: ['sk', 'ant-fake-world-key-22222222222222222'].join('-'),
+  developer: ['sk', 'fake-developer-token-333333333333'].join('-'),
 };
 
 interface FakeServer {

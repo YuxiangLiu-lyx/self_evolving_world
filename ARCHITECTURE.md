@@ -239,6 +239,12 @@ Requested growth effects use optional versioned object definitions, with materia
 
 ## Development Workflow
 
+Submission packaging stays in `scripts/submission-build.ts`. It selects tracked source and
+retained evidence, requires a clean commit present on origin, preserves confirmed team
+entries and labels missing information as a candidate. The generated manifest distinguishes
+metrics available from the extracted files from full-repository viewer reconstruction;
+`FILES.sha256` binds the extracted contents. See the [evidence index](docs/submission/evidence-index.md).
+
 The [development workflow](docs/DEVELOPMENT.md) is a short sequence of standalone commands; no coordinator or task journal exists. `scripts/continuous-cli.ts` allocates and advances continuous experiments, `scripts/continuous-repair.ts` converts eligible technical pauses into counted development handoffs, and `scripts/experiment-cli.ts` runs random experiments, captures screenshots and writes analyses. `scripts/experiment-review.ts` binds companion analyses in `experiment/analyses/exN/` to the original archive digests and every actor; numbered allocation ignores that directory. `scripts/validate.ts` runs the scoped checks, `scripts/check-pr.ts` and `scripts/pr-policy.ts` check PR descriptions, and `scripts/publish-pr.ts` publishes. See [ADR-0027](docs/decisions/0027-lean-development-workflow.md), which supersedes the task coordinator of ADR-0013 and ADR-0014.
 
 ## Future modules (Planned)

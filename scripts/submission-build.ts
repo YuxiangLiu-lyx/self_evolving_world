@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   copyFileSync,
   existsSync,
@@ -14,8 +15,8 @@ import { pathToFileURL } from 'node:url';
 /**
  * A submission ZIP small enough to share: every tracked source, document, report,
  * analysis and label file, the result and configuration files of every archive, and
- * only the call files that the presentation documents cite. The full archive stays in
- * the repository at its tag; MANIFEST.md says what is included, what is omitted and how
+ * cited calls plus complete calls and replay segments for the main presentation runs.
+ * The full archive stays at the exact commit; MANIFEST.md describes omissions and how
  * to get and reproduce the rest. Only tracked files are read, so untracked local
  * settings and credentials can never enter the ZIP.
  */
@@ -23,11 +24,24 @@ export const REPOSITORY_URL =
   'https://github.com/YuxiangLiu-lyx/self_evolving_world';
 export const SUBMISSION_NAME = 'self-evolving-world';
 export const SUBMISSION_DIRECTORY = 'dist/submission';
+/** Rest/wait, cost, skill growth, shared stories and the final showcase. */
+export const EVIDENCE_RUNS = new Set([
+  'ex13',
+  'ex14',
+  'ex15',
+  'ex16',
+  'ex17',
+  'ex18',
+  'ex23',
+  'ex24',
+  'ex25',
+  'ex27',
+]);
 /** Large raw archive folders that stay in the repository; every other file of an
  * archive is included. `calls/` keeps the cited call files. */
 export const OMITTED_ARCHIVE_FOLDERS: Readonly<Record<string, string>> = {
-  calls: 'all but the cited call files',
-  replay: 'replay segments',
+  calls: 'uncited calls outside the selected evidence runs',
+  replay: 'replay segments outside the selected evidence runs',
   checkpoints: 'resumable checkpoints',
   windows: 'preserved earlier observation windows',
   sources: 'retained runtime source snapshots',
@@ -173,12 +187,14 @@ export function submissionPlan(
       folder === 'calls' ? (rest[1] ?? '').replace(/\.json$/, '') : '';
     const keep =
       !Object.hasOwn(OMITTED_ARCHIVE_FOLDERS, folder) ||
+      (EVIDENCE_RUNS.has(run) && (folder === 'calls' || folder === 'replay')) ||
       (folder === 'calls' && rest.length === 2 && !!cited.get(run)?.has(call));
     if (keep) {
       files.push(path);
       s.included.files += 1;
       s.included.bytes += size(path);
-      if (folder === 'calls') s.citedCalls.push(call);
+      if (folder === 'calls' && cited.get(run)?.has(call))
+        s.citedCalls.push(call);
     } else {
       const o = (s.omitted[folder] ??= { files: 0, bytes: 0 });
       o.files += 1;
@@ -221,6 +237,7 @@ export function manifest(context: {
   archivesMatchTag: boolean;
   createdAt: string;
   totalBytes: number;
+  teamIssues: string[];
 }): string {
   const { plan, commit, tag } = context;
   const areas = new Map<string, number>();
@@ -234,10 +251,22 @@ export function manifest(context: {
   const lines = [
     '# Submission manifest',
     '',
-    `Built ${context.createdAt} from commit \`${commit}\` of ${REPOSITORY_URL}.${context.pushed ? '' : ' This commit was not yet on GitHub when the ZIP was built; if the commit link below does not open, use the tag.'}`,
+    context.teamIssues.length
+      ? '**CANDIDATE — pending member information. Do not submit this ZIP.**'
+      : '**Member entries supplied in TEAM.txt.**',
+    ...context.teamIssues.map((issue) => `- ${issue}`),
+    '',
+    `Built ${context.createdAt} from clean, pushed commit \`${commit}\` of ${REPOSITORY_URL}.`,
     tag
       ? `The latest tag is \`${tag}\`. ${context.archivesMatchTag ? `Every archive file under \`experiment/ex*/\` is identical at that tag and at this commit.` : `Some archive files differ between that tag and this commit; use the commit link below for this exact snapshot.`}`
       : 'The repository has no tag; use the commit link below.',
+    '',
+    '## Using this ZIP',
+    '',
+    '- Open `docs/submission/evidence/talk.webm` in Chromium or a WebM player. This retained recording includes all eight talk shots, including ex27. No installation or model is needed.',
+    '- Read `docs/submission/evidence-index.md` for the claim-to-evidence map, limitations, recording provenance and commands tested with the included files.',
+    '- Verify extracted bytes with `shasum -a 256 -c FILES.sha256` from the top-level `self-evolving-world/` folder.',
+    "- The ZIP is not a complete offline viewer build. It omits runtime source snapshots and many other archives' replay/call files. `pnpm build`, `pnpm dev`, `pnpm demo:build`, `pnpm experiment:check` and full validation require the complete checkout below. Existing repository guides describe that checkout unless the evidence index explicitly says otherwise.",
     '',
     '## Getting the complete archive',
     '',
@@ -250,7 +279,7 @@ export function manifest(context: {
         ]
       : []),
     '',
-    'To reproduce the checks and the viewer (Node 24.22.2 and pnpm 10.34.9, see `.node-version` and `package.json`):',
+    'Run these commands in a separate complete checkout, not inside the ZIP (Node 24.22.2 and pnpm 10.34.9, see `.node-version` and `package.json`):',
     '',
     '```sh',
     `git clone ${REPOSITORY_URL}.git`,
@@ -266,7 +295,9 @@ export function manifest(context: {
     '',
     ...(tag
       ? [
-          `\`git checkout ${tag}\` gives the same archives with the code of that tag.`,
+          context.archivesMatchTag
+            ? `\`git checkout ${tag}\` gives the same archives with the code of that tag.`
+            : `The tag \`${tag}\` is not this snapshot; use the commit above.`,
           '',
         ]
       : []),
@@ -274,11 +305,12 @@ export function manifest(context: {
     '',
     '## Included',
     '',
-    `${String(plan.files.length)} files, ${mb(context.totalBytes)} before compression, plus this manifest and \`TEAM.txt\` (to fill in).`,
+    `${String(plan.files.length)} tracked files, ${mb(context.totalBytes)} before compression, plus this manifest, \`FILES.sha256\` and a generated pending \`TEAM.txt\` only when no tracked team file exists.`,
     '',
     '- All tracked source code, tests, configuration, documentation, reports, analyses (`experiment/analyses/`), presentation material and label results (`docs/presentation/labels/`).',
     '- For every archive `experiment/exN/`: every file outside the large raw folders listed under "Omitted", that is its manifest, configuration, results, report, execution summary, replay index, screenshots and charts, development declarations and validation logs, and stage notes.',
     '- The call files of `experiment/exN/calls/` that the presentation documents cite: reports, highlights, summary, human check list, label entries and bookmarks.',
+    `- Complete top-level \`calls/\` and \`replay/\` folders for ${[...EVIDENCE_RUNS].join(', ')}. Earlier nested windows and source snapshots remain omitted. Included segments permit the specific offline metrics in the evidence index; they do not make every viewer/build command self-contained.`,
     '',
     '| Area | Files |',
     '| --- | --- |',
@@ -290,7 +322,7 @@ export function manifest(context: {
     '| --- | --- | --- | --- | --- |',
     ...plan.archives.map(
       (a) =>
-        `| ${a.run} | ${String(a.included.files)} | ${mb(a.included.bytes)} | ${String(a.citedCalls.length)} | ${
+        `| [${a.run}](${REPOSITORY_URL}/tree/${commit}/experiment/${a.run}) | ${String(a.included.files)} | ${mb(a.included.bytes)} | ${String(a.citedCalls.length)} | ${
           Object.entries(a.omitted)
             .sort()
             .map(
@@ -317,7 +349,7 @@ export function manifest(context: {
     ...plan.excluded.map((e) => `- \`${e.path}\`: ${e.reason}.`),
     '- Everything that is not tracked by git: dependencies (`node_modules/`), builds (`dist/`), local validation output (`validation-results/`), local settings and credentials.',
     '',
-    'Without the replay segments, the viewer and `pnpm experiment:check` need the full repository; the included files are enough to read the results, reports, analyses, labels and every cited decision.',
+    "For an omitted path, append it to the exact snapshot URL above. Do not substitute a moving main-branch link for this commit. The included evidence is not a claim that every historical document's references or reproduction commands are self-contained.",
     '',
   ];
   return lines.join('\n');
@@ -326,13 +358,39 @@ export function manifest(context: {
 export const TEAM_TEMPLATE = `Team members
 ============
 
-Fill in one line per member.
-
-Name:                                   UID:
-Name:                                   UID:
-Name:                                   UID:
-Name:                                   UID:
+Status: pending-member-information
+This candidate is not ready to submit.
+The complete member list, each real name and each UID require confirmation.
+No membership or UID is inferred from Git authors or account names.
+Supply one confirmed entry per member in the format: Name: <full name>  UID: <UID>
 `;
+
+/** Structural checks only: the student must confirm the real roster. */
+export function teamIssues(team: string): string[] {
+  const entries = team.split(/\r?\n/).filter((line) => /^Name:/.test(line));
+  const issues: string[] = [];
+  if (!entries.length) issues.push('Missing confirmed member names and UIDs.');
+  const seen = new Set<string>();
+  for (const [index, entry] of entries.entries()) {
+    const match = /^Name:\s*(.+?)\s+UID:\s*(U\d{8})\s*$/.exec(entry);
+    if (
+      !match ||
+      /[<>[\]]|\b(pending|unknown|placeholder|todo|tbd)\b/i.test(match[1] ?? '')
+    ) {
+      issues.push(
+        `Member ${String(index + 1)} needs a real name and a UID in U######## format.`,
+      );
+      continue;
+    }
+    const uid = match[2] ?? '';
+    if (seen.has(uid))
+      issues.push(`Member ${String(index + 1)} repeats a UID.`);
+    seen.add(uid);
+  }
+  if (/pending-member-information/i.test(team) && !issues.length)
+    issues.push('TEAM.txt still marks the roster as pending.');
+  return issues;
+}
 
 function git(root: string, ...args: string[]): string {
   return execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
@@ -342,27 +400,40 @@ function git(root: string, ...args: string[]): string {
 export function buildSubmission(
   root: string,
   out = resolve(root, SUBMISSION_DIRECTORY),
-  options: { allowDirty?: boolean; createdAt?: string } = {},
-): { zip: string; bytes: number; plan: SubmissionPlan; pushed: boolean } {
+  options: { createdAt?: string } = {},
+): {
+  zip: string;
+  bytes: number;
+  plan: SubmissionPlan;
+  pushed: boolean;
+  teamIssues: string[];
+} {
   if (spawnSync('zip', ['-v'], { stdio: 'ignore' }).status !== 0)
     throw new Error('The zip command is required.');
   const dirty = git(root, 'status', '--porcelain', '--untracked-files=no');
-  if (dirty && !options.allowDirty)
+  if (dirty)
     throw new Error(
-      'Tracked files have uncommitted changes; commit them or pass --allow-dirty.',
+      'Tracked files have uncommitted changes; commit them before packaging.',
     );
   const tracked = git(root, 'ls-files', '-z')
     .split('\0')
     .filter((p) => p && existsSync(join(root, p)));
+  if (existsSync(join(root, 'TEAM.txt')) && !tracked.includes('TEAM.txt'))
+    throw new Error(
+      'TEAM.txt is untracked; review and commit it before packaging.',
+    );
+  const team = tracked.includes('TEAM.txt')
+    ? readFileSync(join(root, 'TEAM.txt'), 'utf8')
+    : TEAM_TEMPLATE;
+  const issues = teamIssues(team);
   const documents = tracked
     .filter((p) => p.startsWith('docs/presentation/') && /\.(md|json)$/.test(p))
     .map((path) => ({ path, text: readFileSync(join(root, path), 'utf8') }));
   const size = (p: string) => statSync(join(root, p)).size;
   const plan = submissionPlan(tracked, citedCalls(documents), size);
   const secrets = secretFindings(plan.files, (p) => {
-    if (!/\.(md|json|ts|js|mjs|cjs|txt|yml|yaml|html|css|svg|jsonc)$/.test(p))
-      return null;
-    return readFileSync(join(root, p), 'utf8');
+    const data = readFileSync(join(root, p));
+    return data.includes(0) ? null : data.toString('utf8');
   });
   if (secrets.length)
     throw new Error(
@@ -374,7 +445,18 @@ export function buildSubmission(
     .filter(Boolean);
   const tag = tags[0] ?? null;
   const pushed =
-    git(root, 'branch', '-r', '--contains', commit).trim().length > 0;
+    git(
+      root,
+      'for-each-ref',
+      '--format=%(refname)',
+      '--contains',
+      commit,
+      'refs/remotes/origin/',
+    ).length > 0;
+  if (!pushed)
+    throw new Error(
+      'HEAD is not on origin; push the clean commit before packaging.',
+    );
   const archivesMatchTag =
     !!tag &&
     spawnSync('git', ['diff', '--quiet', tag, commit, '--', 'experiment/ex*'], {
@@ -397,35 +479,57 @@ export function buildSubmission(
       archivesMatchTag,
       createdAt: options.createdAt ?? new Date().toISOString().slice(0, 10),
       totalBytes,
+      teamIssues: issues,
     }),
   );
-  writeFileSync(join(stage, 'TEAM.txt'), TEAM_TEMPLATE);
-  const zip = join(out, `${SUBMISSION_NAME}-submission.zip`);
+  writeFileSync(join(stage, 'TEAM.txt'), team);
+  const contents = [
+    ...new Set([...plan.files, 'MANIFEST.md', 'TEAM.txt']),
+  ].sort();
+  writeFileSync(
+    join(stage, 'FILES.sha256'),
+    contents
+      .map(
+        (path) =>
+          `${createHash('sha256')
+            .update(readFileSync(join(stage, path)))
+            .digest('hex')}  ${path}\n`,
+      )
+      .join(''),
+  );
+  const zip = join(
+    out,
+    `${SUBMISSION_NAME}-${issues.length ? 'candidate-pending-team' : 'submission'}.zip`,
+  );
   const result = spawnSync('zip', ['-q', '-r', '-X', zip, SUBMISSION_NAME], {
     cwd: out,
     stdio: 'inherit',
   });
   if (result.status !== 0) throw new Error('zip failed.');
   rmSync(stage, { recursive: true, force: true });
-  return { zip, bytes: statSync(zip).size, plan, pushed };
+  return { zip, bytes: statSync(zip).size, plan, pushed, teamIssues: issues };
 }
 
 function main(): void {
   const args = process.argv.slice(2).filter((a) => a !== '--');
   const at = args.indexOf('--out');
   const root = process.cwd();
-  const { zip, bytes, plan, pushed } = buildSubmission(
+  if (args.includes('--allow-dirty'))
+    throw new Error('--allow-dirty is not supported for submission packages.');
+  const {
+    zip,
+    bytes,
+    plan,
+    teamIssues: issues,
+  } = buildSubmission(
     root,
     at >= 0 ? resolve(args[at + 1] ?? SUBMISSION_DIRECTORY) : undefined,
-    { allowDirty: args.includes('--allow-dirty') },
   );
   const calls = plan.archives.reduce((n, a) => n + a.citedCalls.length, 0);
-  if (!pushed)
-    console.warn(
-      'Warning: HEAD is not on GitHub yet; the manifest points readers to the tag.',
-    );
+  if (issues.length)
+    console.warn(`CANDIDATE — pending member information: ${issues.join(' ')}`);
   console.log(
-    `${zip}\n${String(plan.files.length + 2)} files (${String(calls)} cited call files) · ZIP size ${(bytes / 1e6).toFixed(1)} MB (${String(bytes)} bytes)`,
+    `${zip}\n${String(plan.files.length + (plan.files.includes('TEAM.txt') ? 2 : 3))} files (${String(calls)} cited call files) · ZIP size ${(bytes / 1e6).toFixed(1)} MB (${String(bytes)} bytes)`,
   );
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
