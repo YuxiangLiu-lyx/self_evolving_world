@@ -37,7 +37,7 @@ The inspected ZIP contains source and evidence, accurate MANIFEST and TEAM statu
 and no detected credentials. Its final commit is pushed and the required PR checks
 pass before merge. Report the ZIP path, bytes, SHA-256, commit and unresolved blockers.
 
-## Validation and remaining delivery
+## Validation and delivery record
 
 Local `pnpm validate` passed with Node 24.22.2 and pnpm 10.34.9: 288 unit-test
 files / 2,156 tests, all 27 historical archive reconstructions, companion analyses,
@@ -51,7 +51,19 @@ including eight seeks. Sampled words and the closing statistics match the archiv
 references in its provenance JSON. Cost and rest/wait metrics were recomputed from
 the retained files with the boundary qualifications in the evidence index.
 
-Delivery acceptance still requires the pushed-commit ZIP extraction checks and
-remote PR gates described in R5. Keep this plan active until the student supplies
-the complete confirmed roster and the final package is regenerated. No member name
-or UID is confirmed by the repository; the current output must remain a candidate.
+PR #84 passed the remote `quality` and `pr-policy` gates and merged as
+`252c1504a68ed46d5f6699d30c8ce95b7f64e790`. The candidate ZIP built from that clean,
+pushed commit was extracted outside the checkout. All 7,046 checksum entries,
+source equality, 373 presentation decision references, selected replay segment
+hashes, secret scanning and the root README exclusion passed. The documented
+installation, package builds and five metric commands succeeded in that extraction;
+the metric JSON matched the repository results. The extracted video passed Chromium
+playback and eight seeks. Its only submission blocker was the missing roster.
+
+The student subsequently supplied the complete two-member roster. The tracked root
+TEAM.txt now records those confirmed names and UIDs. After this roster update passes
+the normal PR gates and merges, regenerate the final ZIP from the clean, pushed
+commit and repeat the extraction and command checks in R5. The generated MANIFEST
+identifies that final commit; the separate delivery audit records its ZIP hash and
+actual verification results. A previous candidate's checks do not establish that a
+newly generated final ZIP passed.
